@@ -41,9 +41,14 @@ the running application (section 4).
 ## 2. Raster images kept
 
 Window and installer icons (`IconSmall`, `IconMedium`, `IconLarge`, `icons/`), the six splash
-images, the animated `Spinning` GIF, `Patreon` (Lucide has no brand icons), `CloudBg` (the cloud
-browser background) and `CloudDelete`, `CloudEdit`, `CloudWait` (cloud features left alone for now).
-Flags and the component toolbox icons (drawn by `drawIcon()`) are unaffected.
+images, the animated `Spinning` GIF, `CloudBg` (the cloud browser background) and `CloudDelete`,
+`CloudEdit`, `CloudWait` (cloud features left alone for now). Flags and the component toolbox icons
+(drawn by `drawIcon()`) are unaffected.
+
+`Patreon` is the one non-Lucide SVG: Lucide has no brand icons, so the Patreon logo from Wikimedia
+Commons (public domain, trademarked) is `diylc-swing-images/patreon.svg` in its own colours.
+`IconLoader` paints any value ending in `.svg` as a vector from `/diylc-swing-images/`; the fetch
+script only picks up extensionless values, so it leaves this file alone.
 
 The vendored `lib/app-framework-1.0.jar` and `lib/swing-framework-1.1.jar` carry their own raster
 icons. Two are replaced from the DIYLC side:

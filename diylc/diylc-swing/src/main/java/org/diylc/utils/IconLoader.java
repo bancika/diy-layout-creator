@@ -38,8 +38,8 @@ import org.apache.log4j.Logger;
 /**
  * Loads the icons used throughout the UI. A constant whose name has no extension is a
  * <a href="https://lucide.dev">Lucide</a> icon, named after it and vendored as SVG under
- * {@code /diylc-swing-icons/} by {@code fetch-lucide-icons.sh}; any other constant is a raster
- * image under {@code /diylc-swing-images/}.
+ * {@code /diylc-swing-icons/} by {@code fetch-lucide-icons.sh}; any other constant is an image
+ * under {@code /diylc-swing-images/}, painted as a vector when it is an SVG.
  *
  * @author Branislav Stojkovic
  */
@@ -155,8 +155,8 @@ public enum IconLoader {
   WandSparkles("wand-sparkles"),
   WholeWord("whole-word"),
 
-  // raster images: application icons, splash screens, animations and artwork that is not a
-  // Lucide icon
+  // images that are not Lucide icons: application icons, splash screens, animations and brand
+  // artwork
   CloudBg("cloud_bg.png"),
   CloudDelete("cloud_delete.png"),
   CloudEdit("cloud_edit.png"),
@@ -164,7 +164,7 @@ public enum IconLoader {
   IconLarge("icon_large.png"),
   IconMedium("icon_medium.png"),
   IconSmall("icon_small.png"),
-  Patreon("patreon.png"),
+  Patreon("patreon.svg"),
   Spinning("spinning.gif"),
   Splash("splash.png"),
   SplashCeramic("splash_ceramic.png"),
@@ -220,13 +220,19 @@ public enum IconLoader {
   }
 
   private boolean isSvg() {
+    return isLucide() || name.endsWith(".svg");
+  }
+
+  private boolean isLucide() {
     return name.indexOf('.') < 0;
   }
 
   private Icon createSvgIcon(int size) {
-    URL url = getClass().getResource("/diylc-swing-icons/" + name + ".svg");
+    String path =
+        isLucide() ? "/diylc-swing-icons/" + name + ".svg" : "/diylc-swing-images/" + name;
+    URL url = getClass().getResource(path);
     if (url == null) {
-      LOG.error("Couldn't find file: " + name + ".svg");
+      LOG.error("Couldn't find file: " + path);
       return null;
     }
     try {
