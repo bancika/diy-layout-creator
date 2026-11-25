@@ -19,7 +19,7 @@ public class SendToBackAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Send Backward");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.Back.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.SendToBack.getIcon());
     putValue(AbstractAction.ACCELERATOR_KEY,
         KeyStroke.getKeyStroke(KeyEvent.VK_DOWN, ActionEvent.ALT_MASK));
   }

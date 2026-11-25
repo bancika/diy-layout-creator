@@ -53,17 +53,17 @@ public class AlignSelectionAction extends AbstractAction {
   private static IconLoader getIcon(AlignmentMode mode) {
     switch (mode) {
       case LEFT:
-        return IconLoader.AlignLeft;
+        return IconLoader.AlignStartVertical;
       case RIGHT:
-        return IconLoader.AlignRight;
+        return IconLoader.AlignEndVertical;
       case TOP:
-        return IconLoader.AlignTop;
+        return IconLoader.AlignStartHorizontal;
       case BOTTOM:
-        return IconLoader.AlignBottom;
+        return IconLoader.AlignEndHorizontal;
       case HORIZONTAL_CENTER:
-        return IconLoader.AlignCenterHorizontal;
-      default:
         return IconLoader.AlignCenterVertical;
+      default:
+        return IconLoader.AlignCenterHorizontal;
     }
   }
 }

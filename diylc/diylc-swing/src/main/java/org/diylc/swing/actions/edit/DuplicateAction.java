@@ -22,7 +22,7 @@ public class DuplicateAction extends AbstractAction {
     putValue(AbstractAction.NAME, "Duplicate");
     putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_D,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
-    putValue(AbstractAction.SMALL_ICON, IconLoader.DocumentsGear.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.FileCog.getIcon());
   }
 
   @Override

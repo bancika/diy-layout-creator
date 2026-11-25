@@ -25,7 +25,7 @@ public class DeleteSelectionAction extends AbstractAction {
     } else {
       putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_DELETE, 0));
     }
-    putValue(AbstractAction.SMALL_ICON, IconLoader.Delete.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.Trash.getIcon());
   }
 
   @Override

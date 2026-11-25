@@ -27,7 +27,7 @@ public class ExportGerberAction extends AbstractAction {
     this.plugInPort = plugInPort;
     this.swingUI = swingUI;
     putValue(AbstractAction.NAME, "Export to Gerber");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.DocumentX2.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.Files.getIcon());
   }
 
   @Override

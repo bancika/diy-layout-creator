@@ -33,7 +33,7 @@ public class ExportPDFAction extends AbstractAction {
     this.swingUI = swingUI;
     this.defaultSuffix = defaultSuffix;
     putValue(AbstractAction.NAME, "Export to PDF");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.PDF.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.FileText.getIcon());
   }
 
   @Override

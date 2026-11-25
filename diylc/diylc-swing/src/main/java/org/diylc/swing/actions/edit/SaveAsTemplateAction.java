@@ -19,7 +19,7 @@ public class SaveAsTemplateAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Save as Variant");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.BriefcaseAdd.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.LayersPlus.getIcon());
   }
 
   @Override

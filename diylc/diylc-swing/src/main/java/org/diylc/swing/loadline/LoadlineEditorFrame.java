@@ -92,7 +92,7 @@ public class LoadlineEditorFrame extends JFrame implements IView {
 
   public LoadlineEditorFrame() {
     super("Loadline Editor");
-    setIconImage(IconLoader.Loadline.getImage());
+    setIconImage(IconLoader.ChartSpline.getImage());
     setResizable(false);
 
     if (loadline == null) {
@@ -539,7 +539,7 @@ public class LoadlineEditorFrame extends JFrame implements IView {
     public SaveAction() {
       super();
       putValue(Action.NAME, "Save To File");
-      putValue(Action.SMALL_ICON, IconLoader.DiskBlue.getIcon());
+      putValue(Action.SMALL_ICON, IconLoader.Save.getIcon());
     }
 
     @Override
@@ -572,7 +572,7 @@ public class LoadlineEditorFrame extends JFrame implements IView {
     public ClearAction() {
       super();
       putValue(Action.NAME, "Clear");
-      putValue(Action.SMALL_ICON, IconLoader.Delete.getIcon());
+      putValue(Action.SMALL_ICON, IconLoader.Trash.getIcon());
     }
 
     @Override
@@ -594,7 +594,7 @@ public class LoadlineEditorFrame extends JFrame implements IView {
     public LoadAction() {
       super();
       putValue(Action.NAME, "Load From File");
-      putValue(Action.SMALL_ICON, IconLoader.FolderOut.getIcon());
+      putValue(Action.SMALL_ICON, IconLoader.FolderOpen.getIcon());
     }
 
     @Override
@@ -643,7 +643,7 @@ public class LoadlineEditorFrame extends JFrame implements IView {
     public AddCurveAction() {
       super();
       putValue(Action.NAME, "Add a Curve");
-      putValue(Action.SMALL_ICON, IconLoader.LoadlineAdd.getIcon());
+      putValue(Action.SMALL_ICON, IconLoader.ChartSpline.getIcon());
     }
 
     @Override
@@ -702,7 +702,7 @@ public class LoadlineEditorFrame extends JFrame implements IView {
     public LoadlineEditorAction() {
       super();
       putValue(Action.NAME, "Loadline Editor");
-      putValue(Action.SMALL_ICON, IconLoader.Loadline.getIcon());
+      putValue(Action.SMALL_ICON, IconLoader.ChartSpline.getIcon());
     }
 
     @Override

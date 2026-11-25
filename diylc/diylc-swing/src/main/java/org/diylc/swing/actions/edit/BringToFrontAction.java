@@ -19,7 +19,7 @@ public class BringToFrontAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Bring Forward");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.Front.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.BringToFront.getIcon());
     putValue(AbstractAction.ACCELERATOR_KEY,
         KeyStroke.getKeyStroke(KeyEvent.VK_UP, ActionEvent.ALT_MASK));
   }

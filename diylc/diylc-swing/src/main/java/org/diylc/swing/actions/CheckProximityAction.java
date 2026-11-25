@@ -34,7 +34,7 @@ public class CheckProximityAction extends AbstractAction implements Cloneable {
     this.plugInPort = plugInPort;
     this.swingUI = swingUI;
     putValue(AbstractAction.NAME, "Check Trace Proximity");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.TraceProximity.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.GapHorizontal.getIcon());
     this.threshold = new Size(0.5d, SizeUnit.mm);
   }
 

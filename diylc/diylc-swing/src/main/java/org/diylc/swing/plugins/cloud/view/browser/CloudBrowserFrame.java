@@ -141,8 +141,8 @@ public class CloudBrowserFrame extends JFrame implements ISimpleView {
   private JTabbedPane getTabbedPane() {
     if (tabbedPane == null) {
       tabbedPane = new JTabbedPane();
-      tabbedPane.addTab("Dashboard", IconLoader.Dashboard.getIcon(), getDashboardPanel());
-      tabbedPane.addTab("Search For Projects", IconLoader.Find.getIcon(), getSearchPanel());
+      tabbedPane.addTab("Dashboard", IconLoader.Gauge.getIcon(), getDashboardPanel());
+      tabbedPane.addTab("Search For Projects", IconLoader.Search.getIcon(), getSearchPanel());
       tabbedPane.setSelectedIndex(1);
       tabbedPane.addChangeListener(new ChangeListener() {
 

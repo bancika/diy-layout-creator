@@ -38,7 +38,7 @@ import javax.swing.JScrollPane;
 import org.diylc.swingframework.export.TableExporter;
 import org.diylc.swingframework.objecttable.ObjectListTable;
 
-import org.diylc.core.images.IconLoader;
+import org.diylc.utils.IconLoader;
 import org.diylc.swing.gui.DialogFactory;
 import org.diylc.utils.BomEntry;
 
@@ -108,7 +108,7 @@ public class BomDialog extends JDialog {
     public SaveToExcelAction() {
       super();
       putValue(Action.NAME, "Save to Excel");
-      putValue(Action.SMALL_ICON, IconLoader.Excel.getIcon());
+      putValue(Action.SMALL_ICON, IconLoader.Sheet.getIcon());
     }
 
     @Override
@@ -139,7 +139,7 @@ public class BomDialog extends JDialog {
     public SaveToCSVAction() {
       super();
       putValue(Action.NAME, "Save to CSV");
-      putValue(Action.SMALL_ICON, IconLoader.CSV.getIcon());
+      putValue(Action.SMALL_ICON, IconLoader.FileSpreadsheet.getIcon());
     }
 
     @Override
@@ -170,7 +170,7 @@ public class BomDialog extends JDialog {
     public SaveToHTMLAction() {
       super();
       putValue(Action.NAME, "Save to HTML");
-      putValue(Action.SMALL_ICON, IconLoader.HTML.getIcon());
+      putValue(Action.SMALL_ICON, IconLoader.FileCode.getIcon());
     }
 
     @Override

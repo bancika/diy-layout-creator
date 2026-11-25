@@ -62,7 +62,7 @@ public class MeasureTextField<T> extends JTextField {
     super();
     this.parser = parser;
     setLayout(new BorderLayout());
-    errorLabel = new JLabel(IconLoader.Warning.getIcon());
+    errorLabel = new JLabel(IconLoader.TriangleExclamationPoint.getIcon());
     errorLabel.setBorder(BorderFactory.createEmptyBorder(3, 0, 0, 0));
     add(errorLabel, BorderLayout.EAST);
     setDisplayText(text);
