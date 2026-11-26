@@ -685,6 +685,10 @@ public class TreePanel extends JPanel {
         if (payload.getComponentType() == null) {
           if (leaf) {
             label.setIcon(IconLoader.Package.getIcon());
+          } else if (expanded) {
+            label.setIcon(IconLoader.FolderOpen.getIcon());
+          } else {
+            label.setIcon(IconLoader.Folder.getIcon());
           }
         } else {
           setToolTipText("<html><b>" + payload.getComponentType().getName() + "</b><br>"

@@ -64,6 +64,9 @@ canvas corner button in `RulerScrollPane` (`move_small.png`) and the warning sho
 `DoubleTextField` / `DoubleArrayTextField` in measure editors (`warning.png`). Replacing them means
 updating the framework jars.
 
+The look and feel's own tree folder icons are replaced too: `TreePanel`'s `ComponentCellRenderer`
+gives category nodes `Folder` when collapsed and `FolderOpen` when expanded.
+
 ## 3. Renames
 
 Every caller was renamed. Constants that ended up on the same icon were merged:
@@ -130,7 +133,7 @@ state depends on colour. Full mapping, for merging other branches that still use
 | `DocumentInfo` | swing | `notebook-text` | `NotebookText` |
 | `DocumentPlain` | swing | `file` | `File` |
 | `DocumentsGear` | swing | `file-cog` | `FileCog` |
-| `DocumentX2` | swing | `files` | `Files` |
+| `DocumentX2` | swing | `factory` | `Factory` |
 | `Donate` | swing | `hand-heart` | `HandHeart` |
 | `Download` | swing | `download` | `Download` |
 | `Earth` | swing | `globe` | `Globe` |
@@ -143,7 +146,7 @@ state depends on colour. Full mapping, for merging other branches that still use
 | `Eye` | swing | `eye` | `Eye` |
 | `Faq` | swing | `circle-question-mark` | `CircleQuestionMark` |
 | `Find` | swing | `search` | `Search` |
-| `FitToSize` | swing | `maximize` | `Maximize` |
+| `FitToSize` | swing | `move` | `Move` |
 | `FlexibleLeads` | swing | `spline` | `Spline` |
 | `FlipHorizontal` | swing | `square-axis-dashed-vertical` | `SquareAxisDashedVertical` |
 | `FlipVertical` | swing | `square-axis-dashed-horizontal` | `SquareAxisDashedHorizontal` |

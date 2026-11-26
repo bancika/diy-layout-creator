@@ -31,7 +31,7 @@ public class NudgeAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Nudge");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.Maximize.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.Move.getIcon());
     putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_Q,
         ActionEvent.ALT_MASK));
   }
