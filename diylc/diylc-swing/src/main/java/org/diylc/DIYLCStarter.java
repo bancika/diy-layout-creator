@@ -18,7 +18,6 @@
 package org.diylc;
 
 import java.awt.Desktop;
-import java.io.File;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -31,7 +30,6 @@ import org.apache.log4j.PropertyConfigurator;
 import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.appframework.miscutils.PropertyInjector;
 import org.diylc.appframework.miscutils.Utils;
-import org.diylc.swingframework.export.DrawingExporter;
 import org.diylc.swingframework.fonts.FontOptimizer;
 import com.thoughtworks.xstream.XStream;
 import org.diylc.common.IPlugInPort;
@@ -41,7 +39,6 @@ import org.diylc.presenter.Presenter;
 import org.diylc.serialization.ProjectFileManager;
 import org.diylc.swing.gui.MainFrame;
 import org.diylc.swing.gui.TemplateDialog;
-import org.diylc.swing.plugins.file.ProjectDrawingProvider;
 
 /**
  * Main class that runs DIYLC.
@@ -67,7 +64,14 @@ public class DIYLCStarter {
 			LOG.error("Major error while starting DIYLC", t);
 			System.out.println("Major error while starting DIYLC");
 			t.printStackTrace(System.out);
+			if (isExportMode(args)) {
+				System.exit(CommandLineExporter.EXIT_ERROR);
+			}
 		}
+	}
+
+	private static boolean isExportMode(String[] args) {
+		return Arrays.stream(args).anyMatch(a -> a.equalsIgnoreCase("--export"));
 	}
 
 	public static void runDIYLC(String[] args) {
@@ -75,7 +79,7 @@ public class DIYLCStarter {
 		DIYLCSplash splash = null;
 		Exception splashException = null;
 		
-		boolean exportMode = Arrays.stream(args).anyMatch(a -> a.equalsIgnoreCase("--export"));
+		boolean exportMode = isExportMode(args);
 
 		if (!exportMode) {		  
     		try {
@@ -135,6 +139,11 @@ public class DIYLCStarter {
 		}
 		LOG.info("Configuration dump end.");
 
+		if (exportMode) {
+			injectConfigProperties();
+			System.exit(CommandLineExporter.export(args));
+		}
+
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 			
@@ -179,19 +188,15 @@ public class DIYLCStarter {
 		LOG.info("Main frame created.");
 		// mainFrame.setLocationRelativeTo(null);
 
-		if (!exportMode) {
-    		if (splash == null) {
-    			LOG.warn("Splash screen could not be initialized", splashException);
-    		} else {
-    			LOG.info("Hiding splash screen...");
-    			splash.setVisible(false);
-    			splash.dispose();
-    		}
+		if (splash == null) {
+			LOG.warn("Splash screen could not be initialized", splashException);
+		} else {
+			LOG.info("Hiding splash screen...");
+			splash.setVisible(false);
+			splash.dispose();
 		}
 
-		if (!exportMode) {
-		  mainFrame.setVisible(true);
-		}
+		mainFrame.setVisible(true);
 
 		// assign open file handler for Mac
 		if (Utils.isMac()) {
@@ -215,59 +220,22 @@ public class DIYLCStarter {
 			}
 		}
 
-		properties = new Properties();
+		injectConfigProperties();
+
+		if (ConfigurationManager.getInstance().isFileWithErrors())
+			mainFrame.showMessage("<html>"
+					+ "There was an error reading the configuration file and it was replaced by a default configuration.<br>"
+					+ "The backup file is created and placed in user directory under 'diylc' sub-directory with the current timestamp at the end.<br>"
+					+ "</html>", "Warning", IView.WARNING_MESSAGE);
+	}
+
+	private static void injectConfigProperties() {
+		Properties properties = new Properties();
 		try (InputStream inputStream = Presenter.class.getResourceAsStream("/config.properties")) {
 			properties.load(inputStream);
 			PropertyInjector.injectProperties(properties);
 		} catch (Exception e) {
 			LOG.error("Could not read config.properties file", e);
-		}
-
-		if (!exportMode && ConfigurationManager.getInstance().isFileWithErrors())
-			mainFrame.showMessage("<html>"
-					+ "There was an error reading the configuration file and it was replaced by a default configuration.<br>"
-					+ "The backup file is created and placed in user directory under 'diylc' sub-directory with the current timestamp at the end.<br>"					
-					+ "</html>", "Warning", IView.WARNING_MESSAGE);
-		
-		if (exportMode) {
-		  String exportFile = args[args.length - 1];
-		  if (exportFile == null || exportFile.startsWith("--")) {
-		    LOG.error("No output file provided");
-		    System.exit(-1);
-		  }
-		  boolean forceMode = Arrays.stream(args).anyMatch(x -> "--force".equalsIgnoreCase(x));
-		  if (new File(exportFile).exists()) {
-		    if (forceMode) {
-		      LOG.info("Replacing existing file.");
-		    } else {
-		      LOG.error("File already exists. Use --force flag to overwrite existing files or change export file name.");
-		      System.exit(-1);
-		    }
-		  }
-		  if (exportFile.toLowerCase().endsWith(".png")) {
-		    try {
-    		    ProjectDrawingProvider drawingProvider = new ProjectDrawingProvider(presenter, false, false, false);
-    		    DrawingExporter.getInstance().exportPNG(drawingProvider, new File(exportFile));
-    		    LOG.info("Done.");
-    		    System.exit(0);
-		    } catch (Exception e) {
-		      LOG.error(e.getMessage());
-		        System.exit(-1);
-		    }
-		  }
-		  if (exportFile.toLowerCase().endsWith(".pdf")) {
-            try {
-                ProjectDrawingProvider drawingProvider = new ProjectDrawingProvider(presenter, false, false, false);
-                DrawingExporter.getInstance().exportPDF(drawingProvider, new File(exportFile));
-                LOG.info("Done.");
-                System.exit(0);
-            } catch (Exception e) {
-                LOG.error(e.getMessage());
-                System.exit(-1);
-            }
-          }
-		  System.err.println("Unsupported output file type. Only PDF and PNG are currently supported");
-		  System.exit(-1);
 		}
 	}
 
