@@ -1,9 +1,7 @@
 {
   "outputDirectory": "docs/component-tree-images",
-  "defaultMaxItems": 20,
-  "categoryMaxItems": {
-    "Passive": 7
-  },
+  "columns": 3,
+  "minColumnItems": 4,
   "treeWidth": 290,
   "scale": 2,
   "padding": 8,

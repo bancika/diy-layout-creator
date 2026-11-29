@@ -56,9 +56,9 @@ import org.diylc.utils.FontScalingUtils;
 /**
  * Renders the component tree, exactly as {@link TreePanel} draws it, into PNG images for the book:
  * one image with every category collapsed, and one image per category with that category expanded
- * and its rows split into columns. Each column holds at most {@code maxItems} rows, so the first
- * column is the category folder followed by {@code maxItems - 1} component types and every further
- * column holds up to {@code maxItems} component types.
+ * and its rows, the category folder first, split into columns. Up to {@code columns} columns are
+ * used, each holding at least {@code minColumnItems} rows except the last, which takes whatever
+ * remains. When every column can meet the minimum, the rows are spread as evenly as possible.
  *
  * <p>Arguments: the path to the JSON configuration, and optionally an output directory that
  * overrides the one in the configuration. A relative output directory in the configuration is
@@ -130,27 +130,17 @@ public class ComponentTreeImageGenerator {
     if (config.outputDirectory() == null) {
       throw new IllegalArgumentException("'outputDirectory' is missing from the configuration");
     }
-    // the first column needs room for the folder and at least one component type
-    if (config.defaultMaxItems() < 2) {
-      throw new IllegalArgumentException("'defaultMaxItems' must be at least 2");
+    if (config.columns() < 1) {
+      throw new IllegalArgumentException("'columns' must be at least 1");
     }
-    for (Map.Entry<String, Integer> e : config.categoryMaxItems().entrySet()) {
-      if (e.getValue() == null || e.getValue() < 2) {
-        throw new IllegalArgumentException(
-            "'categoryMaxItems' for '" + e.getKey() + "' must be at least 2");
-      }
+    if (config.minColumnItems() < 1) {
+      throw new IllegalArgumentException("'minColumnItems' must be at least 1");
     }
   }
 
   private void run() throws IOException {
     Presenter presenter = new Presenter(new MockView(), InMemoryConfigurationManager.getInstance());
     categories = new HashSet<String>(presenter.getVisibleComponentTypes().keySet());
-
-    for (String category : config.categoryMaxItems().keySet()) {
-      if (!categories.contains(category)) {
-        System.out.println("Warning: 'categoryMaxItems' names an unknown category: " + category);
-      }
-    }
 
     treePanel = new TreePanel(presenter, null);
     // tall enough that the scroll bar never shows, the way the panel looks when nothing overflows
@@ -193,17 +183,34 @@ public class ComponentTreeImageGenerator {
       for (int row = folderRow; row <= folderRow + childCount; row++) {
         rows.add(row);
       }
-      int maxItems = config.categoryMaxItems().getOrDefault(category, config.defaultMaxItems());
-      List<List<Integer>> columns = new ArrayList<List<Integer>>();
-      for (int i = 0; i < rows.size(); i += maxItems) {
-        columns.add(rows.subList(i, Math.min(rows.size(), i + maxItems)));
-      }
-      write(render(columns, rows), CATEGORY_FILE_PREFIX + slug(category) + ".png", written);
+      write(render(splitIntoColumns(rows), rows), CATEGORY_FILE_PREFIX + slug(category) + ".png", written);
     }
 
     removeStaleImages(written);
     frame.dispose();
     System.out.println("Wrote " + written.size() + " images to " + outputDirectory);
+  }
+
+  private List<List<Integer>> splitIntoColumns(List<Integer> rows) {
+    int minItems = config.minColumnItems();
+    int columnCount = Math.min(config.columns(), (rows.size() + minItems - 1) / minItems);
+    boolean even = rows.size() / columnCount >= minItems;
+    List<List<Integer>> columns = new ArrayList<List<Integer>>();
+    int start = 0;
+    for (int i = 0; i < columnCount; i++) {
+      int size;
+      if (i == columnCount - 1) {
+        size = rows.size() - start;
+      } else if (even) {
+        // the remainder goes one row each to the leading columns
+        size = rows.size() / columnCount + (i < rows.size() % columnCount ? 1 : 0);
+      } else {
+        size = minItems;
+      }
+      columns.add(rows.subList(start, start + size));
+      start += size;
+    }
+    return columns;
   }
 
   private String categoryAt(int row) {
@@ -326,14 +333,11 @@ public class ComponentTreeImageGenerator {
         .replaceAll("^-|-$", "");
   }
 
-  public record Config(String outputDirectory, int defaultMaxItems,
-      Map<String, Integer> categoryMaxItems, int treeWidth, double scale, int padding,
-      int columnGap, String background, boolean includeSpecialFolders) {
+  public record Config(String outputDirectory, int columns, int minColumnItems, int treeWidth,
+      double scale, int padding, int columnGap, String background,
+      boolean includeSpecialFolders) {
 
     public Config {
-      if (categoryMaxItems == null) {
-        categoryMaxItems = Collections.emptyMap();
-      }
       if (treeWidth <= 0) {
         treeWidth = 290;
       }
