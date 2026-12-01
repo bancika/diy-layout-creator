@@ -735,3 +735,6 @@ Top Traces|顶层走线
 Canvas|画布
 UI|界面
 Auto|自动
+Engineering Paper|工程纸
+PCB Green|PCB 绿
+High Contrast|高对比度

@@ -741,3 +741,6 @@ Top Traces|Leiterbahnen oben
 Canvas|Zeichenfläche
 UI|Oberfläche
 Auto|Automatisch
+Engineering Paper|Millimeterpapier
+PCB Green|Leiterplattengrün
+High Contrast|Hoher Kontrast

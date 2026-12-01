@@ -742,3 +742,6 @@ Top Traces|Sporen bovenkant
 Canvas|Tekenvlak
 UI|Interface
 Auto|Automatisch
+Engineering Paper|Millimeterpapier
+PCB Green|PCB-groen
+High Contrast|Hoog contrast

@@ -738,3 +738,6 @@ Top Traces|Tracce superiori
 Canvas|Area di disegno
 UI|Interfaccia
 Auto|Automatico
+Engineering Paper|Carta millimetrata
+PCB Green|Verde PCB
+High Contrast|Contrasto elevato

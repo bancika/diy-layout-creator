@@ -734,3 +734,6 @@ Top Traces
 Canvas
 UI
 Auto
+Engineering Paper
+PCB Green
+High Contrast

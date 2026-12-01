@@ -733,3 +733,6 @@ Top Traces|Gornji Vodovi
 Canvas|Radna površina
 UI|Interfejs
 Auto|Automatski
+Engineering Paper|Milimetarski papir
+PCB Green|PCB zelena
+High Contrast|Visok kontrast

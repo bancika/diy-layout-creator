@@ -735,3 +735,6 @@ Top Traces|ऊपर के ट्रेस
 Canvas|कैनवास
 UI|इंटरफ़ेस
 Auto|स्वचालित
+Engineering Paper|इंजीनियरिंग पेपर
+PCB Green|PCB हरा
+High Contrast|उच्च कंट्रास्ट
