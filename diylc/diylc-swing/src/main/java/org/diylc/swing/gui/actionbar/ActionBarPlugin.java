@@ -17,7 +17,6 @@
  */
 package org.diylc.swing.gui.actionbar;
 
-import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
@@ -44,6 +43,7 @@ import org.diylc.lang.LangUtil;
 import org.diylc.swing.ActionFactory;
 import org.diylc.swing.ISwingUI;
 import org.diylc.utils.IconLoader;
+import org.diylc.utils.LookAndFeelUtils;
 import org.diylc.swing.plugins.help.HelpMenuPlugin;
 
 /**
@@ -141,7 +141,7 @@ public class ActionBarPlugin implements IPlugIn {
   public JLabel getDonateLabel() {
     if (donateLabel == null) {
       donateLabel = new JLabel(selectedOption.longText);
-      donateLabel.setForeground(Color.blue);
+      donateLabel.setForeground(LookAndFeelUtils.linkColor());
       donateLabel.setIcon(selectedOption.icon.getIcon());
       donateLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       this.swingUI.getOwnerFrame().addComponentListener(new ComponentAdapter() {

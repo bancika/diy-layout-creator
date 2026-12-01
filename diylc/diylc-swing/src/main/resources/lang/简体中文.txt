@@ -707,6 +707,8 @@ Reconnect %s to %s|将 %s 重新连接到 %s
 Editing your circuit:|编辑您的电路：
 Generating new layouts:|生成新的布局：
 AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now?|AI电路分析器需要 DIYLC Cloud 账户。是否立即登录？
+System|系统
+UI theme selection will be applied after the application is restarted.|界面主题选择将在应用程序重启后生效。
 Pin Names|引脚名称
 Pin Labels|引脚标签
 Names|名称
@@ -730,3 +732,9 @@ Fade Copper Under Board|淡化板下铜箔
 Board Side|板面
 Bottom Traces|底层走线
 Top Traces|顶层走线
+Canvas|画布
+UI|界面
+Auto|自动
+Engineering Paper|工程纸
+PCB Green|PCB 绿
+High Contrast|高对比度

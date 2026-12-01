@@ -714,6 +714,8 @@ Reconnect %s to %s|%s opnieuw verbinden met %s
 Editing your circuit:|Uw schakeling bewerken:
 Generating new layouts:|Nieuwe layouts genereren:
 AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now?|De AI Circuit Analysator vereist een DIYLC Cloud-account. Wilt u nu inloggen?
+System|Systeem
+UI theme selection will be applied after the application is restarted.|Interfacethema wordt toegepast nadat het programma opnieuw is opgestart.
 Pin Names|Pinnamen
 Pin Labels|Pinlabels
 Names|Namen
@@ -737,3 +739,9 @@ Fade Copper Under Board|Koper onder de print vervagen
 Board Side|Printzijde
 Bottom Traces|Sporen onderkant
 Top Traces|Sporen bovenkant
+Canvas|Tekenvlak
+UI|Interface
+Auto|Automatisch
+Engineering Paper|Millimeterpapier
+PCB Green|PCB-groen
+High Contrast|Hoog contrast

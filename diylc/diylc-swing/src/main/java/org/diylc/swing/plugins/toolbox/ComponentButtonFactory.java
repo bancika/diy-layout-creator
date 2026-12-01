@@ -201,7 +201,9 @@ public class ComponentButtonFactory {
         e.consume();
       }
     });
-    label.setBorder(new EmptyBorder(4, 2, 0, 0));
+    // the trash can carries its weight about a pixel lower than the pin next to it does, so it is
+    // raised by one to look level with it
+    label.setBorder(new EmptyBorder(3, 2, 1, 0));
     item.add(label);
     return item;
   }

@@ -1,0 +1,27 @@
+<org.diylc.core.Theme>
+  <name>Engineering Paper</name>
+  <bgColor>
+    <red>244</red>
+    <green>248</green>
+    <blue>236</blue>
+    <alpha>255</alpha>
+  </bgColor>
+  <gridColor>
+    <red>212</red>
+    <green>228</green>
+    <blue>200</blue>
+    <alpha>255</alpha>
+  </gridColor>
+  <dotColor>
+    <red>168</red>
+    <green>200</green>
+    <blue>154</blue>
+    <alpha>255</alpha>
+  </dotColor>
+  <outlineColor>
+    <red>0</red>
+    <green>0</green>
+    <blue>0</blue>
+    <alpha>255</alpha>
+  </outlineColor>
+</org.diylc.core.Theme>

@@ -1,0 +1,27 @@
+<org.diylc.core.Theme>
+  <name>PCB Green</name>
+  <bgColor>
+    <red>30</red>
+    <green>74</green>
+    <blue>44</blue>
+    <alpha>255</alpha>
+  </bgColor>
+  <gridColor>
+    <red>45</red>
+    <green>102</green>
+    <blue>64</blue>
+    <alpha>255</alpha>
+  </gridColor>
+  <dotColor>
+    <red>90</red>
+    <green>148</green>
+    <blue>104</blue>
+    <alpha>255</alpha>
+  </dotColor>
+  <outlineColor>
+    <red>255</red>
+    <green>255</green>
+    <blue>255</blue>
+    <alpha>255</alpha>
+  </outlineColor>
+</org.diylc.core.Theme>

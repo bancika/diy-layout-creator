@@ -146,6 +146,7 @@ public enum IconLoader {
   SquarePen("square-pen"),
   Star("star"),
   StarOff("star-off"),
+  SunMoon("sun-moon"),
   TextSearch("text-search"),
   Trash("trash"),
   TriangleExclamationPoint("triangle-exclamation-point"),
@@ -178,7 +179,8 @@ public enum IconLoader {
 
   private static final Logger LOG = Logger.getLogger(IconLoader.class);
 
-  private static final Color ICON_COLOR = new Color(0x333333);
+  private static final Color LIGHT_ICON_COLOR = new Color(0x333333);
+  private static final Color DARK_ICON_COLOR = new Color(0xcccccc);
   private static final int DEFAULT_SIZE = 16;
 
   protected String name;
@@ -239,7 +241,8 @@ public enum IconLoader {
       return null;
     }
     try {
-      return new SvgIcon(url, ICON_COLOR, size);
+      return new SvgIcon(url, LookAndFeelUtils.themeColor(LIGHT_ICON_COLOR, DARK_ICON_COLOR),
+          size);
     } catch (Exception e) {
       LOG.error("Couldn't load icon " + name, e);
       return null;

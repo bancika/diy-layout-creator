@@ -714,12 +714,24 @@
 			<name></name>
 			<changes>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Light and dark UI themes alongside the system look, selected under 'Theme' in the Config menu; icons, links, the status bar and the AI Assistant follow the selected theme</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Engineering Paper, PCB Green and High Contrast canvas themes</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>New icons throughout the application, based on the Lucide icon set; they stay sharp on high-resolution displays</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>On Windows, diylc.exe now waits for DIYLC to close and returns its exit code, so scripts can use command line export</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>Canvas themes moved under 'Theme' in the Config menu, with a new default 'Auto' that matches the canvas to the UI theme</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>

@@ -33,6 +33,7 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.EnumSet;
 import javax.swing.AbstractAction;
+import javax.swing.JComponent;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
@@ -45,6 +46,7 @@ import org.diylc.core.measures.ResizeDimensions;
 import org.diylc.swingframework.ruler.IRulerListener;
 import org.diylc.swingframework.ruler.Ruler.InchSubdivision;
 import org.diylc.swingframework.ruler.RulerScrollPane;
+import com.formdev.flatlaf.FlatClientProperties;
 import com.guigarage.gestures.GestureMagnificationEvent;
 import com.guigarage.gestures.GestureMagnificationListener;
 import com.guigarage.gestures.GestureUtilities;
@@ -376,6 +378,15 @@ public class CanvasPlugin implements IPlugIn{
           configManager.writeValue(Presenter.METRIC_KEY, isMetric);
         }
       });
+      // the corner buttons are only as big as the rulers are thick, and the space the Mac FlatLaf
+      // themes reserve around a button for its focus ring leaves too little of that for the unit
+      // label, which then shows as "..."; the buttons never take focus, so the ring never shows
+      for (String corner : new String[] {JScrollPane.UPPER_LEFT_CORNER,
+          JScrollPane.LOWER_RIGHT_CORNER}) {
+        if (scrollPane.getCorner(corner) instanceof JComponent button) {
+          button.putClientProperty(FlatClientProperties.STYLE, "focusWidth: 0");
+        }
+      }
 
       double extraSpace = plugInPort.getExtraSpace();
       scrollPane.setZeroLocation(new Point2D.Double(extraSpace, extraSpace));

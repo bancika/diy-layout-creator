@@ -18,7 +18,6 @@
  */
 package org.diylc.swing.plugins.cloud.view.browser;
 
-import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
@@ -48,6 +47,7 @@ import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.SwingWorker;
+import javax.swing.UIManager;
 import javax.swing.text.DefaultCaret;
 import org.apache.log4j.Logger;
 import org.diylc.appframework.miscutils.InMemoryConfigurationManager;
@@ -68,6 +68,7 @@ import org.diylc.common.DummyView;
 import org.diylc.swing.gui.components.HTMLTextArea;
 import org.diylc.swing.gui.editor.PropertyEditorDialog;
 import org.diylc.utils.IconLoader;
+import org.diylc.utils.LookAndFeelUtils;
 import org.diylc.swing.plugins.cloud.ThumbnailGenerator;
 import org.diylc.swing.plugins.cloud.view.CommentDialog;
 import org.diylc.swing.plugins.file.FileFilterEnum;
@@ -507,7 +508,7 @@ public class ResultsScrollPanel extends JScrollPane {
       }
     });
 
-    buttonPanel.setBackground(Color.white);
+    buttonPanel.setBackground(UIManager.getColor("List.background"));
     buttonPanel.add(downloadButton);
     if (showEditControls) {
       buttonPanel.add(editButton);
@@ -594,7 +595,8 @@ public class ResultsScrollPanel extends JScrollPane {
 
   public JLabel getTopLabel() {
     if (topLabel == null) {
-      topLabel = new JLabel("<html><font color='blue'><u>To the top</u></html>");
+      topLabel = new JLabel(
+          "<html><font color='" + LookAndFeelUtils.linkHtmlColor() + "'><u>To the top</u></html>");
       topLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       topLabel.addMouseListener(new MouseAdapter() {
         @Override
@@ -651,7 +653,7 @@ public class ResultsScrollPanel extends JScrollPane {
   private JPanel getResultsPanel() {
     if (resultsPanel == null) {
       resultsPanel = new JPanel(new GridBagLayout());
-      resultsPanel.setBackground(Color.white);
+      resultsPanel.setBackground(UIManager.getColor("List.background"));
     }
     return resultsPanel;
   }

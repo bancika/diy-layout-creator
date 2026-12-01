@@ -713,6 +713,8 @@ Reconnect %s to %s|%s mit %s neu verbinden
 Editing your circuit:|Der Bearbeitung Ihrer Schaltung:
 Generating new layouts:|Der Erstellung neuer Layouts:
 AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now?|Der KI-Schaltungsanalysator erfordert ein DIYLC-Cloud-Konto. Möchten Sie sich jetzt anmelden?
+System|System
+UI theme selection will be applied after the application is restarted.|Das gewählte UI-Design wird nach Neustart der Anwendung verwendet.
 Pin Names|Pinnamen
 Pin Labels|Pin-Beschriftungen
 Names|Namen
@@ -736,3 +738,9 @@ Fade Copper Under Board|Kupfer unter der Platine abblenden
 Board Side|Platinenseite
 Bottom Traces|Leiterbahnen unten
 Top Traces|Leiterbahnen oben
+Canvas|Zeichenfläche
+UI|Oberfläche
+Auto|Automatisch
+Engineering Paper|Millimeterpapier
+PCB Green|Leiterplattengrün
+High Contrast|Hoher Kontrast

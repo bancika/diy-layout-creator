@@ -706,6 +706,8 @@ Reconnect %s to %s
 Editing your circuit:
 Generating new layouts:
 AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now?
+System
+UI theme selection will be applied after the application is restarted.
 Pin Names
 Pin Labels
 Names
@@ -729,3 +731,9 @@ Fade Copper Under Board
 Board Side
 Bottom Traces
 Top Traces
+Canvas
+UI
+Auto
+Engineering Paper
+PCB Green
+High Contrast
