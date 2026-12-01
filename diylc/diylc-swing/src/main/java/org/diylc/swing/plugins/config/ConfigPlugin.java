@@ -88,11 +88,11 @@ public class ConfigPlugin implements IPlugIn {
         ActionFactory.getInstance()
             .createConfigAction(plugInPort, "Anti-Aliasing", IPlugInPort.ANTI_ALIASING_KEY, true), CONFIG_MENU);
     swingUI.injectMenuAction(
-        ActionFactory.getInstance().createConfigAction(plugInPort, "Auto-Create Pads",
-            SolderPadAutoCreator.AUTO_PADS_KEY, false), CONFIG_MENU);
-    swingUI.injectMenuAction(
         ActionFactory.getInstance().createConfigAction(plugInPort, "Auto-Convert Units",
             IPlugInPort.AUTO_UNIT_CONVERSION_KEY, true), CONFIG_MENU);
+    swingUI.injectMenuAction(
+        ActionFactory.getInstance().createConfigAction(plugInPort, "Auto-Create Pads",
+            SolderPadAutoCreator.AUTO_PADS_KEY, false), CONFIG_MENU);
     swingUI.injectMenuAction(
         ActionFactory.getInstance().createConfigAction(plugInPort, "Auto-Edit Mode", IPlugInPort.AUTO_EDIT_KEY, true),
         CONFIG_MENU);
@@ -147,15 +147,6 @@ public class ConfigPlugin implements IPlugIn {
       LOG.error("Error while setting up language menu", e);
     }
 
-    swingUI.injectSubmenu(UI_THEME_MENU, IconLoader.SunMoon.getIcon(), CONFIG_MENU);
-    for (String uiTheme : new String[] {LookAndFeelUtils.UI_THEME_SYSTEM,
-        LookAndFeelUtils.UI_THEME_LIGHT, LookAndFeelUtils.UI_THEME_DARK}) {
-      swingUI.injectMenuAction(ActionFactory.getInstance().createToggleAction(uiTheme,
-          LookAndFeelUtils.UI_THEME_KEY, UI_THEME_MENU, LookAndFeelUtils.UI_THEME_DEFAULT),
-          UI_THEME_MENU);
-    }
-   
-    
     swingUI.injectMenuAction(
         ActionFactory.getInstance().createConfigAction(plugInPort, "Mouse Wheel Zoom", IPlugInPort.WHEEL_ZOOM_KEY,
             false), CONFIG_MENU);
@@ -212,18 +203,6 @@ public class ConfigPlugin implements IPlugIn {
         ActionFactory.getInstance()
             .createConfigAction(plugInPort, "Sticky Points", IPlugInPort.STICKY_POINTS_KEY, true), CONFIG_MENU);      
 
-    swingUI.injectSubmenu(VALUE_NOTATION_MENU, IconLoader.DecimalsArrowRight.getIcon(),
-        CONFIG_MENU);
-    swingUI.injectMenuAction(
-        ActionFactory.getInstance().createToggleAction(IPlugInPort.VALUE_NOTATION_DECIMAL,
-            IPlugInPort.VALUE_NOTATION_KEY, VALUE_NOTATION_MENU, IPlugInPort.VALUE_NOTATION_DEFAULT),
-        VALUE_NOTATION_MENU);
-    swingUI.injectMenuAction(
-        ActionFactory.getInstance().createToggleAction(IPlugInPort.VALUE_NOTATION_RKM,
-            IPlugInPort.VALUE_NOTATION_KEY, VALUE_NOTATION_MENU, IPlugInPort.VALUE_NOTATION_DEFAULT),
-        VALUE_NOTATION_MENU);
-    ValueNotationBinder.bind(ConfigurationManager.getInstance(), plugInPort::refresh);
-
     Map<String, String> themeContents = ResourceUtils.getResourceContents(THEMES_DIR);
     if (!themeContents.isEmpty()) {
       XStream xStream = new XStream(new DomDriver());
@@ -250,6 +229,26 @@ public class ConfigPlugin implements IPlugIn {
         COMPONENT_BROWSER_MENU);
     swingUI.injectMenuAction(ActionFactory.getInstance().createComponentBrowserAction(TABBED_TOOLBAR),
         COMPONENT_BROWSER_MENU);
+
+    swingUI.injectSubmenu(UI_THEME_MENU, IconLoader.SunMoon.getIcon(), CONFIG_MENU);
+    for (String uiTheme : new String[] {LookAndFeelUtils.UI_THEME_SYSTEM,
+        LookAndFeelUtils.UI_THEME_LIGHT, LookAndFeelUtils.UI_THEME_DARK}) {
+      swingUI.injectMenuAction(ActionFactory.getInstance().createToggleAction(uiTheme,
+          LookAndFeelUtils.UI_THEME_KEY, UI_THEME_MENU, LookAndFeelUtils.UI_THEME_DEFAULT),
+          UI_THEME_MENU);
+    }
+
+    swingUI.injectSubmenu(VALUE_NOTATION_MENU, IconLoader.DecimalsArrowRight.getIcon(),
+        CONFIG_MENU);
+    swingUI.injectMenuAction(
+        ActionFactory.getInstance().createToggleAction(IPlugInPort.VALUE_NOTATION_DECIMAL,
+            IPlugInPort.VALUE_NOTATION_KEY, VALUE_NOTATION_MENU, IPlugInPort.VALUE_NOTATION_DEFAULT),
+        VALUE_NOTATION_MENU);
+    swingUI.injectMenuAction(
+        ActionFactory.getInstance().createToggleAction(IPlugInPort.VALUE_NOTATION_RKM,
+            IPlugInPort.VALUE_NOTATION_KEY, VALUE_NOTATION_MENU, IPlugInPort.VALUE_NOTATION_DEFAULT),
+        VALUE_NOTATION_MENU);
+    ValueNotationBinder.bind(ConfigurationManager.getInstance(), plugInPort::refresh);
     
     // notify the user that language selection is not immediate
     ConfigurationManager.getInstance().addConfigListener(IPlugInPort.LANGUAGE, new IConfigListener() {
