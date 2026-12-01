@@ -734,10 +734,6 @@
 					<description>Canvas themes moved under 'Theme' in the Config menu, with a new default 'Auto' that matches the canvas to the UI theme</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
-					<changeType>IMPROVEMENT</changeType>
-					<description>Config menu items are sorted alphabetically</description>
-				</org.diylc.appframework.update.Change>
-				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
 					<description>Command line export (--export) no longer stops on a dialog, and exits with an error code when the project cannot be opened instead of exporting an empty drawing</description>
 				</org.diylc.appframework.update.Change>
