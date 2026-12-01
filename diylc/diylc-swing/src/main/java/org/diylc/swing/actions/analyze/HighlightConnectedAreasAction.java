@@ -26,7 +26,7 @@ public class HighlightConnectedAreasAction extends AbstractAction {
     putValue(IView.CHECK_BOX_MENU_ITEM, true);
     putValue(AbstractAction.SELECTED_KEY,
         plugInPort.getOperationMode() == OperationMode.HIGHLIGHT_CONNECTED_AREAS);
-    putValue(AbstractAction.SMALL_ICON, IconLoader.LaserPointer.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.Flashlight.getIcon());
   }
 
   @Override

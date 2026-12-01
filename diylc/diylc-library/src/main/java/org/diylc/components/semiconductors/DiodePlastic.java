@@ -28,9 +28,12 @@ import java.awt.geom.Rectangle2D;
 import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.common.IPlugInPort;
+import org.diylc.common.PCBLayer;
 import org.diylc.components.AbstractLeadedComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.IBoardSideComponent;
+import org.diylc.core.IDatasheetSupport;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.AiNote;
@@ -43,11 +46,14 @@ import org.diylc.utils.Constants;
 
 @AiNote("The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing")
 @AiNote("If the control points are closer together than 'Length' (0.25in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'")
+@AiNote("A datasheet model is a part number such as 1N4007, 1N5819 or UF4007 and sets 'Value', 'Length', 'Width' and the body colours to match its package; set 'Value' to the same part number together with the model")
 @ComponentDescriptor(name = "Diode (plastic)", author = "Branislav Stojkovic", category = "Semiconductors",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "D",
     description = "Plastic diode, like most rectifier, zener, schottky, etc.", zOrder = IDIYComponent.COMPONENT,
-    transformer = SimpleComponentTransformer.class, enableCache = true)
-public class DiodePlastic extends AbstractLeadedComponent<String> implements IGerberComponentSimple {
+    transformer = SimpleComponentTransformer.class, enableCache = true, enableDatasheet = true,
+    datasheetCreationStepCount = 2, datasheetModelColumn = 1)
+public class DiodePlastic extends AbstractLeadedComponent<String>
+    implements IGerberComponentSimple, IDatasheetSupport, IBoardSideComponent {
 
   private static final long serialVersionUID = 1L;
 
@@ -61,12 +67,30 @@ public class DiodePlastic extends AbstractLeadedComponent<String> implements IGe
 
   private String value = "";
   private Color markerColor = MARKER_COLOR;
+  private PCBLayer boardSide;
 
   public DiodePlastic() {
     super();
     this.labelColor = LABEL_COLOR;
     this.bodyColor = BODY_COLOR;
     this.borderColor = BORDER_COLOR;
+  }
+
+  public DiodePlastic(String[] model) {
+    this();
+
+    applyModel(model);
+  }
+
+  // columns: group, part number, package, body length, body diameter, body colour, cathode band
+  // colour
+  @Override
+  public void applyModel(String[] model) {
+    setValue(model[1]);
+    setLength(Size.parseSize(model[3]));
+    setWidth(Size.parseSize(model[4]));
+    setBodyColor(Color.decode(model[5]));
+    setMarkerColor(Color.decode(model[6]));
   }
 
   @Override
@@ -156,5 +180,16 @@ public class DiodePlastic extends AbstractLeadedComponent<String> implements IGe
 
   public void setMarkerColor(Color markerColor) {
     this.markerColor = markerColor;
+  }
+
+  @EditableProperty(name = "Board Side")
+  @Override
+  public PCBLayer getBoardSide() {
+    return boardSide == null ? PCBLayer._2 : boardSide;
+  }
+
+  @Override
+  public void setBoardSide(PCBLayer boardSide) {
+    this.boardSide = boardSide;
   }
 }

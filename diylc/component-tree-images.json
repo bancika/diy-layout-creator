@@ -1,0 +1,11 @@
+{
+  "outputDirectory": "docs/component-tree-images",
+  "columns": 3,
+  "minColumnItems": 4,
+  "treeWidth": 290,
+  "scale": 2,
+  "padding": 8,
+  "columnGap": 24,
+  "background": "#FFFFFF",
+  "includeSpecialFolders": true
+}

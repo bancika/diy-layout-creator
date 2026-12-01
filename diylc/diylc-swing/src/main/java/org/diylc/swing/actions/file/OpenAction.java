@@ -30,7 +30,7 @@ public class OpenAction extends AbstractAction {
     putValue(AbstractAction.NAME, "Open");
     putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_O,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
-    putValue(AbstractAction.SMALL_ICON, IconLoader.FolderOut.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.FolderOpen.getIcon());
   }
 
   @Override

@@ -31,7 +31,7 @@ public class SaveAsBlockAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Save as Building Block");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.ComponentAdd.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.PackagePlus.getIcon());
   }
 
   @Override

@@ -58,15 +58,14 @@ import org.diylc.utils.Constants;
 @ComponentDescriptor(name = "Transistor (TO-220)", author = "Branislav Stojkovic", category = "Semiconductors",
     instanceNamePrefix = "Q", description = "Transistors with metal tab for heat sink mounting",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE, transformer = TO220Transformer.class,
-    enableCache = true)
+    enableCache = true, enableDatasheet = true, datasheetCreationStepCount = 2,
+    datasheetModelColumn = 1)
 public class TransistorTO220 extends AbstractTransistorPackage {
 
   private static final long serialVersionUID = 1L;
 
   public static Color BODY_COLOR = Color.gray;
   public static Color BORDER_COLOR = Color.gray.darker();
-  public static Color PIN_COLOR = Color.decode("#00B2EE");
-  public static Color PIN_BORDER_COLOR = PIN_COLOR.darker();
   public static Color TAB_COLOR = Color.lightGray;
   public static Color TAB_BORDER_COLOR = TAB_COLOR.darker();
   public static Color LABEL_COLOR = Color.white;
@@ -91,6 +90,12 @@ public class TransistorTO220 extends AbstractTransistorPackage {
     this.alphaPercent = new Percentage(100);
     bodyColor = BODY_COLOR;
     borderColor = BORDER_COLOR;
+  }
+
+  public TransistorTO220(String[] model) {
+    this();
+
+    applyModel(model);
   }
 
   @Override
@@ -234,8 +239,8 @@ public class TransistorTO220 extends AbstractTransistorPackage {
               componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
                   : theme.getOutlineColor();
         } else {
-          finalPinColor = METAL_COLOR;
-          finalPinBorderColor = METAL_COLOR.darker();
+          finalPinColor = PIN_COLOR;
+          finalPinBorderColor = PIN_BORDER_COLOR;
         }
         Line2D line;
         for (Point2D point : controlPoints) {
@@ -287,17 +292,6 @@ public class TransistorTO220 extends AbstractTransistorPackage {
           }
         }
       }
-    } else {
-      if (!outlineMode) {
-        for (Point2D point : controlPoints) {
-
-          g2d.setColor(PIN_COLOR);
-          Shape pin = new Ellipse2D.Double(point.getX() - pinSize / 2, point.getY() - pinSize / 2, pinSize, pinSize);
-          g2d.fill(pin);
-          g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_BORDER_COLOR);
-          g2d.draw(pin);
-        }
-      }
     }
 
     
@@ -337,6 +331,10 @@ public class TransistorTO220 extends AbstractTransistorPackage {
     g2d.draw(mainArea);
     if (folded) {
       g2d.draw(tabArea);
+    }
+
+    if (!outlineMode) {
+      drawPins(g2d, pinSize, PIN_COLOR, PIN_BORDER_COLOR);
     }
 
     // Draw label.

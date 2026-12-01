@@ -35,7 +35,7 @@ public class GenerateNetlistAction extends AbstractAction {
     } else {
       putValue(AbstractAction.NAME, "Generate DIYLC Netlist (excl. Switches)");
     }
-    putValue(AbstractAction.SMALL_ICON, IconLoader.Web.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.Globe.getIcon());
   }
 
   @Override

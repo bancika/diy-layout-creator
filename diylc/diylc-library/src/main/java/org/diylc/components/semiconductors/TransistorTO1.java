@@ -27,7 +27,7 @@ import java.awt.Composite;
 import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
-import java.awt.Shape;
+import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
@@ -54,26 +54,29 @@ import org.diylc.utils.Constants;
 
 @AiNote("The first control point is the anchor; with 'Orientation' DEFAULT the third pin is 2 x 'Pin spacing' below it and the middle pin 'Pin spacing' below and 'Pin spacing' to the left, a triangle under the round can. 'Folded' puts the three pins in a straight line down from the anchor and lays the body flat on the right of them. The other orientations rotate this around the anchor")
 @AiNote("On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in to land all three pins on holes")
+@AiNote("'Pinout' values list pins 1, 2, 3 in control point order. Seen from above, a metal can's leads run counter-clockwise from the tab, which sits beside pin 1; most parts, silicon TO-18/TO-39 and germanium alike, are E-B-C")
 @ComponentDescriptor(name = "Transistor (TO-1)", author = "Branislav Stojkovic", category = "Semiconductors",
     instanceNamePrefix = "Q", description = "Transistor with small metal body",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE, transformer = TO1Transformer.class,
-    enableCache = true)
+    enableCache = true, enableDatasheet = true, datasheetCreationStepCount = 2,
+    datasheetModelColumn = 1)
 public class TransistorTO1 extends AbstractTransistorPackage {
 
   private static final long serialVersionUID = 1L;
 
   public static Color BODY_COLOR = Color.lightGray;
   public static Color BORDER_COLOR = BODY_COLOR.darker();
-  public static Color PIN_COLOR = Color.decode("#00B2EE");
-  public static Color PIN_BORDER_COLOR = PIN_COLOR.darker();
   public static Color LABEL_COLOR = Color.black;
   public static Size PIN_SIZE = new Size(0.03d, SizeUnit.in);
   public static Size PIN_SPACING = new Size(0.05d, SizeUnit.in);
   public static Size BODY_DIAMETER = new Size(0.24d, SizeUnit.in);
   public static Size BODY_LENGTH = new Size(0.4d, SizeUnit.in);
   public static Size EDGE_RADIUS = new Size(2d, SizeUnit.mm);
+  public static Size TAB_WIDTH = new Size(0.04d, SizeUnit.in);
+  public static Size TAB_LENGTH = new Size(0.03d, SizeUnit.in);
   
   private Size pinSpacing = PIN_SPACING;
+  private Boolean flange = true;
 
   public TransistorTO1() {
     super();
@@ -81,6 +84,12 @@ public class TransistorTO1 extends AbstractTransistorPackage {
     this.alphaPercent = new Percentage(100);
     bodyColor = BODY_COLOR;
     borderColor = BORDER_COLOR;
+  }
+
+  public TransistorTO1(String[] model) {
+    this();
+
+    applyModel(model);
   }
 
   @Override
@@ -157,9 +166,30 @@ public class TransistorTO1 extends AbstractTransistorPackage {
         newBody = new Area(new Ellipse2D.Double(x - bodyDiameter / 2, y - bodyDiameter / 2, bodyDiameter, bodyDiameter));
       }
 
-      body = new Area[] { newBody };
+      body = new Area[] { newBody,
+          getFlange() ? createTab(x, y, bodyDiameter, newBody) : null };
     }
     return body;
+  }
+
+  private Area createTab(double x, double y, int bodyDiameter, Area can) {
+    double tabWidth = TAB_WIDTH.convertToPixels();
+    double tabLength = TAB_LENGTH.convertToPixels();
+    Area tab;
+    if (folded) {
+      // the tab is on the flange at the lead end of the can, so it sticks out beside pin 1
+      tab = new Area(
+          new Rectangle2D.Double(x, y - bodyDiameter / 2 - tabLength, tabWidth, tabLength));
+    } else {
+      // seen from above the tab sits 45 degrees past pin 1, on the side away from pin 2
+      tab = new Area(
+          new Rectangle2D.Double(x, y - tabWidth / 2, bodyDiameter / 2 + tabLength, tabWidth));
+      tab.transform(AffineTransform.getRotateInstance(-Math.atan(0.5), x, y));
+      tab.subtract(can);
+    }
+    // both shapes above are laid out for the default orientation
+    tab.transform(AffineTransform.getRotateInstance(orientation.ordinal() * Math.PI / 2, x, y));
+    return tab;
   }
 
   @Override
@@ -172,22 +202,16 @@ public class TransistorTO1 extends AbstractTransistorPackage {
     }
     int pinSize = (int) PIN_SIZE.convertToPixels() / 2 * 2;
     Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
-    
-    g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
-    for (Point2D point : controlPoints) {
-      Shape shape = new Ellipse2D.Double(point.getX() - pinSize / 2, point.getY() - pinSize / 2, pinSize, pinSize);
-      if (!outlineMode) {
-        g2d.setColor(PIN_COLOR);
-        g2d.fill(shape);
-      }
-      g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_BORDER_COLOR);      
-      g2d.draw(shape);
-    }
-    
+
+
     Area mainArea = getBody()[0];
+    Area tabArea = getBody()[1];
     Composite oldComposite = applyAlpha(g2d, componentState);
     g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
     drawingObserver.startTracking();
+    if (tabArea != null) {
+      g2d.fill(tabArea);
+    }
     g2d.fill(mainArea);
     drawingObserver.stopTracking();
     g2d.setComposite(oldComposite);
@@ -204,7 +228,14 @@ public class TransistorTO1 extends AbstractTransistorPackage {
     }
     g2d.setColor(finalBorderColor);
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
-    g2d.draw(mainArea);    
+    if (tabArea != null) {
+      g2d.draw(tabArea);
+    }
+    g2d.draw(mainArea);
+
+    if (!outlineMode) {
+      drawPins(g2d, pinSize, PIN_COLOR, PIN_BORDER_COLOR);
+    }
 
     // Draw label.
     g2d.setFont(project.getFont());
@@ -251,6 +282,14 @@ public class TransistorTO1 extends AbstractTransistorPackage {
   public void drawIcon(Graphics2D g2d, int width, int height) {
     int margin = (int) (2f * width / 32);
     Area area = new Area(new Ellipse2D.Double(margin / 2, margin, width - 2 * margin, width - 2 * margin));
+    double centerX = width / 2d - margin / 2;
+    double centerY = width / 2d;
+    int tabWidth = 4 * width / 32;
+    Area tab = new Area(new Rectangle2D.Double(centerX, centerY - tabWidth / 2d,
+        (width - 2 * margin) / 2d + 3 * width / 32, tabWidth));
+    tab.transform(AffineTransform.getRotateInstance(-Math.atan(0.5), centerX, centerY));
+    tab.subtract(area);
+    area.add(tab);
     g2d.setColor(BODY_COLOR);
     g2d.fill(area);
     g2d.setColor(BORDER_COLOR);
@@ -274,6 +313,19 @@ public class TransistorTO1 extends AbstractTransistorPackage {
     body = null;
   }
   
+  @EditableProperty(name = "Flange")
+  public Boolean getFlange() {
+    if (flange == null) {
+      flange = true;
+    }
+    return flange;
+  }
+
+  public void setFlange(Boolean flange) {
+    this.flange = flange;
+    body = null;
+  }
+
   @Override
   protected boolean flipPinoutLabel() {    
     return true;

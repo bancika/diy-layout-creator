@@ -54,7 +54,7 @@ public class InfoDialog extends ButtonDialog {
   @Override
   protected JComponent getMainComponent() {
     JLabel label = new JLabel("<html>" + message + "</html>");
-    label.setIcon(IconLoader.Help.getIcon());
+    label.setIcon(IconLoader.CircleQuestionMark.getIcon(32));
     label.setBackground(UIManager.getColor("List.background"));
     label.setOpaque(true);
     label.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 0, 1, 0,

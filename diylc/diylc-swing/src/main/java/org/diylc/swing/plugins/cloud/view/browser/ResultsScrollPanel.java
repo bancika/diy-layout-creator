@@ -223,7 +223,7 @@ public class ResultsScrollPanel extends JScrollPane {
     descriptionArea.setEnabled(false);
 
     final JLabel commentLabel =
-        new JLabel(Integer.toString(project.getCommentCount()), IconLoader.Messages.getIcon(), SwingConstants.LEFT);
+        new JLabel(Integer.toString(project.getCommentCount()), IconLoader.MessagesSquare.getIcon(), SwingConstants.LEFT);
     commentLabel.setToolTipText("Click to see and add public comments");
     commentLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     commentLabel.addMouseListener(new MouseAdapter() {
@@ -264,7 +264,7 @@ public class ResultsScrollPanel extends JScrollPane {
     final JLabel authorLabel = new JLabel("<html>Author: <b>" + project.getOwner() + "</b></html>");
     final JLabel updatedLabel = new JLabel("<html>Last updated: <b>" + project.getUpdated() + "</b></html>");
 
-    final JLabel downloadButton = new JLabel(IconLoader.CloudDownload.getIcon());
+    final JLabel downloadButton = new JLabel(IconLoader.CloudDownload.getIcon(32));
     downloadButton.setFocusable(true);
     downloadButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     downloadButton.setToolTipText("Download to local drive");
@@ -387,7 +387,7 @@ public class ResultsScrollPanel extends JScrollPane {
       }
     });
 
-    final JLabel replaceButton = new JLabel(IconLoader.CloudUpload.getIcon());
+    final JLabel replaceButton = new JLabel(IconLoader.CloudUpload.getIcon(32));
     replaceButton.setFocusable(true);
     replaceButton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     replaceButton.setToolTipText("Replace project with a new version");
@@ -661,7 +661,7 @@ public class ResultsScrollPanel extends JScrollPane {
       BufferedImage img = ImageIO.read(new File(imageFile));
       return new ImageIcon(img);
     } catch (Exception e) {
-      return IconLoader.MissingImage.getIcon();
+      return IconLoader.ImageOff.getIcon(192);
     }
   }
 }

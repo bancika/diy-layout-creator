@@ -117,7 +117,6 @@ Diameter|直径
 Directional|定向
 Directly heated|直接加热
 Display|显示
-Display Pin #s|显示引脚编号
 Dog Ear|狗耳
 Dot Spacing|点间距
 Donate|捐赠
@@ -711,3 +710,26 @@ AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now
 UI Theme|界面主题
 System|系统
 UI theme selection will be applied after the application is restarted.|界面主题选择将在应用程序重启后生效。
+Pin Names|引脚名称
+Pin Labels|引脚标签
+Names|名称
+Hardware|五金件
+Sides|侧面
+All|全部
+Front and Back|前后
+Click to choose from %s variants|点击从 %s 个变体中选择
+Flange|法兰
+Set default variant|设为默认变体
+Remove default variant|取消默认变体
+Delete variant|删除变体
+Are you sure you want to delete variant "%s"?|确定要删除变体“%s”吗？
+Delete|删除
+Set default model|设为默认型号
+Remove default model|取消默认型号
+Value Notation|数值表示法
+Decimal (4.7K, 0.22uF, 6.3V)|小数 (4.7K, 0.22uF, 6.3V)
+RKM (4K7, 0u22, 6V3)|RKM (4K7, 0u22, 6V3)
+Fade Copper Under Board|淡化板下铜箔
+Board Side|板面
+Bottom Traces|底层走线
+Top Traces|顶层走线

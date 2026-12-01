@@ -114,7 +114,6 @@ Diameter|Prečnik
 Directional|Usmereni
 Directly heated|Direktno grejanje
 Display|Prikaz
-Display Pin #s|Prikaz Brojeva Pinova
 Dog Ear
 Dot Spacing|Razmak Između Tačaka
 Dotted|Tačkasta
@@ -709,3 +708,26 @@ AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now
 UI Theme|Tema interfejsa
 System|Sistemska
 UI theme selection will be applied after the application is restarted.|Odabir teme interfejsa će biti primenjen nakon sledećeg pokretanja aplikacije.
+Pin Names|Nazivi Pinova
+Pin Labels|Oznake Pinova
+Names|Nazivi
+Hardware|Mehanički delovi
+Sides|Strane
+All|Sve
+Front and Back|Prednja i zadnja
+Click to choose from %s variants|Kliknite da izaberete jednu od %s varijanti
+Flange|Obod
+Set default variant|Postavi kao podrazumevanu varijantu
+Remove default variant|Ukloni podrazumevanu varijantu
+Delete variant|Obriši varijantu
+Are you sure you want to delete variant "%s"?|Da li ste sigurni da želite da obrišete varijantu "%s"?
+Delete|Obriši
+Set default model|Postavi kao podrazumevani model
+Remove default model|Ukloni podrazumevani model
+Value Notation|Zapis vrednosti
+Decimal (4.7K, 0.22uF, 6.3V)|Decimalni (4.7K, 0.22uF, 6.3V)
+RKM (4K7, 0u22, 6V3)|RKM (4K7, 0u22, 6V3)
+Fade Copper Under Board|Prigušen Bakar Ispod Ploče
+Board Side|Strana Ploče
+Bottom Traces|Donji Vodovi
+Top Traces|Gornji Vodovi

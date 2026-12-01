@@ -1,5 +1,5 @@
 {
-  "version" : "6.10.0",
+  "version" : "6.11.0",
   "components" : [ {
     "name" : "Blank Board",
     "className" : "boards.BlankBoard",
@@ -7,7 +7,7 @@
     "namePrefix" : "Board",
     "description" : "Blank circuit board",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Use 'Explicit' value for 'Dimension Mode' when placing a new board. The single control point places the top-left corner and 'Explicit Length' and 'Explicit Width' properties determine the dimensions", "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "Use this board as a base of PCB, eyelet and turret boards unless asked otherwise" ],
+    "notes" : [ "Use 'Explicit' value for 'Dimension Mode' when placing a new board. The single control point places the top-left corner and 'Explicit Length' and 'Explicit Width' properties determine the dimensions", "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "Use this board as a base of PCB, eyelet and turret boards unless asked otherwise", "When the board needs mounting holes, because the request asks for them or the board goes into an enclosure, also select Drill Hole and use one Drill Hole per hole" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -99,6 +99,7 @@
     "namePrefix" : "BB",
     "description" : "David Haillant's eurorack format stripboard for prototyping and building simple modules",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'" ],
     "properties" : [ {
       "name" : "Board Color",
       "type" : "Color",
@@ -127,6 +128,21 @@
       "type" : "Color",
       "format" : "hex",
       "defaultValue" : "#FFC593"
+    }, {
+      "name" : "Underside Display",
+      "type" : "BoardUndersideDisplay",
+      "possibleValues" : [ "NONE", "ABOVE", "BELOW", "LEFT", "RIGHT" ],
+      "defaultValue" : "NONE"
+    }, {
+      "name" : "Underside Offset",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.1in"
+    }, {
+      "name" : "Underside Transparency",
+      "type" : "Boolean",
+      "defaultValue" : "true"
     } ]
   }, {
     "name" : "Eyelet Board",
@@ -322,7 +338,7 @@
     "namePrefix" : "BB",
     "description" : "A prototyping board for modular synths, central bus with V+ GND and V-",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The control point is the top-left corner of the 2in x 4in body and 'Orientation' rotates the board around it", "With 'Orientation' DEFAULT, pad row n (1-33) is (0.4 + n x 0.1)in below the control point. Each row is split into separately connected groups, labeled by column: 1-2, 3-5, 6-8, 9-11, 12-14 and 15-16, at 0.1-0.2, 0.4-0.6, 0.7-0.9, 1.2-1.4, 1.5-1.7 and 1.8-1.9in to the right of it" ],
+    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "The control point is the top-left corner of the 2in x 4in body and 'Orientation' rotates the board around it", "With 'Orientation' DEFAULT, pad row n (1-33) is (0.4 + n x 0.1)in below the control point. Each row is split into separately connected groups, labeled by column: 1-2, 3-5, 6-8, 9-11, 12-14 and 15-16, at 0.1-0.2, 0.4-0.6, 0.7-0.9, 1.2-1.4, 1.5-1.7 and 1.8-1.9in to the right of it" ],
     "properties" : [ {
       "name" : "Board Color",
       "type" : "Color",
@@ -352,6 +368,17 @@
       "format" : "hex",
       "defaultValue" : "#FFC593"
     }, {
+      "name" : "Underside Display",
+      "type" : "BoardUndersideDisplay",
+      "possibleValues" : [ "NONE", "ABOVE", "BELOW", "LEFT", "RIGHT" ],
+      "defaultValue" : "NONE"
+    }, {
+      "name" : "Underside Offset",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.1in"
+    }, {
       "name" : "Underside Pad Color",
       "type" : "Color",
       "format" : "hex",
@@ -361,6 +388,10 @@
       "type" : "Color",
       "format" : "hex",
       "defaultValue" : "#D7B2FF"
+    }, {
+      "name" : "Underside Transparency",
+      "type" : "Boolean",
+      "defaultValue" : "true"
     } ]
   }, {
     "name" : "Perf Board w/ Pads",
@@ -465,6 +496,7 @@
     "namePrefix" : "BB",
     "description" : "Prototyping board similar to Radio Shack 276-168B or MPJA 33304",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'" ],
     "properties" : [ {
       "name" : "Board Color",
       "type" : "Color",
@@ -498,6 +530,21 @@
       "type" : "ProtoBoard780Type",
       "possibleValues" : [ "RS", "MPJA" ],
       "defaultValue" : "MPJA"
+    }, {
+      "name" : "Underside Display",
+      "type" : "BoardUndersideDisplay",
+      "possibleValues" : [ "NONE", "ABOVE", "BELOW", "LEFT", "RIGHT" ],
+      "defaultValue" : "NONE"
+    }, {
+      "name" : "Underside Offset",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.1in"
+    }, {
+      "name" : "Underside Transparency",
+      "type" : "Boolean",
+      "defaultValue" : "true"
     } ]
   }, {
     "name" : "Tag Strip",
@@ -1035,7 +1082,7 @@
     }, {
       "name" : "Layer",
       "type" : "PCBLayer",
-      "possibleValues" : [ "_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8" ],
+      "possibleValues" : [ "_1", "_2" ],
       "defaultValue" : "_1"
     }, {
       "name" : "Name",
@@ -1077,7 +1124,7 @@
     }, {
       "name" : "Layer",
       "type" : "PCBLayer",
-      "possibleValues" : [ "_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8" ],
+      "possibleValues" : [ "_1", "_2" ],
       "defaultValue" : "_1"
     }, {
       "name" : "Name",
@@ -1196,6 +1243,11 @@
     "creationMethod" : "SINGLE_CLICK",
     "notes" : [ "A junction marker for schematics and wiring diagrams; it is drawing only and connects nothing, since ends that meet at the same point are already connected. For a pad on a board use Solder Pad" ],
     "properties" : [ {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Color",
       "type" : "Color",
       "format" : "hex",
@@ -1277,7 +1329,7 @@
     }, {
       "name" : "Layer",
       "type" : "PCBLayer",
-      "possibleValues" : [ "_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8" ],
+      "possibleValues" : [ "_1", "_2" ],
       "defaultValue" : "_1"
     }, {
       "name" : "Name",
@@ -1459,6 +1511,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -1681,7 +1738,7 @@
     "namePrefix" : "Pad",
     "description" : "Copper solder pad, round or square",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Use on Blank Board and PCB layouts; Perf Board, Vero Board, TriPad Board and the proto boards already have their own pads" ],
+    "notes" : [ "Use on Blank Board and PCB layouts; Perf Board, Vero Board, TriPad Board and the proto boards already have their own pads; a pad with Hole Type 'Plated Through Hole' is on both copper layers and joins them, so its Layer is ignored" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1702,11 +1759,11 @@
       "name" : "Hole Type",
       "type" : "HoleType",
       "possibleValues" : [ "NONE", "PTH", "NTPH" ],
-      "defaultValue" : "NTPH"
+      "defaultValue" : "PTH"
     }, {
       "name" : "Layer",
       "type" : "PCBLayer",
-      "possibleValues" : [ "_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8" ],
+      "possibleValues" : [ "_1", "_2" ],
       "defaultValue" : "_1"
     }, {
       "name" : "Node Name",
@@ -1920,6 +1977,44 @@
           "label" : "7"
         } ]
       } ]
+    }
+  }, {
+    "name" : "Via",
+    "className" : "connectivity.Via",
+    "category" : "Connectivity",
+    "namePrefix" : "Via",
+    "description" : "Plated hole joining the copper on the top and bottom of a PCB",
+    "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Use on Blank Board and PCB layouts to take a trace from one copper layer to the other", "Place the control point where a Top trace and a Bottom trace meet; the via joins the copper of both layers there. It is not a component pad: leads go into a Solder Pad" ],
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#000000"
+    }, {
+      "name" : "Hole",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.4mm"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    }, {
+      "name" : "Size",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.8mm"
+    } ],
+    "pinout" : {
+      "pinCount" : 1,
+      "labels" : "sequential"
     }
   }, {
     "name" : "Arduino Mega 2560",
@@ -7143,45 +7238,6 @@
       } ]
     }
   }, {
-    "name" : "Chassis Panel",
-    "className" : "chassis.ChassisPanel",
-    "category" : "Electro-Mechanical",
-    "namePrefix" : "CP",
-    "description" : "One side of a chassis, with or withouth rounded edges",
-    "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Each instance is one side of the chassis: an exploded view of a whole chassis takes five panels, while the top, front and back alone take three, which is typical for pedals and amplifiers. The top panel goes in the centre with the front panel against its upper edge and the back panel against its lower edge; in the five-panel view the left side panel goes against its left edge and the right side panel against its right edge", "The panel is not conductive in the netlist: jacks, pots and lugs drawn on it are not joined through it, so chassis ground points must be connected explicitly" ],
-    "properties" : [ {
-      "name" : "Alpha",
-      "type" : "Percentage",
-      "format" : "number without the % sign, e.g. 100",
-      "defaultValue" : "100"
-    }, {
-      "name" : "Border",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#A6A6A6"
-    }, {
-      "name" : "Border Thickness",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.2mm"
-    }, {
-      "name" : "Color",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#EEEEEE"
-    }, {
-      "name" : "Name",
-      "type" : "String"
-    }, {
-      "name" : "Radius",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0mm"
-    } ]
-  }, {
     "name" : "Cliff 1/4\" Jack",
     "className" : "electromechanical.CliffJack1_4",
     "category" : "Electro-Mechanical",
@@ -7194,6 +7250,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Font Size Override",
       "type" : "Integer"
@@ -7267,6 +7328,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Font Size Override",
       "type" : "Integer"
@@ -7345,6 +7411,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Font Size Override",
       "type" : "Integer"
@@ -7673,66 +7744,6 @@
       } ]
     }
   }, {
-    "name" : "Drill Hole",
-    "className" : "electromechanical.DrillHole",
-    "category" : "Electro-Mechanical",
-    "namePrefix" : "Hole",
-    "description" : "Drill hole marker for PCB, chassis or faceplate",
-    "creationMethod" : "SINGLE_CLICK",
-    "properties" : [ {
-      "name" : "Alpha",
-      "type" : "Percentage",
-      "format" : "number without the % sign, e.g. 100",
-      "defaultValue" : "100"
-    }, {
-      "name" : "Color",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#000000"
-    }, {
-      "name" : "Diameter",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "3mm"
-    } ],
-    "pinout" : {
-      "pinCount" : 1,
-      "labels" : "none"
-    }
-  }, {
-    "name" : "Elliptical Cutout",
-    "className" : "chassis.EllipticalCutout",
-    "category" : "Electro-Mechanical",
-    "namePrefix" : "ELC",
-    "description" : "Elliptical chassis cutout",
-    "creationMethod" : "SINGLE_CLICK",
-    "properties" : [ {
-      "name" : "Alpha",
-      "type" : "Percentage",
-      "format" : "number without the % sign, e.g. 100",
-      "defaultValue" : "100"
-    }, {
-      "name" : "Border",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#A6A6A6"
-    }, {
-      "name" : "Border Thickness",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.2mm"
-    }, {
-      "name" : "Color",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#FFFFFF"
-    }, {
-      "name" : "Name",
-      "type" : "String"
-    } ]
-  }, {
     "name" : "Fuse Holder (Panel)",
     "className" : "electromechanical.FuseHolderPanel",
     "category" : "Electro-Mechanical",
@@ -7837,7 +7848,7 @@
     "className" : "electromechanical.MiniRelay",
     "category" : "Electro-Mechanical",
     "namePrefix" : "RY",
-    "description" : "Miniature PCB mount relay, like Omron G5V-1 or G5V-2",
+    "description" : "Miniature PCB mount relay, like Omron G5V-1/G5V-2 or Fujitsu FTR-B3",
     "creationMethod" : "SINGLE_CLICK",
     "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the first column of pins runs down from it, the second column sits to the right and the indent is at the anchor's end. The other orientations rotate this around the anchor", "Pin offsets down each column from the anchor: Miniature DPDT 0, 0.3, 0.5 and 0.7in, SPDT 0, 0.5 and 0.7in, columns 0.3in apart; Ultra_miniature DPDT 0, 0.2, 0.3 and 0.4in, SPDT 0, 0.3 and 0.4in, columns 0.2in apart" ],
     "properties" : [ {
@@ -7845,6 +7856,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Display",
       "type" : "Display",
@@ -7951,6 +7967,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Body",
       "type" : "Color",
       "format" : "hex",
@@ -7994,7 +8015,7 @@
     }, {
       "name" : "Type",
       "type" : "ToggleSwitchType",
-      "possibleValues" : [ "SPST", "SPDT", "SPDT_off", "DPDT", "DPDT_off", "DPDT_ononon_1", "DPDT_ononon_2", "_3PDT", "_3PDT_off", "_4PDT", "_4PDT_off", "_4PDT_ononon_1", "_4PDT_ononon_2", "_5PDT", "_5PDT_off" ],
+      "possibleValues" : [ "SPST", "SPDT", "SPDT_off", "DPDT", "DPDT_off", "DPDT_ononon_1", "DPDT_ononon_2", "_3PDT", "_3PDT_off", "_4PDT", "_4PDT_off", "_4PDT_ononon_1", "_4PDT_ononon_2", "_5PDT", "_5PDT_off", "_6PDT", "_6PDT_off" ],
       "defaultValue" : "DPDT"
     } ],
     "pinout" : {
@@ -8264,6 +8285,41 @@
           }, {
             "name" : "ON2",
             "connected" : [ [ 1, 2 ], [ 4, 5 ], [ 7, 8 ], [ 10, 11 ], [ 13, 14 ] ]
+          } ]
+        }
+      }, {
+        "when" : {
+          "Type" : "_6PDT"
+        },
+        "pinCount" : 18,
+        "labels" : "sequential",
+        "switching" : {
+          "positionCount" : 2,
+          "positions" : [ {
+            "name" : "ON1",
+            "connected" : [ [ 0, 1 ], [ 3, 4 ], [ 6, 7 ], [ 9, 10 ], [ 12, 13 ], [ 15, 16 ] ]
+          }, {
+            "name" : "ON2",
+            "connected" : [ [ 1, 2 ], [ 4, 5 ], [ 7, 8 ], [ 10, 11 ], [ 13, 14 ], [ 16, 17 ] ]
+          } ]
+        }
+      }, {
+        "when" : {
+          "Type" : "_6PDT_off"
+        },
+        "pinCount" : 18,
+        "labels" : "sequential",
+        "switching" : {
+          "positionCount" : 3,
+          "positions" : [ {
+            "name" : "ON1",
+            "connected" : [ [ 0, 1 ], [ 3, 4 ], [ 6, 7 ], [ 9, 10 ], [ 12, 13 ], [ 15, 16 ] ]
+          }, {
+            "name" : "OFF",
+            "connected" : [ ]
+          }, {
+            "name" : "ON2",
+            "connected" : [ [ 1, 2 ], [ 4, 5 ], [ 7, 8 ], [ 10, 11 ], [ 13, 14 ], [ 16, 17 ] ]
           } ]
         }
       } ]
@@ -8574,6 +8630,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Name",
       "type" : "String"
     }, {
@@ -8597,43 +8658,6 @@
         "label" : "Center"
       } ]
     }
-  }, {
-    "name" : "Polygonal Cutout",
-    "className" : "chassis.PolygonalCutout",
-    "category" : "Electro-Mechanical",
-    "namePrefix" : "POLYC",
-    "description" : "Polygonal chassis cutout",
-    "creationMethod" : "SINGLE_CLICK",
-    "properties" : [ {
-      "name" : "Alpha",
-      "type" : "Percentage",
-      "format" : "number without the % sign, e.g. 100",
-      "defaultValue" : "100"
-    }, {
-      "name" : "Border",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#A6A6A6"
-    }, {
-      "name" : "Border Thickness",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.2mm"
-    }, {
-      "name" : "Color",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#FFFFFF"
-    }, {
-      "name" : "Edges",
-      "type" : "PointCount",
-      "possibleValues" : [ "_3", "_4", "_5", "_6", "_7", "_8" ],
-      "defaultValue" : "_4"
-    }, {
-      "name" : "Name",
-      "type" : "String"
-    } ]
   }, {
     "name" : "RCA Jack",
     "className" : "electromechanical.RCAJack",
@@ -8666,44 +8690,6 @@
       } ]
     }
   }, {
-    "name" : "Rectangular Cutout",
-    "className" : "chassis.RectangularCutout",
-    "category" : "Electro-Mechanical",
-    "namePrefix" : "RECTC",
-    "description" : "Rectangular chassis cutout, with or without rounded edges",
-    "creationMethod" : "SINGLE_CLICK",
-    "properties" : [ {
-      "name" : "Alpha",
-      "type" : "Percentage",
-      "format" : "number without the % sign, e.g. 100",
-      "defaultValue" : "100"
-    }, {
-      "name" : "Border",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#A6A6A6"
-    }, {
-      "name" : "Border Thickness",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.2mm"
-    }, {
-      "name" : "Color",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#FFFFFF"
-    }, {
-      "name" : "Name",
-      "type" : "String"
-    }, {
-      "name" : "Radius",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0mm"
-    } ]
-  }, {
     "name" : "Rotary Selector Switch",
     "className" : "electromechanical.RotarySelectorSwitch",
     "category" : "Electro-Mechanical",
@@ -8716,6 +8702,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Font Size Override",
       "type" : "Integer"
@@ -8784,6 +8775,11 @@
     }, {
       "name" : "Angle Offset",
       "type" : "Angle"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Color",
       "type" : "Color",
@@ -9175,6 +9171,11 @@
       "name" : "Angle",
       "type" : "Angle"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Color",
       "type" : "Color",
       "format" : "hex",
@@ -9512,6 +9513,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Body",
       "type" : "Color",
       "format" : "hex",
@@ -9635,6 +9641,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -11553,6 +11564,243 @@
       } ]
     }
   }, {
+    "name" : "Dial Scale",
+    "className" : "chassis.DialScale",
+    "category" : "Hardware",
+    "namePrefix" : "DS",
+    "description" : "Control panel dial scale",
+    "creationMethod" : "SINGLE_CLICK",
+    "properties" : [ {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#000000"
+    }, {
+      "name" : "Diameter",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "1in"
+    }, {
+      "name" : "Font",
+      "type" : "Font"
+    }, {
+      "name" : "Marker Size",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.1in"
+    }, {
+      "name" : "Tick Width",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.5mm"
+    }, {
+      "name" : "Type",
+      "type" : "DialScaleType",
+      "possibleValues" : [ "Ticks_Mixed", "Ticks", "Ticks_0_5_5_11", "Dots", "Dots_Gradual", "Numeric_0_10", "Numeric_1_11", "Numeric_1_10", "Numeric_1_12", "Numeric_Even", "Numeric_Even_Ticks" ],
+      "defaultValue" : "Ticks"
+    }, {
+      "name" : "Value",
+      "type" : "String"
+    } ],
+    "pinout" : {
+      "pinCount" : 1,
+      "labels" : "none"
+    }
+  }, {
+    "name" : "Drill Hole",
+    "className" : "electromechanical.DrillHole",
+    "category" : "Hardware",
+    "namePrefix" : "Hole",
+    "description" : "Drill hole marker for PCB, chassis or faceplate",
+    "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Use for round holes: the mounting holes of a Blank Board, and the holes for jacks, pots, switches and LEDs in an Enclosure; for other openings in an Enclosure use the Rectangular, Elliptical or Polygonal Cutout", "The single control point is the centre of the hole and 'Diameter' is the drilled size, e.g. 3.2mm for an M3 mounting screw. Place mounting holes inside the board, typically one near each corner and clear of the components and traces", "A hole is not conductive and has no terminals, so nothing connects to it; on a PCB it is exported as a non-plated drill" ],
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#000000"
+    }, {
+      "name" : "Diameter",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "3mm"
+    } ],
+    "pinout" : {
+      "pinCount" : 1,
+      "labels" : "none"
+    }
+  }, {
+    "name" : "Elliptical Cutout",
+    "className" : "chassis.EllipticalCutout",
+    "category" : "Hardware",
+    "namePrefix" : "ELC",
+    "description" : "Elliptical chassis cutout",
+    "creationMethod" : "SINGLE_CLICK",
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Border",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#A6A6A6"
+    }, {
+      "name" : "Border Thickness",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "1px"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#FFFFFF"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    } ]
+  }, {
+    "name" : "Enclosure",
+    "className" : "chassis.ChassisPanel",
+    "category" : "Hardware",
+    "namePrefix" : "ENC",
+    "description" : "Top panel of an enclosure or chassis, optionally with its sides unfolded",
+    "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "One Enclosure draws a whole box, so use one per box rather than one per side. Also select Drill Hole for the round holes of its jacks, pots, switches and LEDs, and the Rectangular, Elliptical or Polygonal Cutout for any other openings", "Draw each hole and cutout on the panel it goes through, inside that panel's outline", "The two control points are opposite corners of the enclosure's top panel. With 'Height' above zero the sides are unfolded around it as an exploded view, each as tall as 'Height' and set 'Spacing' apart from it: the front against the top panel's upper edge, the back against its lower edge and, when 'Sides' is All, the left and right sides against its left and right edges. The bottom is never drawn. With 'Sides' set to None, or 'Height' at zero, it is a single flat panel of any size, such as one side of a chassis drawn on its own", "The enclosure is not conductive in the netlist: jacks, pots and lugs drawn on it are not joined through it, so chassis ground points must be connected explicitly", "A datasheet model is a Hammond enclosure part number such as 1590BB, 1550B or 1444-32, or a generic size such as 125B, and is stored as 'Value'; it sets the top panel to the enclosure's length and width, upright for pedal-sized die-cast boxes up to 125 mm long and horizontal for bigger boxes and amplifier chassis and 'Height' to its wall height. 125B is a generic size sold by several makers; its Hammond equivalent is 1590N1" ],
+    "datasheetModels" : [ "1444-10", "1444-1172", "1444-12", "1444-1372", "1444-14", "1444-15", "1444-16", "1444-17132", "1444-18", "1444-22", "1444-26", "1444-29", "1444-30", "1444-45351", "1444-542", "1444-6", "1444-6415", "1444-772", "1444-8", "1444-84515", "1444-862", "1444-9", "1444-9552", "1444-972", "1444-1053", "1444-10825", "1444-12103", "1444-12123", "1444-1273", "1444-12825", "1444-14103", "1444-1463", "1444-1573", "1444-1593", "1444-17123", "1444-17133", "1444-17143", "1444-17173", "1444-1763", "1444-1773", "1444-1783", "1444-20", "1444-24", "1444-28", "1444-32", "1444-643", "1444-753", "1444-95525", "1444-9553", "1444-17105", "1444-17134", "1444-17135", "1444-17154", "1444-17156", "1444-17174", "1444-33", "1441-10", "1441-12", "1441-14", "1441-15", "1441-16", "1441-18", "1441-20", "1441-22", "1441-24", "1441-26", "1441-28", "1441-29", "1441-30", "1441-32", "1441-33", "1441-34", "1441-36", "1441-38", "1441-40", "1441-42", "1441-6", "1441-8", "1441-9", "1550A", "1550B", "1550C", "1550D", "1550E", "1550F", "1550G", "1550H", "1550J", "1550K", "1550L", "1550M", "1550N", "1550P", "1550Q", "1590A", "1590B", "1590B2", "1590B3", "1590BB", "1590BB2", "1590BBS", "1590BS", "1590BX", "1590BX2", "1590C", "1590CE", "1590D", "1590DD", "1590DE", "1590E", "1590EE", "1590F", "1590G", "1590G2", "1590H", "1590J", "1590K", "1590KK", "1590LB", "1590LLB", "1590N1", "1590P1", "1590Q", "1590R1", "1590S", "1590T", "1590U", "1590V", "1590X", "1590XX", "1590Y", "125B" ],
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Border",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#A6A6A6"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#EEEEEE"
+    }, {
+      "name" : "Height",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "36mm"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    }, {
+      "name" : "Radius",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0mm"
+    }, {
+      "name" : "Sides",
+      "type" : "Sides",
+      "possibleValues" : [ "ALL", "FRONT_AND_BACK", "NONE" ],
+      "defaultValue" : "ALL"
+    }, {
+      "name" : "Spacing",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0mm"
+    }, {
+      "name" : "Value",
+      "type" : "String",
+      "defaultValue" : "125B"
+    } ]
+  }, {
+    "name" : "Polygonal Cutout",
+    "className" : "chassis.PolygonalCutout",
+    "category" : "Hardware",
+    "namePrefix" : "POLYC",
+    "description" : "Polygonal chassis cutout",
+    "creationMethod" : "SINGLE_CLICK",
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Border",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#A6A6A6"
+    }, {
+      "name" : "Border Thickness",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "1px"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#FFFFFF"
+    }, {
+      "name" : "Edges",
+      "type" : "PointCount",
+      "possibleValues" : [ "_3", "_4", "_5", "_6", "_7", "_8" ],
+      "defaultValue" : "_4"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    } ]
+  }, {
+    "name" : "Rectangular Cutout",
+    "className" : "chassis.RectangularCutout",
+    "category" : "Hardware",
+    "namePrefix" : "RECTC",
+    "description" : "Rectangular chassis cutout, with or without rounded edges",
+    "creationMethod" : "SINGLE_CLICK",
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Border",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#A6A6A6"
+    }, {
+      "name" : "Border Thickness",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "1px"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#FFFFFF"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    }, {
+      "name" : "Radius",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0mm"
+    } ]
+  }, {
     "name" : "Auto-Wrap Label",
     "className" : "misc.WrapLabel",
     "category" : "Misc",
@@ -11654,52 +11902,6 @@
       "defaultValue" : "X"
     } ]
   }, {
-    "name" : "Dial Scale",
-    "className" : "chassis.DialScale",
-    "category" : "Misc",
-    "namePrefix" : "DS",
-    "description" : "Control panel dial scale",
-    "creationMethod" : "SINGLE_CLICK",
-    "properties" : [ {
-      "name" : "Color",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#000000"
-    }, {
-      "name" : "Diameter",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "1in"
-    }, {
-      "name" : "Font",
-      "type" : "Font"
-    }, {
-      "name" : "Marker Size",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.1in"
-    }, {
-      "name" : "Tick Width",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.5mm"
-    }, {
-      "name" : "Type",
-      "type" : "DialScaleType",
-      "possibleValues" : [ "Ticks_Mixed", "Ticks", "Ticks_0_5_5_11", "Dots", "Dots_Gradual", "Numeric_0_10", "Numeric_1_11", "Numeric_1_10", "Numeric_1_12", "Numeric_Even", "Numeric_Even_Ticks" ],
-      "defaultValue" : "Ticks"
-    }, {
-      "name" : "Value",
-      "type" : "String"
-    } ],
-    "pinout" : {
-      "pinCount" : 1,
-      "labels" : "none"
-    }
-  }, {
     "name" : "Image",
     "className" : "misc.Image",
     "category" : "Misc",
@@ -11790,6 +11992,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -11918,7 +12125,7 @@
     }, {
       "name" : "Layer",
       "type" : "PCBLayer",
-      "possibleValues" : [ "_1", "_2", "_3", "_4", "_5", "_6", "_7", "_8" ],
+      "possibleValues" : [ "_1", "_2" ],
       "defaultValue" : "_1"
     }, {
       "name" : "Orientation",
@@ -12031,6 +12238,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Border",
       "type" : "Color",
       "format" : "hex",
@@ -12119,6 +12331,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Border",
       "type" : "Color",
       "format" : "hex",
@@ -12194,11 +12411,17 @@
     "description" : "Axial electrolytic capacitor, similar to Sprague Atom, F&T, etc",
     "creationMethod" : "POINT_BY_POINT",
     "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "It has no standing mode: keep the control points at least 'Length' apart, or the body is drawn past the holes" ],
+    "datasheetModels" : [ "F&T Typ A", "Illinois TTA", "JJ ANH", "Sprague TVA Atom" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -12308,11 +12531,17 @@
     "description" : "Vertically mounted electrolytic capacitor, polarized or bipolar",
     "creationMethod" : "POINT_BY_POINT",
     "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Diameter' is the can as seen from above; 'Height' is drawn only when 'Folded' lays the can on its side" ],
+    "datasheetModels" : [ "Elna Silmic II", "Nichicon FG", "Nichicon FW", "Nichicon KZ", "Panasonic FC", "Panasonic FM", "Panasonic NHG" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -12432,11 +12661,17 @@
     "description" : "Axial film capacitor, similar to Mallory 150s",
     "creationMethod" : "POINT_BY_POINT",
     "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.5in by default) the part is drawn standing, its body over the first point, or over the second with 'Reverse (standing)'; to keep it lying on a tighter footprint, reduce 'Length'" ],
+    "datasheetModels" : [ "Mallory 150", "Solen Fast" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -12528,11 +12763,17 @@
     "description" : "Radial film capacitor, similar to Sprague Orange Drop",
     "creationMethod" : "POINT_BY_POINT",
     "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Length' and 'Width' are the body as seen from above: 'Length' runs along the line between the leads and 'Width' across it, i.e. the datasheet width and thickness; body height is not drawn" ],
+    "datasheetModels" : [ "Epcos MKT (5mm)", "Epcos MKT (7.5mm)", "Epcos MKT (10mm)", "Orange Drop 225P", "Orange Drop 715P", "Orange Drop 716P", "WIMA FKP-02 (2.5mm)", "WIMA FKP-2 (5mm)", "WIMA FKS-2 (5mm)", "WIMA MKP-2 (5mm)", "WIMA MKP-4", "WIMA MKS-02 (2.5mm)", "WIMA MKS-2 (5mm)", "WIMA MKS-4" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -12630,11 +12871,18 @@
     "namePrefix" : "R",
     "description" : "Power resistor with heatsink; similar to Arcol HS series",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "A datasheet model is an Arcol HS part such as HS25 or HS100 and sets 'Power Rating' and the whole housing - body size, lips, mounting holes, lead length and diameter - but never the resistance; set 'Value' separately" ],
+    "datasheetModels" : [ "HS10", "HS15", "HS25", "HS50", "HS75", "HS100", "HS150", "HS200", "HS250", "HS300" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -12747,6 +12995,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Border",
       "type" : "Color",
       "format" : "hex",
@@ -12856,6 +13109,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Border",
       "type" : "Color",
       "format" : "hex",
@@ -12930,11 +13188,17 @@
     "description" : "Standard radial mica capacitor",
     "creationMethod" : "POINT_BY_POINT",
     "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads" ],
+    "datasheetModels" : [ "Cornell Dubilier CD10 (3.6mm)", "Cornell Dubilier CD15 (5.9mm)", "Cornell Dubilier CD19 (8.7mm)", "Cornell Dubilier CDV19 (8.7mm)", "Cornell Dubilier CD30 (11.1mm)", "Cornell Dubilier CDV30 (11.1mm)", "Cornell Dubilier CD42 (27mm)" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -13024,6 +13288,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Coil",
       "type" : "Color",
@@ -13164,6 +13433,11 @@
       "format" : "hex",
       "defaultValue" : "#333333"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Body",
       "type" : "Color",
       "format" : "hex",
@@ -13242,6 +13516,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -13401,6 +13680,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Body",
       "type" : "Color",
       "format" : "hex",
@@ -13461,12 +13745,18 @@
     "namePrefix" : "R",
     "description" : "Resistor layout symbol",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.5in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'" ],
+    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.5in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'", "A datasheet model sets the body size, shape and colors of a resistor family at one power rating but never the resistance; set 'Power Rating' together with the model to pick the matching size" ],
+    "datasheetModels" : [ "Carbon Comp", "Carbon Film", "Metal Film", "Metal Oxide", "Ceramic", "Dale CMF55", "Dale CMF60" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -13561,6 +13851,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -13669,6 +13964,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Body",
       "type" : "Color",
       "format" : "hex",
@@ -13727,6 +14027,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Body",
       "type" : "Color",
       "format" : "hex",
@@ -13784,6 +14089,11 @@
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -16442,6 +16752,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Body",
       "type" : "Color",
       "format" : "hex",
@@ -16507,12 +16822,18 @@
     "namePrefix" : "IC",
     "description" : "Dual-in-line package IC",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the first row of pins runs down from it 'Pin Spacing' apart, the second row sits 'Row Spacing' to the right and the notch is at the anchor's end. The other orientations rotate this around the anchor" ],
+    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the first row of pins runs down from it 'Pin Spacing' apart, the second row sits 'Row Spacing' to the right and the notch is at the anchor's end. The other orientations rotate this around the anchor", "'Pin Names' is a comma-separated list of pin names in pin-number order, starting with pin 1 next to the notch; a pin without a name is called by its number. Pins named alike up to a trailing '_1', '_2' are one net inside the package, e.g. GND_1 and GND_2, while 1IN- and 2IN- are inputs of two separate sections", "A datasheet model is a part number such as TL072 or NE555 and sets 'Pins', 'Row Spacing', 'Pin Names' and 'Value'. Set 'Value' to the same part number together with the model" ],
+    "datasheetModels" : [ "BL3207", "BL3208A", "BL3208B", "MN3005", "MN3007", "MN3008", "MN3205", "MN3207", "MN3208", "V3207", "MN3101", "MN3102", "V3102", "74HC14", "74HC4051", "74HC4052", "74HC4053", "CD4001", "CD40106", "CD4011", "CD4013", "CD4016", "CD4017", "CD4040", "CD4046", "CD4049", "CD4051", "CD4052", "CD4053", "CD4060", "CD4066", "CD4069", "CD4093", "ICL7660", "LT1054", "MAX1044", "TC1044", "LM311", "LM339", "LM393", "NE570", "NE571", "PT2399", "SA571", "ATmega328P", "ATtiny13A", "ATtiny85", "AS2164", "AS3080", "CA3080", "LM13600", "LM13700", "SSM2164", "V2164", "JRC4558", "LF353", "LM358", "LM4562", "LM833", "LME49720", "MC1458", "NE5532", "OP275", "OPA2132", "OPA2134", "OPA2227", "OPA2604", "RC4558", "RC4580", "TL022", "TL062", "TL072", "TL082", "LF347", "LM324", "OPA4132", "OPA4134", "TL064", "TL074", "TL084", "CA3140", "LF351", "LF356", "LM308", "LM741", "NE5534", "OP07", "OPA132", "OPA134", "TL061", "TL071", "TL081", "UA741", "4N25", "4N35", "6N137", "6N138", "6N139", "H11L1", "PC817", "LM380", "LM386", "TDA2822", "TDA7052", "ICM7555", "ICM7556", "LM555", "NE555", "NE556", "TLC555", "TLC556" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -16528,11 +16849,6 @@
       "type" : "Display",
       "possibleValues" : [ "NAME", "VALUE", "NONE", "BOTH" ],
       "defaultValue" : "BOTH"
-    }, {
-      "name" : "Display Pin #s",
-      "type" : "DisplayNumbers",
-      "possibleValues" : [ "NO", "DIP", "CONNECTOR", "DIP_MIRROR", "CONNECTOR_MIRROR" ],
-      "defaultValue" : "NO"
     }, {
       "name" : "Font Size Override",
       "type" : "Integer"
@@ -16555,6 +16871,14 @@
       "possibleValues" : [ "DEFAULT", "_90", "_180", "_270" ],
       "defaultValue" : "DEFAULT"
     }, {
+      "name" : "Pin Labels",
+      "type" : "DisplayNumbers",
+      "possibleValues" : [ "NO", "NAMES", "DIP", "CONNECTOR", "DIP_MIRROR", "CONNECTOR_MIRROR" ],
+      "defaultValue" : "NAMES"
+    }, {
+      "name" : "Pin Names",
+      "type" : "String"
+    }, {
       "name" : "Pin Spacing",
       "type" : "Size",
       "format" : "(value)(unit)",
@@ -16576,22 +16900,10 @@
       "type" : "String"
     } ],
     "pinout" : {
-      "drivers" : [ "Display Pin #s", "Pins" ],
+      "drivers" : [ "Pin Labels", "Pins" ],
       "variants" : [ {
         "when" : {
-          "Display Pin #s" : "NO"
-        },
-        "pinCountExpression" : "Pins",
-        "labels" : "sequential",
-        "pinCountSamples" : {
-          "_4" : 4,
-          "_16" : 16,
-          "_28" : 28,
-          "_40" : 40
-        }
-      }, {
-        "when" : {
-          "Display Pin #s" : "DIP"
+          "Pin Labels" : "NO"
         },
         "pinCountExpression" : "Pins",
         "labels" : "custom",
@@ -16621,7 +16933,67 @@
         }
       }, {
         "when" : {
-          "Display Pin #s" : "CONNECTOR"
+          "Pin Labels" : "NAMES"
+        },
+        "pinCountExpression" : "Pins",
+        "labels" : "custom",
+        "pinCountSamples" : {
+          "_4" : 4,
+          "_16" : 16,
+          "_28" : 28,
+          "_40" : 40
+        },
+        "example" : {
+          "when" : {
+            "Pins" : "_4"
+          },
+          "pins" : [ {
+            "i" : 0,
+            "label" : "1"
+          }, {
+            "i" : 1,
+            "label" : "2"
+          }, {
+            "i" : 2,
+            "label" : "4"
+          }, {
+            "i" : 3,
+            "label" : "3"
+          } ]
+        }
+      }, {
+        "when" : {
+          "Pin Labels" : "DIP"
+        },
+        "pinCountExpression" : "Pins",
+        "labels" : "custom",
+        "pinCountSamples" : {
+          "_4" : 4,
+          "_16" : 16,
+          "_28" : 28,
+          "_40" : 40
+        },
+        "example" : {
+          "when" : {
+            "Pins" : "_4"
+          },
+          "pins" : [ {
+            "i" : 0,
+            "label" : "1"
+          }, {
+            "i" : 1,
+            "label" : "2"
+          }, {
+            "i" : 2,
+            "label" : "4"
+          }, {
+            "i" : 3,
+            "label" : "3"
+          } ]
+        }
+      }, {
+        "when" : {
+          "Pin Labels" : "CONNECTOR"
         },
         "pinCountExpression" : "Pins",
         "labels" : "custom",
@@ -16651,7 +17023,7 @@
         }
       }, {
         "when" : {
-          "Display Pin #s" : "DIP_MIRROR"
+          "Pin Labels" : "DIP_MIRROR"
         },
         "pinCountExpression" : "Pins",
         "labels" : "custom",
@@ -16681,7 +17053,7 @@
         }
       }, {
         "when" : {
-          "Display Pin #s" : "CONNECTOR_MIRROR"
+          "Pin Labels" : "CONNECTOR_MIRROR"
         },
         "pinCountExpression" : "Pins",
         "labels" : "custom",
@@ -16718,12 +17090,18 @@
     "namePrefix" : "D",
     "description" : "Glass diode, like most small signal diodes.",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.2in by default) the part is drawn standing, its body over the first point, or over the second with 'Reverse (standing)'; to keep it lying on a tighter footprint, reduce 'Length'" ],
+    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.2in by default) the part is drawn standing, its body over the first point, or over the second with 'Reverse (standing)'; to keep it lying on a tighter footprint, reduce 'Length'", "A datasheet model is a part number such as 1N4148, BAT46 or 1N34A and sets 'Value', 'Length', 'Width' and the body colours to match its package; set 'Value' to the same part number together with the model" ],
+    "datasheetModels" : [ "BYV26C", "BYV26E", "1N270", "1N34A", "1N60", "1N60P", "AA119", "AA143", "OA47", "OA90", "OA91", "OA95", "1N5711", "BAT41", "BAT42", "BAT43", "BAT46", "BAT48", "BAT85", "BAT86", "1N3600", "1N4148", "1N4151", "1N4448", "1N914", "1N916", "1S1588", "1S2473", "1SS133", "BA221", "BAV21", "MA150", "MA856", "1N4728A", "1N4729A", "1N4730A", "1N4731A", "1N4732A", "1N4733A", "1N4734A", "1N4735A", "1N4736A", "1N4737A", "1N4738A", "1N4739A", "1N4740A", "1N4741A", "1N4742A", "1N4743A", "1N4744A", "1N4745A", "1N4746A", "1N4747A", "1N4748A", "1N4749A", "1N4750A", "1N4751A", "1N4752A", "1N4753A", "1N4754A", "1N4755A", "1N4756A", "1N4757A", "1N4758A", "1N4759A", "1N4760A", "1N4761A", "1N4762A", "1N4763A", "1N4764A", "1N5221B", "1N5222B", "1N5223B", "1N5224B", "1N5225B", "1N5226B", "1N5227B", "1N5228B", "1N5229B", "1N5230B", "1N5231B", "1N5232B", "1N5233B", "1N5234B", "1N5235B", "1N5236B", "1N5237B", "1N5238B", "1N5239B", "1N5240B", "1N5241B", "1N5242B", "1N5243B", "1N5244B", "1N5245B", "1N5246B", "1N5247B", "1N5248B", "1N5249B", "1N5250B", "1N5251B", "1N5252B", "1N5253B", "1N5254B", "1N5255B", "1N5256B", "1N5257B", "1N5258B", "1N5259B", "1N5260B", "1N5261B", "1N5262B", "1N5263B", "1N5264B", "1N5265B", "1N5266B", "1N5267B", "1N746A", "1N747A", "1N748A", "1N749A", "1N750A", "1N751A", "1N752A", "1N753A", "1N754A", "1N755A", "1N756A", "1N757A", "1N758A", "1N759A", "BZX55C10", "BZX55C11", "BZX55C12", "BZX55C13", "BZX55C15", "BZX55C16", "BZX55C18", "BZX55C20", "BZX55C22", "BZX55C24", "BZX55C27", "BZX55C2V4", "BZX55C2V7", "BZX55C30", "BZX55C33", "BZX55C36", "BZX55C39", "BZX55C3V0", "BZX55C3V3", "BZX55C3V6", "BZX55C3V9", "BZX55C43", "BZX55C47", "BZX55C4V3", "BZX55C4V7", "BZX55C51", "BZX55C56", "BZX55C5V1", "BZX55C5V6", "BZX55C62", "BZX55C68", "BZX55C6V2", "BZX55C6V8", "BZX55C75", "BZX55C7V5", "BZX55C8V2", "BZX55C9V1", "BZX79C10", "BZX79C11", "BZX79C12", "BZX79C13", "BZX79C15", "BZX79C16", "BZX79C18", "BZX79C20", "BZX79C22", "BZX79C24", "BZX79C27", "BZX79C2V4", "BZX79C2V7", "BZX79C30", "BZX79C33", "BZX79C36", "BZX79C39", "BZX79C3V0", "BZX79C3V3", "BZX79C3V6", "BZX79C3V9", "BZX79C43", "BZX79C47", "BZX79C4V3", "BZX79C4V7", "BZX79C51", "BZX79C56", "BZX79C5V1", "BZX79C5V6", "BZX79C62", "BZX79C68", "BZX79C6V2", "BZX79C6V8", "BZX79C75", "BZX79C7V5", "BZX79C8V2", "BZX79C9V1", "BZX85C10", "BZX85C11", "BZX85C12", "BZX85C13", "BZX85C15", "BZX85C16", "BZX85C18", "BZX85C20", "BZX85C22", "BZX85C24", "BZX85C27", "BZX85C30", "BZX85C33", "BZX85C36", "BZX85C39", "BZX85C3V3", "BZX85C3V6", "BZX85C3V9", "BZX85C43", "BZX85C47", "BZX85C4V3", "BZX85C4V7", "BZX85C51", "BZX85C56", "BZX85C5V1", "BZX85C5V6", "BZX85C62", "BZX85C68", "BZX85C6V2", "BZX85C6V8", "BZX85C75", "BZX85C7V5", "BZX85C8V2", "BZX85C9V1" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -16810,12 +17188,18 @@
     "namePrefix" : "D",
     "description" : "Plastic diode, like most rectifier, zener, schottky, etc.",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.25in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'" ],
+    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.25in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'", "A datasheet model is a part number such as 1N4007, 1N5819 or UF4007 and sets 'Value', 'Length', 'Width' and the body colours to match its package; set 'Value' to the same part number together with the model" ],
+    "datasheetModels" : [ "1N4933", "1N4934", "1N4935", "1N4936", "1N4937", "BA157", "BA158", "BA159", "BY399", "FR101", "FR102", "FR103", "FR104", "FR105", "FR106", "FR107", "HER101", "HER102", "HER103", "HER104", "HER105", "HER106", "HER107", "HER108", "MUR120", "MUR140", "MUR160", "MUR460", "UF4001", "UF4002", "UF4003", "UF4004", "UF4005", "UF4006", "UF4007", "UF5400", "UF5401", "UF5402", "UF5404", "UF5406", "UF5407", "UF5408", "1N4001", "1N4002", "1N4003", "1N4004", "1N4005", "1N4006", "1N4007", "1N5391", "1N5392", "1N5393", "1N5394", "1N5395", "1N5396", "1N5397", "1N5398", "1N5399", "1N5400", "1N5401", "1N5402", "1N5404", "1N5406", "1N5407", "1N5408", "6A10", "BY255", "11DQ04", "1N5817", "1N5818", "1N5819", "1N5820", "1N5821", "1N5822", "SB120", "SB130", "SB140", "SB150", "SB160", "SB560", "SR160" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Border",
       "type" : "Color",
@@ -16904,6 +17288,11 @@
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
     }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
       "name" : "Color",
       "type" : "Color",
       "format" : "hex",
@@ -16981,11 +17370,18 @@
     "namePrefix" : "IC",
     "description" : "Multiwatt package IC typically used for audio amplifiers of high power applications",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The leads are staggered in two rows and numbered alternately along the package: pin 1 is the first control point, pins 1, 3, 5, ... form the row bent forward in front of the body, away from the heatsink tab, and pins 2, 4, ... the row that leaves the body from underneath. 'Type' picks the package: Multiwatt 11 for LM3886 or TDA7265, Multiwatt 15 for TDA7293 or TDA7294", "'Pin Names' is a comma-separated list of pin names in pin-number order; a pin without a name is called by its number. Pins named alike up to a trailing '_1', '_2' are one net inside the package", "A datasheet model is a part number such as LM3886 and sets 'Type', 'Pin Names' and 'Value'. Set 'Value' to the same part number together with the model" ],
+    "datasheetModels" : [ "LM3886", "TDA7265", "TDA7293", "TDA7294" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -17015,6 +17411,14 @@
       "possibleValues" : [ "DEFAULT", "_90", "_180", "_270" ],
       "defaultValue" : "DEFAULT"
     }, {
+      "name" : "Pin Labels",
+      "type" : "PinLabels",
+      "possibleValues" : [ "NONE", "NAMES", "NUMBERS" ],
+      "defaultValue" : "NAMES"
+    }, {
+      "name" : "Pin Names",
+      "type" : "String"
+    }, {
       "name" : "Tab",
       "type" : "Color",
       "format" : "hex",
@@ -17039,14 +17443,90 @@
         "when" : {
           "Type" : "MULTIWATT_11"
         },
-        "pinCount" : 11,
-        "labels" : "sequential"
+        "pins" : [ {
+          "i" : 0,
+          "label" : "1"
+        }, {
+          "i" : 1,
+          "label" : "3"
+        }, {
+          "i" : 2,
+          "label" : "5"
+        }, {
+          "i" : 3,
+          "label" : "7"
+        }, {
+          "i" : 4,
+          "label" : "9"
+        }, {
+          "i" : 5,
+          "label" : "11"
+        }, {
+          "i" : 6,
+          "label" : "2"
+        }, {
+          "i" : 7,
+          "label" : "4"
+        }, {
+          "i" : 8,
+          "label" : "6"
+        }, {
+          "i" : 9,
+          "label" : "8"
+        }, {
+          "i" : 10,
+          "label" : "10"
+        } ]
       }, {
         "when" : {
           "Type" : "MULTIWATT_15"
         },
-        "pinCount" : 15,
-        "labels" : "sequential"
+        "pins" : [ {
+          "i" : 0,
+          "label" : "1"
+        }, {
+          "i" : 1,
+          "label" : "3"
+        }, {
+          "i" : 2,
+          "label" : "5"
+        }, {
+          "i" : 3,
+          "label" : "7"
+        }, {
+          "i" : 4,
+          "label" : "9"
+        }, {
+          "i" : 5,
+          "label" : "11"
+        }, {
+          "i" : 6,
+          "label" : "13"
+        }, {
+          "i" : 7,
+          "label" : "15"
+        }, {
+          "i" : 8,
+          "label" : "2"
+        }, {
+          "i" : 9,
+          "label" : "4"
+        }, {
+          "i" : 10,
+          "label" : "6"
+        }, {
+          "i" : 11,
+          "label" : "8"
+        }, {
+          "i" : 12,
+          "label" : "10"
+        }, {
+          "i" : 13,
+          "label" : "12"
+        }, {
+          "i" : 14,
+          "label" : "14"
+        } ]
       } ]
     }
   }, {
@@ -17056,12 +17536,18 @@
     "namePrefix" : "IC",
     "description" : "Single-in-line package IC",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the pins run straight down from it 'Pin Spacing' apart and the indent is at the anchor's end of the body. The other orientations rotate this around the anchor" ],
+    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the pins run straight down from it 'Pin Spacing' apart and the indent is at the anchor's end of the body. The other orientations rotate this around the anchor", "The first control point is pin 1. 'Pin Names' is a comma-separated list of pin names in pin-number order; a pin without a name is called by its number. Pins named alike up to a trailing '_1', '_2' are one net inside the package, while 1IN and 2IN are separate channels", "A datasheet model is a part number such as LA4440 and sets 'Pins', 'Pin Spacing', 'Pin Names' and 'Value'. Set 'Value' to the same part number together with the model" ],
+    "datasheetModels" : [ "BA5406", "BA5417", "LA4425A", "LA4440", "LA4485", "TA7205AP", "TDA1010A", "TDA1013B", "TDA1521A", "TDA7056", "TDA7056A", "BA3121N" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -17096,6 +17582,14 @@
       "possibleValues" : [ "DEFAULT", "_90", "_180", "_270" ],
       "defaultValue" : "DEFAULT"
     }, {
+      "name" : "Pin Labels",
+      "type" : "PinLabels",
+      "possibleValues" : [ "NONE", "NAMES", "NUMBERS" ],
+      "defaultValue" : "NAMES"
+    }, {
+      "name" : "Pin Names",
+      "type" : "String"
+    }, {
       "name" : "Pin Spacing",
       "type" : "Size",
       "format" : "(value)(unit)",
@@ -17128,12 +17622,18 @@
     "namePrefix" : "Q",
     "description" : "Transistor with small metal body",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the third pin is 2 x 'Pin spacing' below it and the middle pin 'Pin spacing' below and 'Pin spacing' to the left, a triangle under the round can. 'Folded' puts the three pins in a straight line down from the anchor and lays the body flat on the right of them. The other orientations rotate this around the anchor", "On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in to land all three pins on holes" ],
+    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the third pin is 2 x 'Pin spacing' below it and the middle pin 'Pin spacing' below and 'Pin spacing' to the left, a triangle under the round can. 'Folded' puts the three pins in a straight line down from the anchor and lays the body flat on the right of them. The other orientations rotate this around the anchor", "On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in to land all three pins on holes", "'Pinout' values list pins 1, 2, 3 in control point order. Seen from above, a metal can's leads run counter-clockwise from the tab, which sits beside pin 1; most parts, silicon TO-18/TO-39 and germanium alike, are E-B-C" ],
+    "datasheetModels" : [ "2N1613", "2N1711", "2N2219A", "2N2222A", "2N2369A", "2N3053", "2N3866", "BC107", "BC108", "BC109", "BFY51", "2N2905A", "2N2907A", "BC177", "BC178", "BC179", "2N1306", "2N1308", "AC127", "AC176", "AC187", "2N1305", "2N1307", "2N404", "AC125", "AC126", "AC128", "AC188", "NKT275", "OC44", "OC45", "OC71", "OC75", "OC76", "OC81" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -17149,6 +17649,10 @@
       "type" : "TransistorDisplay",
       "possibleValues" : [ "NAME", "VALUE", "NONE", "BOTH", "PINOUT" ],
       "defaultValue" : "NAME"
+    }, {
+      "name" : "Flange",
+      "type" : "Boolean",
+      "defaultValue" : "true"
     }, {
       "name" : "Folded",
       "type" : "Boolean",
@@ -17178,7 +17682,7 @@
     }, {
       "name" : "Pinout",
       "type" : "TransistorPinout",
-      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_GIO" ]
+      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "BJT_BEC", "BJT_CEB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "JFET_SDG", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_AIO", "REGULATOR_IOG", "REGULATOR_IOA", "REGULATOR_GIO", "REFERENCE_RAK" ]
     }, {
       "name" : "Value",
       "type" : "String"
@@ -17237,6 +17741,34 @@
         }, {
           "i" : 1,
           "label" : "C"
+        }, {
+          "i" : 2,
+          "label" : "B"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_BEC"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "B"
+        }, {
+          "i" : 1,
+          "label" : "E"
+        }, {
+          "i" : 2,
+          "label" : "C"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_CEB"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "C"
+        }, {
+          "i" : 1,
+          "label" : "E"
         }, {
           "i" : 2,
           "label" : "B"
@@ -17310,6 +17842,20 @@
         }, {
           "i" : 2,
           "label" : "S"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_SDG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "S"
+        }, {
+          "i" : 1,
+          "label" : "D"
+        }, {
+          "i" : 2,
+          "label" : "G"
         } ]
       }, {
         "when" : {
@@ -17439,6 +17985,48 @@
         } ]
       }, {
         "when" : {
+          "Pinout" : "REGULATOR_AIO"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "A"
+        }, {
+          "i" : 1,
+          "label" : "I"
+        }, {
+          "i" : 2,
+          "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "G"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOA"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "A"
+        } ]
+      }, {
+        "when" : {
           "Pinout" : "REGULATOR_GIO"
         },
         "pins" : [ {
@@ -17451,6 +18039,20 @@
           "i" : 2,
           "label" : "O"
         } ]
+      }, {
+        "when" : {
+          "Pinout" : "REFERENCE_RAK"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "R"
+        }, {
+          "i" : 1,
+          "label" : "A"
+        }, {
+          "i" : 2,
+          "label" : "K"
+        } ]
       } ]
     }
   }, {
@@ -17460,11 +18062,18 @@
     "namePrefix" : "Q",
     "description" : "Transistors with a hole for heat sink mounting",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the anchor and pin 1; with 'Orientation' DEFAULT the three pins run straight down from it 0.1in apart, and the other orientations rotate this around the anchor", "'Pinout' values list the pins as a datasheet does, facing the printed front with the metal back away and the legs down, left to right; BD139-style parts are E-C-B" ],
+    "datasheetModels" : [ "2SC3423", "2SD669A", "BD135", "BD137", "BD139", "BD237", "BF469", "KSC3503", "MJE180", "MJE340", "2SA1360", "2SB649A", "BD136", "BD138", "BD140", "BD238", "BF470", "KSA1381", "MJE170", "MJE350", "BD681", "BD682" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -17509,7 +18118,7 @@
     }, {
       "name" : "Pinout",
       "type" : "TransistorPinout",
-      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_GIO" ]
+      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "BJT_BEC", "BJT_CEB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "JFET_SDG", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_AIO", "REGULATOR_IOG", "REGULATOR_IOA", "REGULATOR_GIO", "REFERENCE_RAK" ]
     }, {
       "name" : "Value",
       "type" : "String"
@@ -17568,6 +18177,34 @@
         }, {
           "i" : 1,
           "label" : "C"
+        }, {
+          "i" : 2,
+          "label" : "B"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_BEC"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "B"
+        }, {
+          "i" : 1,
+          "label" : "E"
+        }, {
+          "i" : 2,
+          "label" : "C"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_CEB"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "C"
+        }, {
+          "i" : 1,
+          "label" : "E"
         }, {
           "i" : 2,
           "label" : "B"
@@ -17641,6 +18278,20 @@
         }, {
           "i" : 2,
           "label" : "S"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_SDG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "S"
+        }, {
+          "i" : 1,
+          "label" : "D"
+        }, {
+          "i" : 2,
+          "label" : "G"
         } ]
       }, {
         "when" : {
@@ -17770,6 +18421,48 @@
         } ]
       }, {
         "when" : {
+          "Pinout" : "REGULATOR_AIO"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "A"
+        }, {
+          "i" : 1,
+          "label" : "I"
+        }, {
+          "i" : 2,
+          "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "G"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOA"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "A"
+        } ]
+      }, {
+        "when" : {
           "Pinout" : "REGULATOR_GIO"
         },
         "pins" : [ {
@@ -17781,6 +18474,20 @@
         }, {
           "i" : 2,
           "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REFERENCE_RAK"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "R"
+        }, {
+          "i" : 1,
+          "label" : "A"
+        }, {
+          "i" : 2,
+          "label" : "K"
         } ]
       } ]
     }
@@ -17792,11 +18499,17 @@
     "description" : "Transistors with metal tab for heat sink mounting",
     "creationMethod" : "SINGLE_CLICK",
     "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the three pins run straight down from it 0.1in apart, and the other orientations rotate this around the anchor", "Seen from above, the metal tab is on the right of the pin row in DEFAULT orientation and the printed front faces left; 'Folded' lays the body flat on the right of the pin row, 'Lead Length' away from it, with the tab and its mounting hole at the far end", "'Pinout' values list the pins as a datasheet does, facing the printed front with the legs down, left to right; pick the value that matches the part's datasheet as written" ],
+    "datasheetModels" : [ "BD243C", "BD911", "MJE15028", "MJE15030", "MJE15032", "MJE3055T", "TIP29C", "TIP31C", "TIP41C", "BD244C", "BD912", "MJE15029", "MJE15031", "MJE15033", "MJE2955T", "TIP30C", "TIP32C", "TIP42C", "TIP120", "TIP121", "TIP122", "TIP125", "TIP126", "TIP127", "FQP30N06L", "IRF3205", "IRF510", "IRF520", "IRF530", "IRF540N", "IRF610", "IRF640", "IRF840", "IRFZ44N", "IRLZ44N", "IRF9510", "IRF9520", "IRF9530", "IRF9540N", "IRF9610", "IRF9640", "7805", "7806", "7808", "7809", "7812", "7815", "7818", "7824", "LD1117V", "LD1117V33", "LD1117V50", "LM1084-ADJ", "LM1085-ADJ", "LM1086-3.3", "LM1086-5.0", "LM1086-ADJ", "LM1117T-3.3", "LM1117T-5.0", "LM1117T-ADJ", "LM2940CT-12", "LM2940CT-5.0", "LM317T", "LM338T", "LM350T", "7905", "7906", "7908", "7909", "7912", "7915", "7918", "7924", "LM337T" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
       "format" : "number without the % sign, e.g. 100",
       "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Body",
       "type" : "Color",
@@ -17841,7 +18554,7 @@
     }, {
       "name" : "Pinout",
       "type" : "TransistorPinout",
-      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_GIO" ]
+      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "BJT_BEC", "BJT_CEB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "JFET_SDG", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_AIO", "REGULATOR_IOG", "REGULATOR_IOA", "REGULATOR_GIO", "REFERENCE_RAK" ]
     }, {
       "name" : "Tab",
       "type" : "Color",
@@ -17916,6 +18629,34 @@
         } ]
       }, {
         "when" : {
+          "Pinout" : "BJT_BEC"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "B"
+        }, {
+          "i" : 1,
+          "label" : "E"
+        }, {
+          "i" : 2,
+          "label" : "C"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_CEB"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "C"
+        }, {
+          "i" : 1,
+          "label" : "E"
+        }, {
+          "i" : 2,
+          "label" : "B"
+        } ]
+      }, {
+        "when" : {
           "Pinout" : "JFET_DSG"
         },
         "pins" : [ {
@@ -17983,6 +18724,20 @@
         }, {
           "i" : 2,
           "label" : "S"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_SDG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "S"
+        }, {
+          "i" : 1,
+          "label" : "D"
+        }, {
+          "i" : 2,
+          "label" : "G"
         } ]
       }, {
         "when" : {
@@ -18112,6 +18867,48 @@
         } ]
       }, {
         "when" : {
+          "Pinout" : "REGULATOR_AIO"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "A"
+        }, {
+          "i" : 1,
+          "label" : "I"
+        }, {
+          "i" : 2,
+          "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "G"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOA"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "A"
+        } ]
+      }, {
+        "when" : {
           "Pinout" : "REGULATOR_GIO"
         },
         "pins" : [ {
@@ -18124,6 +18921,20 @@
           "i" : 2,
           "label" : "O"
         } ]
+      }, {
+        "when" : {
+          "Pinout" : "REFERENCE_RAK"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "R"
+        }, {
+          "i" : 1,
+          "label" : "A"
+        }, {
+          "i" : 2,
+          "label" : "K"
+        } ]
       } ]
     }
   }, {
@@ -18133,6 +18944,8 @@
     "namePrefix" : "Q",
     "description" : "Transistor with large metal body",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is pin 1; with 'Orientation' DEFAULT pin 2 is 10.9mm below it and the mounting holes lie left and right of the pins, which sit 1.8mm left of the case centre. The third control point is the case, at the centre of the left mounting hole: connect a wire or solder lug there to reach the collector", "'Pinout' values list pin 1, pin 2, then the case, e.g. B-E-C for a 2N3055 whose case is the collector" ],
+    "datasheetModels" : [ "2N3055", "2N3442", "2N3773", "MJ15003", "MJ15015", "MJ15022", "MJ15024", "2N6609", "MJ15004", "MJ15016", "MJ15023", "MJ15025", "MJ2955", "MJ11016", "MJ11032", "MJ11015", "MJ11033", "IRF150", "LM309K", "LM317K", "LM323K", "LM338K", "LM340K-12", "LM340K-15", "LM340K-5.0", "LM350K", "LM337K" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -18150,66 +18963,10 @@
       "defaultValue" : "#868686"
     }, {
       "name" : "Display",
-      "type" : "Display",
-      "possibleValues" : [ "NAME", "VALUE", "NONE", "BOTH" ],
-      "defaultValue" : "NAME"
-    }, {
-      "name" : "Font Size Override",
-      "type" : "Integer"
-    }, {
-      "name" : "Label",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#000000"
-    }, {
-      "name" : "Name",
-      "type" : "String"
-    }, {
-      "name" : "Orientation",
-      "type" : "Orientation",
-      "possibleValues" : [ "DEFAULT", "_90", "_180", "_270" ],
-      "defaultValue" : "DEFAULT"
-    }, {
-      "name" : "Value",
-      "type" : "String"
-    } ],
-    "pinout" : {
-      "pinCount" : 2,
-      "labels" : "sequential"
-    }
-  }, {
-    "name" : "Transistor (TO-92)",
-    "className" : "semiconductors.TransistorTO92",
-    "category" : "Semiconductors",
-    "namePrefix" : "Q",
-    "description" : "Transistor with small plastic or epoxy body",
-    "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the three pins run straight down from it 'Pin spacing' apart, and the other orientations rotate this around the anchor", "Seen from above, the flat face is on the left of the pin row in DEFAULT orientation; 'Folded' lays the body flat on the right of the pin row instead", "'Pinout' values list the pins as a datasheet does, facing the flat side with the legs down, left to right; pick the value that matches the part's datasheet as written", "On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in, or use two or three jumpers acting as flexible leads and connecting TO-92 terminals to the holes on the board" ],
-    "properties" : [ {
-      "name" : "Alpha",
-      "type" : "Percentage",
-      "format" : "number without the % sign, e.g. 100",
-      "defaultValue" : "100"
-    }, {
-      "name" : "Body",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#808080"
-    }, {
-      "name" : "Border",
-      "type" : "Color",
-      "format" : "hex",
-      "defaultValue" : "#595959"
-    }, {
-      "name" : "Display",
       "type" : "TransistorDisplay",
       "possibleValues" : [ "NAME", "VALUE", "NONE", "BOTH", "PINOUT" ],
       "defaultValue" : "NAME"
     }, {
-      "name" : "Folded",
-      "type" : "Boolean",
-      "defaultValue" : "false"
-    }, {
       "name" : "Font Size Override",
       "type" : "Integer"
     }, {
@@ -18226,15 +18983,9 @@
       "possibleValues" : [ "DEFAULT", "_90", "_180", "_270" ],
       "defaultValue" : "DEFAULT"
     }, {
-      "name" : "Pin spacing",
-      "type" : "Size",
-      "format" : "(value)(unit)",
-      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.05in"
-    }, {
       "name" : "Pinout",
       "type" : "TransistorPinout",
-      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_GIO" ]
+      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "BJT_BEC", "BJT_CEB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "JFET_SDG", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_AIO", "REGULATOR_IOG", "REGULATOR_IOA", "REGULATOR_GIO", "REFERENCE_RAK" ]
     }, {
       "name" : "Value",
       "type" : "String"
@@ -18299,6 +19050,34 @@
         } ]
       }, {
         "when" : {
+          "Pinout" : "BJT_BEC"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "B"
+        }, {
+          "i" : 1,
+          "label" : "E"
+        }, {
+          "i" : 2,
+          "label" : "C"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_CEB"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "C"
+        }, {
+          "i" : 1,
+          "label" : "E"
+        }, {
+          "i" : 2,
+          "label" : "B"
+        } ]
+      }, {
+        "when" : {
           "Pinout" : "JFET_DSG"
         },
         "pins" : [ {
@@ -18366,6 +19145,20 @@
         }, {
           "i" : 2,
           "label" : "S"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_SDG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "S"
+        }, {
+          "i" : 1,
+          "label" : "D"
+        }, {
+          "i" : 2,
+          "label" : "G"
         } ]
       }, {
         "when" : {
@@ -18495,6 +19288,48 @@
         } ]
       }, {
         "when" : {
+          "Pinout" : "REGULATOR_AIO"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "A"
+        }, {
+          "i" : 1,
+          "label" : "I"
+        }, {
+          "i" : 2,
+          "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "G"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOA"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "A"
+        } ]
+      }, {
+        "when" : {
           "Pinout" : "REGULATOR_GIO"
         },
         "pins" : [ {
@@ -18506,6 +19341,456 @@
         }, {
           "i" : 2,
           "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REFERENCE_RAK"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "R"
+        }, {
+          "i" : 1,
+          "label" : "A"
+        }, {
+          "i" : 2,
+          "label" : "K"
+        } ]
+      } ]
+    }
+  }, {
+    "name" : "Transistor (TO-92)",
+    "className" : "semiconductors.TransistorTO92",
+    "category" : "Semiconductors",
+    "namePrefix" : "Q",
+    "description" : "Transistor with small plastic or epoxy body",
+    "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the three pins run straight down from it 'Pin spacing' apart, and the other orientations rotate this around the anchor", "Seen from above, the flat face is on the left of the pin row in DEFAULT orientation; 'Folded' lays the body flat on the right of the pin row instead", "'Pinout' values list the pins as a datasheet does, facing the flat side with the legs down, left to right; pick the value that matches the part's datasheet as written", "On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in, or use two or three jumpers acting as flexible leads and connecting TO-92 terminals to the holes on the board" ],
+    "datasheetModels" : [ "2N3904", "2N4124", "2N4401", "2N5088", "2N5089", "2N5210", "2N5551", "2SC1815", "2SC1845", "2SC2240", "2SC2458", "2SC945", "BC182", "BC182L", "BC183", "BC184", "BC184L", "BC237", "BC238", "BC239", "BC337", "BC338", "BC546", "BC547", "BC548", "BC549", "BC550", "BC639", "BF199", "BF494", "KSC1845", "MPS5179", "MPSA06", "MPSA18", "MPSA42", "MPSH10", "P2N2222A", "PN2222A", "S8050", "S9013", "S9014", "S9018", "2N3906", "2N4126", "2N4403", "2N5087", "2N5401", "2SA1015", "2SA1048", "2SA733", "2SA970", "2SA992", "BC212", "BC212L", "BC213", "BC214", "BC214L", "BC327", "BC328", "BC556", "BC557", "BC558", "BC559", "BC560", "BC640", "KSA992", "KSP2907A", "KSP2907AC", "MPSA56", "MPSA92", "PN2907A", "S8550", "S9012", "S9015", "MPSA13", "MPSA14", "MPSA63", "MPSA64", "2N3819", "2N5457", "2N5458", "2N5459", "2N5484", "2N5485", "2N5486", "2SK170", "BF245A", "BF245B", "BF245C", "BF256A", "BF256B", "BF256C", "J111", "J112", "J113", "J201", "J202", "J310", "LSK170", "MPF102", "PN4416", "2N3820", "2N5460", "2N5461", "2N5462", "2SJ74", "J174", "J175", "J176", "J177", "LSJ74", "2N7000", "BS170", "LND150", "BS250", "78L05", "78L06", "78L08", "78L09", "78L12", "78L15", "LM2936Z-5.0", "LM317LZ", "LP2950-5.0", "LR8", "79L05", "79L06", "79L08", "79L09", "79L12", "79L15", "LM337LZ", "TL431" ],
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
+      "name" : "Body",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#808080"
+    }, {
+      "name" : "Border",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#595959"
+    }, {
+      "name" : "Display",
+      "type" : "TransistorDisplay",
+      "possibleValues" : [ "NAME", "VALUE", "NONE", "BOTH", "PINOUT" ],
+      "defaultValue" : "NAME"
+    }, {
+      "name" : "Folded",
+      "type" : "Boolean",
+      "defaultValue" : "false"
+    }, {
+      "name" : "Font Size Override",
+      "type" : "Integer"
+    }, {
+      "name" : "Label",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#000000"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    }, {
+      "name" : "Orientation",
+      "type" : "Orientation",
+      "possibleValues" : [ "DEFAULT", "_90", "_180", "_270" ],
+      "defaultValue" : "DEFAULT"
+    }, {
+      "name" : "Pin spacing",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.05in"
+    }, {
+      "name" : "Pinout",
+      "type" : "TransistorPinout",
+      "possibleValues" : [ "BJT_EBC", "BJT_CBE", "BJT_BCE", "BJT_ECB", "BJT_BEC", "BJT_CEB", "JFET_DSG", "JFET_GSD", "JFET_DGS", "JFET_SGD", "JFET_GDS", "JFET_SDG", "MOSFET_DSG", "MOSFET_GSD", "MOSFET_DGS", "MOSFET_SGD", "MOSFET_GDS", "REGULATOR_IGO", "REGULATOR_OGI", "REGULATOR_GOI", "REGULATOR_AOI", "REGULATOR_AIO", "REGULATOR_IOG", "REGULATOR_IOA", "REGULATOR_GIO", "REFERENCE_RAK" ]
+    }, {
+      "name" : "Value",
+      "type" : "String"
+    } ],
+    "pinout" : {
+      "drivers" : [ "Pinout" ],
+      "variants" : [ {
+        "when" : {
+          "Pinout" : "BJT_EBC"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "E"
+        }, {
+          "i" : 1,
+          "label" : "B"
+        }, {
+          "i" : 2,
+          "label" : "C"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_CBE"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "C"
+        }, {
+          "i" : 1,
+          "label" : "B"
+        }, {
+          "i" : 2,
+          "label" : "E"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_BCE"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "B"
+        }, {
+          "i" : 1,
+          "label" : "C"
+        }, {
+          "i" : 2,
+          "label" : "E"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_ECB"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "E"
+        }, {
+          "i" : 1,
+          "label" : "C"
+        }, {
+          "i" : 2,
+          "label" : "B"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_BEC"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "B"
+        }, {
+          "i" : 1,
+          "label" : "E"
+        }, {
+          "i" : 2,
+          "label" : "C"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "BJT_CEB"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "C"
+        }, {
+          "i" : 1,
+          "label" : "E"
+        }, {
+          "i" : 2,
+          "label" : "B"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_DSG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "D"
+        }, {
+          "i" : 1,
+          "label" : "S"
+        }, {
+          "i" : 2,
+          "label" : "G"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_GSD"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "G"
+        }, {
+          "i" : 1,
+          "label" : "S"
+        }, {
+          "i" : 2,
+          "label" : "D"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_DGS"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "D"
+        }, {
+          "i" : 1,
+          "label" : "G"
+        }, {
+          "i" : 2,
+          "label" : "S"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_SGD"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "S"
+        }, {
+          "i" : 1,
+          "label" : "G"
+        }, {
+          "i" : 2,
+          "label" : "D"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_GDS"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "G"
+        }, {
+          "i" : 1,
+          "label" : "D"
+        }, {
+          "i" : 2,
+          "label" : "S"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "JFET_SDG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "S"
+        }, {
+          "i" : 1,
+          "label" : "D"
+        }, {
+          "i" : 2,
+          "label" : "G"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "MOSFET_DSG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "D"
+        }, {
+          "i" : 1,
+          "label" : "S"
+        }, {
+          "i" : 2,
+          "label" : "G"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "MOSFET_GSD"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "G"
+        }, {
+          "i" : 1,
+          "label" : "S"
+        }, {
+          "i" : 2,
+          "label" : "D"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "MOSFET_DGS"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "D"
+        }, {
+          "i" : 1,
+          "label" : "G"
+        }, {
+          "i" : 2,
+          "label" : "S"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "MOSFET_SGD"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "S"
+        }, {
+          "i" : 1,
+          "label" : "G"
+        }, {
+          "i" : 2,
+          "label" : "D"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "MOSFET_GDS"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "G"
+        }, {
+          "i" : 1,
+          "label" : "D"
+        }, {
+          "i" : 2,
+          "label" : "S"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IGO"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "G"
+        }, {
+          "i" : 2,
+          "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_OGI"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "O"
+        }, {
+          "i" : 1,
+          "label" : "G"
+        }, {
+          "i" : 2,
+          "label" : "I"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_GOI"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "G"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "I"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_AOI"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "A"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "I"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_AIO"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "A"
+        }, {
+          "i" : 1,
+          "label" : "I"
+        }, {
+          "i" : 2,
+          "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOG"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "G"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_IOA"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "I"
+        }, {
+          "i" : 1,
+          "label" : "O"
+        }, {
+          "i" : 2,
+          "label" : "A"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REGULATOR_GIO"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "G"
+        }, {
+          "i" : 1,
+          "label" : "I"
+        }, {
+          "i" : 2,
+          "label" : "O"
+        } ]
+      }, {
+        "when" : {
+          "Pinout" : "REFERENCE_RAK"
+        },
+        "pins" : [ {
+          "i" : 0,
+          "label" : "R"
+        }, {
+          "i" : 1,
+          "label" : "A"
+        }, {
+          "i" : 2,
+          "label" : "K"
         } ]
       } ]
     }
@@ -18531,7 +19816,7 @@
       "type" : "Size",
       "format" : "(value)(unit)",
       "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.2mm"
+      "defaultValue" : "1px"
     }, {
       "name" : "Color",
       "type" : "Color",
@@ -18632,7 +19917,7 @@
       "type" : "Size",
       "format" : "(value)(unit)",
       "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.2mm"
+      "defaultValue" : "1px"
     }, {
       "name" : "Color",
       "type" : "Color",
@@ -18669,7 +19954,7 @@
       "type" : "Size",
       "format" : "(value)(unit)",
       "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
-      "defaultValue" : "0.2mm"
+      "defaultValue" : "1px"
     }, {
       "name" : "Color",
       "type" : "Color",
@@ -18759,6 +20044,8 @@
     "namePrefix" : "V",
     "description" : "Sub-miniature (pencil) vacuum tube",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The tube is drawn as seen from above, from the component side of the board. Leads are numbered as in the data book, lead 1 first. In the circular arrangement standing upright, the first control point is the body centre and the leads follow it counter-clockwise from the gap in the circle - the mirror of the data book's bottom view; there the top lead, if any, is the centre point. In-line and folded tubes have lead 1 at the first control point, and the top lead is the last control point", "'Pin Names' is a comma-separated list of lead names in lead order with the top lead last: P plate, G triode grid, G1/G2/G3 grids, K cathode, IS internal shield, F or H plus the lead number for filament or heater ends; sections of a multi-section tube are numbered first (1P, 2G); leads joined inside end in _1, _2; NC and IC leads are never connected. 'Pin Labels' draws the names (default), the lead numbers or nothing", "A datasheet model is a tube type such as 6021 or 6N16B and sets 'Pin Arrangement', 'Top Lead', 'Lead Count', 'Diameter', 'Thickness', 'Length', 'Pin Names' and 'Value'; 'Diameter' is the broad side of a flat bulb, the width seen when the tube lies folded. Set 'Value' to the same tube type together with the model" ],
+    "datasheetModels" : [ "6D6A", "6021", "6111", "6112", "6N16B", "6N17B", "6N21B", "5896", "1Zh18B", "1Zh24B", "1Zh29B", "5886", "5636", "5678", "5840", "5899", "6205", "6206", "6Zh1B", "6Zh2B", "1P24B", "5672", "5902", "6088", "6P30B", "5703", "5718", "5719", "5744", "5977", "6814", "6S31B", "6S32B", "6S6B", "6S7B" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -18834,6 +20121,20 @@
       "possibleValues" : [ "Inline", "Circular" ],
       "defaultValue" : "Circular"
     }, {
+      "name" : "Pin Labels",
+      "type" : "PinLabels",
+      "possibleValues" : [ "NONE", "NAMES", "NUMBERS" ],
+      "defaultValue" : "NAMES"
+    }, {
+      "name" : "Pin Names",
+      "type" : "String"
+    }, {
+      "name" : "Thickness",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.4in"
+    }, {
       "name" : "Top Lead",
       "type" : "Boolean",
       "defaultValue" : "false"
@@ -18842,11 +20143,12 @@
       "type" : "String"
     } ],
     "pinout" : {
-      "drivers" : [ "Folded", "Lead Count", "Pin Arrangement" ],
+      "drivers" : [ "Folded", "Lead Count", "Pin Arrangement", "Top Lead" ],
       "variants" : [ {
         "when" : {
           "Folded" : "false",
-          "Pin Arrangement" : "Inline"
+          "Pin Arrangement" : "Inline",
+          "Top Lead" : "false"
         },
         "pinCountExpression" : "Lead Count",
         "labels" : "sequential",
@@ -18859,7 +20161,100 @@
       }, {
         "when" : {
           "Folded" : "false",
-          "Pin Arrangement" : "Circular"
+          "Pin Arrangement" : "Inline",
+          "Top Lead" : "true"
+        },
+        "pinCountExpression" : "Lead Count + 1",
+        "labels" : "sequential",
+        "pinCountSamples" : {
+          "_3" : 4,
+          "_5" : 6,
+          "_7" : 8,
+          "_9" : 10
+        }
+      }, {
+        "when" : {
+          "Folded" : "false",
+          "Pin Arrangement" : "Circular",
+          "Top Lead" : "false"
+        },
+        "pinCountExpression" : "Lead Count + 1",
+        "labels" : "custom",
+        "pinCountSamples" : {
+          "_3" : 4,
+          "_5" : 6,
+          "_7" : 8,
+          "_9" : 10
+        },
+        "example" : {
+          "when" : {
+            "Lead Count" : "_3"
+          },
+          "pins" : [ {
+            "i" : 0,
+            "label" : null
+          }, {
+            "i" : 1,
+            "label" : "1"
+          }, {
+            "i" : 2,
+            "label" : "2"
+          }, {
+            "i" : 3,
+            "label" : "3"
+          } ]
+        }
+      }, {
+        "when" : {
+          "Folded" : "false",
+          "Pin Arrangement" : "Circular",
+          "Top Lead" : "true"
+        },
+        "pinCountExpression" : "Lead Count + 1",
+        "labels" : "custom",
+        "pinCountSamples" : {
+          "_3" : 4,
+          "_5" : 6,
+          "_7" : 8,
+          "_9" : 10
+        },
+        "example" : {
+          "when" : {
+            "Lead Count" : "_3"
+          },
+          "pins" : [ {
+            "i" : 0,
+            "label" : "4"
+          }, {
+            "i" : 1,
+            "label" : "1"
+          }, {
+            "i" : 2,
+            "label" : "2"
+          }, {
+            "i" : 3,
+            "label" : "3"
+          } ]
+        }
+      }, {
+        "when" : {
+          "Folded" : "true",
+          "Pin Arrangement" : "Inline",
+          "Top Lead" : "false"
+        },
+        "pinCountExpression" : "Lead Count",
+        "labels" : "sequential",
+        "pinCountSamples" : {
+          "_3" : 3,
+          "_5" : 5,
+          "_7" : 7,
+          "_9" : 9
+        }
+      }, {
+        "when" : {
+          "Folded" : "true",
+          "Pin Arrangement" : "Inline",
+          "Top Lead" : "true"
         },
         "pinCountExpression" : "Lead Count + 1",
         "labels" : "sequential",
@@ -18872,7 +20267,8 @@
       }, {
         "when" : {
           "Folded" : "true",
-          "Pin Arrangement" : "Inline"
+          "Pin Arrangement" : "Circular",
+          "Top Lead" : "false"
         },
         "pinCountExpression" : "Lead Count",
         "labels" : "sequential",
@@ -18885,15 +20281,16 @@
       }, {
         "when" : {
           "Folded" : "true",
-          "Pin Arrangement" : "Circular"
+          "Pin Arrangement" : "Circular",
+          "Top Lead" : "true"
         },
-        "pinCountExpression" : "Lead Count",
+        "pinCountExpression" : "Lead Count + 1",
         "labels" : "sequential",
         "pinCountSamples" : {
-          "_3" : 3,
-          "_5" : 5,
-          "_7" : 7,
-          "_9" : 9
+          "_3" : 4,
+          "_5" : 6,
+          "_7" : 8,
+          "_9" : 10
         }
       } ]
     }
@@ -18904,7 +20301,8 @@
     "namePrefix" : "V",
     "description" : "Various types of tube/valve sockets",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the socket centre, not a pin. Pins sit on a circle and are numbered clockwise, starting after the gap (B9A, B7G, B12C) or the key (OCTAL), which points right at 'Angle' 0; 'Angle' rotates the socket clockwise in degrees. This is the bottom view used for wiring" ],
+    "notes" : [ "The first control point is the socket centre, not a pin. Pins sit on a circle and are numbered clockwise, starting after the gap (B9A, B7G, B12C), the key (OCTAL) or the pair of thick filament pins (UX4), which points right at 'Angle' 0; 'Angle' rotates the socket clockwise in degrees. This is the bottom view used for wiring", "'Pin Names' is a comma-separated list of electrode names in pin order starting at pin 1: P plate, G triode grid, G1/G2/G3 control, screen and suppressor grids, K cathode, BP beam plates, IS internal shield, HCT heater centre tap. Sections of a multi-section tube are numbered first (1P, 1G, 2P); heater ends are named after their pin (H4, H5) because they are separate nets; pins joined inside the tube end in _1, _2; NC and IC pins are never connected. 'Pin Labels' draws the names (default), the pin numbers or nothing", "A datasheet model is a tube type such as 12AX7 or EL34 and sets 'Base', 'Pin Names' and 'Designation'. Set 'Designation' to the same tube type together with the model" ],
+    "datasheetModels" : [ "12AB5", "35C5", "50B5", "50C5", "50L6GT", "5881", "6550", "6973", "6AQ5", "6AS5", "6BF5", "6BW6", "6CM6", "6CU5", "6CZ5", "6EM5", "6L6", "6L6GC", "6P1P", "6P27S", "6P3S", "6P3S-E", "6P6S", "6V6", "6V6GT", "6Y6G", "7581A", "KT120", "KT150", "KT66", "KT88", "12BE6", "12SA7", "6BE6", "6SA7", "ECH81", "ECH83", "UCH81", "EBF89", "UBF89", "12AT6", "12AV6", "12SQ7", "6AT6", "6AV6", "6SQ7", "EABC80", "12AT7", "12AU7", "12AX7", "12AY7", "12AZ7", "12BH7", "12DW7", "5687", "5751", "5965", "6072", "6080", "6922", "6AS7", "6BL7", "6BX7", "6CG7", "6DJ8", "6FQ7", "6H30P", "6N13S", "6N1P", "6N1P-EV", "6N23P", "6N23P-EV", "6N24P", "6N2P", "6N2P-EV", "6N3P", "6N5S", "6N6P", "6N8S", "6N9S", "6SL7", "6SN7", "7025", "7308", "E88CC", "ECC81", "ECC82", "ECC83", "ECC85", "ECC88", "ECC99", "5879", "6267", "6AK5", "6AU6", "6BA6", "6SJ7", "6Zh1P", "6Zh32P", "EF184", "EF80", "EF86", "12BA6", "12SK7", "6BD6", "6SG7", "6SK7", "EF85", "6AK6", "6AM5", "6AR5", "6BQ5", "6CA7", "6CL6", "6CW5", "6DL5", "6EH5", "6F6G", "6K6GT", "6P14P", "6P14P-EV", "6P15P", "6P18P", "7189", "7189A", "7591", "EL34", "EL84", "EL86", "EL91", "EL95", "2A3", "300B", "45", "6A3", "6S19P", "6S4S", "35W4", "35Z5GT", "5AR4", "5C3S", "5C4S", "5U4GB", "5V4G", "5Y3GT", "5Z3", "6AX5GT", "6C4P", "6CA4", "6X4", "6X5", "6X5GT", "EZ80", "EZ81", "GZ32", "GZ34", "12AC6", "12AD6", "12AE6", "12AF6", "12BL6", "12CX6", "12DL8", "12DS7", "12DZ6", "12EG6", "12EK6", "12EL6", "12EM6", "12FK6", "12FM6", "12FX8", "12J8", "12K5", "12B4A", "6C5", "6J5", "6S45P", "6BM8", "6GW8", "ECL82", "ECL86", "UCL82", "1629", "6AF6", "EM80", "EM81", "EM84", "0A2", "0A3", "0B2", "0C3", "0D3" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -18916,8 +20314,13 @@
     }, {
       "name" : "Base",
       "type" : "Base",
-      "possibleValues" : [ "B9A", "OCTAL", "B7G", "B12C" ],
+      "possibleValues" : [ "B9A", "OCTAL", "B7G", "B12C", "UX4" ],
       "defaultValue" : "B9A"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
     }, {
       "name" : "Color",
       "type" : "Color",
@@ -18926,10 +20329,6 @@
     }, {
       "name" : "Designation",
       "type" : "String"
-    }, {
-      "name" : "Electrode Labels",
-      "type" : "String",
-      "defaultValue" : "1,2,3,4,5,6,7,8,9,10,11,12"
     }, {
       "name" : "Label",
       "type" : "Color",
@@ -18943,6 +20342,15 @@
     }, {
       "name" : "Name",
       "type" : "String"
+    }, {
+      "name" : "Pin Labels",
+      "type" : "PinLabels",
+      "possibleValues" : [ "NONE", "NAMES", "NUMBERS" ],
+      "defaultValue" : "NAMES"
+    }, {
+      "name" : "Pin Names",
+      "type" : "String",
+      "defaultValue" : "1,2,3,4,5,6,7,8,9,10,11,12"
     } ],
     "pinout" : {
       "drivers" : [ "Base" ],
@@ -19073,6 +20481,23 @@
         }, {
           "i" : 12,
           "label" : "12"
+        } ]
+      }, {
+        "when" : {
+          "Base" : "UX4"
+        },
+        "pins" : [ {
+          "i" : 1,
+          "label" : "1"
+        }, {
+          "i" : 2,
+          "label" : "2"
+        }, {
+          "i" : 3,
+          "label" : "3"
+        }, {
+          "i" : 4,
+          "label" : "4"
         } ]
       } ]
     }

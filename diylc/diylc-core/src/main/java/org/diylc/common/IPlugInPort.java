@@ -90,6 +90,7 @@ public interface IPlugInPort extends ISelectionProcessor, IMouseProcessor, IKeyP
   public static final String FONT_SCALE_FACTOR_KEY = "fontScaleFactor";
   public static final String SHOW_RESIZE_DIMENSIONS_TOOLTIP_KEY = "showResizeDimensionsTooltip";
   public static final String AUTO_UNIT_CONVERSION_KEY = "autoUnitConversion";
+  public static final String VALUE_NOTATION_KEY = "valueNotation";
 
 
   public static final String RULER_IN_SUBDIVISION_2 = "base of 2";
@@ -101,9 +102,15 @@ public interface IPlugInPort extends ISelectionProcessor, IMouseProcessor, IKeyP
   public static final String SNAP_TO_COMPONENTS = "Components";
   public static final String SNAP_TO_DEFAULT = SNAP_TO_GRID;
 
+  public static final String VALUE_NOTATION_DECIMAL = "Decimal (4.7K, 0.22uF, 6.3V)";
+  public static final String VALUE_NOTATION_RKM = "RKM (4K7, 0u22, 6V3)";
+  public static final String VALUE_NOTATION_DEFAULT = VALUE_NOTATION_DECIMAL;
+
   public static final String SHOW_NODE_NAME_TOOLTIPS_KEY = "showNodeNameTooltips";
 
   public static final String LOCKED_ALPHA = "lockedAlpha";
+
+  public static final String FADE_FAR_SIDE_KEY = "fadeFarSide";
 
   public static final String LANGUAGE = "language";
   public static final String LANGUAGE_DEFAULT = "English";
@@ -357,22 +364,24 @@ public interface IPlugInPort extends ISelectionProcessor, IMouseProcessor, IKeyP
   void setNewComponentTypeSlot(ComponentType componentType, Template template, String[] model, boolean forceInstatiate);
 
   /**
-   * Locks or unlocks the specified layer. All components within +- 0.5 range will be affected by
-   * the change as well.
+   * Locks or unlocks the specified layer: the components whose z-order rounds to it, or the
+   * components on one side of the board for a trace layer.
    * 
-   * @param layerZOrder
+   * @param layerId a z-order such as {@link org.diylc.core.IDIYComponent#BOARD}, or one of the
+   *        trace layers in {@link org.diylc.core.LayerIds}
    * @param locked
    */
-  void setLayerLocked(int layerZOrder, boolean locked);
+  void setLayerLocked(int layerId, boolean locked);
 
   /**
-   * Shows or hides the specified layer. All components within +- 0.5 range will be affected by the
-   * change as well.
+   * Shows or hides the specified layer: the components whose z-order rounds to it, or the
+   * components on one side of the board for a trace layer.
    * 
-   * @param layerZOrder
+   * @param layerId a z-order such as {@link org.diylc.core.IDIYComponent#BOARD}, or one of the
+   *        trace layers in {@link org.diylc.core.LayerIds}
    * @param visible
    */
-  void setLayerVisibility(int layerZOrder, boolean visible);
+  void setLayerVisibility(int layerId, boolean visible);
 
   /**
    * @return selection size expressed in both inches or centimeters, respectively

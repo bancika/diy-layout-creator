@@ -30,16 +30,23 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.util.Arrays;
+
 import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
 import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
+import org.diylc.common.PCBLayer;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractAngledComponent;
+import org.diylc.components.AbstractMakerBoard;
+import org.diylc.components.semiconductors.PinLabels;
 import org.diylc.components.transform.AngledComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.IBoardSideComponent;
+import org.diylc.core.IDatasheetSupport;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
@@ -54,12 +61,16 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
-@AiNote("The first control point is the socket centre, not a pin. Pins sit on a circle and are numbered clockwise, starting after the gap (B9A, B7G, B12C) or the key (OCTAL), which points right at 'Angle' 0; 'Angle' rotates the socket clockwise in degrees. This is the bottom view used for wiring")
+@AiNote("The first control point is the socket centre, not a pin. Pins sit on a circle and are numbered clockwise, starting after the gap (B9A, B7G, B12C), the key (OCTAL) or the pair of thick filament pins (UX4), which points right at 'Angle' 0; 'Angle' rotates the socket clockwise in degrees. This is the bottom view used for wiring")
+@AiNote("'Pin Names' is a comma-separated list of electrode names in pin order starting at pin 1: P plate, G triode grid, G1/G2/G3 control, screen and suppressor grids, K cathode, BP beam plates, IS internal shield, HCT heater centre tap. Sections of a multi-section tube are numbered first (1P, 1G, 2P); heater ends are named after their pin (H4, H5) because they are separate nets; pins joined inside the tube end in _1, _2; NC and IC pins are never connected. 'Pin Labels' draws the names (default), the pin numbers or nothing")
+@AiNote("A datasheet model is a tube type such as 12AX7 or EL34 and sets 'Base', 'Pin Names' and 'Designation'. Set 'Designation' to the same tube type together with the model")
 @ComponentDescriptor(name = "Tube Socket", author = "Branislav Stojkovic", category = "Tubes",
     instanceNamePrefix = "V", description = "Various types of tube/valve sockets",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE, enableCache = true,
-    transformer = AngledComponentTransformer.class)
-public class TubeSocket extends AbstractAngledComponent<String> implements IGerberComponentSimple {
+    transformer = AngledComponentTransformer.class, enableDatasheet = true,
+    datasheetCreationStepCount = 2, datasheetModelColumn = 1)
+public class TubeSocket extends AbstractAngledComponent<String>
+    implements IGerberComponentSimple, IDatasheetSupport, IBoardSideComponent {
 
   private static final Size B9A_PIN_SPACING_CHASSIS = new Size(12.5d, SizeUnit.mm);
   private static final Size B9A_PIN_SPACING_PCB = new Size(21d, SizeUnit.mm);
@@ -71,18 +82,20 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
   private static final Size B12C_CUTOUT_DIAMETER = new Size(5.5d, SizeUnit.mm);
   private static final Size B12C_PIN_SPACING_PCB = new Size(25d, SizeUnit.mm);
   private static final Size B12C_PIN_SPACING_CHASSIS = new Size(22d, SizeUnit.mm);
+  private static final Size UX4_PIN_SPACING = new Size(16.3d, SizeUnit.mm);
 
   private static final Size OCTAL_DIAMETER = new Size(25d, SizeUnit.mm);
   private static final Size B9A_DIAMETER = new Size(3 / 4d, SizeUnit.in);
   private static final Size B7G_DIAMETER = new Size(17d, SizeUnit.mm);
   private static final Size B12C_DIAMETER = new Size(30d, SizeUnit.mm);
+  private static final Size UX4_DIAMETER = new Size(30d, SizeUnit.mm);
 
   private static final long serialVersionUID = 1L;
 
   private static Color BODY_COLOR = Color.decode("#F7F7EF");
   private static Color LABEL_COLOR = BODY_COLOR.darker();
-  public static Color PIN_COLOR = METAL_COLOR;
-  public static Color PIN_BORDER_COLOR = PIN_COLOR.darker();
+  public static Color LUG_COLOR = METAL_COLOR;
+  public static Color LUG_BORDER_COLOR = LUG_COLOR.darker();
   public static Size PIN_DIAMETER = new Size(1d, SizeUnit.mm);
   private static Size PIN_WIDTH = new Size(0.08d, SizeUnit.in);
   private static Size PIN_THICKNESS = new Size(0.02d, SizeUnit.in);
@@ -95,12 +108,29 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
   private String electrodeLabels = null; 
   private Mount mount = Mount.CHASSIS;
   private Color labelColor = LABEL_COLOR;
+  private PinLabels pinLabels = null;
 
   private Point2D[] controlPoints = new Point2D[] {new Point2D.Double(0, 0)};
+  private PCBLayer boardSide;
 
   public TubeSocket() {
     super();
     updateControlPoints();
+  }
+
+  public TubeSocket(String[] model) {
+    this();
+
+    applyModel(model);
+  }
+
+  // columns: group, tube type, base, RETMA basing code, then one electrode name per pin in pin
+  // order
+  @Override
+  public void applyModel(String[] model) {
+    setValue(model[1]);
+    setBase(Base.valueOf(model[2]));
+    setElectrodeLabels(String.join(",", Arrays.copyOfRange(model, 4, model.length)));
   }
 
   @EditableProperty
@@ -163,6 +193,11 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
         pinSpacing = getClosestOdd(getMount() == Mount.PCB ? B12C_PIN_SPACING_PCB.convertToPixels() : B12C_PIN_SPACING_CHASSIS.convertToPixels());
         hasEmptySpace = true;
         break;
+      case UX4:
+        pinCount = 4;
+        pinSpacing = getClosestOdd(UX4_PIN_SPACING.convertToPixels());
+        hasEmptySpace = false;
+        break;
       default:
         throw new RuntimeException("Unexpected base: " + base);
     }
@@ -196,6 +231,9 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
         case B12C:
           bodyDiameter = getClosestOdd(B12C_DIAMETER.convertToPixels());
           break;
+        case UX4:
+          bodyDiameter = getClosestOdd(UX4_DIAMETER.convertToPixels());
+          break;
         default:
           throw new RuntimeException("Unexpected base: " + base);
       }
@@ -216,22 +254,29 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
         bodyArea.subtract(new Area(new Ellipse2D.Double(centerX - tickSize / 2, centerY - tickSize / 2, tickSize,
             tickSize)));        
       } else if (base == Base.B9A && getMount() == Mount.CHASSIS) {
-        double cutoutDiameter = getClosestOdd(B9A_CUTOUT_DIAMETER.convertToPixels());
-        bodyArea.subtract(new Area(new Ellipse2D.Double(controlPoints[0].getX() - cutoutDiameter / 2, controlPoints[0].getY() - bodyDiameter / 2 - cutoutDiameter * 3 / 4, cutoutDiameter, cutoutDiameter)));
-        bodyArea.subtract(new Area(new Ellipse2D.Double(controlPoints[0].getX() - cutoutDiameter / 2, controlPoints[0].getY() + bodyDiameter / 2 - cutoutDiameter / 4, cutoutDiameter, cutoutDiameter)));
+        bodyArea.subtract(getMountingCutouts(B9A_CUTOUT_DIAMETER, bodyDiameter));
       } else if (base == Base.B7G && getMount() == Mount.CHASSIS) {
-        double cutoutDiameter = getClosestOdd(B7G_CUTOUT_DIAMETER.convertToPixels());
-        bodyArea.subtract(new Area(new Ellipse2D.Double(controlPoints[0].getX() - cutoutDiameter / 2, controlPoints[0].getY() - bodyDiameter / 2 - cutoutDiameter * 3 / 4, cutoutDiameter, cutoutDiameter)));
-        bodyArea.subtract(new Area(new Ellipse2D.Double(controlPoints[0].getX() - cutoutDiameter / 2, controlPoints[0].getY() + bodyDiameter / 2 - cutoutDiameter / 4, cutoutDiameter, cutoutDiameter)));
+        bodyArea.subtract(getMountingCutouts(B7G_CUTOUT_DIAMETER, bodyDiameter));
       } else if (base == Base.B12C && getMount() == Mount.CHASSIS) {
-        double cutoutDiameter = getClosestOdd(B12C_CUTOUT_DIAMETER.convertToPixels());
-        bodyArea.subtract(new Area(new Ellipse2D.Double(controlPoints[0].getX() - cutoutDiameter / 2, controlPoints[0].getY() - bodyDiameter / 2 - cutoutDiameter * 3 / 4, cutoutDiameter, cutoutDiameter)));
-        bodyArea.subtract(new Area(new Ellipse2D.Double(controlPoints[0].getX() - cutoutDiameter / 2, controlPoints[0].getY() + bodyDiameter / 2 - cutoutDiameter / 4, cutoutDiameter, cutoutDiameter)));
-      }    
+        bodyArea.subtract(getMountingCutouts(B12C_CUTOUT_DIAMETER, bodyDiameter));
+      }
       
       body = new Shape[] { bodyArea };
     }
     return body;
+  }
+
+  // the two mounting notches sit square to the pin gap, so they turn with the socket
+  private Area getMountingCutouts(Size cutoutSize, int bodyDiameter) {
+    double cutoutDiameter = getClosestOdd(cutoutSize.convertToPixels());
+    double x = controlPoints[0].getX();
+    double y = controlPoints[0].getY();
+    Area cutouts = new Area(new Ellipse2D.Double(x - cutoutDiameter / 2,
+        y - bodyDiameter / 2 - cutoutDiameter * 3 / 4, cutoutDiameter, cutoutDiameter));
+    cutouts.add(new Area(new Ellipse2D.Double(x - cutoutDiameter / 2,
+        y + bodyDiameter / 2 - cutoutDiameter / 4, cutoutDiameter, cutoutDiameter)));
+    cutouts.transform(AffineTransform.getRotateInstance(getAngle().getValueRad(), x, y));
+    return cutouts;
   }
 
   @Override
@@ -285,26 +330,28 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
             controlPoints[i].getY()));
         pinShape = rotatedPin;
       }
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : PIN_COLOR);
+      // chassis sockets show their metal solder lugs; PCB pins are drawn like the pins of ICs
+      boolean pcb = getMount() == Mount.PCB;
+      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : pcb ? PIN_COLOR : LUG_COLOR);
       if (getMount() == Mount.CHASSIS)
         drawingObserver.startTrackingContinuityArea(true);
       g2d.fill(pinShape);
       drawingObserver.stopTrackingContinuityArea();
       if (!outlineMode) {
-        g2d.setColor(PIN_BORDER_COLOR);
+        g2d.setColor(pcb ? PIN_BORDER_COLOR : LUG_BORDER_COLOR);
         g2d.draw(pinShape);
       }
     }
     
-    // draw electrode labels
-    if (getElectrodeLabels() != null) {
+    if (getPinLabels() != PinLabels.NONE) {
       g2d.setColor(getLabelColor());
       g2d.setFont(project.getFont().deriveFont((float) (project.getFont().getSize2D() * 0.8)));
       String[] labels = getElectrodeLabels().split(",");
       double electrodeLabelOffset = project.getFont().getSize2D() * (getBase() == Base.B9A && getMount() == Mount.PCB ? 1.5 : 1);
-      for (int i = 0; i < labels.length; i++) {
-        if (i < controlPoints.length - 1) {
-          String label = labels[i];
+      for (int i = 0; i < controlPoints.length - 1; i++) {
+        if (getPinLabels() == PinLabels.NUMBERS || i < labels.length) {
+          String label = getPinLabels() == PinLabels.NUMBERS ? Integer.toString(i + 1)
+              : AbstractMakerBoard.getDisplayPinLabel(labels[i]);
           double theta = Math.atan2(controlPoints[i + 1].getY() - controlPoints[0].getY(), controlPoints[i + 1].getX() - controlPoints[0].getX());
           double x = controlPoints[i + 1].getX() - Math.cos(theta) * electrodeLabelOffset;
           double y = controlPoints[i + 1].getY() - Math.sin(theta) * electrodeLabelOffset;
@@ -328,9 +375,9 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
     for (int i = 0; i < 8; i++) {
       int x = (int) (center + Math.cos(i * Math.PI / 4) * radius);
       int y = (int) (center + Math.sin(i * Math.PI / 4) * radius);
-      g2d.setColor(PIN_COLOR);
+      g2d.setColor(LUG_COLOR);
       g2d.fillOval(x - 1, y - 1, 3, 3);
-      g2d.setColor(PIN_BORDER_COLOR);
+      g2d.setColor(LUG_BORDER_COLOR);
       g2d.drawOval(x - 1, y - 1, 3, 3);
     }
   }
@@ -378,7 +425,7 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
     return false;
   }
   
-  @EditableProperty(name = "Electrode Labels")
+  @EditableProperty(name = "Pin Names")
   public String getElectrodeLabels() {
     if (electrodeLabels == null)
       electrodeLabels = "1,2,3,4,5,6,7,8,9,10,11,12";
@@ -389,6 +436,18 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
     this.electrodeLabels = electrodeLabels;
   }
   
+  @EditableProperty(name = "Pin Labels")
+  public PinLabels getPinLabels() {
+    if (pinLabels == null) {
+      pinLabels = PinLabels.NAMES;
+    }
+    return pinLabels;
+  }
+
+  public void setPinLabels(PinLabels pinLabels) {
+    this.pinLabels = pinLabels;
+  }
+
   @EditableProperty(name = "Label")
   public Color getLabelColor() {
     if (labelColor == null)
@@ -428,8 +487,19 @@ public class TubeSocket extends AbstractAngledComponent<String> implements IGerb
     return new Rectangle2D.Double(rect.getX() - margin, rect.getY() - margin, rect.getWidth() + 2 * margin, rect.getHeight() + 2 * margin);
   }
 
+  @EditableProperty(name = "Board Side")
+  @Override
+  public PCBLayer getBoardSide() {
+    return boardSide == null ? PCBLayer._2 : boardSide;
+  }
+
+  @Override
+  public void setBoardSide(PCBLayer boardSide) {
+    this.boardSide = boardSide;
+  }
+
   public static enum Base {
-    B9A("Noval B9A"), OCTAL("Octal"), B7G("Small-button B7G"), B12C("Duodecar B12C");
+    B9A("Noval B9A"), OCTAL("Octal"), B7G("Small-button B7G"), B12C("Duodecar B12C"), UX4("UX4");
 
     String name;
 

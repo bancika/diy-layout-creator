@@ -28,7 +28,7 @@ public class PasteAction extends AbstractAction {
     putValue(AbstractAction.NAME, "Paste");
     putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_V,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
-    putValue(AbstractAction.SMALL_ICON, IconLoader.Paste.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.ClipboardPaste.getIcon());
   }
 
   @Override

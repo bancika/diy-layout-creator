@@ -38,7 +38,7 @@ public class MultimeterAnalyzer extends AbstractNetlistAnalyzer implements INetl
 
   @Override
   public String getIconName() {
-    return "Multimeter";
+    return "Activity";
   }
 
   @Override

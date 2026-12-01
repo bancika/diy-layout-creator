@@ -22,7 +22,7 @@ public class SelectAllAction extends AbstractAction {
     putValue(AbstractAction.NAME, "Select All");
     putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_A,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
-    putValue(AbstractAction.SMALL_ICON, IconLoader.Selection.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.MousePointer2.getIcon());
   }
 
   @Override

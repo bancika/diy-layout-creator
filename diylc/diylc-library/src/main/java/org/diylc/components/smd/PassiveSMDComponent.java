@@ -37,8 +37,10 @@ import org.diylc.common.Display;
 import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
+import org.diylc.common.PCBLayer;
 import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
 import org.diylc.core.Theme;
@@ -49,12 +51,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
-public abstract class PassiveSMDComponent<T> extends AbstractLabeledComponent<T> implements IGerberComponentSimple {
+public abstract class PassiveSMDComponent<T> extends AbstractLabeledComponent<T>
+    implements IGerberComponentSimple, IBoardSideComponent {
 
   private static final long serialVersionUID = 1L;
 
-  public static Color PIN_COLOR = METAL_COLOR;
-  public static Color PIN_BORDER_COLOR = PIN_COLOR.darker();
+  public static Color END_CAP_COLOR = METAL_COLOR;
+  public static Color END_CAP_BORDER_COLOR = END_CAP_COLOR.darker();
   public static Color LABEL_COLOR = Color.white;
   public static int EDGE_RADIUS = 4;
   public static Size PIN_SIZE = new Size(0.8d, SizeUnit.mm);
@@ -68,6 +71,7 @@ public abstract class PassiveSMDComponent<T> extends AbstractLabeledComponent<T>
   protected Color bodyColor;
   protected Color borderColor;
   private Color labelColor = LABEL_COLOR;
+  private PCBLayer boardSide;
   transient private Area[] body;
 
   public PassiveSMDComponent() {
@@ -265,7 +269,7 @@ public abstract class PassiveSMDComponent<T> extends AbstractLabeledComponent<T>
     // draw contact area
     Area contactArea = getBody()[1];
     if (!outlineMode) {
-      g2d.setColor(PIN_COLOR);
+      g2d.setColor(END_CAP_COLOR);
       applyAlpha(g2d, componentState);
       g2d.fill(contactArea);
       g2d.setComposite(oldComposite);
@@ -280,7 +284,7 @@ public abstract class PassiveSMDComponent<T> extends AbstractLabeledComponent<T>
     } else {
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
-              : PIN_BORDER_COLOR;
+              : END_CAP_BORDER_COLOR;
     }
     g2d.setColor(finalBorderColor);
     g2d.draw(contactArea);
@@ -374,7 +378,7 @@ public abstract class PassiveSMDComponent<T> extends AbstractLabeledComponent<T>
     contactArea.add(new Area(new Rectangle2D.Double((width - thickness) / 2, height - 8 * width / 32, thickness,
         contactSize)));
     contactArea.intersect(new Area(rect));
-    g2d.setColor(PIN_COLOR);
+    g2d.setColor(END_CAP_COLOR);
     g2d.fill(contactArea);
   }
   
@@ -411,6 +415,17 @@ public abstract class PassiveSMDComponent<T> extends AbstractLabeledComponent<T>
   @Override
   public boolean canPointMoveFreely(int pointIndex) {
     return false;
+  }
+
+  @EditableProperty(name = "Board Side")
+  @Override
+  public PCBLayer getBoardSide() {
+    return boardSide == null ? PCBLayer._2 : boardSide;
+  }
+
+  @Override
+  public void setBoardSide(PCBLayer boardSide) {
+    this.boardSide = boardSide;
   }
 
   public static enum SMDSize {

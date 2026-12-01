@@ -37,6 +37,7 @@ import org.diylc.common.ComponentType;
 import org.diylc.common.DrawOption;
 import org.diylc.core.ComponentForRender;
 import org.diylc.core.ComponentState;
+import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Project;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -133,7 +134,10 @@ public class DrawingCache {
         .extractComponentTypeFrom((Class<? extends IDIYComponent<?>>) component.getClass());
 
     CacheValue value = null;
+    // a component out of view is drawn only to record its areas, which drawing it directly does
+    // without rendering an image that would push visible ones out of the cache
     if (type != null && type.getEnableCache()
+        && (visibleRect == null || visibleRect.intersects(component.getCachingBounds()))
         && shouldCache(component, componentState, zoom, scaleFactor)) {
       value = renderAndCache(component, g2d, componentState, outlineMode, project, zoom,
           scaleFactor, zOrder, drawOptions, false);
@@ -150,12 +154,16 @@ public class DrawingCache {
         if (Math.abs(1.0 - zoom) > 1e-4) {
           g2d.getCanvasGraphics().scale(1 / zoom, 1 / zoom);
         }
+        // the image was rendered with the far-side fade already applied, so pasting it must not
+        // fade it again
+        g2d.startDrawingBothSides();
         try {
           // draw cached image
           g2d.scale(1 / scaleFactor, 1 / scaleFactor);
           g2d.getCanvasGraphics().drawImage(value.getImage(), (int) ((firstPoint.getX() - value.getDx()) * zoom * scaleFactor),
               (int) ((firstPoint.getY() - value.getDy())* zoom * scaleFactor), null);
         } finally {
+          g2d.stopDrawingSide();
           if (Math.abs(1.0 - zoom) > 1e-4) {
             g2d.getCanvasGraphics().scale(zoom, zoom);
           }
@@ -344,6 +352,7 @@ public class DrawingCache {
 
       // initialize wrapper
       wrapper.startedDrawingComponent(zOrder);
+      wrapper.setUndeclaredSide(IBoardSideComponent.sideOf(component));
       
       long componentStart = System.nanoTime();
 

@@ -117,7 +117,6 @@ Diameter|व्यास
 Directional|दिशात्मक
 Directly heated|सीधे गर्म
 Display|डिस्प्ले
-Display Pin #s|पिन #s दिखाएं
 Dog Ear|डॉग ईयर
 Dot Spacing|डॉट स्पेसिंग
 Donate|दान करें
@@ -711,3 +710,26 @@ AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now
 UI Theme|UI थीम
 System|सिस्टम
 UI theme selection will be applied after the application is restarted.|UI थीम चयन एप्लिकेशन रीस्टार्ट होने के बाद लागू होगा।
+Pin Names|पिन नाम
+Pin Labels|पिन लेबल
+Names|नाम
+Hardware|हार्डवेयर
+Sides|भुजाएं
+All|सभी
+Front and Back|आगे और पीछे
+Click to choose from %s variants|%s वेरिएंट में से चुनने के लिए क्लिक करें
+Flange|फ़्लैंज
+Set default variant|डिफ़ॉल्ट वेरिएंट सेट करें
+Remove default variant|डिफ़ॉल्ट वेरिएंट हटाएँ
+Delete variant|वेरिएंट हटाएँ
+Are you sure you want to delete variant "%s"?|क्या आप वाकई वेरिएंट "%s" हटाना चाहते हैं?
+Delete|हटाएँ
+Set default model|डिफ़ॉल्ट मॉडल सेट करें
+Remove default model|डिफ़ॉल्ट मॉडल हटाएँ
+Value Notation|मान संकेतन
+Decimal (4.7K, 0.22uF, 6.3V)|दशमलव (4.7K, 0.22uF, 6.3V)
+RKM (4K7, 0u22, 6V3)|RKM (4K7, 0u22, 6V3)
+Fade Copper Under Board|बोर्ड के नीचे तांबा धुंधला करें
+Board Side|बोर्ड का पक्ष
+Bottom Traces|नीचे के ट्रेस
+Top Traces|ऊपर के ट्रेस

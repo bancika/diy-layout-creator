@@ -50,7 +50,6 @@ import org.diylc.core.measures.SizeUnit;
 public abstract class AbstractBoard extends AbstractTransparentComponent<String> implements IBoard {
 
   private static final long serialVersionUID = 1L;
-  public static final Size DEFAULT_UNDERSIDE_OFFSET = new Size(0.1, SizeUnit.in);
 
   public static Color BORDER_COLOR = PHENOLIC_COLOR.darker();
   public static Color COORDINATE_COLOR = Color.gray.brighter();
@@ -69,6 +68,10 @@ public abstract class AbstractBoard extends AbstractTransparentComponent<String>
   protected Color boardColor = PHENOLIC_COLOR;
   protected Color borderColor = BORDER_COLOR;
   protected Color coordinateColor = COORDINATE_COLOR;
+  // superseded by coordinateDisplay long ago and no longer read, but kept so that files which
+  // still carry it load without an unknown-property warning
+  @Deprecated
+  protected Boolean drawCoordinates = null;
   protected CoordinateType xType = CoordinateType.Numbers;
   protected CoordinateOrigin coordinateOrigin = CoordinateOrigin.Top_Left;
   protected CoordinateDisplay coordinateDisplay = CoordinateDisplay.One_Side;

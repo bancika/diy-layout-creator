@@ -94,7 +94,7 @@ public class GroupAndLockIndex {
     if (componentType == null) {
       return false;
     }
-    return project.getLockedLayers().contains((int) Math.round(componentType.getZOrder()))
+    return ComponentLayers.isLocked(project.getLockedLayers(), component)
         || project.getLockedComponents().contains(component);
   }
 

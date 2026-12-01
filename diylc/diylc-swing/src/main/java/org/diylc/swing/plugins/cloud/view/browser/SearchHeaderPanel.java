@@ -120,7 +120,7 @@ public class SearchHeaderPanel extends JPanel {
 
   public JButton getGoButton() {
     if (goButton == null) {
-      goButton = new JButton("Go", IconLoader.DataFind.getIcon());
+      goButton = new JButton("Go", IconLoader.FileSearch.getIcon());
     }
     return goButton;
   }

@@ -72,18 +72,18 @@ public class HelpMenuPlugin implements IPlugIn {
 
   public HelpMenuPlugin(ISwingUI swingUI) {
     this.swingUI = swingUI;
-    swingUI.injectMenuAction(new NavigateURLAction("Get the Book", IconLoader.Manual.getIcon(), BOOK_URL), HELP_TITLE);
-    swingUI.injectMenuAction(new NavigateURLAction("Wiki Pages", IconLoader.DocumentInfo.getIcon(), MANUAL_URL), HELP_TITLE);
-    swingUI.injectMenuAction(new NavigateURLAction("FAQ", IconLoader.Faq.getIcon(), FAQ_URL), HELP_TITLE);
-    swingUI.injectMenuAction(new NavigateURLAction("Component API", IconLoader.CoffeebeanEdit.getIcon(), COMPONENT_URL),
+    swingUI.injectMenuAction(new NavigateURLAction("Get the Book", IconLoader.BookOpenText.getIcon(), BOOK_URL), HELP_TITLE);
+    swingUI.injectMenuAction(new NavigateURLAction("Wiki Pages", IconLoader.NotebookText.getIcon(), MANUAL_URL), HELP_TITLE);
+    swingUI.injectMenuAction(new NavigateURLAction("FAQ", IconLoader.CircleQuestionMark.getIcon(), FAQ_URL), HELP_TITLE);
+    swingUI.injectMenuAction(new NavigateURLAction("Component API", IconLoader.Puzzle.getIcon(), COMPONENT_URL),
         HELP_TITLE);
-    swingUI.injectMenuAction(new NavigateURLAction("Plugin API", IconLoader.ApplicationEdit.getIcon(), PLUGIN_URL), HELP_TITLE);
+    swingUI.injectMenuAction(new NavigateURLAction("Plugin API", IconLoader.Blocks.getIcon(), PLUGIN_URL), HELP_TITLE);
     swingUI.injectMenuAction(new NavigateURLAction("Submit a Bug", IconLoader.Bug.getIcon(), BUG_URL), HELP_TITLE);
     swingUI.injectMenuAction(new NavigateFolderAction("Access User Files", IconLoader.User.getIcon(), Utils.getUserDataDirectory("diylc")), HELP_TITLE);
     swingUI.injectMenuAction(null, HELP_TITLE);
     swingUI.injectMenuAction(new RecentUpdatesAction(), HELP_TITLE);
     swingUI.injectMenuAction(null, HELP_TITLE);
-    swingUI.injectMenuAction(new NavigateURLAction("Make a Donation", IconLoader.Donate.getIcon(), DONATE_URL), HELP_TITLE);    
+    swingUI.injectMenuAction(new NavigateURLAction("Make a Donation", IconLoader.HandHeart.getIcon(), DONATE_URL), HELP_TITLE);    
     swingUI.injectMenuAction(new AboutAction(), HELP_TITLE);
   }
 
@@ -129,7 +129,7 @@ public class HelpMenuPlugin implements IPlugIn {
     public AboutAction() {
       super();
       putValue(AbstractAction.NAME, "About");
-      putValue(AbstractAction.SMALL_ICON, IconLoader.About.getIcon());
+      putValue(AbstractAction.SMALL_ICON, IconLoader.Info.getIcon());
     }
 
     @Override
@@ -145,7 +145,7 @@ public class HelpMenuPlugin implements IPlugIn {
     public RecentUpdatesAction() {
       super();
       putValue(AbstractAction.NAME, "Recent Updates");
-      putValue(AbstractAction.SMALL_ICON, IconLoader.ScrollInformation.getIcon());
+      putValue(AbstractAction.SMALL_ICON, IconLoader.ScrollText.getIcon());
     }
 
     @Override

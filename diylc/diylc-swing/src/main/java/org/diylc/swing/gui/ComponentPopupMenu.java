@@ -153,7 +153,7 @@ public class ComponentPopupMenu extends TranslatedPopupMenu implements Clipboard
   public JMenu getSelectionMenu() {
     if (selectionMenu == null) {
       selectionMenu = new TranslatedMenu("Select");
-      selectionMenu.setIcon(IconLoader.ElementsSelection.getIcon());
+      selectionMenu.setIcon(IconLoader.SquareDashedMousePointer.getIcon());
     }
     return selectionMenu;
   }
@@ -161,7 +161,7 @@ public class ComponentPopupMenu extends TranslatedPopupMenu implements Clipboard
   public JMenu getExpandMenu() {
     if (expandMenu == null) {
       expandMenu = new TranslatedMenu("Expand Selection");
-      expandMenu.setIcon(IconLoader.BranchAdd.getIcon());
+      expandMenu.setIcon(IconLoader.GitBranchPlus.getIcon());
       expandMenu.add(getExpandSelectionAllAction());
       expandMenu.add(getExpandSelectionImmediateAction());
       expandMenu.add(getExpandSelectionSameTypeAction());
@@ -180,7 +180,7 @@ public class ComponentPopupMenu extends TranslatedPopupMenu implements Clipboard
   public JMenu getUnlockMenu() {
     if (unlockMenu == null) {
       unlockMenu = new TranslatedMenu("Unlock");
-      unlockMenu.setIcon(IconLoader.Unlock.getIcon());
+      unlockMenu.setIcon(IconLoader.LockOpen.getIcon());
     }
     return unlockMenu;
   }
@@ -188,7 +188,7 @@ public class ComponentPopupMenu extends TranslatedPopupMenu implements Clipboard
   public JMenu getTransformMenu() {
     if (transformMenu == null) {
       transformMenu = new TranslatedMenu("Transform Selection");
-      transformMenu.setIcon(IconLoader.MagicWand.getIcon());
+      transformMenu.setIcon(IconLoader.WandSparkles.getIcon());
       transformMenu.add(getRotateClockwiseAction());
       transformMenu.add(getRotateCounterclockwiseAction());
       transformMenu.addSeparator();
@@ -209,7 +209,7 @@ public class ComponentPopupMenu extends TranslatedPopupMenu implements Clipboard
   public JMenu getAlignMenu() {
     if (alignMenu == null) {
       alignMenu = new TranslatedMenu("Align & Distribute");
-      alignMenu.setIcon(IconLoader.AlignDistribute.getIcon());
+      alignMenu.setIcon(IconLoader.AlignStartVertical.getIcon());
       for (AlignmentMode mode : AlignmentMode.values()) {
         alignMenu.add(getAlignAction(mode));
       }
@@ -224,7 +224,7 @@ public class ComponentPopupMenu extends TranslatedPopupMenu implements Clipboard
   public JMenu getApplyTemplateMenu() {
     if (applyTemplateMenu == null) {
       applyTemplateMenu = new TranslatedMenu("Apply Variant");
-      applyTemplateMenu.setIcon(IconLoader.BriefcaseInto.getIcon());
+      applyTemplateMenu.setIcon(IconLoader.LayerArrowDown.getIcon());
     }
     return applyTemplateMenu;
   }
@@ -351,7 +351,7 @@ public class ComponentPopupMenu extends TranslatedPopupMenu implements Clipboard
     }
     
     applyMenu.setEnabled(true);
-    List<Component> datasheetItems = ComponentButtonFactory.createDatasheetItems(plugInPort, componentType, new ArrayList<String>(), model -> {
+    List<Component> datasheetItems = ComponentButtonFactory.createDatasheetItems(plugInPort, componentType, new ArrayList<String>(), false, model -> {
       LOG.info("Applying datasheet model " + String.join(", ", model));      
       plugInPort.applyModelToSelection(model);
     });

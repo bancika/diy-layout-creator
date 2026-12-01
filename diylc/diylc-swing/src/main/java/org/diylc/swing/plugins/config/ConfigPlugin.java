@@ -40,6 +40,7 @@ import org.diylc.core.Theme;
 import org.diylc.utils.FlagLoader;
 import org.diylc.lang.LangUtil;
 import org.diylc.lang.Language;
+import org.diylc.presenter.ValueNotationBinder;
 import org.diylc.swing.ActionFactory;
 import org.diylc.swing.ISwingUI;
 import org.diylc.utils.IconLoader;
@@ -60,6 +61,7 @@ public class ConfigPlugin implements IPlugIn {
   private static final String UI_THEME_MENU = "UI Theme";
   private static final String RULER_MENU = "Ruler Inch Subdivision...";
   private static final String SNAP_MENU = "Snap To";
+  private static final String VALUE_NOTATION_MENU = "Value Notation";
   private static final String CATEGORIES_MENU = "Component Categories";
   private static final String COMPONENT_BROWSER_MENU = "Toolbox";
   public static final String COMPONENT_BROWSER = "componentBrowser";
@@ -94,7 +96,7 @@ public class ConfigPlugin implements IPlugIn {
     swingUI.injectMenuAction(
         ActionFactory.getInstance().createConfigAction(plugInPort, "Auto-Edit Mode", IPlugInPort.AUTO_EDIT_KEY, true),
         CONFIG_MENU);
-    swingUI.injectSubmenu(CATEGORIES_MENU, IconLoader.FolderPreferences.getIcon(), CONFIG_MENU);
+    swingUI.injectSubmenu(CATEGORIES_MENU, IconLoader.FolderCog.getIcon(), CONFIG_MENU);
     swingUI.injectMenuAction(
         ActionFactory.getInstance().createResetCategoriesAction(plugInPort), CATEGORIES_MENU);
     swingUI.injectMenuAction(null, CATEGORIES_MENU);
@@ -114,6 +116,9 @@ public class ConfigPlugin implements IPlugIn {
     swingUI.injectMenuAction(
         ActionFactory.getInstance().createConfigAction(plugInPort, "Extra Working Area", IPlugInPort.EXTRA_SPACE_KEY, true),
         CONFIG_MENU);
+    swingUI.injectMenuAction(
+        ActionFactory.getInstance().createConfigAction(plugInPort, "Fade Copper Under Board",
+            IPlugInPort.FADE_FAR_SIDE_KEY, true), CONFIG_MENU);
 //    swingUI.injectMenuAction(
 //        ActionFactory.getInstance().createConfigAction(plugInPort, "Hardware Acceleration", IPlugInPort.HARDWARE_ACCELERATION, false),
 //        CONFIG_MENU);
@@ -127,7 +132,7 @@ public class ConfigPlugin implements IPlugIn {
     try {
       List<Language> languages = LangUtil.getAvailableLanguages(); 
       if (languages != null && !languages.isEmpty()) {
-        swingUI.injectSubmenu(LANGUAGE_MENU, IconLoader.Earth.getIcon(), CONFIG_MENU);
+        swingUI.injectSubmenu(LANGUAGE_MENU, IconLoader.Globe.getIcon(), CONFIG_MENU);
         for(Language language : languages) {
           Icon icon = null;
           if (language.getProperties().containsKey("icon"))
@@ -142,7 +147,7 @@ public class ConfigPlugin implements IPlugIn {
       LOG.error("Error while setting up language menu", e);
     }
 
-    swingUI.injectSubmenu(UI_THEME_MENU, IconLoader.WindowColors.getIcon(), CONFIG_MENU);
+    swingUI.injectSubmenu(UI_THEME_MENU, IconLoader.SunMoon.getIcon(), CONFIG_MENU);
     for (String uiTheme : new String[] {LookAndFeelUtils.UI_THEME_SYSTEM,
         LookAndFeelUtils.UI_THEME_LIGHT, LookAndFeelUtils.UI_THEME_DARK}) {
       swingUI.injectMenuAction(ActionFactory.getInstance().createToggleAction(uiTheme,
@@ -164,7 +169,7 @@ public class ConfigPlugin implements IPlugIn {
         ActionFactory.getInstance().createConfigAction(plugInPort, "Renumber On Paste", IPlugInPort.RENUMBER_ON_PASTE_KEY, true),
         CONFIG_MENU);
     
-    swingUI.injectSubmenu(RULER_MENU, IconLoader.TapeMeasure.getIcon(), CONFIG_MENU);
+    swingUI.injectSubmenu(RULER_MENU, IconLoader.Ruler.getIcon(), CONFIG_MENU);
     swingUI.injectMenuAction(
         ActionFactory.getInstance().createToggleAction(IPlugInPort.RULER_IN_SUBDIVISION_10, IPlugInPort.RULER_IN_SUBDIVISION_KEY, RULER_MENU, IPlugInPort.RULER_IN_SUBDIVISION_DEFAULT),
         RULER_MENU); 
@@ -192,7 +197,7 @@ public class ConfigPlugin implements IPlugIn {
         ActionFactory.getInstance().createConfigAction(plugInPort, "Show Rulers", IPlugInPort.SHOW_RULERS_KEY, true),
         CONFIG_MENU);
     
-    swingUI.injectSubmenu(SNAP_MENU, IconLoader.GraphEdgeDirected.getIcon(), CONFIG_MENU);    
+    swingUI.injectSubmenu(SNAP_MENU, IconLoader.Magnet.getIcon(), CONFIG_MENU);    
     swingUI.injectMenuAction(
         ActionFactory.getInstance().createToggleAction(IPlugInPort.SNAP_TO_NONE, IPlugInPort.SNAP_TO_KEY, SNAP_MENU, IPlugInPort.SNAP_TO_DEFAULT),
         SNAP_MENU);    
@@ -207,11 +212,23 @@ public class ConfigPlugin implements IPlugIn {
         ActionFactory.getInstance()
             .createConfigAction(plugInPort, "Sticky Points", IPlugInPort.STICKY_POINTS_KEY, true), CONFIG_MENU);      
 
+    swingUI.injectSubmenu(VALUE_NOTATION_MENU, IconLoader.DecimalsArrowRight.getIcon(),
+        CONFIG_MENU);
+    swingUI.injectMenuAction(
+        ActionFactory.getInstance().createToggleAction(IPlugInPort.VALUE_NOTATION_DECIMAL,
+            IPlugInPort.VALUE_NOTATION_KEY, VALUE_NOTATION_MENU, IPlugInPort.VALUE_NOTATION_DEFAULT),
+        VALUE_NOTATION_MENU);
+    swingUI.injectMenuAction(
+        ActionFactory.getInstance().createToggleAction(IPlugInPort.VALUE_NOTATION_RKM,
+            IPlugInPort.VALUE_NOTATION_KEY, VALUE_NOTATION_MENU, IPlugInPort.VALUE_NOTATION_DEFAULT),
+        VALUE_NOTATION_MENU);
+    ValueNotationBinder.bind(ConfigurationManager.getInstance(), plugInPort::refresh);
+
     Map<String, String> themeContents = ResourceUtils.getResourceContents(THEMES_DIR);
     if (!themeContents.isEmpty()) {
       XStream xStream = new XStream(new DomDriver());
       xStream.addPermission(AnyTypePermission.ANY);
-      swingUI.injectSubmenu(THEME_MENU, IconLoader.Pens.getIcon(), CONFIG_MENU);
+      swingUI.injectSubmenu(THEME_MENU, IconLoader.Palette.getIcon(), CONFIG_MENU);
       themeContents.entrySet().stream()
           .sorted(Map.Entry.comparingByKey())
           .forEach(entry -> {

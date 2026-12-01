@@ -54,7 +54,7 @@ public class UploadManagerFrame extends JFrame implements ISimpleView {
   public UploadManagerFrame(ISwingUI swingUI, IPlugInPort plugInPort) {
     super(TITLE);
     this.swingUI = swingUI;
-    this.setIconImage(IconLoader.CloudGear.getImage());
+    this.setIconImage(IconLoader.CloudCog.getImage());
     this.setPreferredSize(new Dimension(700, 640));
     this.plugInPort = plugInPort;
 

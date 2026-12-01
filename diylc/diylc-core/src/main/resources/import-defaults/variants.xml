@@ -213,1326 +213,92 @@
       <list>
         <org.diylc.core.Template>
           <name>1/2W Carbon Comp</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="8a5e20"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="0.41" unit="in"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="735832"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="0.15" unit="in"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.7" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>1/4W Carbon Comp</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="8a5e20"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="0.3" unit="in"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="735832"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="0.1" unit="in"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.7" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>1/2W Carbon Film</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Standard</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="e0c68b"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="9.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="a59268"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="3.2" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.7" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>1/4W Carbon Film</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Standard</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="e0c68b"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="7.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="a59268"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="2.5" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.7" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>1/4W Metal Film</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Standard</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="82cffd"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="7.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="5b90b1"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="2.5" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.7" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>1/2W Metal Film</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Standard</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="82cffd"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="9.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="5b90b1"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="3.2" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.7" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>2W Metal Oxide</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Standard</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="d2d7db"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="12.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="b2b7bb"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="4.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.9" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 2W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="18.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="7.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="1.0" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 3W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="22.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="8.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="1.1" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 5W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="22.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="9.5" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="1.1" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 7W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="35.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="9.5" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="1.6" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 10W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="48.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="9.5" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="2.1" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 15W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="48.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="13.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="2.1" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 20W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="63.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="13.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="2.7" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 30W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="75.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="19.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="3.2" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 50W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="90.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="19.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="3.8" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 80W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="109.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="19.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="4.5" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Ceramic 100W</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Tubular</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f6f5f5"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="135.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>NONE</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="22.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="5.5" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T20:39:46.0000000</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>1W Metal Oxide</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Standard</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="d2d7db"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="9.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="b2b7bb"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="3.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="1.2" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>3W Metal Oxide</name>
-          <values>
-            <entry>
-              <string>Shape</string>
-              <diylc.passive.Resistor_-ResistorShape>Standard</diylc.passive.Resistor_-ResistorShape>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="d2d7db"/>
-            </entry>
-            <entry>
-              <string>Power Rating</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Reverse (standing)</string>
-              <boolean>false</boolean>
-            </entry>
-            <entry>
-              <string>Lead Color</string>
-              <awt-color hex="cccccc"/>
-            </entry>
-            <entry>
-              <string>Label Color</string>
-              <awt-color hex="000000"/>
-            </entry>
-            <entry>
-              <string>Length</string>
-              <org.diylc.core.measures.Size value="16.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <null/>
-            </entry>
-            <entry>
-              <string>Color code</string>
-              <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="b2b7bb"/>
-            </entry>
-            <entry>
-              <string>Width</string>
-              <org.diylc.core.measures.Size value="6.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>NAME</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="1.2" y="0.0"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
-        <name>Dale C*F55</name>
-        <values>
-          <entry>
-            <string>Power Rating</string>
-            <null/>
-          </entry>
-          <entry>
-            <string>Shape</string>
-            <diylc.passive.Resistor_-ResistorShape>Tubular_Beveled</diylc.passive.Resistor_-ResistorShape>
-          </entry>
-          <entry>
-            <string>Color</string>
-            <awt-color hex="d37d5b"/>
-          </entry>
-          <entry>
-            <string>Moveable Label</string>
-            <boolean>false</boolean>
-          </entry>
-          <entry>
-            <string>Label Orientation</string>
-            <diylc.AbstractLeadedComponent_-LabelOriantation>Directional</diylc.AbstractLeadedComponent_-LabelOriantation>
-          </entry>
-          <entry>
-            <string>Reverse (standing)</string>
-            <boolean>false</boolean>
-          </entry>
-          <entry>
-            <string>Font Size Override</string>
-            <null/>
-          </entry>
-          <entry>
-            <string>Lead Color</string>
-            <awt-color hex="cccccc"/>
-          </entry>
-          <entry>
-            <string>Length</string>
-            <org.diylc.core.measures.Size value="6.22" unit="mm"/>
-          </entry>
-          <entry>
-            <string>Label Color</string>
-            <awt-color hex="000000"/>
-          </entry>
-          <entry>
-            <string>Value</string>
-            <null/>
-          </entry>
-          <entry>
-            <string>Color code</string>
-            <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-          </entry>
-          <entry>
-            <string>Width</string>
-            <org.diylc.core.measures.Size value="2.29" unit="mm"/>
-          </entry>
-          <entry>
-            <string>Border</string>
-            <awt-color hex="a04c2b"/>
-          </entry>
-          <entry>
-            <string>Display</string>
-            <org.diylc.common.Display>NAME</org.diylc.common.Display>
-          </entry>
-        </values>
-        <points>
-          <point x="0.0" y="0.0"/>
-          <point x="1.1" y="0.0"/>
-        </points>
-        <defaultFlag>false</defaultFlag>
-        <createdOn>2022-11-07T23:50:13.9473581</createdOn>
-      </org.diylc.core.Template>
+          <name>Dale C*F55</name>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
+        </org.diylc.core.Template>
         <org.diylc.core.Template>
-        <name>Dale C*F60</name>
-        <values>
-          <entry>
-            <string>Power Rating</string>
-            <null/>
-          </entry>
-          <entry>
-            <string>Shape</string>
-            <diylc.passive.Resistor_-ResistorShape>Tubular_Beveled</diylc.passive.Resistor_-ResistorShape>
-          </entry>
-          <entry>
-            <string>Color</string>
-            <awt-color hex="d37d5b"/>
-          </entry>
-          <entry>
-            <string>Moveable Label</string>
-            <boolean>false</boolean>
-          </entry>
-          <entry>
-            <string>Label Orientation</string>
-            <diylc.AbstractLeadedComponent_-LabelOriantation>Directional</diylc.AbstractLeadedComponent_-LabelOriantation>
-          </entry>
-          <entry>
-            <string>Reverse (standing)</string>
-            <boolean>false</boolean>
-          </entry>
-          <entry>
-            <string>Font Size Override</string>
-            <null/>
-          </entry>
-          <entry>
-            <string>Lead Color</string>
-            <awt-color hex="cccccc"/>
-          </entry>
-          <entry>
-            <string>Length</string>
-            <org.diylc.core.measures.Size value="8.75" unit="mm"/>
-          </entry>
-          <entry>
-            <string>Label Color</string>
-            <awt-color hex="000000"/>
-          </entry>
-          <entry>
-            <string>Value</string>
-            <null/>
-          </entry>
-          <entry>
-            <string>Color code</string>
-            <org.diylc.common.ResistorColorCode>_5_BAND</org.diylc.common.ResistorColorCode>
-          </entry>
-          <entry>
-            <string>Width</string>
-            <org.diylc.core.measures.Size value="3.53" unit="mm"/>
-          </entry>
-          <entry>
-            <string>Border</string>
-            <awt-color hex="a04c2b"/>
-          </entry>
-          <entry>
-            <string>Display</string>
-            <org.diylc.common.Display>NAME</org.diylc.common.Display>
-          </entry>
-        </values>
-        <points>
-          <point x="0.0" y="0.0"/>
-          <point x="1.1" y="0.0"/>
-        </points>
-        <defaultFlag>false</defaultFlag>
-        <createdOn>2022-11-07T23:48:34.7774065</createdOn>
-      </org.diylc.core.Template>
+          <name>Dale C*F60</name>
+          <deletedOn>2026-10-31T20:15:00</deletedOn>
+        </org.diylc.core.Template>
       </list>
     </entry>
     <entry>
@@ -1822,133 +588,11 @@
       <list>
         <org.diylc.core.Template>
           <name>DIP8</name>
-          <values>
-            <entry>
-              <string>Indent</string>
-              <awt-color hex="595959"/>
-            </entry>
-            <entry>
-              <string>Display Pin #s</string>
-              <diylc.semiconductors.DIL__IC_-DisplayNumbers>NO</diylc.semiconductors.DIL__IC_-DisplayNumbers>
-            </entry>
-            <entry>
-              <string>Pin Spacing</string>
-              <org.diylc.core.measures.Size value="0.1" unit="in"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <string></string>
-            </entry>
-            <entry>
-              <string>Label</string>
-              <awt-color hex="ffffff"/>
-            </entry>
-            <entry>
-              <string>Row Spacing</string>
-              <org.diylc.core.measures.Size value="0.3" unit="in"/>
-            </entry>
-            <entry>
-              <string>Pins</string>
-              <diylc.semiconductors.DIL__IC_-PinCount>_8</diylc.semiconductors.DIL__IC_-PinCount>
-            </entry>
-            <entry>
-              <string>Orientation</string>
-              <org.diylc.common.Orientation>DEFAULT</org.diylc.common.Orientation>
-            </entry>
-            <entry>
-              <string>Body</string>
-              <awt-color hex="808080"/>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="595959"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>BOTH</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.0" y="0.1"/>
-            <point x="0.0" y="0.2"/>
-            <point x="0.0" y="0.3"/>
-            <point x="0.3" y="0.0"/>
-            <point x="0.3" y="0.1"/>
-            <point x="0.3" y="0.2"/>
-            <point x="0.3" y="0.3"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-01T21:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>DIP16</name>
-          <values>
-            <entry>
-              <string>Indent</string>
-              <awt-color hex="595959"/>
-            </entry>
-            <entry>
-              <string>Display Pin #s</string>
-              <diylc.semiconductors.DIL__IC_-DisplayNumbers>NO</diylc.semiconductors.DIL__IC_-DisplayNumbers>
-            </entry>
-            <entry>
-              <string>Pin Spacing</string>
-              <org.diylc.core.measures.Size value="0.1" unit="in"/>
-            </entry>
-            <entry>
-              <string>Value</string>
-              <string></string>
-            </entry>
-            <entry>
-              <string>Label</string>
-              <awt-color hex="ffffff"/>
-            </entry>
-            <entry>
-              <string>Row Spacing</string>
-              <org.diylc.core.measures.Size value="0.3" unit="in"/>
-            </entry>
-            <entry>
-              <string>Pins</string>
-              <diylc.semiconductors.DIL__IC_-PinCount>_16</diylc.semiconductors.DIL__IC_-PinCount>
-            </entry>
-            <entry>
-              <string>Orientation</string>
-              <org.diylc.common.Orientation>DEFAULT</org.diylc.common.Orientation>
-            </entry>
-            <entry>
-              <string>Body</string>
-              <awt-color hex="808080"/>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="595959"/>
-            </entry>
-            <entry>
-              <string>Display</string>
-              <org.diylc.common.Display>BOTH</org.diylc.common.Display>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.0" y="0.1"/>
-            <point x="0.0" y="0.2"/>
-            <point x="0.0" y="0.3"/>
-            <point x="0.0" y="0.4"/>
-            <point x="0.0" y="0.5"/>
-            <point x="0.0" y="0.6"/>
-            <point x="0.0" y="0.7"/>
-            <point x="0.3" y="0.0"/>
-            <point x="0.3" y="0.1"/>
-            <point x="0.3" y="0.2"/>
-            <point x="0.3" y="0.3"/>
-            <point x="0.3" y="0.4"/>
-            <point x="0.3" y="0.5"/>
-            <point x="0.3" y="0.6"/>
-            <point x="0.3" y="0.7"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-01T21:00:00</deletedOn>
         </org.diylc.core.Template>
       </list>
     </entry>
@@ -2241,7 +885,7 @@
               <awt-color hex="acaca7"/>
             </entry>
             <entry>
-              <string>Electrode Labels</string>
+              <string>Pin Names</string>
               <string>1,2,3,4,5,6,7,8,9</string>
             </entry>
             <entry>
@@ -2280,7 +924,7 @@
               <awt-color hex="acaca7"/>
             </entry>
             <entry>
-              <string>Electrode Labels</string>
+              <string>Pin Names</string>
               <string>1,2,3,4,5,6,7,8,9</string>
             </entry>
             <entry>
@@ -2304,232 +948,27 @@
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Chassis Noval 9A (12A?7)</name>
-          <values>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f7f7ef"/>
-            </entry>
-            <entry>
-              <string>Mount</string>
-              <diylc.tube.TubeSocket_-Mount>CHASSIS</diylc.tube.TubeSocket_-Mount>
-            </entry>
-            <entry>
-              <string>Label</string>
-              <awt-color hex="acaca7"/>
-            </entry>
-            <entry>
-              <string>Electrode Labels</string>
-              <string>A,G,C,H,H,A,G,C,CT</string>
-            </entry>
-            <entry>
-              <string>Base</string>
-              <diylc.tube.TubeSocket_-Base>B9A</diylc.tube.TubeSocket_-Base>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.2" y="0.145"/>
-            <point x="0.075" y="0.235"/>
-            <point x="-0.08" y="0.235"/>
-            <point x="-0.205" y="0.145"/>
-            <point x="-0.25" y="0.0"/>
-            <point x="-0.205" y="-0.15"/>
-            <point x="-0.08" y="-0.24"/>
-            <point x="0.075" y="-0.24"/>
-            <point x="0.2" y="-0.15"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-02T14:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Chassis Noval 9CV (EL84)</name>
-          <values>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f7f7ef"/>
-            </entry>
-            <entry>
-              <string>Mount</string>
-              <diylc.tube.TubeSocket_-Mount>CHASSIS</diylc.tube.TubeSocket_-Mount>
-            </entry>
-            <entry>
-              <string>Label</string>
-              <awt-color hex="acaca7"/>
-            </entry>
-            <entry>
-              <string>Electrode Labels</string>
-              <string>n/c,G,C,H,H,n/c,P,n/c,S</string>
-            </entry>
-            <entry>
-              <string>Base</string>
-              <diylc.tube.TubeSocket_-Base>B9A</diylc.tube.TubeSocket_-Base>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.2" y="0.145"/>
-            <point x="0.075" y="0.235"/>
-            <point x="-0.08" y="0.235"/>
-            <point x="-0.205" y="0.145"/>
-            <point x="-0.25" y="0.0"/>
-            <point x="-0.205" y="-0.15"/>
-            <point x="-0.08" y="-0.24"/>
-            <point x="0.075" y="-0.24"/>
-            <point x="0.2" y="-0.15"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-02T14:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Chassis Octal 5T</name>
-          <values>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f7f7ef"/>
-            </entry>
-            <entry>
-              <string>Mount</string>
-              <diylc.tube.TubeSocket_-Mount>CHASSIS</diylc.tube.TubeSocket_-Mount>
-            </entry>
-            <entry>
-              <string>Label</string>
-              <awt-color hex="acaca7"/>
-            </entry>
-            <entry>
-              <string>Electrode Labels</string>
-              <string>n/c,H,n/c,P,n/c,P,n/c,H</string>
-            </entry>
-            <entry>
-              <string>Base</string>
-              <diylc.tube.TubeSocket_-Base>OCTAL</diylc.tube.TubeSocket_-Base>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.315" y="0.13"/>
-            <point x="0.13" y="0.315"/>
-            <point x="-0.13" y="0.315"/>
-            <point x="-0.315" y="0.13"/>
-            <point x="-0.315" y="-0.13"/>
-            <point x="-0.13" y="-0.315"/>
-            <point x="0.13" y="-0.315"/>
-            <point x="0.315" y="-0.13"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-02T14:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Chassis Octal 7AC (6?6)</name>
-          <values>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f7f7ef"/>
-            </entry>
-            <entry>
-              <string>Mount</string>
-              <diylc.tube.TubeSocket_-Mount>CHASSIS</diylc.tube.TubeSocket_-Mount>
-            </entry>
-            <entry>
-              <string>Label</string>
-              <awt-color hex="acaca7"/>
-            </entry>
-            <entry>
-              <string>Electrode Labels</string>
-              <string>n/c,H,P,S,G,n/c,H,C</string>
-            </entry>
-            <entry>
-              <string>Base</string>
-              <diylc.tube.TubeSocket_-Base>OCTAL</diylc.tube.TubeSocket_-Base>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.315" y="0.13"/>
-            <point x="0.13" y="0.315"/>
-            <point x="-0.13" y="0.315"/>
-            <point x="-0.315" y="0.13"/>
-            <point x="-0.315" y="-0.13"/>
-            <point x="-0.13" y="-0.315"/>
-            <point x="0.13" y="-0.315"/>
-            <point x="0.315" y="-0.13"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-02T14:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Chassis 7-pin 7BK</name>
-          <values>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f7f7ef"/>
-            </entry>
-            <entry>
-              <string>Mount</string>
-              <diylc.tube.TubeSocket_-Mount>CHASSIS</diylc.tube.TubeSocket_-Mount>
-            </entry>
-            <entry>
-              <string>Label</string>
-              <awt-color hex="acaca7"/>
-            </entry>
-            <entry>
-              <string>Electrode Labels</string>
-              <string>G,IS,H,H,P,S,C</string>
-            </entry>
-            <entry>
-              <string>Base</string>
-              <diylc.tube.TubeSocket_-Base>B7G</diylc.tube.TubeSocket_-Base>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.165" y="0.165"/>
-            <point x="0.0" y="0.235"/>
-            <point x="-0.17" y="0.165"/>
-            <point x="-0.24" y="0.0"/>
-            <point x="-0.17" y="-0.17"/>
-            <point x="0.0" y="-0.24"/>
-            <point x="0.165" y="-0.17"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-02T14:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>Chassis Octal 8ET (EL34)</name>
-          <values>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="f7f7ef"/>
-            </entry>
-            <entry>
-              <string>Mount</string>
-              <diylc.tube.TubeSocket_-Mount>CHASSIS</diylc.tube.TubeSocket_-Mount>
-            </entry>
-            <entry>
-              <string>Label</string>
-              <awt-color hex="acaca7"/>
-            </entry>
-            <entry>
-              <string>Electrode Labels</string>
-              <string>IS,H,P,S,G,n/c,H,C</string>
-            </entry>
-            <entry>
-              <string>Base</string>
-              <diylc.tube.TubeSocket_-Base>OCTAL</diylc.tube.TubeSocket_-Base>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="0.315" y="0.13"/>
-            <point x="0.13" y="0.315"/>
-            <point x="-0.13" y="0.315"/>
-            <point x="-0.315" y="0.13"/>
-            <point x="-0.315" y="-0.13"/>
-            <point x="-0.13" y="-0.315"/>
-            <point x="0.13" y="-0.315"/>
-            <point x="0.315" y="-0.13"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-02T14:00:00</deletedOn>
         </org.diylc.core.Template>
       </list>
     </entry>
@@ -3258,111 +1697,19 @@
       <list>
         <org.diylc.core.Template>
           <name>125B</name>
-          <values>
-            <entry>
-              <string>Radius</string>
-              <org.diylc.core.measures.Size value="5.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="eeeeee"/>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="a6a6a6"/>
-            </entry>
-            <entry>
-              <string>Border Thickness</string>
-              <org.diylc.core.measures.Size value="0.2" unit="mm"/>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="4.815" y="2.64"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-01T23:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>A</name>
-          <values>
-            <entry>
-              <string>Radius</string>
-              <org.diylc.core.measures.Size value="5.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="eeeeee"/>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="a6a6a6"/>
-            </entry>
-            <entry>
-              <string>Border Thickness</string>
-              <org.diylc.core.measures.Size value="0.2" unit="mm"/>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="3.545" y="1.525"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-01T23:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>B</name>
-          <values>
-            <entry>
-              <string>Radius</string>
-              <org.diylc.core.measures.Size value="5.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="eeeeee"/>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="a6a6a6"/>
-            </entry>
-            <entry>
-              <string>Border Thickness</string>
-              <org.diylc.core.measures.Size value="0.2" unit="mm"/>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="4.41" y="2.36"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-01T23:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>BB</name>
-          <values>
-            <entry>
-              <string>Radius</string>
-              <org.diylc.core.measures.Size value="5.0" unit="mm"/>
-            </entry>
-            <entry>
-              <string>Color</string>
-              <awt-color hex="eeeeee"/>
-            </entry>
-            <entry>
-              <string>Border</string>
-              <awt-color hex="a6a6a6"/>
-            </entry>
-            <entry>
-              <string>Border Thickness</string>
-              <org.diylc.core.measures.Size value="0.2" unit="mm"/>
-            </entry>
-          </values>
-          <points>
-            <point x="0.0" y="0.0"/>
-            <point x="4.695" y="3.69"/>
-          </points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2022-10-30T13:25:15.3894874</createdOn>
+          <deletedOn>2026-11-01T23:00:00</deletedOn>
         </org.diylc.core.Template>
       </list>
     </entry>
@@ -4432,183 +2779,43 @@
       <list>
         <org.diylc.core.Template>
           <name>HS10</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="10.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="15.9" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="16.5" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="7.05" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="4.1" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>TWO_DIAGONAL</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="11.3" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="2.4" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="2.0" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="1.181" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS15</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="15.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="19.9" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="21.0" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="8.3" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="5.1" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>TWO_DIAGONAL</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="14.3" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="2.4" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="2.0" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="1.437" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS25</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="25.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="27.3" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="28.0" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="11.85" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="8.2" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>TWO_DIAGONAL</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="18.3" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="3.2" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="2.0" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="2.008" y="0.0"/></points>
-          <defaultFlag>true</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS50</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="50.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="49.1" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="29.7" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="11.7" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="8.3" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>TWO_DIAGONAL</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="39.7" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="3.2" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="2.0" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="2.854" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS75</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="75.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="48.7" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="47.5" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="11.65" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="10.5" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>FOUR</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="29.0" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="4.4" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="3.2" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="2.835" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS100</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="100.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="65.2" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="47.5" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="11.4" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="10.5" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>FOUR</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="35.0" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="4.4" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="3.2" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="3.465" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS150</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="150.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="97.7" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="47.5" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="11.65" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="10.5" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>SIX</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="29.0" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="4.4" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="3.2" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="4.764" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS200</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="200.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="89.7" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="72.5" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="28.0" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="15.3" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>SIX</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="35.0" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="5.1" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="6.0" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="5.736" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS250</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="250.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="109.7" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="72.5" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="28.65" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="15.3" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>SIX</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="44.5" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="5.1" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="6.0" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="6.575" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
         <org.diylc.core.Template>
           <name>HS300</name>
-          <values>
-            <entry><string>Value</string><null/></entry>
-            <entry><string>Power Rating</string><org.diylc.core.measures.Power value="300.0" unit="W"/></entry>
-            <entry><string>Length</string><org.diylc.core.measures.Size value="127.7" unit="mm"/></entry>
-            <entry><string>Width</string><org.diylc.core.measures.Size value="72.5" unit="mm"/></entry>
-            <entry><string>Lead Length</string><org.diylc.core.measures.Size value="28.35" unit="mm"/></entry>
-            <entry><string>Lip Width</string><org.diylc.core.measures.Size value="13.5" unit="mm"/></entry>
-            <entry><string>Mounting Holes</string><diylc.passive.HeatSinkResistor_-MountingHoleCount>SIX</diylc.passive.HeatSinkResistor_-MountingHoleCount></entry>
-            <entry><string>Hole Spacing</string><org.diylc.core.measures.Size value="52.0" unit="mm"/></entry>
-            <entry><string>Hole Diameter</string><org.diylc.core.measures.Size value="6.6" unit="mm"/></entry>
-            <entry><string>Lead Diameter</string><org.diylc.core.measures.Size value="6.0" unit="mm"/></entry>
-          </values>
-          <points><point x="0.0" y="0.0"/><point x="7.260" y="0.0"/></points>
-          <defaultFlag>false</defaultFlag>
-          <createdOn>2026-04-02T18:38:00.0000000</createdOn>
+          <deletedOn>2026-11-04T12:00:00</deletedOn>
         </org.diylc.core.Template>
       </list>
     </entry>

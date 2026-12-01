@@ -22,12 +22,12 @@ public class RotateSelectionAction extends AbstractAction {
     this.direction = direction;
     if (direction > 0) {
       putValue(AbstractAction.NAME, "Rotate Clockwise");
-      putValue(AbstractAction.SMALL_ICON, IconLoader.RotateCW.getIcon());
+      putValue(AbstractAction.SMALL_ICON, IconLoader.RotateCw.getIcon());
       putValue(AbstractAction.ACCELERATOR_KEY,
           KeyStroke.getKeyStroke(KeyEvent.VK_RIGHT, ActionEvent.ALT_MASK));
     } else {
       putValue(AbstractAction.NAME, "Rotate Counterclockwise");
-      putValue(AbstractAction.SMALL_ICON, IconLoader.RotateCCW.getIcon());
+      putValue(AbstractAction.SMALL_ICON, IconLoader.RotateCcw.getIcon());
       putValue(AbstractAction.ACCELERATOR_KEY,
           KeyStroke.getKeyStroke(KeyEvent.VK_LEFT, ActionEvent.ALT_MASK));
     }

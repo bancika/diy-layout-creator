@@ -117,7 +117,6 @@ Diameter|Diametro
 Directional|Direzionale
 Directly heated|Riscaldato Diretto
 Display|Display
-Display Pin #s|Mostra i Pin #s
 Dog Ear|Dog Ear
 Dot Spacing|Spaziatura Punti
 Dotted|Tratteggiato
@@ -714,3 +713,26 @@ AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now
 UI Theme|Tema dell'interfaccia
 System|Sistema
 UI theme selection will be applied after the application is restarted.|La selezione del tema dell'interfaccia verrà applicata dopo il riavvio dell'applicazione.
+Pin Names|Nomi dei Pin
+Pin Labels|Etichette dei Pin
+Names|Nomi
+Hardware|Minuteria
+Sides|Lati
+All|Tutti
+Front and Back|Fronte e retro
+Click to choose from %s variants|Fai clic per scegliere tra %s varianti
+Flange|Flangia
+Set default variant|Imposta come variante predefinita
+Remove default variant|Rimuovi variante predefinita
+Delete variant|Elimina variante
+Are you sure you want to delete variant "%s"?|Eliminare davvero la variante "%s"?
+Delete|Elimina
+Set default model|Imposta come modello predefinito
+Remove default model|Rimuovi modello predefinito
+Value Notation|Notazione dei valori
+Decimal (4.7K, 0.22uF, 6.3V)|Decimale (4.7K, 0.22uF, 6.3V)
+RKM (4K7, 0u22, 6V3)|RKM (4K7, 0u22, 6V3)
+Fade Copper Under Board|Attenua il rame sotto la scheda
+Board Side|Lato della scheda
+Bottom Traces|Tracce inferiori
+Top Traces|Tracce superiori

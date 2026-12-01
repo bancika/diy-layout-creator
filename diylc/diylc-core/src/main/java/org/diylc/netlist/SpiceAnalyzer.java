@@ -49,7 +49,7 @@ public class SpiceAnalyzer extends AbstractNetlistAnalyzer implements INetlistAn
 
   @Override
   public String getIconName() {
-    return "JarBeanInto";
+    return "FileCode";
   }
   
   @Override

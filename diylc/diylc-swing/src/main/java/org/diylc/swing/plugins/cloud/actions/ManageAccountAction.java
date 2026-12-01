@@ -41,7 +41,7 @@ public class ManageAccountAction extends AbstractAction {
     super();
     this.cloudPlugIn = cloudPlugIn;
     putValue(AbstractAction.NAME, "Manage Account");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.IdCardEdit.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.UserPen.getIcon());
   }
 
   @Override

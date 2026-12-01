@@ -52,7 +52,9 @@ import org.diylc.plugins.chatbot.model.AiCatalogIndexEntry;
 import org.diylc.plugins.chatbot.model.pinout.AiPinout;
 import org.diylc.presenter.ComparatorFactory;
 import org.diylc.presenter.ComponentProcessor;
+import org.diylc.presenter.DatasheetService;
 import org.diylc.presenter.ReleaseHistory;
+import org.diylc.utils.ReflectionUtils;
 
 /**
  * Standalone tool that generates component catalog JSON files from the current codebase.
@@ -175,6 +177,18 @@ public class ComponentCatalogGenerator {
       comp.put("notes", notes);
     }
 
+    // a datasheet lists one row per part, so the model names are the distinct values of its model
+    // column
+    List<String[]> datasheet = ct.getDatasheet();
+    if (datasheet != null) {
+      int column = DatasheetService.getInstance().getModelColumn(ct.getInstanceClass());
+      List<String> models = datasheet.stream()
+          .map(row -> row[column].trim())
+          .distinct()
+          .collect(Collectors.toList());
+      comp.put("datasheetModels", models);
+    }
+
     // Extract editable properties
     try {
       List<PropertyWrapper> properties = processor.extractProperties(ct.getInstanceClass());
@@ -214,9 +228,11 @@ public class ComponentCatalogGenerator {
           }
         }
 
-        // Include enum possible values (using name() instead of toString())
+        // Include enum possible values (using name() instead of toString()), leaving out the
+        // deprecated ones the editor does not offer either
         if (propType.isEnum()) {
           List<String> possibleValues = Arrays.stream(propType.getEnumConstants())
+              .filter(e -> !ReflectionUtils.isDeprecated((Enum<?>) e))
               .map(e -> ((Enum<?>) e).name())
               .collect(Collectors.toList());
           prop.put("possibleValues", possibleValues);
