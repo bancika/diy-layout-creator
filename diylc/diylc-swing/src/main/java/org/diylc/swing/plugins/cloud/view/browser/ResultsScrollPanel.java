@@ -68,6 +68,7 @@ import org.diylc.common.DummyView;
 import org.diylc.swing.gui.components.HTMLTextArea;
 import org.diylc.swing.gui.editor.PropertyEditorDialog;
 import org.diylc.utils.IconLoader;
+import org.diylc.utils.LookAndFeelUtils;
 import org.diylc.swing.plugins.cloud.ThumbnailGenerator;
 import org.diylc.swing.plugins.cloud.view.CommentDialog;
 import org.diylc.swing.plugins.file.FileFilterEnum;
@@ -594,7 +595,8 @@ public class ResultsScrollPanel extends JScrollPane {
 
   public JLabel getTopLabel() {
     if (topLabel == null) {
-      topLabel = new JLabel("<html><font color='blue'><u>To the top</u></html>");
+      topLabel = new JLabel(
+          "<html><font color='" + LookAndFeelUtils.linkHtmlColor() + "'><u>To the top</u></html>");
       topLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       topLabel.addMouseListener(new MouseAdapter() {
         @Override

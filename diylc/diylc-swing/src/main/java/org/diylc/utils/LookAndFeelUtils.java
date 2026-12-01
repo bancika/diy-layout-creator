@@ -82,4 +82,19 @@ public class LookAndFeelUtils {
   public static String themeHtmlColor(String light, String dark) {
     return isDark() ? dark : light;
   }
+
+  /**
+   * The look and feel's hyperlink color, or plain blue where it defines none, as Aqua does.
+   */
+  public static Color linkColor() {
+    Color color = UIManager.getColor("Component.linkColor");
+    return color != null ? color : Color.blue;
+  }
+
+  /**
+   * Same as {@link #linkColor()} for colors embedded into HTML, in "#rrggbb" form.
+   */
+  public static String linkHtmlColor() {
+    return String.format("#%06x", linkColor().getRGB() & 0xffffff);
+  }
 }

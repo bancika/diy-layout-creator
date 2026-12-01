@@ -27,7 +27,6 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Cursor;
 import java.awt.Desktop;
-import java.awt.Color;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.net.URI;
@@ -46,6 +45,7 @@ import org.apache.log4j.Logger;
 import org.diylc.lang.LangUtil;
 import org.diylc.swing.plugins.cloud.actions.LoginAction;
 import org.diylc.swingframework.ButtonDialog;
+import org.diylc.utils.LookAndFeelUtils;
 
 public class LoginDialog extends ButtonDialog {
 
@@ -118,7 +118,7 @@ public class LoginDialog extends ButtonDialog {
   private JLabel getForgotPasswordLabel() {
     if (forgotPasswordLabel == null) {
       forgotPasswordLabel = new JLabel("<html><u>" + LangUtil.translate("Forgot Password?") + "</u></html>");
-      forgotPasswordLabel.setForeground(Color.BLUE);
+      forgotPasswordLabel.setForeground(LookAndFeelUtils.linkColor());
       forgotPasswordLabel.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       forgotPasswordLabel.addMouseListener(new MouseAdapter() {
         @Override

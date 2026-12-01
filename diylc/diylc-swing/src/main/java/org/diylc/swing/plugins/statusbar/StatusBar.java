@@ -75,6 +75,7 @@ import org.diylc.presenter.Presenter;
 import org.diylc.swing.ISwingUI;
 import org.diylc.swing.gui.ClickableHtmlUtils;
 import org.diylc.utils.IconLoader;
+import org.diylc.utils.LookAndFeelUtils;
 
 public class StatusBar extends JPanel implements IPlugIn {
 
@@ -108,6 +109,7 @@ public class StatusBar extends JPanel implements IPlugIn {
   public static String UPDATE_URL = "http://diy-fever.com/diylc/api/v1/update.xml";  
   private static final Format sizeFormat = new DecimalFormat("0.##");
   private static final int MAX_SELECTED_COMPONENTS = 15;
+  private static final String NAME_COLOR = LookAndFeelUtils.linkHtmlColor();
 
   private JComboBox<Double> zoomBox;
   private UpdateLabel updateLabel;
@@ -474,13 +476,15 @@ public class StatusBar extends JPanel implements IPlugIn {
         Collection<IDIYComponent<?>> stuckComponents = (Collection<IDIYComponent<?>>) params[1];
         Collection<String> componentNames = new HashSet<String>();
         for (IDIYComponent<?> component : selection) {
-          componentNames.add("<font color='blue'>" + component.getName() + "</font>");
+          componentNames.add(
+              "<font color='" + NAME_COLOR + "'>" + component.getName() + "</font>");
         }
         this.selectedComponentNames = new ArrayList<String>(componentNames);
         Collections.sort(this.selectedComponentNames);
         this.stuckComponentNames = new ArrayList<String>();
         for (IDIYComponent<?> component : stuckComponents) {
-          this.stuckComponentNames.add("<font color='blue'>" + component.getName() + "</font>");
+          this.stuckComponentNames.add(
+              "<font color='" + NAME_COLOR + "'>" + component.getName() + "</font>");
         }
         this.stuckComponentNames.removeAll(this.selectedComponentNames);
         Collections.sort(this.stuckComponentNames);
@@ -495,7 +499,8 @@ public class StatusBar extends JPanel implements IPlugIn {
       case AVAILABLE_CTRL_POINTS_CHANGED:
         componentNamesUnderCursor = new ArrayList<String>();
         for (IDIYComponent<?> component : ((Map<IDIYComponent<?>, Integer>) params[0]).keySet()) {
-          componentNamesUnderCursor.add("<font color='blue'>" + component.getName() + "</font>");
+          componentNamesUnderCursor.add(
+              "<font color='" + NAME_COLOR + "'>" + component.getName() + "</font>");
         }
         Collections.sort(componentNamesUnderCursor);
         refreshStatusText();
@@ -552,8 +557,8 @@ public class StatusBar extends JPanel implements IPlugIn {
       }
     } else {
       if (forceInstatiate != null && forceInstatiate)
-        statusText =  "<html>" + DRAG_TO_PLACE_A_NEW + " <font color='blue'>" + componentSlot.getName()
-            + "</font></html>";
+        statusText = "<html>" + DRAG_TO_PLACE_A_NEW + " <font color='" + NAME_COLOR + "'>"
+            + componentSlot.getName() + "</font></html>";
       else
       switch (componentSlot.getCreationMethod()) {
         case POINT_BY_POINT:
@@ -564,13 +569,14 @@ public class StatusBar extends JPanel implements IPlugIn {
             count = "second";
           }
           statusText =
-              "<html>" + String.format(CLICK_TO_SET_POINT, count, "<font color='blue'>"
-                  + componentSlot.getName() + "</font>", "<b>Esc</b>") + "</html>";
+              "<html>" + String.format(CLICK_TO_SET_POINT, count,
+                  "<font color='" + NAME_COLOR + "'>" + componentSlot.getName() + "</font>",
+                  "<b>Esc</b>") + "</html>";
           break;
         case SINGLE_CLICK:
           statusText =
-              "<html>" + String.format(CLICK_TO_CREATE, "<font color='blue'>" + componentSlot.getName()
-              + "</font>", "<b>Esc</b>") + "</html>";
+              "<html>" + String.format(CLICK_TO_CREATE, "<font color='" + NAME_COLOR + "'>"
+                  + componentSlot.getName() + "</font>", "<b>Esc</b>") + "</html>";
           break;
       }
     }
