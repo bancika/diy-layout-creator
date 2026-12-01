@@ -721,6 +721,10 @@
 					<changeType>BUG_FIX</changeType>
 					<description>Command line export (--export) no longer stops on a dialog, and exits with an error code when the project cannot be opened instead of exporting an empty drawing</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Project Explorer no longer stays blank when a project contains a resistor symbol with an empty power rating</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>

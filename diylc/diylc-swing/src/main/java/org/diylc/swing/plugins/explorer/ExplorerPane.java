@@ -421,6 +421,16 @@ public class ExplorerPane extends JPanel {
     }
   }
 
+  // a component that fails here, typically a broken backward-compatibility path in an old file,
+  // would otherwise leave the whole explorer blank
+  private static String getValueForDisplay(IDIYComponent<?> component) {
+    try {
+      return component.getValueForDisplay();
+    } catch (RuntimeException e) {
+      return null;
+    }
+  }
+
   private class ComponentListModel extends AbstractListModel<ComponentGroupItem> {
 
     private static final long serialVersionUID = 1L;
@@ -608,7 +618,7 @@ public class ExplorerPane extends JPanel {
 
         int layerId = (int) Math.round(zOrder);
 
-        String valueForDisplay = component.getValueForDisplay();
+        String valueForDisplay = getValueForDisplay(component);
         if (isSelected) {
           if (valueForDisplay == null || valueForDisplay.trim().isEmpty()) {
             renderer.setText(String.format("[L%s] %s", layerId, component.getName()));
@@ -736,7 +746,7 @@ public class ExplorerPane extends JPanel {
         labels.add(component.getName());
         // toString() drives the name and type sorts
         labels.add(component.toString());
-        labels.add(component.getValueForDisplay());
+        labels.add(getValueForDisplay(component));
       }
       Map<Set<UUID>, String> groupNames = new HashMap<>();
       if (groups != null) {

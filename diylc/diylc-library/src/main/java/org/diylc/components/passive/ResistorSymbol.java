@@ -81,7 +81,7 @@ public class ResistorSymbol extends AbstractSchematicLeadedSymbol<Resistance> {
   @EditableProperty(name = "Power Rating")
   public org.diylc.core.measures.Power getPowerNew() {
     // Backward compatibility
-    if (powerNew == null) {
+    if (powerNew == null && power != null) {
       powerNew = power.convertToNewFormat();
       // Clear old value, don't need it anymore
       power = null;
