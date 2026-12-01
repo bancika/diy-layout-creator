@@ -29,7 +29,6 @@ import org.diylc.common.DistributionMode;
 import org.diylc.common.INetlistAnalyzer;
 import org.diylc.common.IPlugInPort;
 import org.diylc.core.ExpansionMode;
-import org.diylc.core.Theme;
 import org.diylc.swing.actions.CheckProximityAction;
 import org.diylc.swing.actions.ComponentBrowserAction;
 import org.diylc.swing.actions.ComponentCategoryAction;
@@ -40,7 +39,6 @@ import org.diylc.swing.actions.FindAction;
 import org.diylc.swing.actions.FlexibleLeadsAction;
 import org.diylc.swing.actions.RenumberAction;
 import org.diylc.swing.actions.ResetCategoriesAction;
-import org.diylc.swing.actions.ThemeAction;
 import org.diylc.swing.actions.ToggleAction;
 import org.diylc.swing.actions.edit.AlignSelectionAction;
 import org.diylc.swing.actions.edit.BringToFrontAction;
@@ -270,10 +268,6 @@ public class ActionFactory {
   public ToggleAction createToggleAction(String title, String configKey, String groupName,
       String defaultValue, Icon icon) {
     return new ToggleAction(title, configKey, groupName, defaultValue, icon);
-  }
-
-  public ThemeAction createThemeAction(IPlugInPort plugInPort, Theme theme) {
-    return new ThemeAction(plugInPort, theme);
   }
 
   public ComponentBrowserAction createComponentBrowserAction(String browserType) {

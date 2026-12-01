@@ -708,7 +708,6 @@ Reconnect %s to %s|Reconnecter %s à %s
 Editing your circuit:|La modification de votre circuit :
 Generating new layouts:|La génération de nouvelles implantations :
 AI Circuit Analyzer requires a DIYLC Cloud account. Would you like to log in now?|L'analyseur de circuit IA nécessite un compte DIYLC Cloud. Voulez-vous vous connecter maintenant ?
-UI Theme|Thème de l'interface
 System|Système
 UI theme selection will be applied after the application is restarted.|La sélection du thème de l'interface sera appliquée après le redémarrage de l'application.
 Pin Names|Noms des broches
@@ -734,3 +733,6 @@ Fade Copper Under Board|Estomper le cuivre sous la carte
 Board Side|Côté de la carte
 Bottom Traces|Pistes du dessous
 Top Traces|Pistes du dessus
+Canvas|Zone de dessin
+UI|Interface
+Auto|Automatique

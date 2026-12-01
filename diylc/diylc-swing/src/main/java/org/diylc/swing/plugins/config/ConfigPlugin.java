@@ -17,13 +17,16 @@
  */
 package org.diylc.swing.plugins.config;
 
+import java.awt.Color;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.InputStream;
 import java.util.EnumSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.Icon;
+import javax.swing.UIManager;
 import org.apache.log4j.Logger;
 import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.appframework.miscutils.IConfigListener;
@@ -58,7 +61,11 @@ public class ConfigPlugin implements IPlugIn {
 
   private static final String CONFIG_MENU = "Config";
   private static final String THEME_MENU = "Theme";
-  private static final String UI_THEME_MENU = "UI Theme";
+  private static final String CANVAS_THEME_MENU = "Canvas";
+  private static final String UI_THEME_MENU = "UI";
+  private static final String CANVAS_THEME_KEY = "canvasTheme";
+  private static final String CANVAS_THEME_AUTO = "Auto";
+  private static final String LIGHT_CANVAS_THEME = "Light";
   private static final String RULER_MENU = "Ruler Inch Subdivision...";
   private static final String SNAP_MENU = "Snap To";
   private static final String VALUE_NOTATION_MENU = "Value Notation";
@@ -203,24 +210,34 @@ public class ConfigPlugin implements IPlugIn {
         ActionFactory.getInstance()
             .createConfigAction(plugInPort, "Sticky Points", IPlugInPort.STICKY_POINTS_KEY, true), CONFIG_MENU);      
 
-    Map<String, String> themeContents = ResourceUtils.getResourceContents(THEMES_DIR);
-    if (!themeContents.isEmpty()) {
-      XStream xStream = new XStream(new DomDriver());
-      xStream.addPermission(AnyTypePermission.ANY);
-      swingUI.injectSubmenu(THEME_MENU, IconLoader.Palette.getIcon(), CONFIG_MENU);
-      themeContents.entrySet().stream()
-          .sorted(Map.Entry.comparingByKey())
-          .forEach(entry -> {
-            if (entry.getKey().toLowerCase().endsWith(".xml")) {
-              try {
-                Theme theme = (Theme) xStream.fromXML(entry.getValue());
-//                LOG.debug("Found theme: " + theme.getName());
-                swingUI.injectMenuAction(ActionFactory.getInstance().createThemeAction(plugInPort, theme), THEME_MENU);
-              } catch (Exception e) {
-                LOG.error("Could not load theme file " + entry.getKey(), e);
-              }
+    swingUI.injectSubmenu(THEME_MENU, IconLoader.Palette.getIcon(), CONFIG_MENU);
+    Map<String, Theme> canvasThemes = loadCanvasThemes();
+    if (!canvasThemes.isEmpty()) {
+      // the choice has to be in place before the menu items read it
+      applyCanvasTheme(plugInPort, canvasThemes);
+      swingUI.injectSubmenu(CANVAS_THEME_MENU, IconLoader.Grid3x3.getIcon(), THEME_MENU);
+      swingUI.injectMenuAction(ActionFactory.getInstance().createToggleAction(CANVAS_THEME_AUTO,
+          CANVAS_THEME_KEY, CANVAS_THEME_MENU, CANVAS_THEME_AUTO), CANVAS_THEME_MENU);
+      swingUI.injectMenuAction(null, CANVAS_THEME_MENU);
+      for (String name : canvasThemes.keySet()) {
+        swingUI.injectMenuAction(ActionFactory.getInstance().createToggleAction(name,
+            CANVAS_THEME_KEY, CANVAS_THEME_MENU, CANVAS_THEME_AUTO), CANVAS_THEME_MENU);
+      }
+      ConfigurationManager.getInstance().addConfigListener(CANVAS_THEME_KEY,
+          new IConfigListener() {
+
+            @Override
+            public void valueChanged(String key, Object value) {
+              applyCanvasTheme(plugInPort, canvasThemes);
             }
           });
+    }
+    swingUI.injectSubmenu(UI_THEME_MENU, IconLoader.SunMoon.getIcon(), THEME_MENU);
+    for (String uiTheme : new String[] {LookAndFeelUtils.UI_THEME_SYSTEM,
+        LookAndFeelUtils.UI_THEME_LIGHT, LookAndFeelUtils.UI_THEME_DARK}) {
+      swingUI.injectMenuAction(ActionFactory.getInstance().createToggleAction(uiTheme,
+          LookAndFeelUtils.UI_THEME_KEY, UI_THEME_MENU, LookAndFeelUtils.UI_THEME_DEFAULT),
+          UI_THEME_MENU);
     }
 
     swingUI.injectSubmenu(COMPONENT_BROWSER_MENU, IconLoader.Hammer.getIcon(), CONFIG_MENU);
@@ -229,14 +246,6 @@ public class ConfigPlugin implements IPlugIn {
         COMPONENT_BROWSER_MENU);
     swingUI.injectMenuAction(ActionFactory.getInstance().createComponentBrowserAction(TABBED_TOOLBAR),
         COMPONENT_BROWSER_MENU);
-
-    swingUI.injectSubmenu(UI_THEME_MENU, IconLoader.SunMoon.getIcon(), CONFIG_MENU);
-    for (String uiTheme : new String[] {LookAndFeelUtils.UI_THEME_SYSTEM,
-        LookAndFeelUtils.UI_THEME_LIGHT, LookAndFeelUtils.UI_THEME_DARK}) {
-      swingUI.injectMenuAction(ActionFactory.getInstance().createToggleAction(uiTheme,
-          LookAndFeelUtils.UI_THEME_KEY, UI_THEME_MENU, LookAndFeelUtils.UI_THEME_DEFAULT),
-          UI_THEME_MENU);
-    }
 
     swingUI.injectSubmenu(VALUE_NOTATION_MENU, IconLoader.DecimalsArrowRight.getIcon(),
         CONFIG_MENU);
@@ -264,10 +273,76 @@ public class ConfigPlugin implements IPlugIn {
 
           @Override
           public void valueChanged(String key, Object value) {
-            swingUI.showMessage(UI_THEME_RESTART, LangUtil.translate(UI_THEME_MENU),
+            swingUI.showMessage(UI_THEME_RESTART, LangUtil.translate(THEME_MENU),
                 ISwingUI.INFORMATION_MESSAGE);
           }
         });
+  }
+
+  /**
+   * Bundled canvas themes by name, in the order of their file names.
+   */
+  private Map<String, Theme> loadCanvasThemes() {
+    Map<String, Theme> themes = new LinkedHashMap<String, Theme>();
+    XStream xStream = new XStream(new DomDriver());
+    xStream.addPermission(AnyTypePermission.ANY);
+    ResourceUtils.getResourceContents(THEMES_DIR).entrySet().stream()
+        .sorted(Map.Entry.comparingByKey())
+        .filter(entry -> entry.getKey().toLowerCase().endsWith(".xml"))
+        .forEach(entry -> {
+          try {
+            Theme theme = (Theme) xStream.fromXML(entry.getValue());
+            themes.put(theme.getName(), theme);
+          } catch (Exception e) {
+            LOG.error("Could not load theme file " + entry.getKey(), e);
+          }
+        });
+    return themes;
+  }
+
+  /**
+   * Components read the selected theme straight from the configuration, so the choice is kept
+   * under its own key and the theme it resolves to is what gets selected. Selecting the bundled
+   * theme every time also replaces colors saved by an older version of the same theme.
+   */
+  private void applyCanvasTheme(IPlugInPort plugInPort, Map<String, Theme> themes) {
+    ConfigurationManager config = ConfigurationManager.getInstance();
+    String choice = config.readString(CANVAS_THEME_KEY, null);
+    if (choice == null) {
+      // older versions saved only the theme itself, with Light as the default; anyone still on
+      // the default moves to Auto, anyone who picked another theme keeps it
+      Theme selected = plugInPort.getSelectedTheme();
+      choice = selected == null || LIGHT_CANVAS_THEME.equals(selected.getName())
+          ? CANVAS_THEME_AUTO : selected.getName();
+      config.writeValue(CANVAS_THEME_KEY, choice);
+    }
+    Theme theme = themes.get(choice);
+    if (theme == null) {
+      // Auto, or a theme that no longer ships; the light look and feels all draw their content
+      // on white, which the bundled Light theme already matches
+      theme = LookAndFeelUtils.isDark() ? createLookAndFeelTheme() : themes.get(LIGHT_CANVAS_THEME);
+    }
+    if (theme != null) {
+      plugInPort.setSelectedTheme(theme);
+    }
+  }
+
+  /**
+   * A canvas theme in the colors of the look and feel's content areas, with the grid and the dots
+   * blended from the background towards the foreground so they stay subtle on any background.
+   */
+  private static Theme createLookAndFeelTheme() {
+    // copied into plain colors, since the theme is saved to the configuration
+    Color background = new Color(UIManager.getColor("EditorPane.background").getRGB());
+    Color foreground = new Color(UIManager.getColor("EditorPane.foreground").getRGB());
+    return new Theme(CANVAS_THEME_AUTO, background, blend(background, foreground, 0.15),
+        blend(background, foreground, 0.4), foreground);
+  }
+
+  private static Color blend(Color from, Color to, double ratio) {
+    return new Color((int) Math.round(from.getRed() + (to.getRed() - from.getRed()) * ratio),
+        (int) Math.round(from.getGreen() + (to.getGreen() - from.getGreen()) * ratio),
+        (int) Math.round(from.getBlue() + (to.getBlue() - from.getBlue()) * ratio));
   }
 
   @Override
