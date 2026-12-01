@@ -485,7 +485,7 @@ class ComponentTabbedPane extends JTabbedPane {
         final boolean isFavorite = favorites != null && favorites.indexOf(fav) >= 0;
         final JMenuItem favoritesItem =
             new JMenuItem(isFavorite ? "Remove From Favorites" : "Add To Favorites",
-                isFavorite ? IconLoader.StarBlue.getIcon() : IconLoader.StarGrey.getIcon());
+                isFavorite ? IconLoader.Star.getIcon() : IconLoader.StarOff.getIcon());
         favoritesItem.addActionListener(new ActionListener() {
 
           @Override

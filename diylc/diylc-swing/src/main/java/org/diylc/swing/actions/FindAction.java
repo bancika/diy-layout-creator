@@ -27,7 +27,7 @@ public class FindAction extends AbstractAction {
     this.plugInPort = plugInPort;
     this.swingUI = swingUI;
     putValue(AbstractAction.NAME, "Find");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.SearchBox.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.TextSearch.getIcon());
     putValue(AbstractAction.ACCELERATOR_KEY,
         KeyStroke.getKeyStroke(KeyEvent.VK_F, Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
   }

@@ -29,7 +29,7 @@ public class PrintAction extends AbstractAction {
       this.swingUI = swingUI;
       putValue(AbstractAction.NAME, "Print...");
       putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_P, keyModifiers));
-      putValue(AbstractAction.SMALL_ICON, IconLoader.Print.getIcon());
+      putValue(AbstractAction.SMALL_ICON, IconLoader.Printer.getIcon());
     }
 
     @Override

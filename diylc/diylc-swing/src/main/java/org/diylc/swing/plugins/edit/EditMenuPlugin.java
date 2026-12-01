@@ -30,6 +30,9 @@ import java.awt.datatransfer.Transferable;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.Map;
+
+import javax.swing.Action;
+
 import org.diylc.appframework.undo.IUndoListener;
 import org.diylc.appframework.undo.UndoHandler;
 
@@ -325,8 +328,13 @@ public class EditMenuPlugin implements IPlugIn, ClipboardOwner {
 
     ActionFactory actionFactory = ActionFactory.getInstance();
 
-    swingUI.injectMenuAction(undoHandler.getUndoAction(), EDIT_TITLE);
-    swingUI.injectMenuAction(undoHandler.getRedoAction(), EDIT_TITLE);
+    // the undo and redo actions come from the framework with its own icons
+    Action undoAction = undoHandler.getUndoAction();
+    Action redoAction = undoHandler.getRedoAction();
+    undoAction.putValue(Action.SMALL_ICON, IconLoader.Undo2.getIcon());
+    redoAction.putValue(Action.SMALL_ICON, IconLoader.Redo2.getIcon());
+    swingUI.injectMenuAction(undoAction, EDIT_TITLE);
+    swingUI.injectMenuAction(redoAction, EDIT_TITLE);
     swingUI.injectMenuAction(null, EDIT_TITLE);
     swingUI.injectMenuAction(getCutAction(), EDIT_TITLE);
     swingUI.injectMenuAction(getCopyAction(), EDIT_TITLE);
@@ -337,7 +345,7 @@ public class EditMenuPlugin implements IPlugIn, ClipboardOwner {
     swingUI.injectMenuAction(actionFactory.createSelectAllAction(plugInPort), EDIT_TITLE);
     swingUI.injectMenuAction(getEditSelectionAction(), EDIT_TITLE);
     swingUI.injectMenuAction(getDeleteSelectionAction(), EDIT_TITLE);
-    swingUI.injectSubmenu(TRANSFORM_TITLE, IconLoader.MagicWand.getIcon(), EDIT_TITLE);
+    swingUI.injectSubmenu(TRANSFORM_TITLE, IconLoader.WandSparkles.getIcon(), EDIT_TITLE);
     swingUI.injectMenuAction(getRotateClockwiseAction(), TRANSFORM_TITLE);
     swingUI.injectMenuAction(getRotateCounterclockwiseAction(), TRANSFORM_TITLE);
     swingUI.injectMenuAction(null, TRANSFORM_TITLE);
@@ -351,7 +359,7 @@ public class EditMenuPlugin implements IPlugIn, ClipboardOwner {
     swingUI.injectMenuAction(null, TRANSFORM_TITLE);
     swingUI.injectMenuAction(getGroupAction(), TRANSFORM_TITLE);
     swingUI.injectMenuAction(getUngroupAction(), TRANSFORM_TITLE);
-    swingUI.injectSubmenu(ALIGN_TITLE, IconLoader.AlignDistribute.getIcon(), EDIT_TITLE);
+    swingUI.injectSubmenu(ALIGN_TITLE, IconLoader.AlignStartVertical.getIcon(), EDIT_TITLE);
     for (AlignmentMode mode : AlignmentMode.values()) {
       swingUI.injectMenuAction(getAlignAction(mode), ALIGN_TITLE);
     }
@@ -361,10 +369,10 @@ public class EditMenuPlugin implements IPlugIn, ClipboardOwner {
     }
     swingUI.injectMenuAction(null, EDIT_TITLE);
     // swingUI.injectMenuAction(getSaveAsTemplateAction(), EDIT_TITLE);
-    swingUI.injectSubmenu(RENUMBER_TITLE, IconLoader.Sort.getIcon(), EDIT_TITLE);
+    swingUI.injectSubmenu(RENUMBER_TITLE, IconLoader.ArrowUpDown.getIcon(), EDIT_TITLE);
     swingUI.injectMenuAction(getRenumberXAxisAction(), RENUMBER_TITLE);
     swingUI.injectMenuAction(getRenumberYAxisAction(), RENUMBER_TITLE);
-    swingUI.injectSubmenu(EXPAND_TITLE, IconLoader.BranchAdd.getIcon(), EDIT_TITLE);
+    swingUI.injectSubmenu(EXPAND_TITLE, IconLoader.GitBranchPlus.getIcon(), EDIT_TITLE);
     swingUI.injectMenuAction(getExpandSelectionAllAction(), EXPAND_TITLE);
     swingUI.injectMenuAction(getExpandSelectionImmediateAction(), EXPAND_TITLE);
     swingUI.injectMenuAction(getExpandSelectionSameTypeAction(), EXPAND_TITLE);

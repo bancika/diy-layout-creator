@@ -53,13 +53,13 @@ public class DistributeSelectionAction extends AbstractAction {
   private static IconLoader getIcon(DistributionMode mode) {
     switch (mode) {
       case HORIZONTAL_CENTERS:
-        return IconLoader.DistributeCentersHorizontal;
+        return IconLoader.AlignHorizontalDistributeCenter;
       case HORIZONTAL_SPACING:
-        return IconLoader.DistributeSpacingHorizontal;
+        return IconLoader.AlignHorizontalSpaceBetween;
       case VERTICAL_CENTERS:
-        return IconLoader.DistributeCentersVertical;
+        return IconLoader.AlignVerticalDistributeCenter;
       default:
-        return IconLoader.DistributeSpacingVertical;
+        return IconLoader.AlignVerticalSpaceBetween;
     }
   }
 }

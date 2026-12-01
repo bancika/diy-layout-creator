@@ -30,7 +30,7 @@ public class NewAction extends AbstractAction {
     putValue(AbstractAction.NAME, "New");
     putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_N,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
-    putValue(AbstractAction.SMALL_ICON, IconLoader.DocumentPlain.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.File.getIcon());
   }
 
   @Override

@@ -22,7 +22,7 @@ public class CreateBomAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Create B.O.M.");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.BOM.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.ClipboardList.getIcon());
   }
 
   @Override

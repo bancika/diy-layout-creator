@@ -31,7 +31,7 @@ public class SaveAsAction extends AbstractAction {
     putValue(AbstractAction.NAME, "Save As");
     putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_S,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx() | ActionEvent.SHIFT_MASK));
-    putValue(AbstractAction.SMALL_ICON, IconLoader.DiskBlue.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.Save.getIcon());
   }
 
   @Override

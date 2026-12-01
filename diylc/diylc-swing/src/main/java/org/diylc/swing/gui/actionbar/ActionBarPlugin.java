@@ -59,7 +59,7 @@ public class ActionBarPlugin implements IPlugIn {
     new SupportOption(
       "Enjoying DIYLC? Click here to buy me a coffee :)",
       "Donate",
-      IconLoader.Donate,
+      IconLoader.HandHeart,
       HelpMenuPlugin.DONATE_URL
     ),
     new SupportOption(
@@ -71,7 +71,7 @@ public class ActionBarPlugin implements IPlugIn {
       new SupportOption(
           "Get the official DIYLC eBook",
           "Join Patreon",
-          IconLoader.Manual,
+          IconLoader.BookOpenText,
           HelpMenuPlugin.BOOK_URL
       )
   };
@@ -188,23 +188,23 @@ public class ActionBarPlugin implements IPlugIn {
       configToolbar = new ConfigToolbar();
 
       List<ToggleItem> toggleItems = new ArrayList<ToggleItem>();
-      toggleItems.add(new ToggleItem(IPlugInPort.SNAP_TO_NONE, IPlugInPort.SNAP_TO_NONE, IconLoader.SnapToNone.getIcon()));
-      toggleItems.add(new ToggleItem(IPlugInPort.SNAP_TO_GRID, IPlugInPort.SNAP_TO_GRID, IconLoader.SnapToGrid.getIcon()));
-      toggleItems.add(new ToggleItem(IPlugInPort.SNAP_TO_COMPONENTS, IPlugInPort.SNAP_TO_COMPONENTS, IconLoader.SnapToComponents.getIcon()));
+      toggleItems.add(new ToggleItem(IPlugInPort.SNAP_TO_NONE, IPlugInPort.SNAP_TO_NONE, IconLoader.Grid2x2X.getIcon()));
+      toggleItems.add(new ToggleItem(IPlugInPort.SNAP_TO_GRID, IPlugInPort.SNAP_TO_GRID, IconLoader.Grid3x3.getIcon()));
+      toggleItems.add(new ToggleItem(IPlugInPort.SNAP_TO_COMPONENTS, IPlugInPort.SNAP_TO_COMPONENTS, IconLoader.Magnet.getIcon()));
       configToolbar.addToggleLabel(LangUtil.translate("Snap To"), IPlugInPort.SNAP_TO_KEY, IPlugInPort.SNAP_TO_DEFAULT, toggleItems);
       
       configToolbar.add(new JLabel(" "));
       
-      configToolbar.add(LangUtil.translate("Continuous Creation"), IPlugInPort.CONTINUOUS_CREATION_KEY, IconLoader.Elements.getIcon(), false);
+      configToolbar.add(LangUtil.translate("Continuous Creation"), IPlugInPort.CONTINUOUS_CREATION_KEY, IconLoader.GraphPath.getIcon(), false);
       highlightConnectedAreasUpdateAction =
           configToolbar.add(LangUtil.translate("Highlight Connected Areas") + " (Alt)",
-              IconLoader.LaserPointer.getIcon(),
+              IconLoader.Flashlight.getIcon(),
               plugInPort.getOperationMode() == OperationMode.HIGHLIGHT_CONNECTED_AREAS,
               () -> plugInPort.setOperationMode(
                   plugInPort.getOperationMode() == OperationMode.EDIT ?
                       OperationMode.HIGHLIGHT_CONNECTED_AREAS :
                       OperationMode.EDIT));
-      configToolbar.add(LangUtil.translate("Sticky Points") + " (Ctrl)", IPlugInPort.STICKY_POINTS_KEY, IconLoader.GraphNodes.getIcon(), true);
+      configToolbar.add(LangUtil.translate("Sticky Points") + " (Ctrl)", IPlugInPort.STICKY_POINTS_KEY, IconLoader.Unlink.getIcon(), true);
     }
     return configToolbar;
   }

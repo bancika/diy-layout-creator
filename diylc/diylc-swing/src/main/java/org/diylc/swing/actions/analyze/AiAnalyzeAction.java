@@ -65,7 +65,7 @@ public class AiAnalyzeAction extends AbstractAction {
 
     String message = WAITING_MESSAGES[(int) (Math.random() * WAITING_MESSAGES.length)];
     JOptionPane optionPane = new JOptionPane(message,
-        JOptionPane.INFORMATION_MESSAGE, JOptionPane.DEFAULT_OPTION, IconLoader.BrainBig.getIcon(),
+        JOptionPane.INFORMATION_MESSAGE, JOptionPane.DEFAULT_OPTION, IconLoader.Brain.getIcon(48),
         new Object[] {"Cancel"});
     JDialog dialog = optionPane.createDialog(swingUI.getOwnerFrame(), "AI Circuit Analyzer");
     dialog.setModal(true);

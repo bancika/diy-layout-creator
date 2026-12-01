@@ -25,7 +25,7 @@ public class EditProjectAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Edit Project Settings");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.DocumentEdit.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.FilePen.getIcon());
   }
 
   @Override

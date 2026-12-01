@@ -17,7 +17,7 @@ public class ExitAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Exit");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.Exit.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.LogOut.getIcon());
   }
 
   @Override

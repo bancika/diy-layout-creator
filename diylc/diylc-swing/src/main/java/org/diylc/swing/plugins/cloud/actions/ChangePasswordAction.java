@@ -40,7 +40,7 @@ public class ChangePasswordAction extends AbstractAction {
     super();
     this.cloudPlugIn = cloudPlugIn;
     putValue(AbstractAction.NAME, "Change Password");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.KeyEdit.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.KeyRound.getIcon());
   }
 
   @Override

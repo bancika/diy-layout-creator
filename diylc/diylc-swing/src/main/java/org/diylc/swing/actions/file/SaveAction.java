@@ -30,7 +30,7 @@ public class SaveAction extends AbstractAction {
     putValue(AbstractAction.NAME, "Save");
     putValue(AbstractAction.ACCELERATOR_KEY, KeyStroke.getKeyStroke(KeyEvent.VK_S,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()));
-    putValue(AbstractAction.SMALL_ICON, IconLoader.DiskBlue.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.Save.getIcon());
   }
 
   @Override

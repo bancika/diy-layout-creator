@@ -19,7 +19,7 @@ public class FlexibleLeadsAction extends AbstractAction {
     super();
     this.plugInPort = plugInPort;
     putValue(AbstractAction.NAME, "Add Flexible Leads");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.FlexibleLeads.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.Spline.getIcon());
   }
 
   @Override

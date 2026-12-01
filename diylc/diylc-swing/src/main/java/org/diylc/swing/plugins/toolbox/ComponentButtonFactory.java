@@ -177,7 +177,7 @@ public class ComponentButtonFactory {
         isDefault ? "Remove default variant" : "Set default variant",
         () -> plugInPort.setDefaultVariant(componentType, variant.getName())));
 
-    JLabel label = new JLabel(IconLoader.Garbage.getIcon());
+    JLabel label = new JLabel(IconLoader.Trash.getIcon());
     label.setToolTipText(LangUtil.translate("Delete variant"));
     label.addMouseListener(new MouseAdapter() {
 
@@ -322,7 +322,7 @@ public class ComponentButtonFactory {
   public static JButton createBuildingBlockButton(final IPlugInPort plugInPort,
       final String blockName, final JPopupMenu menu) {
     JButton button = DropDownButtonFactory.createDropDownButton(blockName,
-        IconLoader.ComponentLarge.getIcon(), menu);
+        IconLoader.Package.getIcon(32), menu);
 
     button.setVerticalTextPosition(SwingConstants.CENTER);
     button.setHorizontalTextPosition(SwingConstants.LEFT);
@@ -356,7 +356,7 @@ public class ComponentButtonFactory {
   private static JLabel createDefaultPin(boolean isDefault, String tooltip,
       final Runnable toggle) {
     JLabel label = new JLabel(
-        isDefault ? IconLoader.PinGreen.getIcon() : IconLoader.PinGrey.getIcon());
+        isDefault ? IconLoader.Pin.getIcon() : IconLoader.PinOff.getIcon());
     label.setToolTipText(LangUtil.translate(tooltip));
     label.addMouseListener(new MouseAdapter() {
 

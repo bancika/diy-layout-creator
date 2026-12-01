@@ -41,7 +41,7 @@ public class ImportNetlistAction extends AbstractAction {
     this.plugInPort = plugInPort;
     this.swingUI = swingUI;
     putValue(AbstractAction.NAME, "Import Netlist");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.ImportNetlist.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.GraphStar.getIcon());
 
     this.parserDefinitions = plugInPort.getNetlistParserDefinitions();
     this.extensions =

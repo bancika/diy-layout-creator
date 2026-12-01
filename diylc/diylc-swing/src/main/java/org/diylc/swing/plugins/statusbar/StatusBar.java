@@ -42,6 +42,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import javax.swing.BorderFactory;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -223,6 +225,19 @@ public class StatusBar extends JPanel implements IPlugIn {
         public Point getToolTipLocation(MouseEvent event) {
           return new Point(0, -16);
         }
+
+        // the framework sets its own raster lightbulbs, recognisable by their file names
+        @Override
+        public void setIcon(Icon icon) {
+          String description =
+              icon instanceof ImageIcon ? ((ImageIcon) icon).getDescription() : null;
+          if ("lightbulb_on.png".equals(description)) {
+            icon = IconLoader.Lightbulb.getIcon();
+          } else if ("lightbulb_off.png".equals(description)) {
+            icon = IconLoader.LightbulbOff.getIcon();
+          }
+          super.setIcon(icon);
+        }
       };
       updateLabel.setBorder(BorderFactory.createEmptyBorder(2, 4, 2, 4));
     }
@@ -278,7 +293,7 @@ public class StatusBar extends JPanel implements IPlugIn {
   
   public JLabel getRecentChangesLabel() {
     if (recentChangesLabel == null) {
-      recentChangesLabel = new JLabel(IconLoader.ScrollInformation.getIcon()){
+      recentChangesLabel = new JLabel(IconLoader.ScrollText.getIcon()){
 
         private static final long serialVersionUID = 1L;
 
@@ -341,7 +356,7 @@ public class StatusBar extends JPanel implements IPlugIn {
 
   public JLabel getSizeLabel() {
     if (sizeLabel == null) {
-      sizeLabel = new JLabel(IconLoader.Size.getIcon()) {
+      sizeLabel = new JLabel(IconLoader.RulerDimensionLine.getIcon()) {
 
         private static final long serialVersionUID = 1L;
 

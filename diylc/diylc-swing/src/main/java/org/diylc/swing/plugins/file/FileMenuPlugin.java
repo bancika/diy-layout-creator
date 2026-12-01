@@ -75,10 +75,11 @@ public class FileMenuPlugin implements IPlugIn, IDynamicSubmenuHandler {
         FILE_TITLE);
     swingUI.injectMenuAction(actionFactory.createSaveAction(plugInPort, swingUI), FILE_TITLE);
     swingUI.injectMenuAction(actionFactory.createSaveAsAction(plugInPort, swingUI), FILE_TITLE);
-    swingUI.injectDynamicSubmenu("Recent Files", IconLoader.History.getIcon(), FILE_TITLE, this);
+    swingUI.injectDynamicSubmenu("Recent Files", IconLoader.RotateCcwClock.getIcon(), FILE_TITLE,
+        this);
     swingUI.injectMenuAction(null, FILE_TITLE);
 
-    swingUI.injectSubmenu(PROJECT_TITLE, IconLoader.Project.getIcon(), FILE_TITLE);
+    swingUI.injectSubmenu(PROJECT_TITLE, IconLoader.Box.getIcon(), FILE_TITLE);
     swingUI.injectMenuAction(
         actionFactory.createExportPDFAction(plugInPort, drawingProvider, swingUI, ""), PROJECT_TITLE);
     swingUI.injectMenuAction(
@@ -88,7 +89,7 @@ public class FileMenuPlugin implements IPlugIn, IDynamicSubmenuHandler {
     swingUI.injectMenuAction(actionFactory.createPrintAction(drawingProvider, swingUI,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx()), PROJECT_TITLE);
 
-    swingUI.injectSubmenu(TRACE_MASK_TITLE, IconLoader.TraceMask.getIcon(), FILE_TITLE);
+    swingUI.injectSubmenu(TRACE_MASK_TITLE, IconLoader.Spline.getIcon(), FILE_TITLE);
     swingUI.injectMenuAction(actionFactory.createExportPDFAction(plugInPort,
         traceMaskDrawingProvider, swingUI, " (mask)"), TRACE_MASK_TITLE);
     swingUI.injectMenuAction(actionFactory.createExportPNGAction(plugInPort,
@@ -98,7 +99,7 @@ public class FileMenuPlugin implements IPlugIn, IDynamicSubmenuHandler {
             Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx() | KeyEvent.SHIFT_DOWN_MASK),
         TRACE_MASK_TITLE);
 
-    swingUI.injectSubmenu(SILK_SCREEN_TITLE, IconLoader.Silkscreen.getIcon(), FILE_TITLE);
+    swingUI.injectSubmenu(SILK_SCREEN_TITLE, IconLoader.WholeWord.getIcon(), FILE_TITLE);
     swingUI.injectMenuAction(actionFactory.createExportPDFAction(plugInPort,
         silkScreenDrawingProvider, swingUI, " (silkscreen)"), SILK_SCREEN_TITLE);
     swingUI.injectMenuAction(actionFactory.createExportPNGAction(plugInPort,
@@ -110,7 +111,7 @@ public class FileMenuPlugin implements IPlugIn, IDynamicSubmenuHandler {
 
 
     swingUI.injectMenuAction(null, FILE_TITLE);
-    swingUI.injectSubmenu(INTEGRATION_TITLE, IconLoader.Node.getIcon(), FILE_TITLE);
+    swingUI.injectSubmenu(INTEGRATION_TITLE, IconLoader.Blocks.getIcon(), FILE_TITLE);
     swingUI.injectMenuAction(actionFactory.createImportBlocksAction(swingUI, plugInPort),
         INTEGRATION_TITLE);
     swingUI.injectMenuAction(actionFactory.createExportBlocksAction(swingUI), INTEGRATION_TITLE);

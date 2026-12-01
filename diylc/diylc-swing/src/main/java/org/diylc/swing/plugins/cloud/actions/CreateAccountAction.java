@@ -40,7 +40,7 @@ public class CreateAccountAction extends AbstractAction {
     super();
     this.cloudPlugIn = cloudPlugIn;
     putValue(AbstractAction.NAME, "Create New Account");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.IdCardAdd.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.UserPlus.getIcon());
   }
 
   @Override

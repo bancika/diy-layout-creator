@@ -21,106 +21,228 @@
 */
 package org.diylc.utils;
 
-import org.apache.log4j.Logger;
-
-import javax.imageio.ImageIO;
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Image;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.net.URL;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+import javax.imageio.ImageIO;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+
+import org.apache.log4j.Logger;
 
 /**
- * Loads image resources as Icons.
+ * Loads the icons used throughout the UI. A constant whose name has no extension is a
+ * <a href="https://lucide.dev">Lucide</a> icon, named after it and vendored as SVG under
+ * {@code /diylc-swing-icons/} by {@code fetch-lucide-icons.sh}; any other constant is an image
+ * under {@code /diylc-swing-images/}, painted as a vector when it is an SVG.
  *
  * @author Branislav Stojkovic
  */
 public enum IconLoader {
 
-  About("about.png"), Add("add.png"), AlignBottom("align_bottom.png"), AlignCenterHorizontal(
-      "align_center_horizontal.png"), AlignCenterVertical(
-      "align_center_vertical.png"), AlignDistribute("align_distribute.png"), AlignLeft(
-      "align_left.png"), AlignRight("align_right.png"), AlignTop(
-      "align_top.png"), ApplicationEdit("application_edit.png"), Arrow("arrow.png"), BOM("bom.png"), Back("back.png"), Barcode("barcode.png"), BlackBoard(
-      "blackboard.png"), Brain("brain.png"), BrainBig("brain_big.png"), BranchAdd(
-      "branch_add.png"), BriefcaseAdd("briefcase_add.png"), BriefcaseInto(
-      "briefcase_into.png"), Bug("bug.png"), CSV("csv.png"), Chest("chest.png"), Cloud(
-      "cloud.png"), CloudBg("cloud_bg.png"), CloudBig("cloud_big.png"), CloudDelete(
-      "cloud_delete.png"), CloudDownload("cloud_download.png"), CloudEdit(
-      "cloud_edit.png"), CloudGear("cloud_gear.png"), CloudUp("cloud_up.png"), CloudUpload(
-      "cloud_upload.png"), CloudWait("cloud_wait.png"), CoffeebeanEdit(
-      "coffeebean_edit.png"), Component("component.png"), ComponentAdd(
-      "component_add.png"), ComponentLarge("component_large.png"), ComponentPreferences(
-      "component_preferences.png"), ComponentReplace("component_replace.png"), Copy(
-      "copy.png"), Cut("cut.png"), Dashboard("dashboard.png"), DataFind("data_find.png"), Decimal(
-      "decimal.png"), Delete("delete.png"), DiskBlue("disk_blue.png"), DistributeCentersHorizontal(
-      "distribute_centers_horizontal.png"), DistributeCentersVertical(
-      "distribute_centers_vertical.png"), DistributeSpacingHorizontal(
-      "distribute_spacing_horizontal.png"), DistributeSpacingVertical(
-      "distribute_spacing_vertical.png"), DocumentEdit("document_edit.png"), DocumentGerber(
-      "document_gerber.png"), DocumentInfo("document_info.png"), DocumentPlain(
-      "document_plain.png"), DocumentPlainYellow("document_plain_yellow.png"), DocumentX2(
-      "document_x2.png"), DocumentsGear("documents_gear.png"), Donate("donate.png"), Download(
-      "download.png"), Earth("earth.png"), EditComponent("edit_component.png"), ElementInto(
-      "element_into.png"), Elements("elements1.png"), ElementsSelection(
-      "elements_selection.png"), Error("error.png"), Excel("excel.png"), Exit("exit.png"), Export(
-      "export.png"), Eye("eye.png"), Faq("faq.png"), Find("find.png"), FitToSize(
-      "fit_to_size.png"), FlexibleLeads("flexible_leads.png"), FlipHorizontal(
-      "flip_horizontal.png"), FlipVertical("flip_vertical.png"), FolderOut(
-      "folder_out.png"), FormGreen("form_green.png"), Front("front.png"), Garbage(
-      "garbage.png"), Gears("gears.png"), GraphEdgeDirected("graph_edge_directed.png"), GraphNodes(
-      "graph_nodes.png"), Group("group.png"), Guitar("guitar.png"), HTML("html.png"), Hammer(
-      "hammer.png"), Help("help2.png"), History("history.png"), IconLarge(
-      "icon_large.png"), IconMedium("icon_medium.png"), IconSmall("icon_small.png"), IdCard(
-      "id_card.png"), IdCardAdd("id_card_add.png"), IdCardEdit("id_card_edit.png"), Image(
-      "image.png"), ImportNetlist("import_netlist.png"), JarBeanInto("jar_bean_into.png"), KeyEdit(
-      "key_edit.png"), LaserPointer("laserpointer.png"), LightBulbOff(
-      "lightbulb_off.png"), LightBulbOn("lightbulb_on.png"), Loadline("loadline.png"), LoadlineAdd(
-      "loadline_add.png"), Lock("lock.png"), MagicWand("magic_wand.png"), Manual(
-      "manual.png"), Megaphone("megaphone.png"), Messages("messages.png"), MissingImage(
-      "missing_image.png"), MoveSmall("move_small.png"), Multimeter("multimeter.png"), NavLeftBlue(
-      "nav_left_blue.png"), NavRightBlue("nav_right_blue.png"), NavigateCheck(
-      "navigate_check.png"), Node("node.png"), NotebookAdd("notebook_add.png"), PDF(
-      "pdf.png"), Pads("pads.png"), Paste("paste.png"), Patreon("patreon.png"), Pens(
-      "pens.png"), PhotoScenery("photo_scenery.png"), PinGreen("pin_green.png"), PinGrey(
-      "pin_grey.png"), Plugin("plugin.png"), Print("print.png"), Project("project.png"), RotateCCW(
-      "rotate_ccw.png"), RotateCW("rotate_cw.png"), SaveAs("save_as.png"), Scientist(
-      "scientist.png"), Screwdriver("screwdriver.png"), ScrollInformation(
-      "scroll_information.png"), SearchBox("search-box.png"), Selection(
-      "selection.png"), Silkscreen("silkscreen.png"), Size("size.png"), SnapToComponents(
-      "snap_to_components.png"), SnapToGrid("snap_to_grid.png"), SnapToNone(
-      "snap_to_none.png"), Sort("sort.png"), Spinning("spinning.gif"), Splash(
-      "splash.png"), SplashCeramic("splash_ceramic.png"), SplashElectrolytic(
-      "splash_electrolytic.png"), SplashFilm("splash_film.png"), SplashIC(
-      "splash_ic.png"), SplashResistor("splash_resistor.png"), StarBlue("star_blue.png"), StarGrey(
-      "star_grey.png"), Tables("tables.png"), TapeMeasure("tape_measure1.png"), TraceMask(
-      "trace_mask.png"), TraceProximity("trace_proximity.png"), Undo("undo.png"), Ungroup(
-      "ungroup.png"), Unlock("lock_open.png"), Upload("upload.png"), User("user1.png"), Warning(
-      "warning.png"), Web("web.png"), WindowColors("window_colors.png"), WindowGear(
-      "window_gear.png"), Wrench("wrench.png"), ZoomSmall("zoom_small.png"), FolderPreferences("folder_preferences.png");
+  Activity("activity"),
+  AlignCenterHorizontal("align-center-horizontal"),
+  AlignCenterVertical("align-center-vertical"),
+  AlignEndHorizontal("align-end-horizontal"),
+  AlignEndVertical("align-end-vertical"),
+  AlignHorizontalDistributeCenter("align-horizontal-distribute-center"),
+  AlignHorizontalSpaceBetween("align-horizontal-space-between"),
+  AlignStartHorizontal("align-start-horizontal"),
+  AlignStartVertical("align-start-vertical"),
+  AlignVerticalDistributeCenter("align-vertical-distribute-center"),
+  AlignVerticalSpaceBetween("align-vertical-space-between"),
+  ArrowUpDown("arrow-up-down"),
+  Barcode("barcode"),
+  Blocks("blocks"),
+  BookOpenText("book-open-text"),
+  Box("box"),
+  Brain("brain"),
+  BringToFront("bring-to-front"),
+  Bug("bug"),
+  ChartSpline("chart-spline"),
+  CircleQuestionMark("circle-question-mark"),
+  ClipboardList("clipboard-list"),
+  ClipboardPaste("clipboard-paste"),
+  Cloud("cloud"),
+  CloudCog("cloud-cog"),
+  CloudDownload("cloud-download"),
+  CloudUpload("cloud-upload"),
+  Copy("copy"),
+  DecimalsArrowRight("decimals-arrow-right"),
+  Download("download"),
+  Eye("eye"),
+  Factory("factory"),
+  File("file"),
+  FileCode("file-code"),
+  FileCog("file-cog"),
+  FileDiff("file-diff"),
+  FilePen("file-pen"),
+  FileSearch("file-search"),
+  FileSpreadsheet("file-spreadsheet"),
+  FileText("file-text"),
+  Flashlight("flashlight"),
+  Folder("folder"),
+  FolderCog("folder-cog"),
+  FolderOpen("folder-open"),
+  GapHorizontal("gap-horizontal"),
+  Gauge("gauge"),
+  GitBranchPlus("git-branch-plus"),
+  Globe("globe"),
+  GraphPath("graph-path"),
+  GraphStar("graph-star"),
+  Grid2x2X("grid-2x2-x"),
+  Grid3x3("grid-3x3"),
+  Group("group"),
+  Guitar("guitar"),
+  Hammer("hammer"),
+  HandHeart("hand-heart"),
+  IdCard("id-card"),
+  Image("image"),
+  ImageOff("image-off"),
+  Import("import"),
+  Info("info"),
+  KeyRound("key-round"),
+  LayerArrowDown("layer-arrow-down"),
+  LayersPlus("layers-plus"),
+  Lightbulb("lightbulb"),
+  LightbulbOff("lightbulb-off"),
+  Lock("lock"),
+  LockOpen("lock-open"),
+  LogOut("log-out"),
+  Magnet("magnet"),
+  Megaphone("megaphone"),
+  MessagesSquare("messages-square"),
+  Move("move"),
+  MousePointer2("mouse-pointer-2"),
+  NotebookText("notebook-text"),
+  Package("package"),
+  PackagePlus("package-plus"),
+  Palette("palette"),
+  Pin("pin"),
+  PinOff("pin-off"),
+  Printer("printer"),
+  Puzzle("puzzle"),
+  Redo2("redo-2"),
+  RotateCcw("rotate-ccw"),
+  RotateCcwClock("rotate-ccw-clock"),
+  RotateCw("rotate-cw"),
+  Ruler("ruler"),
+  RulerDimensionLine("ruler-dimension-line"),
+  Save("save"),
+  Scissors("scissors"),
+  ScrollText("scroll-text"),
+  Search("search"),
+  SendToBack("send-to-back"),
+  Sheet("sheet"),
+  Spline("spline"),
+  SquareAxisDashedHorizontal("square-axis-dashed-horizontal"),
+  SquareAxisDashedVertical("square-axis-dashed-vertical"),
+  SquareDashedMousePointer("square-dashed-mouse-pointer"),
+  SquarePen("square-pen"),
+  Star("star"),
+  StarOff("star-off"),
+  TextSearch("text-search"),
+  Trash("trash"),
+  TriangleExclamationPoint("triangle-exclamation-point"),
+  Undo2("undo-2"),
+  Ungroup("ungroup"),
+  Unlink("unlink"),
+  User("user"),
+  UserPen("user-pen"),
+  UserPlus("user-plus"),
+  WandSparkles("wand-sparkles"),
+  WholeWord("whole-word"),
+
+  // images that are not Lucide icons: application icons, splash screens, animations and brand
+  // artwork
+  CloudBg("cloud_bg.png"),
+  CloudDelete("cloud_delete.png"),
+  CloudEdit("cloud_edit.png"),
+  CloudWait("cloud_wait.png"),
+  IconLarge("icon_large.png"),
+  IconMedium("icon_medium.png"),
+  IconSmall("icon_small.png"),
+  Patreon("patreon.svg"),
+  Spinning("spinning.gif"),
+  Splash("splash.png"),
+  SplashCeramic("splash_ceramic.png"),
+  SplashElectrolytic("splash_electrolytic.png"),
+  SplashFilm("splash_film.png"),
+  SplashIC("splash_ic.png"),
+  SplashResistor("splash_resistor.png");
+
+  private static final Logger LOG = Logger.getLogger(IconLoader.class);
+
+  private static final Color ICON_COLOR = new Color(0x333333);
+  private static final int DEFAULT_SIZE = 16;
 
   protected String name;
+  private final Map<Integer, Icon> svgIcons = new ConcurrentHashMap<Integer, Icon>();
 
   private IconLoader(String name) {
     this.name = name;
   }
 
   public Icon getIcon() {
-    java.net.URL imgURL = getClass().getResource("/diylc-swing-images/" + name);
+    return getIcon(DEFAULT_SIZE);
+  }
+
+  /**
+   * @param size width and height in pixels; raster images are always returned at their own size
+   */
+  public Icon getIcon(int size) {
+    if (isSvg()) {
+      return svgIcons.computeIfAbsent(size, this::createSvgIcon);
+    }
+    URL imgURL = getClass().getResource("/diylc-swing-images/" + name);
     if (imgURL != null) {
       return new ImageIcon(imgURL, name);
     } else {
-      Logger.getLogger(IconLoader.class).error("Couldn't find file: " + name);
+      LOG.error("Couldn't find file: " + name);
       return null;
     }
   }
 
   public Image getImage() {
+    if (isSvg()) {
+      ImageIcon icon = (ImageIcon) getIcon();
+      return icon == null ? null : icon.getImage();
+    }
     BufferedImage img = null;
     try {
       img = ImageIO.read(getClass().getResourceAsStream("/diylc-swing-images/" + name));
     } catch (IOException e) {
-      Logger.getLogger(IconLoader.class).error("Couldn't find file: " + name);
+      LOG.error("Couldn't find file: " + name);
     }
     return img;
+  }
+
+  private boolean isSvg() {
+    return isLucide() || name.endsWith(".svg");
+  }
+
+  private boolean isLucide() {
+    return name.indexOf('.') < 0;
+  }
+
+  private Icon createSvgIcon(int size) {
+    String path =
+        isLucide() ? "/diylc-swing-icons/" + name + ".svg" : "/diylc-swing-images/" + name;
+    URL url = getClass().getResource(path);
+    if (url == null) {
+      LOG.error("Couldn't find file: " + path);
+      return null;
+    }
+    try {
+      return new SvgIcon(url, ICON_COLOR, size);
+    } catch (Exception e) {
+      LOG.error("Couldn't load icon " + name, e);
+      return null;
+    }
   }
 }

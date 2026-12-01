@@ -23,12 +23,12 @@ public class MirrorSelectionAction extends AbstractAction {
     this.direction = direction;
     if (direction == IComponentTransformer.HORIZONTAL) {
       putValue(AbstractAction.NAME, "Mirror Horizontally");
-      putValue(AbstractAction.SMALL_ICON, IconLoader.FlipHorizontal.getIcon());
+      putValue(AbstractAction.SMALL_ICON, IconLoader.SquareAxisDashedVertical.getIcon());
       putValue(AbstractAction.ACCELERATOR_KEY,
           KeyStroke.getKeyStroke(KeyEvent.VK_H, ActionEvent.ALT_MASK));
     } else {
       putValue(AbstractAction.NAME, "Mirror Vertically");
-      putValue(AbstractAction.SMALL_ICON, IconLoader.FlipVertical.getIcon());
+      putValue(AbstractAction.SMALL_ICON, IconLoader.SquareAxisDashedHorizontal.getIcon());
       putValue(AbstractAction.ACCELERATOR_KEY,
           KeyStroke.getKeyStroke(KeyEvent.VK_V, ActionEvent.ALT_MASK));
     }

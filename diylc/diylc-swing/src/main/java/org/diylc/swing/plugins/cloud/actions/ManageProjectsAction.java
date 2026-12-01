@@ -34,7 +34,7 @@ public class ManageProjectsAction extends AbstractAction {
     super();
     this.cloudPlugIn = cloudPlugIn;
     putValue(AbstractAction.NAME, "Manage My Uploads");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.CloudGear.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.CloudCog.getIcon());
   }
 
   @Override

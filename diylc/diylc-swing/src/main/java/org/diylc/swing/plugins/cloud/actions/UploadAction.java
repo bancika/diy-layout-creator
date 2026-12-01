@@ -49,7 +49,7 @@ public class UploadAction extends AbstractAction {
     super();
     this.cloudPlugIn = cloudPlugIn;
     putValue(AbstractAction.NAME, "Upload A Project");
-    putValue(AbstractAction.SMALL_ICON, IconLoader.CloudUp.getIcon());
+    putValue(AbstractAction.SMALL_ICON, IconLoader.CloudUpload.getIcon());
   }
 
   @Override

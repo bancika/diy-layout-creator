@@ -35,6 +35,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.IntStream;
 
+import javax.swing.ImageIcon;
+
 import com.kitfox.svg.A;
 import org.diylc.appframework.miscutils.ConfigurationManager;
 
@@ -51,7 +53,6 @@ import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.DynamicEditableProperty;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
-import org.diylc.core.images.IconLoader;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
@@ -68,6 +69,8 @@ public class SchallerMegaSwitch extends AbstractAngledComponent<String> implemen
   private static Color BASE_COLOR = Color.lightGray;
   private static Color WAFER_COLOR = FR4_LIGHT_COLOR;
   private static Color LUG_COLOR = METAL_COLOR;
+
+  private static Image logo;
 
   private static Size BASE_WIDTH = new Size(10d, SizeUnit.mm);
   private static Size BASE_LENGTH = new Size(47.5d, SizeUnit.mm);
@@ -388,7 +391,10 @@ public class SchallerMegaSwitch extends AbstractAngledComponent<String> implemen
     g2d.setColor(LUG_COLOR.darker());
     g2d.draw(terminals);
 
-    Image logo = IconLoader.Schaller.getImage();
+    if (logo == null) {
+      logo = new ImageIcon(
+          SchallerMegaSwitch.class.getResource("/diylc-library-images/schaller.png")).getImage();
+    }
     g2d.drawImage(logo, 2, (int) (6.0 * width / 32), null);
   }
 
