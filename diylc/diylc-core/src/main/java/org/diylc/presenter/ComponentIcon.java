@@ -21,11 +21,14 @@
 */
 package org.diylc.presenter;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
+import java.util.HashMap;
+import java.util.Map;
 
 import javax.swing.Icon;
 import org.apache.log4j.Logger;
@@ -34,7 +37,8 @@ import org.diylc.core.IDIYComponent;
 
 /**
  * Toolbox icon of a component type. Drawing it means instantiating the component, so it is
- * deferred until the icon is first painted rather than done for every type at startup.
+ * deferred until the icon is first painted rather than done for every type at startup. Strokes that
+ * would be lost against the background the icon is painted on are lifted by {@link IconContrast}.
  *
  * @author Branislav Stojkovic
  */
@@ -44,6 +48,8 @@ class ComponentIcon implements Icon {
 
   private final Class<? extends IDIYComponent<?>> componentClass;
   private BufferedImage image;
+  // keyed by background RGB; an icon only ever shows up on a handful of backgrounds
+  private final Map<Integer, BufferedImage> adaptedImages = new HashMap<Integer, BufferedImage>();
 
   ComponentIcon(Class<? extends IDIYComponent<?>> componentClass) {
     this.componentClass = componentClass;
@@ -54,7 +60,14 @@ class ComponentIcon implements Icon {
     if (image == null) {
       image = drawImage();
     }
-    g.drawImage(image, x, y, null);
+    Color background = c == null ? null : c.getBackground();
+    if (background == null) {
+      g.drawImage(image, x, y, null);
+      return;
+    }
+    BufferedImage adaptedImage = adaptedImages.computeIfAbsent(background.getRGB(),
+        rgb -> IconContrast.adapt(image, background));
+    g.drawImage(adaptedImage, x, y, null);
   }
 
   @Override
