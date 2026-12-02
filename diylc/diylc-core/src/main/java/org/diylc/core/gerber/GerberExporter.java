@@ -19,6 +19,7 @@ import com.bancika.gerberwriter.DrillFormat;
 
 import org.diylc.common.PCBLayer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoard;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
@@ -27,6 +28,7 @@ import org.diylc.core.Project;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.lang.LangUtil;
+import org.diylc.utils.Constants;
 
 public class GerberExporter {
 
@@ -175,17 +177,20 @@ public class GerberExporter {
   static void drawComponent(Project currentProject, GerberG2DWrapper g2d,
                             IDIYComponent<?> c, boolean outlineMode) {
     IGerberComponent gerberComponent = (IGerberComponent) c;
+    // layers carry shapes, not colors, so the theme and quality only need to be valid
+    DrawingContext context =
+        new DrawingContext(currentProject, Constants.DEFAULT_THEME, outlineMode, false, g2d);
     g2d.startedDrawingComponent();
     if (gerberComponent instanceof IGerberComponentCustom) {
       IGerberComponentCustom gerberComponentCustom = (IGerberComponentCustom) gerberComponent;
-      gerberComponentCustom.draw(g2d, ComponentState.NORMAL, outlineMode, currentProject, g2d, g2d);
+      gerberComponentCustom.draw(g2d, ComponentState.NORMAL, context, g2d);
     } else if (gerberComponent instanceof IGerberComponentSimple) {
       IGerberComponentSimple gerberComponentSimple = (IGerberComponentSimple) gerberComponent;
       g2d.startGerberOutput(gerberComponentSimple.getGerberLayer(),
               gerberComponentSimple.getGerberFunction(), gerberComponentSimple.isGerberNegative());
       // text on the bottom silkscreen is read from below, so it is written mirrored
       g2d.setMirrorText(IBoardSideComponent.sideOf(c) == PCBLayer._1);
-      c.draw(g2d, ComponentState.NORMAL, outlineMode, currentProject, g2d);
+      c.draw(g2d, ComponentState.NORMAL, context);
       g2d.setMirrorText(false);
       g2d.stopGerberOutput();
     }

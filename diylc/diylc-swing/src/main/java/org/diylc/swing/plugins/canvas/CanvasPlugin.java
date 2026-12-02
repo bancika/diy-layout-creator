@@ -359,7 +359,7 @@ public class CanvasPlugin implements IPlugIn{
           IPlugInPort.RULER_IN_SUBDIVISION_KEY, IPlugInPort.RULER_IN_SUBDIVISION_DEFAULT);
 
       scrollPane = new RulerScrollPane(getCanvasPanel(),
-          new ProjectDrawingProvider(plugInPort, true, false, true),
+          new ProjectDrawingProvider(plugInPort, true, false, true, false),
           new Size(1d, SizeUnit.cm).convertToPixels(), new Size(1d, SizeUnit.in).convertToPixels(),
           IPlugInPort.RULER_IN_SUBDIVISION_10.equalsIgnoreCase(subdivision)
               ? InchSubdivision.BASE_10

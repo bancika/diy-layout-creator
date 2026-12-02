@@ -33,10 +33,9 @@ import org.diylc.components.boards.AbstractBoard;
 import org.diylc.components.boards.VeroBoard;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
@@ -77,14 +76,13 @@ public class TraceCut extends AbstractTransparentComponent<Void> implements ILay
   protected Point2D.Double point = new Point2D.Double(0, 0);
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     Composite oldComposite = applyAlpha(g2d, componentState);
     // the cut is what tells the user a strip is broken, so it stays crisp from either side
-    drawingObserver.startDrawingBothSides();
+    context.getObserver().startDrawingBothSides();
     g2d.setStroke(ObjectCache.getInstance().fetchZoomableStroke(1f));
     int size = getClosestOdd((int) this.size.convertToPixels());
     int cutWidth = getClosestOdd((int) CUT_WIDTH.convertToPixels());
@@ -92,18 +90,18 @@ public class TraceCut extends AbstractTransparentComponent<Void> implements ILay
       int holeSpacing = getClosestOdd(getHoleSpacing().convertToPixels());
       g2d.setColor(componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
           : getBoardColor());
-      drawingObserver.startTrackingContinuityArea(false);
+      context.getObserver().startTrackingContinuityArea(false);
       if (getOrientation() == OrientationHV.VERTICAL)
         g2d.fillRect((int) Math.round(point.getX() - holeSpacing / 2 - cutWidth / 2), (int) Math.round(point.getY() - size / 2 - 1), cutWidth, size + 2);
       else
         g2d.fillRect((int) Math.round(point.getX() - size / 2 - 1), (int) Math.round(point.getY() - holeSpacing / 2 - cutWidth / 2), size + 2, cutWidth);
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
     } else {
       g2d.setColor(componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
           : getBoardColor());
-      drawingObserver.startTrackingContinuityArea(false);
+      context.getObserver().startTrackingContinuityArea(false);
       g2d.fillRoundRect((int) Math.round(point.getX() - size / 2), (int) Math.round(point.getY() - size / 2), size, size, size, size);
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
 
       g2d.setColor(Constants.CANVAS_COLOR);
       int holeSize = getClosestOdd((int) HOLE_SIZE.convertToPixels());      
@@ -111,7 +109,7 @@ public class TraceCut extends AbstractTransparentComponent<Void> implements ILay
       g2d.setColor(getBoardColor().darker());
       g2d.drawOval((int) Math.round(point.getX() - holeSize / 2), (int) Math.round(point.getY() - holeSize / 2), holeSize, holeSize);
     }
-    drawingObserver.stopDrawingSide();
+    context.getObserver().stopDrawingSide();
     g2d.setComposite(oldComposite);
   }
 

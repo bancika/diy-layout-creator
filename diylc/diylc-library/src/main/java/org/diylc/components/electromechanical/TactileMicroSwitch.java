@@ -28,10 +28,8 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.common.Display;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.PCBLayer;
@@ -220,8 +218,7 @@ public class TactileMicroSwitch extends AbstractLabeledComponent<String> impleme
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -229,24 +226,24 @@ public class TactileMicroSwitch extends AbstractLabeledComponent<String> impleme
     Area mainArea = body[0];
     Area indentArea = body[1];
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       int pinSize = (int) PIN_SIZE.convertToPixels() / 2 * 2;
       for (Point2D point : controlPoints) {
         Rectangle2D rect = new Rectangle2D.Double(point.getX() - pinSize / 2,
             point.getY() - pinSize / 2, pinSize, pinSize);
         g2d.setColor(PIN_COLOR);
-        drawingObserver.startTracking();
+        context.getObserver().startTracking();
         g2d.fill(rect);
-        drawingObserver.stopTrackingContinuityArea();
+        context.getObserver().stopTrackingContinuityArea();
         g2d.setColor(PIN_BORDER_COLOR);
         g2d.draw(rect);
       }
     }
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
-    drawingObserver.startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
+    context.getObserver().startTracking();
     g2d.fill(mainArea);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     g2d.setColor(INDENT_COLOR);
     g2d.fill(indentArea);
@@ -256,9 +253,8 @@ public class TactileMicroSwitch extends AbstractLabeledComponent<String> impleme
     g2d.setComposite(oldComposite);
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -274,19 +270,18 @@ public class TactileMicroSwitch extends AbstractLabeledComponent<String> impleme
 
     g2d.draw(mainArea);
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
 
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
 
     Color finalLabelColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? LABEL_COLOR_SELECTED

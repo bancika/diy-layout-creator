@@ -32,7 +32,6 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.*;
@@ -40,12 +39,11 @@ import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.guitar.ToggleSwitchPositionPropertyValueSource;
 import org.diylc.components.transform.MiniToggleSwitchTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
 import org.diylc.core.ISwitch;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -282,22 +280,21 @@ public class MiniToggleSwitch extends AbstractTransparentComponent<ToggleSwitchT
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     Shape body = getBody();
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     // Draw body if available.
     if (body != null) {
       Composite oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
       g2d.fill(body);
       g2d.setComposite(oldComposite);
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
       Color finalBorderColor;
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         finalBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
                 : theme.getOutlineColor();
@@ -311,7 +308,7 @@ public class MiniToggleSwitch extends AbstractTransparentComponent<ToggleSwitchT
     }
     // Do not track these changes because the whole switch has been tracked
     // so far.
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     // Draw lugs.
     int circleDiameter = getClosestOdd((int) CIRCLE_SIZE.convertToPixels());
     
@@ -328,7 +325,7 @@ public class MiniToggleSwitch extends AbstractTransparentComponent<ToggleSwitchT
 
     for (int i = 0; i < controlPoints.length; i++) {
       Point2D p = controlPoints[i];
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
 //        g2d.setColor(Constants.TRANSPARENT_COLOR);
 //        drawingObserver.startTrackingContinuityArea(true);
 //        g2d.fillRect((int) Math.round(p.getX() - lugWidth / 2), (int) Math.round(p.getY() - lugHeight / 2), lugWidth, lugHeight);

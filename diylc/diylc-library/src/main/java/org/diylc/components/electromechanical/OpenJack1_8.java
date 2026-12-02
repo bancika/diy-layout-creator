@@ -32,11 +32,9 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.VerticalAlignment;
@@ -44,9 +42,8 @@ import org.diylc.components.AbstractMultiPartComponent;
 import org.diylc.components.electromechanical.OpenJack1_8.OpenJackType;
 import org.diylc.components.transform.OpenJackTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -96,14 +93,13 @@ public class OpenJack1_8 extends AbstractMultiPartComponent<OpenJackType> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 //    if (componentState != ComponentState.DRAGGING) {
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : WAFER_COLOR);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : WAFER_COLOR);
     g2d.fill(body[0]);
 
     g2d.setComposite(oldComposite);
@@ -111,9 +107,8 @@ public class OpenJack1_8 extends AbstractMultiPartComponent<OpenJackType> {
 
     Color finalBorderColor;
 
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor = theme.getOutlineColor();
     } else {
       finalBorderColor =  WAFER_COLOR.darker();
@@ -124,23 +119,22 @@ public class OpenJack1_8 extends AbstractMultiPartComponent<OpenJackType> {
 
 //    if (componentState != ComponentState.DRAGGING) {
       oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : BASE_COLOR);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : BASE_COLOR);
       
-      drawingObserver.startTrackingContinuityArea(true);
+      context.getObserver().startTrackingContinuityArea(true);
       g2d.fill(body[1]);
       g2d.fill(body[2]);
       if (body[3] != null)
         g2d.fill(body[3]);
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
 
       g2d.setComposite(oldComposite);
 //    }
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor = theme.getOutlineColor();
     } else {
       finalBorderColor = BASE_COLOR.darker();
@@ -152,12 +146,13 @@ public class OpenJack1_8 extends AbstractMultiPartComponent<OpenJackType> {
     if (body[3] != null)
       g2d.draw(body[3]);
     
-    drawingObserver.startTracking();
+    context.getObserver().startTracking();
 
     // draw labels
     if (showLabels) {
       g2d.setColor(BASE_COLOR.darker());
-      g2d.setFont(project.getFont().deriveFont(project.getFont().getSize2D() * FONT_SCALE));
+      g2d.setFont(context.getProject().getFont()
+          .deriveFont(context.getProject().getFont().getSize2D() * FONT_SCALE));
       int springLength = (int) SPRING_LENGTH.convertToPixels();
       int holeToEdge = (int) HOLE_TO_EDGE.convertToPixels();
       double centerY = controlPoints[0].getY() + springLength - holeToEdge;
@@ -183,7 +178,7 @@ public class OpenJack1_8 extends AbstractMultiPartComponent<OpenJackType> {
         StringUtils.drawCenteredText(g2d, "Sw", ringOrSwitchLabel.getX(), ringOrSwitchLabel.getY(), HorizontalAlignment.CENTER, VerticalAlignment.CENTER);
     }
     
-    drawSelectionOutline(g2d, componentState, outlineMode, project, drawingObserver);
+    drawSelectionOutline(g2d, componentState);
   }
 
   public Area[] getBody() {

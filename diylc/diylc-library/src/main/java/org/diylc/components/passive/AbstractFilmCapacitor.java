@@ -20,12 +20,11 @@ package org.diylc.components.passive;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.PCBLayer;
 import org.diylc.components.AbstractLeadedComponent;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.EditableProperty;
@@ -34,7 +33,6 @@ import org.diylc.core.gerber.IGerberComponentSimple;
 import org.diylc.core.measures.Capacitance;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
-import org.diylc.utils.Constants;
 
 public abstract class AbstractFilmCapacitor extends AbstractLeadedComponent<Capacitance>
     implements IGerberComponentSimple, IBoardSideComponent {
@@ -119,15 +117,14 @@ public abstract class AbstractFilmCapacitor extends AbstractLeadedComponent<Capa
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     if (!getShowOuterFoil())
       return;
     int width = (int) getWidth().convertToPixels();
     int offset = (int) (getLength().convertToPixels() * 0.08);
     Color finalTickColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalTickColor = theme.getOutlineColor();
     } else {
       finalTickColor = getOuterFoilColor();

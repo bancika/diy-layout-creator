@@ -12,11 +12,9 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.common.Display;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.VerticalAlignment;
@@ -25,9 +23,8 @@ import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.ThonkJackTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -240,8 +237,7 @@ public class ThonkJack3_5 extends AbstractTransparentComponent<String> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -251,17 +247,17 @@ public class ThonkJack3_5 extends AbstractTransparentComponent<String> {
     Shape socketHole = getBody()[2];
     Shape pin1Flange = getBody()[3];
     
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     
     Composite oldComposite = applyAlpha(g2d, componentState);
     
     if (housing != null) {
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
       g2d.fill(housing);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
 
       Color finalBorderColor;
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         finalBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
                 : theme.getOutlineColor();
@@ -273,7 +269,7 @@ public class ThonkJack3_5 extends AbstractTransparentComponent<String> {
       g2d.setColor(finalBorderColor);
       g2d.draw(housing);
       
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(PIN_COLOR);
         g2d.fill(pin1Flange);
         g2d.setColor(PIN_BORDER_COLOR);
@@ -301,18 +297,18 @@ public class ThonkJack3_5 extends AbstractTransparentComponent<String> {
     int pinSize = getClosestOdd(PIN_SIZE.convertToPixels());
     for (Point2D point : controlPoints) {
       Rectangle2D rect = new Rectangle2D.Double(point.getX() - pinSize / 2.0, point.getY() - pinSize / 2.0, pinSize, pinSize);
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(PIN_COLOR);
         g2d.fill(rect);
       }
-      g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_BORDER_COLOR);
+      g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : PIN_BORDER_COLOR);
       g2d.draw(rect);
     }
 
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     Color finalLabelColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();

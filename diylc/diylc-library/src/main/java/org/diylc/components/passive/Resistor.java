@@ -37,6 +37,7 @@ import org.diylc.common.ResistorColorCode;
 import org.diylc.components.AbstractLeadedComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDatasheetSupport;
@@ -222,8 +223,8 @@ public class Resistor extends AbstractLeadedComponent<Resistance>
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
-    if (colorCode == ResistorColorCode.NONE || outlineMode || value == null) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
+    if (colorCode == ResistorColorCode.NONE || context.isOutlineMode() || value == null) {
       return;
     }
     Area body = new Area(getBodyShape());

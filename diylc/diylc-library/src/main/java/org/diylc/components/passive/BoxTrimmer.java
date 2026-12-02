@@ -21,9 +21,7 @@
 */
 package org.diylc.components.passive;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.common.Display;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.components.AbstractTransparentComponent;
@@ -77,11 +75,9 @@ public class BoxTrimmer extends AbstractTransparentComponent<Resistance> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
 
-    Theme theme = (Theme) ConfigurationManager.getInstance()
-        .readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
 
     int pinSpacing = (int) PIN_SPACING.convertToPixels();
     int bodyWidth = (int) BODY_WIDTH.convertToPixels();
@@ -110,7 +106,7 @@ public class BoxTrimmer extends AbstractTransparentComponent<Resistance> {
 
     // Draw body
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fillRoundRect(bodyX, bodyY, bodyW, bodyH, bodyW / 10, bodyH / 10);
     g2d.setComposite(oldComposite);
 
@@ -118,13 +114,13 @@ public class BoxTrimmer extends AbstractTransparentComponent<Resistance> {
     Color finalBorderColor =
         componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ?
             SELECTION_COLOR :
-            (outlineMode ? theme.getOutlineColor() : borderColor);
+            (context.isOutlineMode() ? theme.getOutlineColor() : borderColor);
     g2d.setColor(finalBorderColor);
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     g2d.drawRoundRect(bodyX, bodyY, bodyW, bodyH, bodyW / 10, bodyH / 10);
 
     // Draw adjustment screw (slotted screw head) - position based on orientation
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // Brass/gold color for screw head
       //      Color brassColor = new Color(184, 134, 11); // Dark goldenrod
 
@@ -173,7 +169,7 @@ public class BoxTrimmer extends AbstractTransparentComponent<Resistance> {
     }
 
     // Draw pins
-    g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_COLOR);
+    g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : PIN_COLOR);
     for (Point2D p : controlPoints) {
       g2d.fillOval((int) Math.round(p.getX()) - 2, (int) Math.round(p.getY()) - 2, 4, 4);
     }
@@ -184,7 +180,7 @@ public class BoxTrimmer extends AbstractTransparentComponent<Resistance> {
             LABEL_COLOR_SELECTED :
             LABEL_COLOR;
     g2d.setColor(labelColor);
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
 
     String label = display == Display.NAME ?
         getName() :

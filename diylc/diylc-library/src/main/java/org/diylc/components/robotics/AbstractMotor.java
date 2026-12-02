@@ -30,19 +30,17 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
-import org.diylc.utils.Constants;
 
 /**
  * Base abstract class for robotics motors (servos, steppers, DC motors).
@@ -170,13 +168,9 @@ public abstract class AbstractMotor extends AbstractTransparentComponent<Void> {
     }
   }
 
-  protected Color getFinalBorderColor(ComponentState componentState, boolean outlineMode) {
-    if (outlineMode) {
-      Theme theme = Constants.DEFAULT_THEME;
-      try {
-        Theme t = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
-        if (t != null) theme = t;
-      } catch (Exception ignored) {}
+  protected Color getFinalBorderColor(ComponentState componentState, DrawingContext context) {
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       return (componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING) ? SELECTION_COLOR : theme.getOutlineColor();
     }
     return (componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING) ? SELECTION_COLOR : bodyColor.darker();

@@ -9,8 +9,10 @@ import java.awt.image.BufferedImage;
 import org.diylc.common.Orientation;
 import org.diylc.common.Percentage;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
+import org.diylc.utils.Constants;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -47,7 +49,9 @@ public class SVGImageTest {
     Graphics2D g2d = img.createGraphics();
     g2d.setClip(null);
 
-    svg.draw(g2d, ComponentState.NORMAL, false, new Project(), NOOP_OBSERVER);
+    svg.draw(g2d, ComponentState.NORMAL,
+
+        new DrawingContext(new Project(), Constants.DEFAULT_THEME, false, false, NOOP_OBSERVER));
     g2d.dispose();
   }
 
@@ -66,7 +70,9 @@ public class SVGImageTest {
     Graphics2D g2d = target.createGraphics();
     g2d.setClip(new Rectangle(0, 0, 100, 100));
 
-    svg.draw(g2d, ComponentState.NORMAL, false, new Project(), NOOP_OBSERVER);
+    svg.draw(g2d, ComponentState.NORMAL,
+
+        new DrawingContext(new Project(), Constants.DEFAULT_THEME, false, false, NOOP_OBSERVER));
     g2d.dispose();
   }
 }

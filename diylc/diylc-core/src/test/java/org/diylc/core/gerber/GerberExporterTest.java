@@ -36,8 +36,8 @@ import java.util.List;
 
 import org.diylc.common.PCBLayer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
 import org.diylc.testcomponents.MockDIYComponent;
 import org.junit.Test;
@@ -150,8 +150,7 @@ public class GerberExporterTest {
     }
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-        Project project, IDrawingObserver drawingObserver) {
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
       g2d.setColor(Color.black);
       g2d.fill(new Rectangle2D.Double(10, 10, 20, 20));
     }
@@ -189,8 +188,7 @@ public class GerberExporterTest {
     }
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-        Project project, IDrawingObserver drawingObserver) {
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
       g2d.setColor(Color.black);
       g2d.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 20));
       g2d.drawString("AB", 10, 50);

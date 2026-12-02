@@ -28,12 +28,11 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.AiNote;
@@ -43,7 +42,6 @@ import org.diylc.core.annotations.PositiveMeasureValidator;
 import org.diylc.core.measures.Capacitance;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
-import org.diylc.utils.Constants;
 
 @AiNote("'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side")
 @ComponentDescriptor(name = "Tantalum Capacitor", author = "Branislav Stojkovic", category = "Passive",
@@ -119,11 +117,11 @@ public class TantalumCapacitor extends AbstractRadialComponent<Capacitance> {
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     int height = (int) getHeight().convertToPixels();
 
     int totalDiameter = getClosestOdd(getLength().convertToPixels());
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       if (folded) {
         Area area = new Area(getBodyShape());
         if (!invert) {
@@ -145,9 +143,8 @@ public class TantalumCapacitor extends AbstractRadialComponent<Capacitance> {
       }
     }
     Color finalTickColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalTickColor = theme.getOutlineColor();
     } else {
       finalTickColor = tickColor;

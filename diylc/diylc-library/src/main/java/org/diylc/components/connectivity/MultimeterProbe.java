@@ -28,8 +28,6 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation45;
 import org.diylc.common.Percentage;
@@ -72,33 +70,31 @@ public class MultimeterProbe extends AbstractTransparentComponent<Color> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
 
     Shape[] shapes = getBody();
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
 
     // draw an invisible conductive circle around the point to increase sensitivity
     g2d.setColor(Constants.TRANSPARENT_COLOR);
-    drawingObserver.startTrackingContinuityArea(true);
+    context.getObserver().startTrackingContinuityArea(true);
     double sensitivity = SENSITIVITY.convertToPixels();
     g2d.fillOval((int) Math.round(point.getX() - sensitivity), (int) Math.round(point.getY() - sensitivity),
         (int) (sensitivity * 2), (int) (sensitivity * 2));
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopTrackingContinuityArea();
 
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : PROBE_COLOR);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : PROBE_COLOR);
     g2d.fill(shapes[0]);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : handleColor);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : handleColor);
     g2d.fill(shapes[1]);
     g2d.setComposite(oldComposite);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-        Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
 
     Color handleBorderColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       handleBorderColor = theme.getOutlineColor();
     } else {
       handleBorderColor = componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
@@ -109,7 +105,7 @@ public class MultimeterProbe extends AbstractTransparentComponent<Color> {
     g2d.draw(shapes[1]);
 
     Color probeBorderColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       probeBorderColor = theme.getOutlineColor();
     } else {
       probeBorderColor = componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING

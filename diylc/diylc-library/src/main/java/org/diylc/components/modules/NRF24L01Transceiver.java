@@ -37,9 +37,8 @@ import org.diylc.common.Orientation;
 import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -122,8 +121,7 @@ public class NRF24L01Transceiver extends AbstractMakerBoard {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -147,16 +145,16 @@ public class NRF24L01Transceiver extends AbstractMakerBoard {
 
     Composite oldComposite = applyAlpha(g2d, componentState);
 
-    drawingObserver.startTracking();
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    context.getObserver().startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(boardShape);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
-    g2d.setColor(getFinalBorderColor(componentState, outlineMode));
+    g2d.setColor(getFinalBorderColor(componentState, context));
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.5f));
     g2d.draw(boardShape);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // 2x4 Header silkscreen box on top-left edge
       g2d.setColor(SILK_LINE_COLOR);
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.2f));
@@ -256,7 +254,7 @@ public class NRF24L01Transceiver extends AbstractMakerBoard {
     g2d.setTransform(oldTx);
 
     // Draw 8 header pins on top-left edge
-    drawPinHeader(g2d, 0, controlPoints.length, outlineMode, drawingObserver);
+    drawPinHeader(g2d, 0, controlPoints.length, context.isOutlineMode(), context.getObserver());
 
     g2d.setComposite(oldComposite);
   }

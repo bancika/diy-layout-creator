@@ -32,18 +32,15 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.BomPolicy;
@@ -180,8 +177,7 @@ public class BatteryHolder18650 extends AbstractTransparentComponent<String> {
   public void setValue(String value) { this.value = value; }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
 
     Point2D p0 = controlPoints[0];
     double x = p0.getX();
@@ -199,8 +195,8 @@ public class BatteryHolder18650 extends AbstractTransparentComponent<String> {
 
     // Border color
     Color borderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       borderColor = (componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING)
           ? SELECTION_COLOR : (theme != null ? theme.getOutlineColor() : Color.BLACK);
     } else {
@@ -210,16 +206,16 @@ public class BatteryHolder18650 extends AbstractTransparentComponent<String> {
 
     double bodyY = y - width / 2.0;
 
-    drawingObserver.startTracking();
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : HOLDER_BODY);
+    context.getObserver().startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : HOLDER_BODY);
     g2d.fill(new RoundRectangle2D.Double(x, bodyY, length, width, 10, 10));
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     g2d.setColor(borderColor);
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.5f));
     g2d.draw(new RoundRectangle2D.Double(x, bodyY, length, width, 10, 10));
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       int cells = cellCount.getCells();
       double cellWidth = (width - 8.0) / cells;
 
@@ -278,7 +274,7 @@ public class BatteryHolder18650 extends AbstractTransparentComponent<String> {
     g2d.setTransform(oldTx);
 
     // Draw control point solder tabs (Point 0 = + left, Point 1 = - right)
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       for (Point2D cp : controlPoints) {
         g2d.setColor(PLATE_COLOR);
         g2d.fill(new Ellipse2D.Double(cp.getX() - 5, cp.getY() - 5, 10, 10));

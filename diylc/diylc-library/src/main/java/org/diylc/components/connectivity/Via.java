@@ -33,11 +33,10 @@ import com.bancika.gerberwriter.GerberFunctions;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IConnective;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.AiNote.Scope;
@@ -78,8 +77,7 @@ public class Via extends AbstractTransparentComponent<Void>
   private Point2D.Double point = new Point2D.Double(0, 0);
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver,
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context,
       IGerberDrawingObserver gerberDrawingObserver) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
@@ -99,12 +97,12 @@ public class Via extends AbstractTransparentComponent<Void>
     }
     Composite oldComposite = applyAlpha(g2d, componentState);
     // the copper is not on a layer of its own, so it connects to the copper of every layer
-    drawingObserver.startTrackingContinuityArea(true);
-    drawingObserver.startDrawingBothSides();
+    context.getObserver().startTrackingContinuityArea(true);
+    context.getObserver().startDrawingBothSides();
     g2d.fill(new Ellipse2D.Double(point.getX() - diameter / 2, point.getY() - diameter / 2,
         diameter, diameter));
-    drawingObserver.stopTracking();
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopTracking();
+    context.getObserver().stopTrackingContinuityArea();
     // the hole goes to the drill file only; cutting it out of the copper as well is advised against
     // by the Gerber specification
     if (gerberDrawingObserver != null) {
@@ -116,7 +114,7 @@ public class Via extends AbstractTransparentComponent<Void>
     g2d.setColor(Constants.CANVAS_COLOR);
     g2d.fill(new Ellipse2D.Double(point.getX() - holeDiameter / 2,
         point.getY() - holeDiameter / 2, holeDiameter, holeDiameter));
-    drawingObserver.stopDrawingSide();
+    context.getObserver().stopDrawingSide();
     g2d.setComposite(oldComposite);
     if (gerberDrawingObserver != null) {
       gerberDrawingObserver.stopGerberOutput();
@@ -124,9 +122,8 @@ public class Via extends AbstractTransparentComponent<Void>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
-    this.draw(g2d, componentState, outlineMode, project, drawingObserver, null);
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
+    this.draw(g2d, componentState, context, null);
   }
 
   @Override

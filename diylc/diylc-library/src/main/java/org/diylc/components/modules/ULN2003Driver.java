@@ -40,9 +40,8 @@ import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -140,8 +139,7 @@ public class ULN2003Driver extends AbstractMakerBoard {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -165,16 +163,16 @@ public class ULN2003Driver extends AbstractMakerBoard {
 
     Composite oldComposite = applyAlpha(g2d, componentState);
 
-    drawingObserver.startTracking();
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    context.getObserver().startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(boardShape);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
-    g2d.setColor(getFinalBorderColor(componentState, outlineMode));
+    g2d.setColor(getFinalBorderColor(componentState, context));
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.5f));
     g2d.draw(boardShape);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // 4 Mounting Holes with silver solder rings in corners
       MakerBoardPainter.drawMountingHole(g2d, boardX + 16, boardY + 16, 16);
       MakerBoardPainter.drawMountingHole(g2d, boardX + 16, boardY + boardH - 16, 16);
@@ -289,15 +287,15 @@ public class ULN2003Driver extends AbstractMakerBoard {
     g2d.setTransform(oldTx);
 
     // Draw left input header pins (4 populated pins: IN1..IN4)
-    drawPinHeader(g2d, 0, 4, outlineMode, drawingObserver);
+    drawPinHeader(g2d, 0, 4, context.isOutlineMode(), context.getObserver());
 
     // Draw bottom power header pins (4 pins: GND, 5-12V, Jumper 1, Jumper 2)
-    drawPinHeader(g2d, 4, 4, outlineMode, drawingObserver);
+    drawPinHeader(g2d, 4, 4, context.isOutlineMode(), context.getObserver());
 
     // Draw 5-Pin JST motor connector contacts
-    drawPinHeader(g2d, 8, 5, outlineMode, drawingObserver);
+    drawPinHeader(g2d, 8, 5, context.isOutlineMode(), context.getObserver());
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // Black Jumper shunt cap installed over the two rightmost power selection pins (pins 6 & 7)
       double pwrHeaderY = boardY + boardH - 30.0;
       double pwrJumperCenterX = boardX + 97.0;

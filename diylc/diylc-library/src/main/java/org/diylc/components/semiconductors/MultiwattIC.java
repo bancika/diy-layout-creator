@@ -31,17 +31,15 @@ import java.awt.geom.Area;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.Arrays;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.common.*;
 import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDatasheetSupport;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -329,15 +327,14 @@ public class MultiwattIC extends AbstractTransparentComponent<String>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     Area mainArea = getBody()[0];
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       int pinSize = (int) PIN_SIZE.convertToPixels() / 2 * 2;
       Rectangle2D bodyBounds = mainArea.getBounds2D();
       double leadThickness = pinSize; // Lead width matches pin size
@@ -395,9 +392,9 @@ public class MultiwattIC extends AbstractTransparentComponent<String>
           
           Rectangle2D leadRect = new Rectangle2D.Double(leadX, leadY, leadWidth, leadHeight);
           g2d.setColor(PIN_COLOR);
-          drawingObserver.startTracking();
+          context.getObserver().startTracking();
           g2d.fill(leadRect);
-          drawingObserver.stopTracking();
+          context.getObserver().stopTracking();
           g2d.setColor(PIN_BORDER_COLOR);
           g2d.draw(leadRect);
           
@@ -405,47 +402,45 @@ public class MultiwattIC extends AbstractTransparentComponent<String>
           Rectangle2D pinRect = new Rectangle2D.Double(pinX - pinSize / 2,
               pinY - pinSize / 2, pinSize, pinSize);
           g2d.setColor(PIN_COLOR);
-          drawingObserver.startTracking();
+          context.getObserver().startTracking();
           g2d.fill(pinRect);
-          drawingObserver.stopTracking();
+          context.getObserver().stopTracking();
           g2d.setColor(PIN_BORDER_COLOR);
           g2d.draw(pinRect);
         }
       }
     }
 
-    drawingObserver.startTracking();
+    context.getObserver().startTracking();
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
     g2d.fill(mainArea);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     // Draw heat sink tab
     Area tabArea = getBody()[1];
     Color finalTabColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalTabColor = theme.getOutlineColor();
     } else {
       finalTabColor = tabColor;
     }
     g2d.setColor(finalTabColor);
-    drawingObserver.startTracking();
+    context.getObserver().startTracking();
     g2d.fill(tabArea);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setComposite(oldComposite);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
       g2d.setColor(tabBorderColor);
       g2d.draw(tabArea);
     }
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -460,16 +455,16 @@ public class MultiwattIC extends AbstractTransparentComponent<String>
 
     // the near row leaves through the bottom of the body, so its pins are drawn over the body to
     // stay visible whatever its alpha
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       int pinSize = (int) PIN_SIZE.convertToPixels() / 2 * 2;
       for (Point2D point : controlPoints) {
         if (mainArea.contains(point.getX(), point.getY())) {
           Rectangle2D rect = new Rectangle2D.Double(point.getX() - pinSize / 2,
               point.getY() - pinSize / 2, pinSize, pinSize);
           g2d.setColor(PIN_COLOR);
-          drawingObserver.startTracking();
+          context.getObserver().startTracking();
           g2d.fill(rect);
-          drawingObserver.stopTracking();
+          context.getObserver().stopTracking();
           g2d.setColor(PIN_BORDER_COLOR);
           g2d.draw(rect);
         }
@@ -477,11 +472,10 @@ public class MultiwattIC extends AbstractTransparentComponent<String>
     }
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     Color finalLabelColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();

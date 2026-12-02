@@ -8,8 +8,6 @@ import java.awt.geom.Rectangle2D;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.core.ComponentState;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 
 
 public abstract class AbstractMultiPartComponent<T> extends AbstractLabeledComponent<T> {
@@ -18,8 +16,7 @@ public abstract class AbstractMultiPartComponent<T> extends AbstractLabeledCompo
 
   public abstract Shape[] getBody();
   
-  public void drawSelectionOutline(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void drawSelectionOutline(Graphics2D g2d, ComponentState componentState) {
     if (componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING) {
       g2d.setColor(SELECTION_COLOR);
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));

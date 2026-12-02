@@ -37,9 +37,8 @@ import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -104,8 +103,7 @@ public class NEMA17Stepper extends AbstractMotor {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -127,16 +125,16 @@ public class NEMA17Stepper extends AbstractMotor {
 
     Composite oldComposite = applyAlpha(g2d, componentState);
 
-    drawingObserver.startTracking();
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    context.getObserver().startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(faceShape);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
-    g2d.setColor(getFinalBorderColor(componentState, outlineMode));
+    g2d.setColor(getFinalBorderColor(componentState, context));
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.5f));
     g2d.draw(faceShape);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // 4 M3 mounting holes (31mm pitch ~ 244px)
       double holeOffset = new Size((42.3 - 31.0) / 2.0, SizeUnit.mm).convertToPixels();
       double pitchPx = new Size(31.0d, SizeUnit.mm).convertToPixels();
@@ -180,7 +178,7 @@ public class NEMA17Stepper extends AbstractMotor {
 
     g2d.setTransform(oldTx);
 
-    drawPins(g2d, 0, controlPoints.length, true, outlineMode, drawingObserver);
+    drawPins(g2d, 0, controlPoints.length, true, context.isOutlineMode(), context.getObserver());
 
     g2d.setComposite(oldComposite);
   }

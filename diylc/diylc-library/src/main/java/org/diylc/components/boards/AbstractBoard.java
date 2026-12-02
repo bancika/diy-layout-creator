@@ -36,8 +36,8 @@ import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.core.BoardUndersideDisplay;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoard;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -86,8 +86,7 @@ public abstract class AbstractBoard extends AbstractTransparentComponent<String>
   private Boolean undersideTransparency = true;
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-                   IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
     Point2D finalSecondPoint = getFinalSecondPoint();
@@ -99,7 +98,7 @@ public abstract class AbstractBoard extends AbstractTransparentComponent<String>
 
     // Do not track any changes that follow because the whole board has been
     // tracked so far.
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setColor(componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
             : borderColor);
     g2d.drawRect((int) Math.round(firstPoint.getX()), (int) Math.round(firstPoint.getY()), (int)(finalSecondPoint.getX() - firstPoint.getX()), (int)(finalSecondPoint.getY() - firstPoint.getY()));

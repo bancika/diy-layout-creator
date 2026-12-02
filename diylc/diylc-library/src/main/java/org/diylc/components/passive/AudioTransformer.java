@@ -32,22 +32,19 @@ import java.awt.geom.Area;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.Display;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.PCBLayer;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractMultiPartComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -262,8 +259,7 @@ public class AudioTransformer extends AbstractMultiPartComponent<String>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -271,7 +267,7 @@ public class AudioTransformer extends AbstractMultiPartComponent<String>
     Area coreArea = body[0];
     Area coilArea = body[1];
         
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       int pinSize = (int) PIN_SIZE.convertToPixels() / 2 * 2;
       for (Point2D point : controlPoints) {
         g2d.setColor(PIN_COLOR);
@@ -283,13 +279,12 @@ public class AudioTransformer extends AbstractMultiPartComponent<String>
     Composite oldComposite = applyAlpha(g2d, componentState);
     
     // render coil
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getCoilColor());
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getCoilColor());
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     g2d.fill(coilArea);
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor = theme.getOutlineColor();
     } else {
       finalBorderColor = getCoilBorderColor();
@@ -298,40 +293,44 @@ public class AudioTransformer extends AbstractMultiPartComponent<String>
     g2d.draw(coilArea);
     
     // render core
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getCoreColor());
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getCoreColor());
     g2d.fill(coreArea);
     g2d.setComposite(oldComposite);
 
-    if (!outlineMode)
+    if (!context.isOutlineMode())
       finalBorderColor = getCoreBorderColor();
     
     g2d.setColor(finalBorderColor);   
     g2d.draw(coreArea);
     
-    drawingObserver.stopTracking();   
+    context.getObserver().stopTracking();   
 
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
     
     // Draw winding designations
-    Point2D wPoint = new Point2D.Double((int) (controlPoints[0].getX() + project.getFontSize()), (int) (controlPoints[0].getY() + leadSpacing.convertToPixels()));
+    Point2D wPoint =
+        new Point2D.Double((int) (controlPoints[0].getX() + context.getProject().getFontSize()),
+            (int) (controlPoints[0].getY() + leadSpacing.convertToPixels()));
     AffineTransform tx = getTx();
     if (tx != null)
       tx.transform(wPoint, wPoint);
     StringUtils.drawCenteredText(g2d, "P", wPoint.getX(), wPoint.getY(), HorizontalAlignment.CENTER, VerticalAlignment.CENTER);
-    wPoint = new Point2D.Double((int) (controlPoints[0].getX() + windingSpacing.convertToPixels() - project.getFontSize()), (int) (controlPoints[0].getY() + leadSpacing.convertToPixels()));
+    wPoint = new Point2D.Double(
+        (int) (controlPoints[0].getX() + windingSpacing.convertToPixels()
+            - context.getProject().getFontSize()),
+        (int) (controlPoints[0].getY() + leadSpacing.convertToPixels()));
     if (tx != null)
       tx.transform(wPoint, wPoint);
     StringUtils.drawCenteredText(g2d, "S", wPoint.getX(), wPoint.getY(), HorizontalAlignment.CENTER, VerticalAlignment.CENTER);
 
     // Draw label.
     Color finalLabelColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();
@@ -385,7 +384,7 @@ public class AudioTransformer extends AbstractMultiPartComponent<String>
       }
     }
 
-    drawSelectionOutline(g2d, componentState, outlineMode, project, drawingObserver);
+    drawSelectionOutline(g2d, componentState);
   }
 
   @Override

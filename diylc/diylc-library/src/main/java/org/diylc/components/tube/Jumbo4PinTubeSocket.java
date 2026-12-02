@@ -29,19 +29,16 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractAngledComponent;
 import org.diylc.components.transform.AngledComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -196,8 +193,7 @@ public class Jumbo4PinTubeSocket extends AbstractAngledComponent<String> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
@@ -208,14 +204,13 @@ public class Jumbo4PinTubeSocket extends AbstractAngledComponent<String> {
 
     Composite oldComposite = applyAlpha(g2d, componentState);
     if (componentState != ComponentState.DRAGGING) {
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getColor());
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getColor());
       g2d.fill(baseShape);
     }
     g2d.setComposite(oldComposite);
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -229,9 +224,8 @@ public class Jumbo4PinTubeSocket extends AbstractAngledComponent<String> {
     g2d.setColor(finalBorderColor);
     g2d.draw(baseShape);    
 
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -245,12 +239,12 @@ public class Jumbo4PinTubeSocket extends AbstractAngledComponent<String> {
     
     Shape terminalShape = body[1];
     
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getTerminalColor());
-    drawingObserver.startTrackingContinuityArea(true);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getTerminalColor());
+    context.getObserver().startTrackingContinuityArea(true);
     g2d.fill(terminalShape);
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopTrackingContinuityArea();
     
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     
     g2d.setColor(finalBorderColor);
     g2d.draw(terminalShape);
@@ -258,9 +252,10 @@ public class Jumbo4PinTubeSocket extends AbstractAngledComponent<String> {
     // draw electrode labels
     if (electrodeLabels != null) {
       g2d.setColor(getLabelColor());
-      g2d.setFont(project.getFont().deriveFont((float) (project.getFont().getSize2D() * 2)));
+      g2d.setFont(context.getProject().getFont()
+          .deriveFont((float) (context.getProject().getFont().getSize2D() * 2)));
 
-      double electrodeLabelOffset = project.getFont().getSize2D() * 5;
+      double electrodeLabelOffset = context.getProject().getFont().getSize2D() * 5;
       for (int i = 0; i < electrodeLabels.length; i++) {
         if (i < controlPoints.length - 1) {
           String label = electrodeLabels[i];

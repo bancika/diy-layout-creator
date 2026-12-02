@@ -42,10 +42,12 @@ import org.diylc.components.modules.*;
 import org.diylc.components.robotics.*;
 import org.diylc.components.sensors.*;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
 import org.diylc.presenter.ComponentProcessor;
+import org.diylc.utils.Constants;
 import org.junit.Assert;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -189,9 +191,13 @@ public class MakerComponentsTest {
       IDIYComponent<?> component = clazz.getDeclaredConstructor().newInstance();
       component.setControlPoint(new Point2D.Double(200, 200), 0);
 
-      component.draw(g2d, ComponentState.NORMAL, false, project, observer);
-      component.draw(g2d, ComponentState.SELECTED, false, project, observer);
-      component.draw(g2d, ComponentState.NORMAL, true, project, observer);
+      component.draw(g2d, ComponentState.NORMAL,
+
+          new DrawingContext(project, Constants.DEFAULT_THEME, false, false, observer));
+      component.draw(g2d, ComponentState.SELECTED,
+          new DrawingContext(project, Constants.DEFAULT_THEME, false, false, observer));
+      component.draw(g2d, ComponentState.NORMAL,
+          new DrawingContext(project, Constants.DEFAULT_THEME, true, false, observer));
       component.drawIcon(g2d, 32, 32);
     }
     g2d.dispose();

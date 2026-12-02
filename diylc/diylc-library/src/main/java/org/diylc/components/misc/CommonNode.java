@@ -36,10 +36,9 @@ import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractComponent;
 import org.diylc.components.transform.TextTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.ICommonNode;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -69,8 +68,7 @@ public class CommonNode extends AbstractComponent<String> implements ICommonNode
   private CommonNodeShape shape = CommonNodeShape.RECTANGLE;
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     g2d.setFont(font);
 
     double x = point.getX();
@@ -94,10 +92,10 @@ public class CommonNode extends AbstractComponent<String> implements ICommonNode
     }
 
     g2d.setColor(bgColor);
-    drawingObserver.startTrackingContinuityArea(true);
+    context.getObserver().startTrackingContinuityArea(true);
     g2d.fill(rect);
-    drawingObserver.stopTrackingContinuityArea();
-    drawingObserver.stopTracking();
+    context.getObserver().stopTrackingContinuityArea();
+    context.getObserver().stopTracking();
     g2d.setColor(componentState == ComponentState.SELECTED ? LABEL_COLOR_SELECTED : color);
     g2d.draw(rect);
 

@@ -30,20 +30,17 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.PCBLayer;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractMultiPartComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -136,26 +133,25 @@ public class PlasticDCJack extends AbstractMultiPartComponent<String>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 //    if (componentState != ComponentState.DRAGGING) {
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : BODY_COLOR);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : BODY_COLOR);
     g2d.fill(body[0]);
-    drawingObserver.stopTracking();
-    if (!outlineMode) {
+    context.getObserver().stopTracking();
+    if (!context.isOutlineMode()) {
       g2d.setColor(PHENOLIC_DARK_COLOR);
       g2d.fill(body[1]);
     }
     g2d.setComposite(oldComposite);
 //    }
 
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     Color finalBorderColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -167,7 +163,7 @@ public class PlasticDCJack extends AbstractMultiPartComponent<String>
 
     g2d.setColor(finalBorderColor);
     g2d.draw(body[0]);
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       g2d.setColor(PHENOLIC_DARK_COLOR.darker());
       g2d.draw(body[1]);
 
@@ -180,20 +176,20 @@ public class PlasticDCJack extends AbstractMultiPartComponent<String>
       g2d.fill(body[3]);
     }
 
-    g2d.setColor(outlineMode ? theme.getOutlineColor() : METAL_COLOR.darker());
+    g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : METAL_COLOR.darker());
     g2d.draw(body[3]);
 
-    if (!outlineMode && getPolarity() != DCPolarity.NONE) {
+    if (!context.isOutlineMode() && getPolarity() != DCPolarity.NONE) {
       int spacing = (int) SPACING.convertToPixels();
       g2d.setColor(MARKING_COLOR);
-      g2d.setFont(project.getFont().deriveFont(12f));     
+      g2d.setFont(context.getProject().getFont().deriveFont(12f));     
       StringUtils.drawCenteredText(g2d, getPolarity() == DCPolarity.CENTER_NEGATIVE ? "+" : "-", controlPoints[0].getX(),
           controlPoints[0].getY() - spacing * 7 / 16, HorizontalAlignment.CENTER, VerticalAlignment.CENTER);
       StringUtils.drawCenteredText(g2d, getPolarity() == DCPolarity.CENTER_NEGATIVE ? "_" : "+", controlPoints[2].getX(),
           controlPoints[2].getY() - spacing * 3 / 4, HorizontalAlignment.CENTER, VerticalAlignment.CENTER);
     }
     
-    drawSelectionOutline(g2d, componentState, outlineMode, project, drawingObserver);
+    drawSelectionOutline(g2d, componentState);
   }
 
   @Override

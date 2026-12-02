@@ -161,12 +161,10 @@ public interface IDIYComponent<T> extends Serializable, Cloneable {
    * 
    * @param g2d
    * @param componentState
-   * @param outlineMode
-   * @param project
-   * @param drawingObserver
+   * @param context the drawing the component is part of: its project, theme, outline mode,
+   *        quality and the observer to report conductive and side-specific shapes to
    */
-  void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver);
+  void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context);
 
   /**
    * Draws icon representation of the component. This should not depend on component state, i.e. it

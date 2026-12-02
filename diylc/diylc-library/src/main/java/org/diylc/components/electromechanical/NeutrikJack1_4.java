@@ -32,20 +32,17 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractMultiPartComponent;
 import org.diylc.components.transform.NeutrikJack1_4Transformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -209,32 +206,31 @@ public class NeutrikJack1_4 extends AbstractMultiPartComponent<JackType> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 //    if (componentState != ComponentState.DRAGGING) {
       Composite oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : BODY_COLOR);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : BODY_COLOR);
       for (int i = 0; i < body.length - 1; i++) {
         // Nut is brighter colored.
         if (i == body.length - 2)
-          g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : NUT_COLOR);
+          g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : NUT_COLOR);
         g2d.fill(body[i]);
       }
       g2d.setComposite(oldComposite);
 //    }
 
     Color finalBorderColor;
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
-    if (outlineMode) {
+    Theme theme = context.getTheme();
+    if (context.isOutlineMode()) {
       finalBorderColor = theme.getOutlineColor();
     } else {
       finalBorderColor = BORDER_COLOR;
     }
     
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     g2d.setColor(finalBorderColor);
     for (int i = 0; i < body.length - 1; i++) {
@@ -243,15 +239,15 @@ public class NeutrikJack1_4 extends AbstractMultiPartComponent<JackType> {
 
     // Pins are the last piece.
     Shape pins = body[body.length - 1];
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       g2d.setColor(METAL_COLOR);
       g2d.fill(pins);
     }
-    g2d.setColor(outlineMode ? theme.getOutlineColor() : METAL_COLOR.darker());
+    g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : METAL_COLOR.darker());
     g2d.draw(pins);
 
     Color finalLabelColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();
@@ -261,7 +257,7 @@ public class NeutrikJack1_4 extends AbstractMultiPartComponent<JackType> {
               : LABEL_COLOR;
     }
     g2d.setColor(finalLabelColor);
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     // Override font size
     if (getFontSizeOverride() != null)
@@ -271,7 +267,7 @@ public class NeutrikJack1_4 extends AbstractMultiPartComponent<JackType> {
     double centerY = (controlPoints[0].getY() + controlPoints[3].getY()) / 2;
     StringUtils.drawCenteredText(g2d, name, centerX, centerY, HorizontalAlignment.CENTER, VerticalAlignment.CENTER);
     
-    drawSelectionOutline(g2d, componentState, outlineMode, project, drawingObserver);
+    drawSelectionOutline(g2d, componentState);
   }
 
   @Override

@@ -98,8 +98,7 @@ public abstract class AbstractCurvedComponent<T> extends AbstractTransparentComp
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -125,13 +124,13 @@ public abstract class AbstractCurvedComponent<T> extends AbstractTransparentComp
 
     if (componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING) {
       // Do not track guidelines.
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
       g2d.setStroke(Constants.DASHED_STROKE);
       g2d.setColor(GUIDELINE_COLOR);
       for (int i = 0; i < p.length - 1; i++) {
         g2d.drawLine((int)p[i].getX(), (int)p[i].getY(), (int)p[i + 1].getX(), (int)p[i + 1].getY());
       }
-      drawingObserver.startTracking();
+      context.getObserver().startTracking();
     }
 
     Path2D path = new Path2D.Double();
@@ -152,7 +151,7 @@ public abstract class AbstractCurvedComponent<T> extends AbstractTransparentComp
 
     Composite oldComposite = applyAlpha(g2d);
 
-    drawCurve(path, g2d, componentState, drawingObserver);
+    drawCurve(path, g2d, componentState, context.getObserver());
 
     g2d.setComposite(oldComposite);
   }

@@ -160,9 +160,12 @@ existing components too:
 - Drawing code must fetch strokes from `ObjectCache.getInstance().fetchBasicStroke(...)` /
   `fetchZoomableStroke(...)` / `fetchStroke(...)` rather than allocating `new BasicStroke(...)`.
   `draw()` runs on every repaint; do not allocate what can be cached or reused.
-- Conductive areas are reported to the `IDrawingObserver` via
+- Conductive areas are reported to the `IDrawingObserver` from `context.getObserver()` via
   `startTrackingContinuityArea(true)` / `stopTrackingContinuityArea()`. Getting this wrong silently
   breaks continuity checks and the netlist, so mirror a neighbouring component exactly.
+- Everything about the drawing in progress, such as the project, theme, outline mode and quality,
+  comes from the `DrawingContext` passed to `draw()`. Never read those from `ConfigurationManager`
+  in drawing code: exports use the light theme regardless of the canvas.
 - Rotation and mirroring live in an `IComponentTransformer` referenced from `@ComponentDescriptor`,
   never inside the component.
 - `drawIcon()` draws into a small fixed box for the toolbox; it is hand-drawn, not scaled from

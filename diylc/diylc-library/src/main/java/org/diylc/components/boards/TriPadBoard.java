@@ -31,10 +31,9 @@ import org.diylc.common.OrientationHV;
 import org.diylc.common.PCBLayer;
 import org.diylc.components.transform.VeroBoardTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -54,8 +53,7 @@ public class TriPadBoard extends AbstractVeroBoard implements ILayeredComponent 
   protected int stripSpan = 3; // determines how many holes are covered by a
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Point2D finalSecondPoint = getFinalSecondPoint();
     
     Shape clip = g2d.getClip();
@@ -63,7 +61,7 @@ public class TriPadBoard extends AbstractVeroBoard implements ILayeredComponent 
         && !clip.contains(finalSecondPoint.getX(), firstPoint.getY())) {
       return;
     }
-    super.draw(g2d, componentState, outlineMode, project, drawingObserver);
+    super.draw(g2d, componentState, context);
     if (componentState != ComponentState.DRAGGING) {
       Composite oldComposite = applyAlpha(g2d, componentState);
       double x = firstPoint.getX();
@@ -86,17 +84,17 @@ public class TriPadBoard extends AbstractVeroBoard implements ILayeredComponent 
               spacesToDraw = (remainingSpace - stripSize) / spacing;
             }
 
-            drawingObserver.startDrawingSide(PCBLayer._1);
+            context.getObserver().startDrawingSide(PCBLayer._1);
             g2d.setColor(stripColor);
-            drawingObserver.startTrackingContinuityArea(true);  
+            context.getObserver().startTrackingContinuityArea(true);  
             g2d.fillRect((int)(x + spacing - stripSize / 2), (int)(y - stripSize / 2), (int)(spacing * (spacesToDraw - 1) + stripSize),
                 stripSize);
-            drawingObserver.stopTrackingContinuityArea();
+            context.getObserver().stopTrackingContinuityArea();
             g2d.setColor(stripColor.darker());
 
             g2d.drawRect((int)(x + spacing - stripSize / 2), (int)(y - stripSize / 2), (int)(spacing * (spacesToDraw - 1) + stripSize),
                 stripSize);
-            drawingObserver.stopDrawingSide();
+            context.getObserver().stopDrawingSide();
 
             x += spacing * spacesToDraw;
           }
@@ -126,16 +124,16 @@ public class TriPadBoard extends AbstractVeroBoard implements ILayeredComponent 
               spacesToDraw = (remainingSpace - stripSize) / spacing;
             }
 
-            drawingObserver.startDrawingSide(PCBLayer._1);
+            context.getObserver().startDrawingSide(PCBLayer._1);
             g2d.setColor(stripColor);
-            drawingObserver.startTrackingContinuityArea(true);  
+            context.getObserver().startTrackingContinuityArea(true);  
             g2d.fillRect((int)(x - stripSize / 2), (int)(y + spacing - stripSize / 2), stripSize, (int)(spacing * (spacesToDraw - 1)
                 + stripSize));
-            drawingObserver.stopTrackingContinuityArea();
+            context.getObserver().stopTrackingContinuityArea();
             g2d.setColor(stripColor.darker());
             g2d.drawRect((int)(x - stripSize / 2), (int)(y + spacing - stripSize / 2), stripSize, (int)(spacing * (spacesToDraw - 1)
                 + stripSize));
-            drawingObserver.stopDrawingSide();
+            context.getObserver().stopDrawingSide();
 
             y += spacing * spacesToDraw;
           }
@@ -154,7 +152,7 @@ public class TriPadBoard extends AbstractVeroBoard implements ILayeredComponent 
       }
       g2d.setComposite(oldComposite);
 
-      super.drawCoordinates(g2d, spacing, project);
+      super.drawCoordinates(g2d, spacing, context.getProject());
     }
   }
 

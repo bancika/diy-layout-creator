@@ -43,13 +43,16 @@ public class ProjectDrawingProvider implements IDrawingProvider {
   private boolean useZoom;
   private boolean showGridWhenNeeded;
   private boolean includeExtraSpace;
+  private boolean lightTheme;
 
-  public ProjectDrawingProvider(IPlugInPort plugInPort, boolean useZoom, boolean showGridWhenNeeded, boolean includeExtraSpace) {
+  public ProjectDrawingProvider(IPlugInPort plugInPort, boolean useZoom,
+      boolean showGridWhenNeeded, boolean includeExtraSpace, boolean lightTheme) {
     super();
     this.plugInPort = plugInPort;
     this.useZoom = useZoom;
     this.showGridWhenNeeded = showGridWhenNeeded;
     this.includeExtraSpace = includeExtraSpace;
+    this.lightTheme = lightTheme;
   }
 
   @Override
@@ -74,6 +77,9 @@ public class ProjectDrawingProvider implements IDrawingProvider {
     }
     if (includeExtraSpace) {
       drawOptions.add(DrawOption.EXTRA_SPACE);
+    }
+    if (lightTheme) {
+      drawOptions.add(DrawOption.LIGHT_THEME);
     }
     plugInPort.draw((Graphics2D) g, drawOptions, null, zoomFactor, null, null);
   }

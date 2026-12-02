@@ -26,16 +26,13 @@ import java.awt.Graphics2D;
 import java.awt.Shape;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.components.AbstractComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -45,7 +42,6 @@ import org.diylc.core.annotations.KeywordPolicy;
 import org.diylc.core.annotations.PositiveNonZeroMeasureValidator;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
-import org.diylc.utils.Constants;
 
 @AiNote("The two control points are the ends of the winding, 'Size' apart: in 'Orientation' DEFAULT the second is below the first and the winding is drawn to the right of them, and _90, _180 and _270 turn this clockwise, putting the second point to the left of, above and to the right of the first")
 @ComponentDescriptor(name = "Transformer Coil", author = "Branislav Stojkovic", category = "Schematic Symbols", instanceNamePrefix = "L",
@@ -173,8 +169,7 @@ public class TransformerCoil extends AbstractComponent<org.diylc.core.measures.V
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -184,9 +179,8 @@ public class TransformerCoil extends AbstractComponent<org.diylc.core.measures.V
     Color finalColor;
     if (componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING) {
       finalColor = SELECTION_COLOR;
-    } else if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    } else if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalColor = theme.getOutlineColor();
     } else {
       finalColor = color;

@@ -63,7 +63,7 @@ public class FileMenuPlugin implements IPlugIn, IDynamicSubmenuHandler {
   @Override
   public void connect(IPlugInPort plugInPort) {
     this.plugInPort = plugInPort;
-    this.drawingProvider = new ProjectDrawingProvider(plugInPort, false, true, false);
+    this.drawingProvider = new ProjectDrawingProvider(plugInPort, false, true, false, true);
     this.traceMaskDrawingProvider = new TraceMaskDrawingProvider(plugInPort);
     this.silkScreenDrawingProvider = new SilkScreenDrawingProvider(plugInPort);
 

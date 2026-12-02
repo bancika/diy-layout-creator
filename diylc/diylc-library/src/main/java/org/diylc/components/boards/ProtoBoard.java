@@ -35,9 +35,8 @@ import org.diylc.common.PCBLayer;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.transform.ProtoBoardTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
@@ -94,8 +93,7 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
 
   @SuppressWarnings("incomplete-switch")
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -130,7 +128,7 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
         : boardColor.darker());
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     
     g2d.draw(rect);
 
@@ -145,20 +143,20 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
     g2d.setColor(traceColor);
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(padSize / 4));
     
-    drawingObserver.startTrackingContinuityArea(true);
-    drawingObserver.startDrawingSide(PCBLayer._2);
+    context.getObserver().startTrackingContinuityArea(true);
+    context.getObserver().startDrawingSide(PCBLayer._2);
     
     // draw segment connectors
     for (int y = 0; y < ROW_COUNT; y++) {
       for (int segment = 0; segment < SEGMENTS.length; segment++) {      
-        drawingObserver.setContinuityMarker("SEGMENT=" + segment + ";ROW=" + y);
+        context.getObserver().setContinuityMarker("SEGMENT=" + segment + ";ROW=" + y);
         g2d.drawLine((int) (point.getX() + (xOffset + SEGMENTS_STARTS[segment]) * spacing),
             (int) (point.getY() + (yOffset + y) * spacing),
             (int) (point.getX() + (xOffset + SEGMENTS_STARTS[segment] + SEGMENTS[segment] - 1) * spacing),
             (int) (point.getY() + (yOffset + y) * spacing));
       }
     }
-    drawingObserver.setContinuityMarker(null);
+    context.getObserver().setContinuityMarker(null);
     
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(padSize / 4));
     
@@ -171,8 +169,8 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
           (int) (point.getX() + (1 + SEGMENTS_SUM[3] + 2.5) * spacing), (int) (point.getY() + (yOffset + y - 0.25d) * spacing + 1));
     }
     
-    drawingObserver.stopDrawingSide();
-    drawingObserver.startDrawingSide(PCBLayer._1);
+    context.getObserver().stopDrawingSide();
+    context.getObserver().startDrawingSide(PCBLayer._1);
     g2d.setColor(undersideTraceColor);
     
     // bottom row.
@@ -186,10 +184,10 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
     // vertical ground line
     g2d.drawLine((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing), (int) (point.getY() + (yOffset - 1.5) * spacing),
       (int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing), (int) (point.getY() + (yOffset + ROW_COUNT + 0.5) * spacing));
-    drawingObserver.stopDrawingSide();
+    context.getObserver().stopDrawingSide();
     
     g2d.setColor(traceColor);   
-    drawingObserver.startDrawingSide(PCBLayer._2);
+    context.getObserver().startDrawingSide(PCBLayer._2);
     
     // traces to top and bottom 3 pads
     g2d.drawPolyline(new int[] { 
@@ -226,24 +224,24 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
         (int) (point.getY() + (yOffset + ROW_COUNT) * spacing),   
         (int) (point.getY() + (yOffset + ROW_COUNT - 0.35) * spacing)}, 3);
     
-    drawingObserver.stopDrawingSide();
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopDrawingSide();
+    context.getObserver().stopTrackingContinuityArea();
     
     int miniPadSize = getClosestOdd((2d * spacing - 6) / 5);
     
     // draw top mini pad traces
     g2d.setColor(traceColor);      
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(padSize / 4));
-    drawingObserver.startTrackingContinuityArea(true);
-    drawingObserver.startDrawingSide(PCBLayer._2);
+    context.getObserver().startTrackingContinuityArea(true);
+    context.getObserver().startDrawingSide(PCBLayer._2);
     g2d.drawLine((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 0.5) * spacing), (int) Math.round(point.getY() + 1 * spacing), 
         (int) (point.getX() + (1 + SEGMENTS_SUM[3] + 0.5) * spacing), (int) Math.round(point.getY() + 3.5 * spacing));
     g2d.drawLine((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing + miniPadSize / 2), (int) Math.round(point.getY() + 1 * spacing), 
         (int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing + miniPadSize / 2), (int) Math.round(point.getY() + 3.5 * spacing));
     g2d.drawLine((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 2.5) * spacing), (int) Math.round(point.getY() + 1 * spacing), 
         (int) (point.getX() + (1 + SEGMENTS_SUM[3] + 2.5) * spacing), (int) Math.round(point.getY() + 3.5 * spacing));
-    drawingObserver.stopDrawingSide();
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopDrawingSide();
+    context.getObserver().stopTrackingContinuityArea();
     
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     
@@ -268,8 +266,8 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
           int padX = (int) (point.getX() + (xOffset + x) * spacing);
           int padY = (int) (point.getY() + (yOffset + y) * spacing);
           
-          drawingObserver.startTrackingContinuityArea(true);
-          drawingObserver.setContinuityMarker("SEGMENT=" + segment + ";ROW=" + y);
+          context.getObserver().startTrackingContinuityArea(true);
+          context.getObserver().setContinuityMarker("SEGMENT=" + segment + ";ROW=" + y);
           
           g2d.setColor(padColor);
           if ((segment == 2 && x == 2) || (segment == 3 && x == 0))
@@ -277,9 +275,9 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
           else
             g2d.fillOval(padX - padSize / 2, padY - padSize / 2, padSize, padSize);
           
-          drawingObserver.setContinuityMarker(null);
+          context.getObserver().setContinuityMarker(null);
           
-          drawingObserver.stopTrackingContinuityArea();
+          context.getObserver().stopTrackingContinuityArea();
           
           g2d.setColor(padColor.darker());          
           if ((segment == 2 && x == 2) || (segment == 3 && x == 0))
@@ -308,7 +306,7 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
       g2d.drawRect((int) (point.getX() + (1 + SEGMENTS_SUM[3]) * spacing), (int) (point.getY() + (yOffset - 2 + y * (ROW_COUNT + 2)) * spacing), 
           (int)(3 * spacing), (int)spacing);
       
-      drawingObserver.startTrackingContinuityArea(true);
+      context.getObserver().startTrackingContinuityArea(true);
       
       for (int x = 0; x < 3; x++) {      
         int padX = (int) (point.getX() + (1 + SEGMENTS_SUM[3] + 0.5 + x) * spacing);
@@ -317,16 +315,16 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
         g2d.setColor(padColor);
         
         if (x == 0)
-          drawingObserver.setContinuityMarker("columnA");
+          context.getObserver().setContinuityMarker("columnA");
         else if (x == 2)
-          drawingObserver.setContinuityMarker("columnC");
+          context.getObserver().setContinuityMarker("columnC");
         
         if (x == 2)
           g2d.fillRect(padX - padSize / 2, padY - padSize / 2, padSize, padSize);
         else
           g2d.fillOval(padX - padSize / 2, padY - padSize / 2, padSize, padSize);
         
-        drawingObserver.setContinuityMarker(null);
+        context.getObserver().setContinuityMarker(null);
         
         g2d.setColor(padColor.darker());
         if (x == 2)
@@ -337,7 +335,7 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
         g2d.fillOval(padX - holeSize / 2, padY - holeSize / 2, holeSize, holeSize);
       }
       
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
     }    
                 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(2));
@@ -357,13 +355,13 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
     g2d.setColor(traceColor);
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(padSize / 4));
     
-    drawingObserver.startTrackingContinuityArea(true);     
+    context.getObserver().startTrackingContinuityArea(true);     
     
     // Draw two horizontal traces in the top-right section
-    drawingObserver.startDrawingSide(PCBLayer._2);
+    context.getObserver().startDrawingSide(PCBLayer._2);
     g2d.drawLine((int) Math.round(point.getX() + width - 4 * spacing), (int) Math.round(point.getY() + 0.5 * spacing), (int) (point.getX() + width - (2) * spacing), (int) Math.round(point.getY() + 0.5 * spacing));
     g2d.drawLine((int) Math.round(point.getX() + width - 4 * spacing), (int) Math.round(point.getY() + 1.5 * spacing), (int) (point.getX() + width - (2) * spacing), (int) Math.round(point.getY() + 1.5 * spacing));        
-    drawingObserver.stopDrawingSide();
+    context.getObserver().stopDrawingSide();
     
     // Draw top-right pads
     for (int x = 0; x < 6; x++) { 
@@ -371,9 +369,9 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
 
       g2d.setColor(traceColor);      
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(padSize / 4));
-      drawingObserver.startDrawingSide(PCBLayer._2);
+      context.getObserver().startDrawingSide(PCBLayer._2);
       g2d.drawLine(padX, (int) Math.round(point.getY() + 0.5 * spacing), padX, (int) Math.round(point.getY() + 3 * spacing));
-      drawingObserver.stopDrawingSide();
+      context.getObserver().stopDrawingSide();
       
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
       
@@ -382,13 +380,13 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
         int padY = (int) (point.getY() + (y + (y == 2 ? 0.5 : 0) + 0.5) * spacing);
         
         if (x == 0)
-          drawingObserver.setContinuityMarker("-12V");
+          context.getObserver().setContinuityMarker("-12V");
         else if (x == 4)
-            drawingObserver.setContinuityMarker("+12V");
+            context.getObserver().setContinuityMarker("+12V");
         else if (x == 5)
-          drawingObserver.setContinuityMarker("+5V");
+          context.getObserver().setContinuityMarker("+5V");
         else
-          drawingObserver.setContinuityMarker("GND");
+          context.getObserver().setContinuityMarker("GND");
           
         g2d.setColor(padColor);
         if (x >= 4)
@@ -396,7 +394,7 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
         else
           g2d.fillOval(padX - padSize / 2, padY - padSize / 2, padSize, padSize);
         
-        drawingObserver.setContinuityMarker(null);
+        context.getObserver().setContinuityMarker(null);
         
         g2d.setColor(padColor.darker());
         if (x >= 4)
@@ -408,7 +406,7 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
       }
     }
     
-    drawingObserver.stopTrackingContinuityArea();   
+    context.getObserver().stopTrackingContinuityArea();   
     
     // draw top mini pads
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
@@ -420,17 +418,17 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
       
       for (int i = 0; i < padXs.length; i++) {          
         int padX = padXs[i];
-        drawingObserver.startTrackingContinuityArea(true);
+        context.getObserver().startTrackingContinuityArea(true);
         
         if (i == 0 || i == 2 || i == 5) {
           switch (y) {
-            case 0: drawingObserver.setContinuityMarker("+5V");
+            case 0: context.getObserver().setContinuityMarker("+5V");
                     break;
-            case 1: drawingObserver.setContinuityMarker("+12V");
+            case 1: context.getObserver().setContinuityMarker("+12V");
                     break;
-            case 2: drawingObserver.setContinuityMarker("GND");
+            case 2: context.getObserver().setContinuityMarker("GND");
                     break;
-            case 3: drawingObserver.setContinuityMarker("-12V");
+            case 3: context.getObserver().setContinuityMarker("-12V");
                     break;
           }
         }
@@ -438,9 +436,9 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
         g2d.setColor(padColor);        
         g2d.fillRect(padX - miniPadSize / 2, padY - miniPadSize / 2, miniPadSize, miniPadSize);
         
-        drawingObserver.setContinuityMarker(null);
+        context.getObserver().setContinuityMarker(null);
       
-        drawingObserver.stopTrackingContinuityArea();
+        context.getObserver().stopTrackingContinuityArea();
         g2d.setColor(padColor.darker());
         g2d.drawRect(padX - miniPadSize / 2, padY - miniPadSize / 2, miniPadSize, miniPadSize);
       }
@@ -490,29 +488,29 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
     for (int y = 0; y < ROW_COUNT; y++) { 
       g2d.setColor(padColor);
       
-      drawingObserver.startTrackingContinuityArea(true);
-      drawingObserver.startDrawingSide(PCBLayer._2);
+      context.getObserver().startTrackingContinuityArea(true);
+      context.getObserver().startDrawingSide(PCBLayer._2);
       
       // top row      
       g2d.fillRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 0.5) * spacing) + 1, (int) (point.getY() + (yOffset + y - 0.5d) * spacing + 2), miniPadSize, miniPadSize);
-      drawingObserver.setContinuityMarker("columnA");
+      context.getObserver().setContinuityMarker("columnA");
       g2d.fillRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 0.5) * spacing) + miniPadSize + 3, (int) (point.getY() + (yOffset + y - 0.5d) * spacing + 2), miniPadSize, miniPadSize);      
-      drawingObserver.setContinuityMarker("columnC");
+      context.getObserver().setContinuityMarker("columnC");
       g2d.fillRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing) + 3, (int) (point.getY() + (yOffset + y - 0.5d) * spacing + 2), miniPadSize, miniPadSize);
-      drawingObserver.setContinuityMarker(null);
+      context.getObserver().setContinuityMarker(null);
       g2d.fillRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing) + miniPadSize + 5, (int) (point.getY() + (yOffset + y - 0.5d) * spacing + 2), miniPadSize, miniPadSize);
       
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
             
       g2d.setColor(padColor.darker());
       g2d.drawRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 0.5) * spacing) + 1, (int) (point.getY() + (yOffset + y - 0.5d) * spacing + 2), miniPadSize, miniPadSize);
       g2d.drawRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 0.5) * spacing) + miniPadSize + 3, (int) (point.getY() + (yOffset + y - 0.5d) * spacing + 2), miniPadSize, miniPadSize);
-      drawingObserver.stopDrawingSide();
+      context.getObserver().stopDrawingSide();
       
-      drawingObserver.startDrawingSide(PCBLayer._1);
+      context.getObserver().startDrawingSide(PCBLayer._1);
       g2d.setColor(undersidePadColor);
       
-      drawingObserver.startTrackingContinuityArea(true);
+      context.getObserver().startTrackingContinuityArea(true);
       
       // bottom row      
       
@@ -522,19 +520,19 @@ public class ProtoBoard extends AbstractSolderedProtoBoard {
 //      drawingObserver.setContinuityMarker("null");
       g2d.fillRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing) + miniPadSize / 2 + 3, (int) (point.getY() + (yOffset + y + 0.5d) * spacing - 1 - miniPadSize), miniPadSize, miniPadSize);
       
-      drawingObserver.stopTrackingContinuityArea();
-      drawingObserver.stopDrawingSide();
+      context.getObserver().stopTrackingContinuityArea();
+      context.getObserver().stopDrawingSide();
       
       g2d.setColor(undersidePadColor.darker());
       
       g2d.drawRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing) + 3, (int) (point.getY() + (yOffset + y - 0.5d) * spacing + 2), miniPadSize, miniPadSize);
       g2d.drawRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing) + miniPadSize + 5, (int) (point.getY() + (yOffset + y - 0.5d) * spacing + 2), miniPadSize, miniPadSize);
       
-      drawingObserver.startDrawingSide(PCBLayer._1);
+      context.getObserver().startDrawingSide(PCBLayer._1);
       g2d.drawRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing) - miniPadSize / 2, (int) (point.getY() + (yOffset + y + 0.5d) * spacing - 1 - miniPadSize), miniPadSize, miniPadSize);
       g2d.drawRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing) - miniPadSize * 3 / 2 - 2, (int) (point.getY() + (yOffset + y + 0.5d) * spacing - 1 - miniPadSize), miniPadSize, miniPadSize);
       g2d.drawRect((int) (point.getX() + (1 + SEGMENTS_SUM[3] + 1.5) * spacing) + miniPadSize / 2 + 3, (int) (point.getY() + (yOffset + y + 0.5d) * spacing - 1 - miniPadSize), miniPadSize, miniPadSize);
-      drawingObserver.stopDrawingSide();
+      context.getObserver().stopDrawingSide();
     }        
   }
 

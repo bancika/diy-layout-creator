@@ -31,12 +31,10 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
 import java.util.Arrays;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.Display;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.VerticalAlignment;
@@ -46,10 +44,9 @@ import org.diylc.components.semiconductors.ICPinNames;
 import org.diylc.components.semiconductors.PinLabels;
 import org.diylc.components.transform.TO220Transformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDatasheetSupport;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -343,21 +340,19 @@ public class SubminiTube extends AbstractLabeledComponent<String> implements IDa
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     int pinSize = (int) LEAD_THICKNESS.convertToPixels() / 2 * 2;
     Shape mainArea = getBody()[0];
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(mainArea);
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -374,8 +369,7 @@ public class SubminiTube extends AbstractLabeledComponent<String> implements IDa
 
     g2d.setComposite(oldComposite);
 
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-        Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
 
     // Draw pins.
 
@@ -384,7 +378,7 @@ public class SubminiTube extends AbstractLabeledComponent<String> implements IDa
       int leadLength = (int) getLeadLength().convertToPixels();
       Color finalPinColor;
       Color finalPinBorderColor;
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         finalPinColor = new Color(0, 0, 0, 0);
         finalPinBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
@@ -444,31 +438,31 @@ public class SubminiTube extends AbstractLabeledComponent<String> implements IDa
         Point2D point = controlPoints[controlPoints.length - 1];
         g2d.setColor(PIN_COLOR);
         g2d.fillOval((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
-        g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_BORDER_COLOR);
+        g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : PIN_BORDER_COLOR);
         g2d.drawOval((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
       }
     } else {
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         for (int i = getPinArrangement() == PinArrangement.Circular && !topLead ? 1
             : 0; i < controlPoints.length; i++) {
           Point2D point = controlPoints[i];
           g2d.setColor(PIN_COLOR);
           g2d.fillOval((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
-          g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_BORDER_COLOR);
+          g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : PIN_BORDER_COLOR);
           g2d.drawOval((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
         }
       }
     }
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
     
     Color finalLabelColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? LABEL_COLOR_SELECTED

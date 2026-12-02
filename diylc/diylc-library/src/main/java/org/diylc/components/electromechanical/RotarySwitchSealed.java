@@ -31,22 +31,19 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.PCBLayer;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractAngledComponent;
 import org.diylc.components.transform.AngledComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ISwitch;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -173,8 +170,7 @@ public class RotarySwitchSealed extends AbstractAngledComponent<RotarySwitchSeal
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
@@ -182,15 +178,14 @@ public class RotarySwitchSealed extends AbstractAngledComponent<RotarySwitchSeal
     Shape[] body = getBody();
     Composite oldComposite = applyAlpha(g2d, componentState);
     if (componentState != ComponentState.DRAGGING) {
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getColor());
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getColor());
       g2d.fill(body[0]);
     }
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setComposite(oldComposite);
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -203,7 +198,7 @@ public class RotarySwitchSealed extends AbstractAngledComponent<RotarySwitchSeal
     g2d.draw(body[0]);
     
     // Draw pins
-    if (!outlineMode) {      
+    if (!context.isOutlineMode()) {      
       for (int i = 1; i < controlPoints.length; i++) {
         Shape pinShape;
         if (getMount() == Mount.PCB) {
@@ -220,9 +215,9 @@ public class RotarySwitchSealed extends AbstractAngledComponent<RotarySwitchSeal
         }
         g2d.setColor(pinColor);
         if (getMount() == Mount.CHASSIS)
-          drawingObserver.startTrackingContinuityArea(true);        
+          context.getObserver().startTrackingContinuityArea(true);        
         g2d.fill(pinShape);
-        drawingObserver.stopTrackingContinuityArea();
+        context.getObserver().stopTrackingContinuityArea();
         g2d.setColor(pinColor.darker());
         g2d.draw(pinShape);
       }

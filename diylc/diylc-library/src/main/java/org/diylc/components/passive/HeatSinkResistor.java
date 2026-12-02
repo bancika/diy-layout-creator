@@ -33,13 +33,12 @@ import java.awt.geom.Line2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.PCBLayer;
 import org.diylc.components.AbstractLeadedComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDatasheetSupport;
@@ -56,7 +55,6 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.core.Project;
 import org.diylc.core.Theme;
-import org.diylc.utils.Constants;
 
 @AiNote("A datasheet model is an Arcol HS part such as HS25 or HS100 and sets 'Power Rating' and the whole housing - body size, lips, mounting holes, lead length and diameter - but never the resistance; set 'Value' separately")
 @ComponentDescriptor(name = "Heat Sink Resistor", author = "Branislav Stojkovic", category = "Passive",
@@ -485,7 +483,7 @@ public class HeatSinkResistor extends AbstractLeadedComponent<Resistance>
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     double bodyL = Math.max(4.0, getLength().convertToPixels());
     double totalW = Math.max(4.0, getWidth().convertToPixels());
     int holeD = Math.max(1, (int) Math.round(mountingHoleDiameter.convertToPixels()));
@@ -498,9 +496,8 @@ public class HeatSinkResistor extends AbstractLeadedComponent<Resistance>
     float outlineStroke = getOutlineStrokeSize();
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(outlineStroke));
     Color seam;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       seam = theme.getOutlineColor();
     } else {
       seam = borderColor != null ? borderColor.darker() : HOUSING_BORDER.darker();

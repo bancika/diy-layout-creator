@@ -25,15 +25,14 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.PCBLayer;
 import org.diylc.components.AbstractLeadedComponent;
 import org.diylc.components.passive.CapacitorDatasheetService.CapacitorDatasheet;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDatasheetSupport;
@@ -46,7 +45,6 @@ import org.diylc.core.gerber.IGerberComponentSimple;
 import org.diylc.core.measures.Capacitance;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
-import org.diylc.utils.Constants;
 
 @AiNote("The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing")
 @AiNote("It has no standing mode: keep the control points at least 'Length' apart, or the body is drawn past the holes")
@@ -247,7 +245,7 @@ public class AxialElectrolyticCapacitor extends AbstractLeadedComponent<Capacita
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     double widthFinal = getWidth().convertToPixels();
     double lengthFinal = getLength().convertToPixels();
 
@@ -258,7 +256,7 @@ public class AxialElectrolyticCapacitor extends AbstractLeadedComponent<Capacita
     g2d.drawLine(notchDiameter * 2, 0, notchDiameter * 2, (int) widthFinal);
     if (polarized) {
       int markerLength = (int) (getLength().convertToPixels() * 0.2);
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(markerColor);
         Rectangle2D markerRect =
             new Rectangle2D.Double(lengthFinal - markerLength, 0, markerLength + 2, widthFinal);
@@ -267,9 +265,8 @@ public class AxialElectrolyticCapacitor extends AbstractLeadedComponent<Capacita
         g2d.fill(markerArea);
       }
       Color finalTickColor;
-      if (outlineMode) {
-        Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-            Constants.DEFAULT_THEME);
+      if (context.isOutlineMode()) {
+        Theme theme = context.getTheme();
         finalTickColor = theme.getOutlineColor();
       } else {
         finalTickColor = tickColor;

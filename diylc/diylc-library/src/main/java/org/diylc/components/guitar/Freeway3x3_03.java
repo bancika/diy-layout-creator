@@ -38,7 +38,6 @@ import java.util.stream.IntStream;
 
 import org.apache.log4j.Logger;
 import org.apache.poi.util.IOUtils;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import com.kitfox.svg.SVGDiagram;
 import com.kitfox.svg.SVGElement;
@@ -57,7 +56,6 @@ import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
-import org.diylc.utils.Constants;
 import org.diylc.utils.SwitchUtils;
 
 @AiNote("The first control point is pad CA at the top of the board. With 'Orientation' DEFAULT, CB is 6mm to its right, the B pads run down a column 12mm to its right and the A pads up a column 6mm to its left, 4.5mm apart from 2mm to 24.5mm below CA, and GND is 27mm below CA and 3mm to the right. The other orientations rotate this clockwise around CA")
@@ -114,8 +112,7 @@ public class Freeway3x3_03 extends AbstractTransparentComponent<Void> implements
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
 
     Shape base = getBase();
     Rectangle2D bounds2d = base.getBounds2D();
@@ -160,9 +157,8 @@ public class Freeway3x3_03 extends AbstractTransparentComponent<Void> implements
     g2d.translate(x - xOffsets[0], y - yOffsets[0]);
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -174,19 +170,19 @@ public class Freeway3x3_03 extends AbstractTransparentComponent<Void> implements
               : BASE_COLOR.darker();
     }
 
-    drawingObserver.startTracking();
+    context.getObserver().startTracking();
     g2d.setColor(BASE_COLOR);
     g2d.fill(base);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setColor(finalBorderColor);
     g2d.draw(base);
 
-    drawingObserver.startTrackingContinuityArea(true);
+    context.getObserver().startTrackingContinuityArea(true);
     for (int i = 0; i < pads.size(); i++) {
       g2d.setColor(PAD_COLOR);
       g2d.fill(pads.get(i));
     }
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopTrackingContinuityArea();
 
     for (int i = 0; i < pads.size(); i++) {
       g2d.setColor(PAD_COLOR.darker());

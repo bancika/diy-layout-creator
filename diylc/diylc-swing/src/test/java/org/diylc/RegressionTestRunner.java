@@ -163,7 +163,7 @@ public class RegressionTestRunner {
       MockView view = new MockView();
       Presenter presenter = new Presenter(view, InMemoryConfigurationManager.getInstance());
       ProjectDrawingProvider drawingProvider =
-          new ProjectDrawingProvider(presenter, false, true, false);
+          new ProjectDrawingProvider(presenter, false, true, false, true);
       presenter.loadProjectFromFile(file.getAbsolutePath());
       if ("PREPARE".equalsIgnoreCase(command)) {
         // generate PNG input image for comparison

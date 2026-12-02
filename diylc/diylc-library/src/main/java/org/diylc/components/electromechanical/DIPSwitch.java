@@ -29,15 +29,13 @@ import java.awt.geom.Area;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.common.*;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ISwitch;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -321,24 +319,22 @@ public class DIPSwitch extends AbstractTransparentComponent<String> implements I
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     Area mainArea = getBody()[0];
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
     g2d.fill(mainArea);
     g2d.setComposite(oldComposite);
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -351,7 +347,7 @@ public class DIPSwitch extends AbstractTransparentComponent<String> implements I
     }
     g2d.setColor(finalBorderColor);
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       Area area = new Area(mainArea);
       area.subtract(getBody()[1]);
       g2d.draw(area);
@@ -379,28 +375,26 @@ public class DIPSwitch extends AbstractTransparentComponent<String> implements I
     int pinHeight = getClosestOdd(pinSize
         / (getOrientation() == Orientation.DEFAULT || getOrientation() == Orientation._180 ? 1f
             : 2f));
-    Color pinBorderColor = outlineMode ? ((Theme) ConfigurationManager.getInstance()
-        .readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME)).getOutlineColor()
+    Color pinBorderColor = context.isOutlineMode() ? context.getTheme().getOutlineColor()
         : PIN_BORDER_COLOR;
     for (Point2D point : controlPoints) {
       int pinX = (int) Math.round(point.getX() - pinWidth / 2);
       int pinY = (int) Math.round(point.getY() - pinHeight / 2);
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(PIN_COLOR);
-        drawingObserver.startTracking();
+        context.getObserver().startTracking();
         g2d.fillRect(pinX, pinY, pinWidth, pinHeight);
-        drawingObserver.stopTracking();
+        context.getObserver().stopTracking();
       }
       g2d.setColor(pinBorderColor);
       g2d.drawRect(pinX, pinY, pinWidth, pinHeight);
     }
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     Color finalLabelColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? LABEL_COLOR_SELECTED

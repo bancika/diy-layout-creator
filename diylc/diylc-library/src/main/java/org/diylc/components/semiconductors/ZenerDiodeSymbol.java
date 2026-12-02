@@ -27,6 +27,7 @@ import java.awt.Polygon;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -65,7 +66,7 @@ public class ZenerDiodeSymbol extends AbstractDiodeSymbol {
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     double width = getWidth().convertToPixels();
     double finSize = width / 5;
     int bandSize = (int) BAND_SIZE.convertToPixels();

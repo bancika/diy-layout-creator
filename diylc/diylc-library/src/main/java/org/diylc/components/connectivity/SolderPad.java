@@ -31,12 +31,11 @@ import org.diylc.components.AbstractComponent;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IConnective;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
 import org.diylc.core.IPCBLayerComponent;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.AiNote;
@@ -79,8 +78,7 @@ public class SolderPad extends AbstractTransparentComponent<Void>
   private String nodeName = "";
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver,
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context,
       IGerberDrawingObserver gerberDrawingObserver) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
@@ -91,7 +89,7 @@ public class SolderPad extends AbstractTransparentComponent<Void>
         componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
             ? SELECTION_COLOR
             : color);
-    drawingObserver.startTrackingContinuityArea(true);
+    context.getObserver().startTrackingContinuityArea(true);
     GerberLayer[] gerberCopperLayers = isOnBothLayers()
         ? new GerberLayer[] {GerberLayer.CopperTop, GerberLayer.CopperBot}
         : new GerberLayer[] {getLayer().toGerberCopperLayer()};
@@ -103,9 +101,9 @@ public class SolderPad extends AbstractTransparentComponent<Void>
     }
     Composite oldComposite = applyAlpha(g2d, componentState);
     if (isOnBothLayers()) {
-      drawingObserver.startDrawingBothSides();
+      context.getObserver().startDrawingBothSides();
     } else {
-      drawingObserver.startDrawingSide(getLayer());
+      context.getObserver().startDrawingSide(getLayer());
     }
 
     if (type == Type.ROUND) {
@@ -121,9 +119,9 @@ public class SolderPad extends AbstractTransparentComponent<Void>
       g2d.fill(new Rectangle2D.Double(point.getX() - diameter / 2, point.getY() - diameter / 2,
           diameter, diameter));
     }
-    drawingObserver.stopDrawingSide();
-    drawingObserver.stopTracking();
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopDrawingSide();
+    context.getObserver().stopTracking();
+    context.getObserver().stopTrackingContinuityArea();
     // the hole goes to the drill file only; cutting it out of the copper as well is advised against
     // by the Gerber specification
     if (gerberDrawingObserver != null) {
@@ -137,11 +135,11 @@ public class SolderPad extends AbstractTransparentComponent<Void>
         GerberLayer holeLayer = HoleType.PTH.equals(getHoleType()) ? GerberLayer.DrillPlated : GerberLayer.DrillNonPlated;
         gerberDrawingObserver.startGerberOutput(holeLayer, GerberFunctions.COMPONENT_DRILL, false);
       }
-      drawingObserver.startDrawingBothSides();
+      context.getObserver().startDrawingBothSides();
       g2d.setColor(Constants.CANVAS_COLOR);
       g2d.fill(new Ellipse2D.Double(point.getX() - holeDiameter / 2,
           point.getY() - holeDiameter / 2, holeDiameter, holeDiameter));
-      drawingObserver.stopDrawingSide();
+      context.getObserver().stopDrawingSide();
     }
     g2d.setComposite(oldComposite);
     if (gerberDrawingObserver != null)
@@ -149,9 +147,8 @@ public class SolderPad extends AbstractTransparentComponent<Void>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
-    this.draw(g2d, componentState, outlineMode, project, drawingObserver, null);
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
+    this.draw(g2d, componentState, context, null);
   }
 
   @Override

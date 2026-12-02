@@ -32,9 +32,8 @@ import java.util.List;
 
 import org.diylc.components.AbstractComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
@@ -68,9 +67,8 @@ public class BOM extends AbstractComponent<Void> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
-    List<BomEntry> bom = BomMaker.getInstance().createBom(project.getComponents());
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
+    List<BomEntry> bom = BomMaker.getInstance().createBom(context.getProject().getComponents());
     // Cleanup entries that do not have a value set.
     Iterator<BomEntry> iterator = bom.iterator();
     while (iterator.hasNext()) {
@@ -79,7 +77,7 @@ public class BOM extends AbstractComponent<Void> {
         iterator.remove();
       }
     }
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     g2d.setColor(componentState == ComponentState.DRAGGING || componentState == ComponentState.SELECTED ? SELECTION_COLOR
         : getColor());
     // Determine maximum name length and maximum value length to calculate

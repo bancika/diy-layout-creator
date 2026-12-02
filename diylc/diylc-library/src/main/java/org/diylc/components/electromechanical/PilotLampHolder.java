@@ -33,16 +33,13 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.components.AbstractMultiPartComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -90,14 +87,13 @@ public class PilotLampHolder extends AbstractMultiPartComponent<String> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 //    if (componentState != ComponentState.DRAGGING) {
       Composite oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : WAFER_COLOR);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : WAFER_COLOR);
       g2d.fill(body[0]);
 
       g2d.setComposite(oldComposite);
@@ -105,9 +101,8 @@ public class PilotLampHolder extends AbstractMultiPartComponent<String> {
 
     Color finalBorderColor;
 
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor = theme.getOutlineColor();
     } else {
       finalBorderColor = WAFER_COLOR.darker();
@@ -118,9 +113,9 @@ public class PilotLampHolder extends AbstractMultiPartComponent<String> {
 
 //    if (componentState != ComponentState.DRAGGING) {
       oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : BASE_COLOR);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : BASE_COLOR);
       
-      drawingObserver.startTrackingContinuityArea(true);
+      context.getObserver().startTrackingContinuityArea(true);
       
       g2d.fill(body[3]);
       g2d.fill(body[4]);
@@ -129,15 +124,14 @@ public class PilotLampHolder extends AbstractMultiPartComponent<String> {
       g2d.fill(body[1]);
       g2d.fill(body[2]);
       
-      drawingObserver.stopTrackingContinuityArea();
-      drawingObserver.stopTracking();
+      context.getObserver().stopTrackingContinuityArea();
+      context.getObserver().stopTracking();
 
       g2d.setComposite(oldComposite);
 //    }
 
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor = theme.getOutlineColor();
     } else {
       finalBorderColor = BASE_COLOR.darker();
@@ -152,7 +146,7 @@ public class PilotLampHolder extends AbstractMultiPartComponent<String> {
     g2d.draw(body[1]);
     g2d.draw(body[2]);
     
-    drawSelectionOutline(g2d, componentState, outlineMode, project, drawingObserver);
+    drawSelectionOutline(g2d, componentState);
   }
 
   public Area[] getBody() {

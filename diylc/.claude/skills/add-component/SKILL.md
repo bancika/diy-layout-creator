@@ -134,12 +134,15 @@ of the `add-plugin` skill.
 
 ## Drawing
 
-`draw(Graphics2D, ComponentState, boolean outlineMode, Project, IDrawingObserver)` runs on every
-repaint, for every instance. Treat it as a hot path.
+`draw(Graphics2D, ComponentState, DrawingContext)` runs on every repaint, for every instance. Treat
+it as a hot path. The `DrawingContext` carries the project, the theme, outline mode, the hi-quality
+setting and the drawing observer. Take all of them from there, never from `ConfigurationManager`:
+exports draw in the light theme whatever the canvas shows, and only the context knows which theme
+a drawing is in.
 
 - Fetch strokes from `ObjectCache.getInstance().fetchBasicStroke(w)`, `fetchZoomableStroke(w)` or
   `fetchStroke(w, dash, phase, cap)`. Do not allocate `new BasicStroke(...)` in `draw()`.
-- Honour `outlineMode` and every `ComponentState` (`NORMAL`, `SELECTED`, `DRAGGING`) the way the
+- Honour `context.isOutlineMode()` and every `ComponentState` (`NORMAL`, `SELECTED`, `DRAGGING`) the way the
   neighbouring components do.
 - `drawIcon(g2d, width, height)` is a separate, hand-drawn miniature for the toolbox — it is not a
   scaled call into `draw()`.
@@ -147,7 +150,7 @@ repaint, for every instance. Treat it as a hot path.
 ### Connectivity
 
 If the component conducts, wrap the conductive drawing in
-`drawingObserver.startTrackingContinuityArea(true)` / `stopTrackingContinuityArea()`, exactly as the
+`context.getObserver().startTrackingContinuityArea(true)` / `stopTrackingContinuityArea()`, exactly as the
 comparable component does. Getting this wrong silently corrupts continuity checks and the netlist
 without any visible rendering difference. `startTracking()` / `stopTracking()` control whether
 drawing contributes to the component's clickable area.

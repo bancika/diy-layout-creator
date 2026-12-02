@@ -31,10 +31,9 @@ import org.diylc.common.ObjectCache;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDatasheetSupport;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.AiNote.Scope;
@@ -147,8 +146,7 @@ public class ChassisPanel extends AbstractTransparentComponent<String>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     int x = (int) Math.round(firstPoint.getX());
     int y = (int) Math.round(firstPoint.getY());
@@ -169,7 +167,7 @@ public class ChassisPanel extends AbstractTransparentComponent<String>
       }
       g2d.setComposite(oldComposite);
       // the panels drawn so far are the whole area of the enclosure
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
     }
     g2d.setColor(componentState == ComponentState.SELECTED
         || componentState == ComponentState.DRAGGING ? SELECTION_COLOR : borderColor);

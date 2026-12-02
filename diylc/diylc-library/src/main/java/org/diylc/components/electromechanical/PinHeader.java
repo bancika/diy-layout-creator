@@ -30,17 +30,14 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.PinHeaderTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -216,8 +213,7 @@ public class PinHeader extends AbstractTransparentComponent<Void> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -225,30 +221,30 @@ public class PinHeader extends AbstractTransparentComponent<Void> {
     Area mainArea = body[0];
     Area shroudArea = body[1];
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(mainArea);
     if (shroudArea != null) {
       g2d.setColor(shroudColor);
       g2d.fill(shroudArea);
     }
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setComposite(oldComposite);
     
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     int pinSize = (int) PIN_SIZE.convertToPixels() / 2 * 2;
     for (Point2D point : controlPoints) {
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(PIN_COLOR);
         g2d.fillRect((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
       }
-      g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_BORDER_COLOR);
+      g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : PIN_BORDER_COLOR);
       g2d.drawRect((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
     }
 
     Color finalBorderColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();

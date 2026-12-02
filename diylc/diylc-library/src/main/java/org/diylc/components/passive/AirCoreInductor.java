@@ -28,6 +28,7 @@ import java.awt.geom.Rectangle2D;
 
 import org.diylc.common.ObjectCache;
 import org.diylc.components.AbstractLeadedComponent;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.PositiveMeasureValidator;
 import org.diylc.core.measures.Inductance;
@@ -121,8 +122,8 @@ public class AirCoreInductor extends AbstractLeadedComponent<Inductance> {
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
-    if (outlineMode)
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
+    if (context.isOutlineMode())
       return;
     Area body = new Area(getBodyShape());
     int leadThickness = (int) getLeadThickness();

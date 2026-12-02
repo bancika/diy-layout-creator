@@ -37,9 +37,9 @@ import org.diylc.common.ComponentType;
 import org.diylc.common.DrawOption;
 import org.diylc.core.ComponentForRender;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.utils.Pair;
 import org.diylc.utils.ScaledBufferedImage;
@@ -96,13 +96,12 @@ public class DrawingCache {
    * 
    * @param components
    * @param g2d
-   * @param outlineMode
-   * @param project
+   * @param context
    * @param zoom
    */
   @SuppressWarnings("unchecked")
-  public void bulkPrepare(Collection<ComponentForRender> components, G2DWrapper g2d, boolean outlineMode, Project project, 
-      double zoom, double scaleFactor, Set<DrawOption> drawOptions) {
+  public void bulkPrepare(Collection<ComponentForRender> components, G2DWrapper g2d,
+      DrawingContext context, double zoom, double scaleFactor, Set<DrawOption> drawOptions) {
     // run all renders in parallel to utilize all CPU cores
     components.stream().parallel().forEach(x -> {      
       ComponentType type = ComponentProcessor.getInstance()
@@ -110,7 +109,7 @@ public class DrawingCache {
 
       if (type != null && type.getEnableCache()
           && shouldCache(x.getComponent(), x.getState(), zoom, scaleFactor)) {
-        renderAndCache(x.getComponent(), g2d, x.getState(), outlineMode, project, zoom, scaleFactor,
+        renderAndCache(x.getComponent(), g2d, x.getState(), context, zoom, scaleFactor,
             x.getZOrder(), drawOptions, true);
       }
     });
@@ -123,13 +122,13 @@ public class DrawingCache {
    * @param component
    * @param g2d
    * @param componentState
-   * @param outlineMode
-   * @param project
+   * @param context the context of the drawing, whose observer is g2d
    * @param zoom
    */
   @SuppressWarnings("unchecked")
   public void draw(IDIYComponent<?> component, G2DWrapper g2d, ComponentState componentState,
-      boolean outlineMode, Project project, double zoom, double scaleFactor, int zOrder, Rectangle2D visibleRect, Set<DrawOption> drawOptions) {
+      DrawingContext context, double zoom, double scaleFactor, int zOrder, Rectangle2D visibleRect,
+      Set<DrawOption> drawOptions) {
     ComponentType type = ComponentProcessor.getInstance()
         .extractComponentTypeFrom((Class<? extends IDIYComponent<?>>) component.getClass());
 
@@ -139,7 +138,7 @@ public class DrawingCache {
     if (type != null && type.getEnableCache()
         && (visibleRect == null || visibleRect.intersects(component.getCachingBounds()))
         && shouldCache(component, componentState, zoom, scaleFactor)) {
-      value = renderAndCache(component, g2d, componentState, outlineMode, project, zoom,
+      value = renderAndCache(component, g2d, componentState, context, zoom,
           scaleFactor, zOrder, drawOptions, false);
     }
 
@@ -182,7 +181,7 @@ public class DrawingCache {
       // either not cached, or nothing was rendered because the component is outside the clip;
       // drawing it directly still records its areas, which the netlist and continuity checks read,
       // while Java2D discards the pixels
-      component.draw(g2d, componentState, outlineMode, project, g2d);
+      component.draw(g2d, componentState, context);
     }
     g2d.stopTracking();
     g2d.stopTrackingContinuityArea();
@@ -286,7 +285,7 @@ public class DrawingCache {
   }
 
   private CacheValue renderAndCache(IDIYComponent<?> component, G2DWrapper g2d, ComponentState componentState,
-      boolean outlineMode, Project project, double zoom, double scaleFactor, int zOrder,
+      DrawingContext context, double zoom, double scaleFactor, int zOrder,
       Set<DrawOption> drawOptions, boolean preparing) {
 
     if (!g2d.getClipBounds().intersects(component.getCachingBounds())) {
@@ -301,7 +300,8 @@ public class DrawingCache {
 
     // Also check if drawOptions changed (e.g., MONOCHROMATIC affects rendering)
     boolean stale = value == null || value.getState() != componentState || value.getZoom() != zoom
-        || value.getOutlineMode() != outlineMode || value.getScaleFactor() != scaleFactor
+        || value.getOutlineMode() != context.isOutlineMode()
+            || value.getScaleFactor() != scaleFactor
         || !value.getDrawOptions().equals(drawOptions);
     if (!stale && verifyCache && !value.getComponent().equalsTo(component)) {
       LOG.warn("Cached drawing of " + component.getName() + " of type "
@@ -357,7 +357,7 @@ public class DrawingCache {
       long componentStart = System.nanoTime();
 
       // now draw the component to the buffer image
-      component.draw(wrapper, componentState, outlineMode, project, wrapper);
+      component.draw(wrapper, componentState, context.withObserver(wrapper));
       
       long componentEnd = System.nanoTime();
 
@@ -384,7 +384,7 @@ public class DrawingCache {
       // add to the cache        
       value = new CacheValue(component, image, wrapper.getOutlineParts(),
           wrapper.getContinuityPositiveParts(), wrapper.getContinuityNegativeParts(),
-          componentState, outlineMode, zoom, scaleFactor, dx, dy, rect, drawOptions);
+          componentState, context.isOutlineMode(), zoom, scaleFactor, dx, dy, rect, drawOptions);
       putCachedValue(component, value);
     } else if (preparing) {
       cacheHits.incrementAndGet();

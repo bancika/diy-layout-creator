@@ -31,17 +31,14 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.OrientationHV;
 import org.diylc.components.transform.GuitarPickupTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -78,25 +75,23 @@ public class PBassPickup extends AbstractSingleOrHumbuckerPickup {
   private Color poleColor = METAL_COLOR;
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : color);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : color);
     g2d.fill(body[0]);
     g2d.fill(body[1]);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setComposite(oldComposite);
 
-    markContactPoints(g2d, drawingObserver);
+    markContactPoints(g2d, context.getObserver());
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -110,7 +105,7 @@ public class PBassPickup extends AbstractSingleOrHumbuckerPickup {
     g2d.draw(body[0]);
     g2d.draw(body[1]);
     
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       g2d.setColor(getPoleColor());
       g2d.fill(body[3]);
       g2d.setColor(darkerOrLighter(getPoleColor()));
@@ -134,9 +129,9 @@ public class PBassPickup extends AbstractSingleOrHumbuckerPickup {
 //    Rectangle bounds = body[0].getBounds();
 //    drawCenteredText(g2d, value, bounds.x + bounds.width / 2, bounds.y + bounds.height / 2, HorizontalAlignment.CENTER,
 //        VerticalAlignment.CENTER);
-    drawMainLabel(g2d, project, outlineMode, componentState);
+    drawMainLabel(g2d, context, componentState);
     
-    drawTerminalLabels(g2d, finalBorderColor, project);
+    drawTerminalLabels(g2d, finalBorderColor, context.getProject());
   }
 
   @SuppressWarnings("incomplete-switch")

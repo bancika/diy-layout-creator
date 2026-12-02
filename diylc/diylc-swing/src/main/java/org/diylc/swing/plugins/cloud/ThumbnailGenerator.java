@@ -80,6 +80,7 @@ public class ThumbnailGenerator {
     }
 
     // g2d.scale(zoomRatio, zoomRatio);
-    this.plugInPort.draw(g2d, EnumSet.of(DrawOption.ANTIALIASING), null, zoomRatio, null, null);
+    this.plugInPort.draw(g2d, EnumSet.of(DrawOption.ANTIALIASING, DrawOption.LIGHT_THEME), null,
+        zoomRatio, null, null);
   }
 }

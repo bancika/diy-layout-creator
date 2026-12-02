@@ -32,6 +32,7 @@ import org.diylc.common.ObjectCache;
 import org.diylc.components.passive.AbstractRadialComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -136,8 +137,8 @@ public class LED extends AbstractRadialComponent<String> {
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
-    if (!outlineMode && getShape() == BodyShape.ROUND) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
+    if (!context.isOutlineMode() && getShape() == BodyShape.ROUND) {
       int size = getClosestOdd((int) (getLength().convertToPixels() * 1.2));
       int innerSize = getClosestOdd(getLength().convertToPixels());
       int x = (size - innerSize) / 2;

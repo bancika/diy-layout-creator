@@ -37,9 +37,8 @@ import org.diylc.common.ObjectCache;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.transform.ProtoBoardTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
@@ -84,8 +83,7 @@ public class Breadboard extends AbstractProtoBoard {
 
   @SuppressWarnings("incomplete-switch")
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -122,7 +120,7 @@ public class Breadboard extends AbstractProtoBoard {
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     g2d.draw(rect);
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     // draw lines
     g2d.setColor(PLUS_COLOR);
@@ -200,7 +198,7 @@ public class Breadboard extends AbstractProtoBoard {
     }
     
     // draw transparent connections just to designate connections
-    drawingObserver.startTrackingContinuityArea(true);
+    context.getObserver().startTrackingContinuityArea(true);
     Composite oldComposite = g2d.getComposite();
     g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.0f));
         
@@ -240,7 +238,7 @@ public class Breadboard extends AbstractProtoBoard {
     }
     
     g2d.setComposite(oldComposite);
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopTrackingContinuityArea();
   }
 
   @Override

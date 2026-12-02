@@ -28,9 +28,8 @@ import com.bancika.gerberwriter.GerberFunctions;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.AiNote.Scope;
@@ -73,8 +72,7 @@ public class DrillHole extends AbstractTransparentComponent<Void>
   private Point2D.Double point = new Point2D.Double(0, 0);
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver,
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context,
       IGerberDrawingObserver gerberDrawingObserver) {
 
     if (checkPointsClipped(g2d.getClip())) {
@@ -121,7 +119,7 @@ public class DrillHole extends AbstractTransparentComponent<Void>
         point.getX(), point.getY() - crosshairLength / 2,
         point.getX(), point.getY() + crosshairLength / 2));
     
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     if (gerberDrawingObserver != null) {
       gerberDrawingObserver.stopGerberOutput();
@@ -131,9 +129,8 @@ public class DrillHole extends AbstractTransparentComponent<Void>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
-    this.draw(g2d, componentState, outlineMode, project, drawingObserver, null);
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
+    this.draw(g2d, componentState, context, null);
   }
 
   @Override

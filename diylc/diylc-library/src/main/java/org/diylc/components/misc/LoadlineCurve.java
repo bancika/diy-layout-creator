@@ -10,8 +10,7 @@ import org.diylc.common.HorizontalAlignment;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.connectivity.CurvedTrace;
 import org.diylc.core.ComponentState;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
@@ -26,14 +25,13 @@ public class LoadlineCurve extends CurvedTrace {
   private Voltage voltage;
   
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {   
-    super.draw(g2d, componentState, outlineMode, project, drawingObserver);
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {   
+    super.draw(g2d, componentState, context);
     if (getVoltage() == null)
       return;
     g2d.setColor(Color.black);
     Font oldFont = g2d.getFont();
-    g2d.setFont(project.getFont().deriveFont(12f).deriveFont(Font.BOLD));
+    g2d.setFont(context.getProject().getFont().deriveFont(12f).deriveFont(Font.BOLD));
     Point2D lastPoint = getControlPoint(getControlPointCount() - 1);
     int spacing = (int) LABEL_SPACING.convertToPixels();
     double x = lastPoint.getX() + spacing;

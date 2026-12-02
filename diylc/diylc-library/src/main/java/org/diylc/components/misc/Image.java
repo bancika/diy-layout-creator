@@ -44,9 +44,8 @@ import org.diylc.common.Percentage;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.ImageTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.*;
 
@@ -104,8 +103,7 @@ public class Image extends AbstractTransparentComponent<Void> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     ImageIcon imageIcon = getImage();
     if (imageIcon == null || imageIcon.getImage() == null || imageIcon.getIconWidth() <= 0
         || imageIcon.getIconHeight() <= 0) {

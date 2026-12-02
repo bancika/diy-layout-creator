@@ -32,6 +32,7 @@ import org.diylc.common.PCBLayer;
 import org.diylc.components.AbstractLeadedComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -88,7 +89,7 @@ public class CrystalOscillator extends AbstractLeadedComponent<Frequency>
   }
   
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     // draw inner ring
     double margin = INNER_RING_MARGIN.convertToPixels();
     double width = getWidth().convertToPixels() - 2 * margin;

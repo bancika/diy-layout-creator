@@ -193,6 +193,11 @@ public class DrawingManager {
       zoom *= externalZoom;
 
     G2DWrapper g2dWrapper = new G2DWrapper(g2d, zoom, drawOptions);
+    Theme drawingTheme =
+        drawOptions.contains(DrawOption.LIGHT_THEME) ? Constants.DEFAULT_THEME : theme;
+    DrawingContext context = new DrawingContext(project, drawingTheme,
+        drawOptions.contains(DrawOption.OUTLINE_MODE),
+        configManager.readBoolean(IPlugInPort.HI_QUALITY_RENDER_KEY, false), g2dWrapper);
 
     configureRenderingHints(g2d, drawOptions);
 
@@ -211,7 +216,7 @@ public class DrawingManager {
     Dimension canvasDimension =
         getCanvasDimensions(project, zoom, drawOptions.contains(DrawOption.EXTRA_SPACE));
 
-    g2dWrapper.setColor(theme.getBgColor());
+    g2dWrapper.setColor(drawingTheme.getBgColor());
     g2dWrapper.fillRect(0, 0, canvasDimension.width, canvasDimension.height);
     Rectangle canvasRect = new Rectangle(new Point(0, 0), canvasDimension);
     g2d.clip(canvasRect);
@@ -224,7 +229,7 @@ public class DrawingManager {
     double extraSpace = getExtraSpace(project) * zoom;
 
     drawGridAndExtraSpace(project, g2d, zoom, extraSpace, canvasDimension, visibleRect,
-        drawOptions, extraSpaceRect, extraSpaceTx);
+        drawOptions, drawingTheme, extraSpaceRect, extraSpaceTx);
 
     // apply zoom
     if (Math.abs(1.0 - zoom) > 1e-4) {
@@ -264,11 +269,10 @@ public class DrawingManager {
       }
     }
 
-    boolean outlineMode = drawOptions.contains(DrawOption.OUTLINE_MODE);
-
     // give the cache a chance to prepare all the components in multiple threads
     if (drawOptions.contains(DrawOption.ENABLE_CACHING)) {
-      DrawingCache.Instance.bulkPrepare(componentForRenderList, g2dWrapper, outlineMode, project, zoom, scaleFactor, drawOptions);
+      DrawingCache.Instance.bulkPrepare(componentForRenderList, g2dWrapper, context, zoom,
+          scaleFactor, drawOptions);
     }
 
     // componentAreaMap.clear();
@@ -312,8 +316,8 @@ public class DrawingManager {
         long componentStart = System.nanoTime();
         try {
           if (!offScreen) {
-            drawComponent(project, drawOptions, scaleFactor, visibleRect, component, g2dWrapper,
-                state, zoom, i, outlineMode, !movingComponents.contains(component));
+            drawComponent(context, drawOptions, scaleFactor, visibleRect, component, g2dWrapper,
+                state, zoom, i, !movingComponents.contains(component));
 
             if (g2dWrapper.isTrackingContinuityArea()) {
               LOG.info("Component " + component.getName() + " of type "
@@ -356,7 +360,7 @@ public class DrawingManager {
           if (componentBoardMap.containsKey(component)) {
             Set<IBoard> boards = componentBoardMap.get(component);
             for (IBoard board : boards) {
-              drawMirroredComponent(project, board, component, g2dWrapper, state, outlineMode);
+              drawMirroredComponent(context, board, component, g2dWrapper, state);
             }
           }
 
@@ -364,7 +368,7 @@ public class DrawingManager {
           if (component instanceof IBoard) {
             IBoard board = (IBoard) component;
             if (board.getUndersideDisplay() != null && board.getUndersideDisplay() != BoardUndersideDisplay.NONE) {
-              drawMirroredComponent(project, board, component, g2dWrapper, state, outlineMode);
+              drawMirroredComponent(context, board, component, g2dWrapper, state);
             }
           }
         } finally {
@@ -436,8 +440,7 @@ public class DrawingManager {
           viewThroughMirror(g2dWrapper, slotMirrorBoard, slotTx, component);
         }
         try {
-          component.draw(g2dWrapper, ComponentState.NORMAL,
-              drawOptions.contains(DrawOption.OUTLINE_MODE), project, g2dWrapper);
+          component.draw(g2dWrapper, ComponentState.NORMAL, context);
         } catch (Exception e) {
           LOG.error("Error drawing " + component.getName(), e);
           failedComponents.add(component);
@@ -532,7 +535,7 @@ public class DrawingManager {
       extraSpaceArea.subtract(new Area(extraSpaceRect));
       g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.05f));
       g2d.setTransform(extraSpaceTx);
-      g2d.setColor(theme.getOutlineColor());
+      g2d.setColor(drawingTheme.getOutlineColor());
       g2d.fill(extraSpaceArea);
     }
 
@@ -556,8 +559,8 @@ public class DrawingManager {
         CONTROL_POINT_SIZE - 2);
   }
 
-  private static void drawMirroredComponent(Project project, IBoard board, IDIYComponent<?> component,
-                                            G2DWrapper g2dWrapper, ComponentState state, boolean outlineMode) {
+  private static void drawMirroredComponent(DrawingContext context, IBoard board,
+      IDIYComponent<?> component, G2DWrapper g2dWrapper, ComponentState state) {
     AffineTransform mirrorTx = UndersideMirror.createTransform(board);
     if (mirrorTx == null) {
       return;
@@ -567,7 +570,7 @@ public class DrawingManager {
     Composite oldComposite = g2dWrapper.getComposite();
     try {
       viewThroughMirror(g2dWrapper, board, mirrorTx, component);
-      component.draw(g2dWrapper, state, outlineMode, project, g2dWrapper);
+      component.draw(g2dWrapper, state, context);
     } catch (Exception e) {
       LOG.error("Error drawing mirrored " + component.getName(), e);
     } finally {
@@ -597,14 +600,15 @@ public class DrawingManager {
     g2dWrapper.resetViewedSide();
   }
 
-  private static void drawComponent(Project project, Set<DrawOption> drawOptions, Double scaleFactor,
-      Rectangle2D visibleRect, IDIYComponent<?> component, G2DWrapper g2dWrapper, ComponentState state,
-      double zoom, int i, boolean outlineMode, boolean cacheable) {
-    if (cacheable && drawOptions.contains(DrawOption.ENABLE_CACHING)) // go through the DrawingCache
-      DrawingCache.Instance.draw(component, g2dWrapper, state,
-          drawOptions.contains(DrawOption.OUTLINE_MODE), project, zoom, scaleFactor, i, visibleRect, drawOptions);
-    else // go straight to the wrapper
-      component.draw(g2dWrapper, state, outlineMode, project, g2dWrapper);
+  private static void drawComponent(DrawingContext context, Set<DrawOption> drawOptions,
+      Double scaleFactor, Rectangle2D visibleRect, IDIYComponent<?> component,
+      G2DWrapper g2dWrapper, ComponentState state, double zoom, int i, boolean cacheable) {
+    if (cacheable && drawOptions.contains(DrawOption.ENABLE_CACHING)) {
+      DrawingCache.Instance.draw(component, g2dWrapper, state, context, zoom, scaleFactor, i,
+          visibleRect, drawOptions);
+    } else {
+      component.draw(g2dWrapper, state, context);
+    }
   }
 
   private boolean isOffScreen(IDIYComponent<?> component, Rectangle2D visibleRect) {
@@ -670,12 +674,13 @@ public class DrawingManager {
 
   private void drawGridAndExtraSpace(Project project, Graphics2D g2dIn, double zoom,
       double extraSpace, Dimension canvasDimension, Rectangle2D visibleRect,
-      Set<DrawOption> drawOptions, Rectangle2D extraSpaceRect, AffineTransform extraSpaceTx) {
+      Set<DrawOption> drawOptions, Theme drawingTheme, Rectangle2D extraSpaceRect,
+      AffineTransform extraSpaceTx) {
 
     Dimension innerCanvasDimension = getCanvasDimensions(project, zoom, false);
 
     if (drawOptions.contains(DrawOption.GRID)) {
-      GridRenderer.draw(g2dIn, project, theme, zoom, extraSpace, canvasDimension,
+      GridRenderer.draw(g2dIn, project, drawingTheme, zoom, extraSpace, canvasDimension,
           innerCanvasDimension, visibleRect);
     }
 
@@ -684,7 +689,7 @@ public class DrawingManager {
       float borderThickness = (float) (3f * (zoom > 1 ? 1 : zoom));
       g2dIn.setStroke(ObjectCache.getInstance().fetchStroke(borderThickness,
           new float[] {borderThickness * 4, borderThickness * 4,}, 0, BasicStroke.CAP_BUTT));
-      g2dIn.setColor(theme.getOutlineColor());
+      g2dIn.setColor(drawingTheme.getOutlineColor());
       extraSpaceRect.setRect(new Rectangle2D.Double(extraSpace, extraSpace,
           innerCanvasDimension.getWidth(), innerCanvasDimension.getHeight()));
       g2dIn.draw(extraSpaceRect);

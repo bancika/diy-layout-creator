@@ -31,11 +31,9 @@ import java.awt.geom.RoundRectangle2D;
 import java.util.Arrays;
 import java.util.List;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractAngledComponent;
@@ -88,27 +86,25 @@ public class FreewayBlade extends AbstractAngledComponent<String> implements ISw
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     if (componentState != ComponentState.DRAGGING) {
       Composite oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : BASE_COLOR);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : BASE_COLOR);
       g2d.fill(body[0]);
-      drawingObserver.stopTracking();
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : WAFER_COLOR);
+      context.getObserver().stopTracking();
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : WAFER_COLOR);
       g2d.fill(body[1]);
       g2d.setComposite(oldComposite);
     }
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor = componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
           ? SELECTION_COLOR
           : theme.getOutlineColor();
@@ -121,9 +117,8 @@ public class FreewayBlade extends AbstractAngledComponent<String> implements ISw
     g2d.setColor(finalBorderColor);
     g2d.draw(body[0]);
 
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor = componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
           ? SELECTION_COLOR
           : theme.getOutlineColor();
@@ -136,16 +131,16 @@ public class FreewayBlade extends AbstractAngledComponent<String> implements ISw
     g2d.draw(body[1]);
 
     g2d.setColor(LUG_COLOR);
-    drawingObserver.startTracking();
+    context.getObserver().startTracking();
     g2d.fill(body[2]);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setColor(LUG_COLOR.darker());
     g2d.draw(body[2]);
     for (int i = 3; i < body.length; i++) {
       g2d.setColor(ISwitch.POLE_COLORS[i - 3]);
-      drawingObserver.startTracking();
+      context.getObserver().startTracking();
       g2d.fill(body[i]);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
       g2d.setColor(ISwitch.POLE_COLORS[i - 3].darker());
       g2d.draw(body[i]);
     }
@@ -172,7 +167,8 @@ public class FreewayBlade extends AbstractAngledComponent<String> implements ISw
       g2d.rotate(theta, x, y);
     }
 
-    g2d.setFont(project.getFont().deriveFont((float) (project.getFont().getSize2D() * 1.25)));
+    g2d.setFont(context.getProject().getFont()
+        .deriveFont((float) (context.getProject().getFont().getSize2D() * 1.25)));
     StringUtils.drawCenteredText(g2d, "Freeway Blade " + type.toString(), x, y,
         HorizontalAlignment.CENTER, VerticalAlignment.CENTER);
   }

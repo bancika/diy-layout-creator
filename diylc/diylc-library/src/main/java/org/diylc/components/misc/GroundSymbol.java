@@ -30,10 +30,9 @@ import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.components.AbstractComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.ICommonNode;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
@@ -63,8 +62,7 @@ public class GroundSymbol extends AbstractComponent<Void> implements ICommonNode
 
   @SuppressWarnings("incomplete-switch")
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     double sizePx = size.convertToPixels();
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke((float)getStroke()));
     
@@ -90,7 +88,7 @@ public class GroundSymbol extends AbstractComponent<Void> implements ICommonNode
     g2d.setColor(Constants.TRANSPARENT_COLOR);
     g2d.fill(poly);
     
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     g2d.setColor(color);
     g2d.drawLine((int)x, (int)y, (int)x, (int)(y + sizePx / 6));

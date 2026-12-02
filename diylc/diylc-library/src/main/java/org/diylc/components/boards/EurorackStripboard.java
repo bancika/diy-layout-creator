@@ -37,9 +37,8 @@ import org.diylc.common.ObjectCache;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.transform.ProtoBoardTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -187,8 +186,7 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
 
   @SuppressWarnings("incomplete-switch")
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -228,7 +226,7 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
             : boardColor.darker());
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     g2d.draw(rect);
 
@@ -341,7 +339,7 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
     for (Segment segment : getSegments()) {
 
       if (segment.spanX > 1) {
-        drawingObserver.stopTrackingContinuityArea();
+        context.getObserver().stopTrackingContinuityArea();
         g2d.setColor(textColor);
         Rectangle2D segmentRect = new Rectangle2D.Double(x0 + segment.x * spacing - spacing / 2,
             y0 + segment.y * spacing - spacing / 2, (segment.spanX) * spacing, spacing);
@@ -357,7 +355,7 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
         }
 
       } else if (segment.spanY > 1) {
-        drawingObserver.stopTrackingContinuityArea();
+        context.getObserver().stopTrackingContinuityArea();
         g2d.setColor(textColor);
         Rectangle2D segmentRect = new Rectangle2D.Double(x0 + segment.x * spacing - spacing / 2,
             y0 + segment.y * spacing - spacing / 2, spacing, (segment.spanY) * spacing);
@@ -381,15 +379,15 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
           int padX = (int) (x0 + (segment.x + i) * spacing);
           int padY = (int) (y0 + (segment.y + j) * spacing);
 
-          drawingObserver.startTrackingContinuityArea(true);
-          drawingObserver.setContinuityMarker(segment.label);
+          context.getObserver().startTrackingContinuityArea(true);
+          context.getObserver().setContinuityMarker(segment.label);
 
           g2d.setColor(padColor);
           g2d.fillRect(padX - padSize / 2, padY - padSize / 2, padSize, padSize);
 
-          drawingObserver.setContinuityMarker(null);
+          context.getObserver().setContinuityMarker(null);
 
-          drawingObserver.stopTrackingContinuityArea();
+          context.getObserver().stopTrackingContinuityArea();
 
           g2d.setColor(padColor.darker());
           g2d.drawRect(padX - padSize / 2, padY - padSize / 2, padSize, padSize);
@@ -433,8 +431,8 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
         int padX = (int) (x0 + potPad.x * spacing);
         int padY = (int) (y0 + (potPad.y + 8 * i) * spacing);
 
-        drawingObserver.startTrackingContinuityArea(true);
-        drawingObserver.setContinuityMarker(potPad.label + i);
+        context.getObserver().startTrackingContinuityArea(true);
+        context.getObserver().setContinuityMarker(potPad.label + i);
 
         g2d.setColor(padColor);
         if (potPad.square)
@@ -442,9 +440,9 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
         else
           g2d.fillOval(padX - potPadSize / 2, padY - potPadSize / 2, potPadSize, potPadSize);
 
-        drawingObserver.setContinuityMarker(null);
+        context.getObserver().setContinuityMarker(null);
 
-        drawingObserver.stopTrackingContinuityArea();
+        context.getObserver().stopTrackingContinuityArea();
 
         g2d.setColor(padColor.darker());
         if (potPad.square)
@@ -484,8 +482,8 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
       int padX = (int) (x0 + potPad.x * spacing);
       int padY = (int) (y0 + potPad.y * spacing);
 
-      drawingObserver.startTrackingContinuityArea(true);
-      drawingObserver.setContinuityMarker(potPad.label);
+      context.getObserver().startTrackingContinuityArea(true);
+      context.getObserver().setContinuityMarker(potPad.label);
 
       g2d.setColor(padColor);
       if (potPad.square)
@@ -493,9 +491,9 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
       else
         g2d.fillOval(padX - potPadSize / 2, padY - potPadSize / 2, potPadSize, potPadSize);
 
-      drawingObserver.setContinuityMarker(null);
+      context.getObserver().setContinuityMarker(null);
 
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
 
       g2d.setColor(padColor.darker());
       if (potPad.square)
@@ -514,8 +512,8 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
         int padX = (int) (x0 + (6.5 + i) * spacing);
         int padY = (int) (y0 + (36 + j) * spacing);
 
-        drawingObserver.startTrackingContinuityArea(true);
-        drawingObserver.setContinuityMarker(connectorLabels[i]);
+        context.getObserver().startTrackingContinuityArea(true);
+        context.getObserver().setContinuityMarker(connectorLabels[i]);
 
         g2d.setColor(padColor);
         if (i == 0 && j == 1)
@@ -523,8 +521,8 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
         else
           g2d.fillOval(padX - padSize / 2, padY - padSize / 2, padSize, padSize);
 
-        drawingObserver.setContinuityMarker(null);
-        drawingObserver.stopTrackingContinuityArea();
+        context.getObserver().setContinuityMarker(null);
+        context.getObserver().stopTrackingContinuityArea();
 
         g2d.setColor(padColor.darker());
         if (i == 0 && j == 1)
@@ -544,16 +542,16 @@ public class EurorackStripboard extends AbstractSolderedProtoBoard {
     int padX = (int) (x0 + (17) * spacing);
     int padY = (int) (y0 + 35.5 * spacing);
 
-    drawingObserver.startTrackingContinuityArea(true);
-    drawingObserver.setContinuityMarker("GND");
+    context.getObserver().startTrackingContinuityArea(true);
+    context.getObserver().setContinuityMarker("GND");
 
     g2d.setColor(padColor);
     g2d.fillOval(padX - largePadSize / 2, padY - largePadSize / 2, largePadSize, largePadSize);
     g2d.setColor(HOLE_COLOR);
     g2d.fillOval(padX - largeHoleSize / 2, padY - largeHoleSize / 2, largeHoleSize, largeHoleSize);
 
-    drawingObserver.setContinuityMarker(null);
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().setContinuityMarker(null);
+    context.getObserver().stopTrackingContinuityArea();
 
     padY = (int) (y0 + 0.5 * spacing);
 

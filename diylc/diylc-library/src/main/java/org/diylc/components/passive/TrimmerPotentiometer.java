@@ -29,18 +29,15 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.common.Display;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.components.transform.TrimmerTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -365,21 +362,20 @@ public class TrimmerPotentiometer extends AbstractPotentiometer {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     Shape mainShape = getBody()[0];
     Shape shaftShape = getBody()[1];
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     if (mainShape != null) {
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
       Composite oldComposite = applyAlpha(g2d, componentState);
       g2d.fill(mainShape);
-      drawingObserver.stopTracking();
-      if (!outlineMode && shaftShape != null) {
+      context.getObserver().stopTracking();
+      if (!context.isOutlineMode() && shaftShape != null) {
         g2d.setColor(SHAFT_COLOR);
         g2d.fill(shaftShape);
         g2d.setColor(SHAFT_BORDER_COLOR);
@@ -387,7 +383,7 @@ public class TrimmerPotentiometer extends AbstractPotentiometer {
       }
       g2d.setComposite(oldComposite);
       Color finalBorderColor;
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         finalBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
                 : theme.getOutlineColor();
@@ -403,23 +399,23 @@ public class TrimmerPotentiometer extends AbstractPotentiometer {
     // Draw pins.
     int pinSize = getClosestOdd(PIN_SIZE.convertToPixels());
     for (Point2D point : controlPoints) {
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(PIN_COLOR);
         g2d.fillOval((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
       }
-      g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_BORDER_COLOR);
+      g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : PIN_BORDER_COLOR);
       g2d.drawOval((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
     }
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
     
     Color finalLabelColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();

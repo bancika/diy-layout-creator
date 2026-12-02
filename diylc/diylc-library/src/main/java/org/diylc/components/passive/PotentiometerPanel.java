@@ -32,21 +32,18 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.transform.PotentiometerTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -389,10 +386,9 @@ public class PotentiometerPanel extends AbstractPotentiometer implements ILayere
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     Area[] body = getBody();
     
     int[] drawOrder = new int[body.length];
@@ -435,24 +431,24 @@ public class PotentiometerPanel extends AbstractPotentiometer implements ILayere
             break;
           case 16:
           case 17:
-            g2d.setColor(outlineMode ? theme.getOutlineColor() : getBorderColor());
+            g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : getBorderColor());
             break;
           default:
             g2d.setColor(getBodyColor());
         }
 
         Composite oldComposite = applyAlpha(g2d, componentState);
-        if (!outlineMode) {
+        if (!context.isOutlineMode()) {
           boolean isHole = (i >= 10 && i <= 12);
           if (isHole)
-            drawingObserver.startTrackingContinuityArea(true);
+            context.getObserver().startTrackingContinuityArea(true);
           g2d.fill(shape);
           if (isHole)
-            drawingObserver.stopTrackingContinuityArea();
+            context.getObserver().stopTrackingContinuityArea();
         }
         g2d.setComposite(oldComposite);
         Color finalBorderColor;
-        if (outlineMode) {
+        if (context.isOutlineMode()) {
           finalBorderColor =
               componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
                   : theme.getOutlineColor();
@@ -466,17 +462,17 @@ public class PotentiometerPanel extends AbstractPotentiometer implements ILayere
       }
     }
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     // Draw caption.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
     
     Color finalLabelColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();
@@ -513,7 +509,7 @@ public class PotentiometerPanel extends AbstractPotentiometer implements ILayere
 
     // Draw markers if enabled.
     if (getShowMarkers()) {
-      g2d.setColor(outlineMode ? theme.getOutlineColor() : getMarkerColor());
+      g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : getMarkerColor());
       
       if (getView() == View.TerminalsDown || getView() == View.TerminalsUp) {
         double markerOffset = MARKER_OFFSET.convertToPixels() + 5;

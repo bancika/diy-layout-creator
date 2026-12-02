@@ -23,7 +23,6 @@ import com.kitfox.svg.SVGUniverse;
 import com.kitfox.svg.ShapeElement;
 import org.apache.log4j.Logger;
 import org.apache.poi.util.IOUtils;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.awt.StringUtils;
 import org.diylc.common.*;
 import org.diylc.components.AbstractTransparentComponent;
@@ -36,7 +35,6 @@ import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
-import org.diylc.utils.Constants;
 
 import java.awt.*;
 import java.awt.geom.*;
@@ -112,8 +110,7 @@ public class Freeway3x3_05 extends AbstractTransparentComponent<Void> implements
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
 
     double x = controlPoints[0].getX();
     double y = controlPoints[0].getY();
@@ -136,9 +133,8 @@ public class Freeway3x3_05 extends AbstractTransparentComponent<Void> implements
 
     //Main circular shape
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-              Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
               componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
                       ? SELECTION_COLOR
@@ -150,10 +146,10 @@ public class Freeway3x3_05 extends AbstractTransparentComponent<Void> implements
                       : BASE_COLOR.darker();
     }
     Shape base = new Ellipse2D.Double( originX, originY, diameter, diameter);
-    drawingObserver.startTracking();
+    context.getObserver().startTracking();
     g2d.setColor(BASE_COLOR);
     g2d.fill(base);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setStroke(new BasicStroke(1f));
     g2d.setColor(finalBorderColor);
     g2d.draw(base);

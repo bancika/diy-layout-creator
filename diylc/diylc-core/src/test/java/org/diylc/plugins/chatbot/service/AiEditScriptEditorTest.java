@@ -92,7 +92,8 @@ public class AiEditScriptEditorTest {
         @Override
         public void createdIn(Project project) { }
         @Override
-        public void draw(Graphics2D g2d, org.diylc.core.ComponentState componentState, boolean outlineMode, Project project, org.diylc.core.IDrawingObserver drawingObserver) { }
+        public void draw(Graphics2D g2d, org.diylc.core.ComponentState componentState,
+            org.diylc.core.DrawingContext context) { }
         @Override
         public void drawIcon(Graphics2D g2d, int width, int height) { }
 

@@ -26,11 +26,9 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.Orientation;
 import org.diylc.common.OrientationHV;
 import org.diylc.common.VerticalAlignment;
@@ -97,11 +95,11 @@ public abstract class AbstractGuitarPickup extends AbstractLabeledComponent<Stri
     StringUtils.drawCenteredText(g2d, "S", (points[2].getX() + points[3].getX()) / 2 + dx, (points[2].getY() + points[3].getY()) / 2 + dy, HorizontalAlignment.CENTER, VerticalAlignment.CENTER);   
   }
   
-  protected void drawMainLabel(Graphics2D g2d, Project project, boolean outlineMode, ComponentState componentState) {
+  protected void drawMainLabel(Graphics2D g2d, DrawingContext context,
+      ComponentState componentState) {
     Color finalLabelColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();
@@ -111,7 +109,7 @@ public abstract class AbstractGuitarPickup extends AbstractLabeledComponent<Stri
               : getLabelColor();
     }
     g2d.setColor(finalLabelColor);
-    g2d.setFont(project.getFont().deriveFont(Font.BOLD));
+    g2d.setFont(context.getProject().getFont().deriveFont(Font.BOLD));
     
     // Override font size
     if (getFontSizeOverride() != null)

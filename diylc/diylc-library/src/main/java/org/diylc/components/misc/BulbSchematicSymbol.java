@@ -29,6 +29,7 @@ import java.awt.geom.Line2D;
 
 import org.diylc.components.AbstractSchematicLeadedSymbol;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -100,7 +101,7 @@ public class BulbSchematicSymbol extends AbstractSchematicLeadedSymbol<String> {
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     double width  = getWidth().convertToPixels();
     double height = getLength().convertToPixels();
     g2d.setColor(getBorderColor());

@@ -39,9 +39,8 @@ import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -398,8 +397,7 @@ public class ArduinoNano extends AbstractMakerBoard {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -426,16 +424,16 @@ public class ArduinoNano extends AbstractMakerBoard {
 
     Composite oldComposite = applyAlpha(g2d, componentState);
 
-    drawingObserver.startTracking();
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    context.getObserver().startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(boardShape);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
-    g2d.setColor(getFinalBorderColor(componentState, outlineMode));
+    g2d.setColor(getFinalBorderColor(componentState, context));
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.5f));
     g2d.draw(boardShape);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // 4 Corner Mounting Holes (non-plated drill holes matching Uno/Mega)
       double holeDiameter = new Size(0.07d, SizeUnit.in).convertToPixels();
       double topHoleY = boardY + new Size(0.05d, SizeUnit.in).convertToPixels();
@@ -551,17 +549,19 @@ public class ArduinoNano extends AbstractMakerBoard {
     // still applied rather than from the already-rotated control points
     if (!headers && getVersion() != NanoVersion.CLASSIC) {
       double spacing = PIN_SPACING.convertToPixels();
-      drawCastellatedPads(g2d, x, y, PINS_PER_ROW, spacing, boardX, outlineMode, drawingObserver);
-      drawCastellatedPads(g2d, x + rowSpacing, y, PINS_PER_ROW, spacing, boardX + boardW, outlineMode,
-          drawingObserver);
+      drawCastellatedPads(g2d, x, y, PINS_PER_ROW, spacing, boardX, context.isOutlineMode(),
+          context.getObserver());
+      drawCastellatedPads(g2d, x + rowSpacing, y, PINS_PER_ROW, spacing, boardX + boardW,
+          context.isOutlineMode(), context.getObserver());
     }
 
     g2d.setTransform(oldTx);
 
     if (headers) {
-      drawPinHeader(g2d, 0, getHeaderPinCount(), outlineMode, drawingObserver);
+      drawPinHeader(g2d, 0, getHeaderPinCount(), context.isOutlineMode(), context.getObserver());
     } else if (getVersion() == NanoVersion.CLASSIC) {
-      drawPcbSolderPads(g2d, 0, getHeaderPinCount(), true, outlineMode, drawingObserver);
+      drawPcbSolderPads(g2d, 0, getHeaderPinCount(), true, context.isOutlineMode(),
+          context.getObserver());
     }
 
     g2d.setComposite(oldComposite);

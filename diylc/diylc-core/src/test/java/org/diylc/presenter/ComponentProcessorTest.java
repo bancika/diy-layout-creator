@@ -82,8 +82,7 @@ public class ComponentProcessorTest {
 
         @Override
         public void draw(java.awt.Graphics2D g2d, org.diylc.core.ComponentState componentState,
-                boolean outlineMode, org.diylc.core.Project project,
-                org.diylc.core.IDrawingObserver drawingObserver) {}
+                org.diylc.core.DrawingContext context) {}
 
         @Override
         public Point2D getControlPoint(int index) {

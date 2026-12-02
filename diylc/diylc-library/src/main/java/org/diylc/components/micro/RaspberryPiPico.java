@@ -40,9 +40,9 @@ import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.MakerBoardLogos;
 import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -230,8 +230,7 @@ public class RaspberryPiPico extends AbstractMakerBoard {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -256,15 +255,15 @@ public class RaspberryPiPico extends AbstractMakerBoard {
 
     Composite oldComposite = applyAlpha(g2d, componentState);
 
-    drawingObserver.startTracking();
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    context.getObserver().startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(boardShape);
 
-    g2d.setColor(getFinalBorderColor(componentState, outlineMode));
+    g2d.setColor(getFinalBorderColor(componentState, context));
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.5f));
     g2d.draw(boardShape);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // Mounting holes, 2mm in from the top and bottom edges and symmetrical around the center line
       double holeDiameter = MOUNTING_HOLE_DIAMETER.convertToPixels();
       double holeDistX = MOUNTING_HOLE_DISTANCE_X.convertToPixels() / 2.0;
@@ -361,16 +360,17 @@ public class RaspberryPiPico extends AbstractMakerBoard {
       }
     }
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     if (!headers) {
-      drawCastellatedPads(g2d, boardX, boardY, boardW, boardH, pin1OffsetX, pin1OffsetY, outlineMode, drawingObserver);
+      drawCastellatedPads(g2d, boardX, boardY, boardW, boardH, pin1OffsetX, pin1OffsetY,
+          context.isOutlineMode(), context.getObserver());
     }
 
     g2d.setTransform(oldTx);
 
     if (headers) {
-      drawPinHeader(g2d, 0, controlPoints.length, outlineMode, drawingObserver);
+      drawPinHeader(g2d, 0, controlPoints.length, context.isOutlineMode(), context.getObserver());
     }
 
     g2d.setComposite(oldComposite);

@@ -31,7 +31,6 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.*;
@@ -39,10 +38,9 @@ import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.components.RoundedPolygon;
 import org.diylc.components.AbstractLeadedComponent.LabelOrientation;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -350,8 +348,7 @@ public class BridgeRectifier extends AbstractLabeledComponent<String>
 
   @SuppressWarnings("incomplete-switch")
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -364,14 +361,13 @@ public class BridgeRectifier extends AbstractLabeledComponent<String>
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
 
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
     g2d.fill(mainArea);
     g2d.setComposite(oldComposite);
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -384,7 +380,7 @@ public class BridgeRectifier extends AbstractLabeledComponent<String>
     }
     g2d.setColor(finalBorderColor);
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       Area area = new Area(mainArea);
       if (getBody()[1] != null) {
         area.subtract(getBody()[1]);
@@ -400,8 +396,7 @@ public class BridgeRectifier extends AbstractLabeledComponent<String>
 
     // round, in-line and BR-3 packages have their pins under the body, so pins are drawn over it
     // to stay visible whatever its alpha
-    Color pinBorderColor = outlineMode ? ((Theme) ConfigurationManager.getInstance()
-        .readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME)).getOutlineColor()
+    Color pinBorderColor = context.isOutlineMode() ? context.getTheme().getOutlineColor()
         : PIN_BORDER_COLOR;
     for (Point2D point : controlPoints) {
       Shape shape;
@@ -412,7 +407,7 @@ public class BridgeRectifier extends AbstractLabeledComponent<String>
         shape = new Rectangle2D.Double(point.getX() - pinSize / 2, point.getY() - pinSize / 2,
             pinSize, pinSize);
       }
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(PIN_COLOR);
         g2d.fill(shape);
       }
@@ -420,19 +415,18 @@ public class BridgeRectifier extends AbstractLabeledComponent<String>
       g2d.draw(shape);
     }
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
 
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
 
     Color finalLabelColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? LABEL_COLOR_SELECTED
@@ -493,7 +487,8 @@ public class BridgeRectifier extends AbstractLabeledComponent<String>
     }
 
     // draw pin numbers
-    g2d.setFont(project.getFont().deriveFont((float) (project.getFont().getSize2D() * 0.8)));
+    g2d.setFont(context.getProject().getFont()
+        .deriveFont((float) (context.getProject().getFont().getSize2D() * 0.8)));
     g2d.setColor(finalLabelColor);
     for (int i = 0; i < controlPoints.length; i++) {
       Point2D point = controlPoints[i];

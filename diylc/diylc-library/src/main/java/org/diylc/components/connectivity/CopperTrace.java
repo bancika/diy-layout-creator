@@ -32,12 +32,11 @@ import org.diylc.components.LineEndingStyle;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IConnective;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
 import org.diylc.core.IPCBLayerComponent;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.AiNote;
@@ -77,11 +76,10 @@ public class CopperTrace extends AbstractLeadedComponent<Void>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
-    drawingObserver.startDrawingSide(getLayer());
-    super.draw(g2d, componentState, outlineMode, project, drawingObserver);
-    drawingObserver.stopDrawingSide();
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
+    context.getObserver().startDrawingSide(getLayer());
+    super.draw(g2d, componentState, context);
+    context.getObserver().stopDrawingSide();
   }
 
   @Override

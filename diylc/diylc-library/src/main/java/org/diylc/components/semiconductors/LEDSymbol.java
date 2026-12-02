@@ -28,6 +28,7 @@ import java.awt.geom.AffineTransform;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -56,8 +57,8 @@ public class LEDSymbol extends DiodeSymbol {
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
-    super.decorateComponentBody(g2d, outlineMode);
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
+    super.decorateComponentBody(g2d, context);
 
     // Draw arrows
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));

@@ -35,12 +35,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.IntStream;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.awt.TwoCircleTangent;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.PCBLayer;
 import org.diylc.common.VerticalAlignment;
@@ -49,11 +47,10 @@ import org.diylc.components.guitar.RotarySwitchOpenPositionPropertyValueSource;
 import org.diylc.components.transform.AngledComponentTransformer;
 import org.diylc.core.Angle;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ISwitch;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -330,17 +327,15 @@ public class RotarySwitchOpen extends AbstractAngledComponent<RotarySwitchOpenTy
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
     Shape[] body = getBody();
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -360,26 +355,26 @@ public class RotarySwitchOpen extends AbstractAngledComponent<RotarySwitchOpenTy
 
     // Draw outer pins
     if (configuration.getNeedsSecondLevel()) {
-      drawingObserver.startTrackingContinuityArea(true);
+      context.getObserver().startTrackingContinuityArea(true);
       for (int i = secondLevelStart; i < body.length; i++) {
-        g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : pinColor);
-        drawingObserver.startTracking();
+        g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : pinColor);
+        context.getObserver().startTracking();
         g2d.fill(body[i]);
-        drawingObserver.stopTracking();
+        context.getObserver().stopTracking();
         g2d.setComposite(oldComposite);
-        g2d.setColor(outlineMode ? finalBorderColor : pinColor.darker());
+        g2d.setColor(context.isOutlineMode() ? finalBorderColor : pinColor.darker());
         g2d.draw(body[i]);
         g2d.setComposite(alphaComposite);
       }
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
     }
 
     // Draw body
     if (componentState != ComponentState.DRAGGING) {
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getColor());
-      drawingObserver.startTracking();
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getColor());
+      context.getObserver().startTracking();
       g2d.fill(body[0]);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
     }
 
     g2d.setColor(finalBorderColor);
@@ -389,11 +384,11 @@ public class RotarySwitchOpen extends AbstractAngledComponent<RotarySwitchOpenTy
 
     // Draw pins
     for (int i = 1; i <= secondLevelStart; i++) {
-      drawingObserver.startTrackingContinuityArea(true);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : pinColor);
+      context.getObserver().startTrackingContinuityArea(true);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : pinColor);
       g2d.fill(body[i]);
-      drawingObserver.stopTrackingContinuityArea();
-      if (!outlineMode) {
+      context.getObserver().stopTrackingContinuityArea();
+      if (!context.isOutlineMode()) {
         g2d.setComposite(oldComposite);
         g2d.setColor(pinColor.darker());
         g2d.draw(body[i]);

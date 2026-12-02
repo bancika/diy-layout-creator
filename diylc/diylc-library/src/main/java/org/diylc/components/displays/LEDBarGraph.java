@@ -35,9 +35,8 @@ import org.diylc.common.Orientation;
 import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.components.transform.LEDBarGraphTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -387,8 +386,7 @@ public class LEDBarGraph extends AbstractLabeledComponent<String> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -397,10 +395,10 @@ public class LEDBarGraph extends AbstractLabeledComponent<String> {
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
 
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
-    drawingObserver.startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
+    context.getObserver().startTracking();
     g2d.fill(mainArea);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setComposite(oldComposite);
 
     Color finalBorderColor =
@@ -411,7 +409,7 @@ public class LEDBarGraph extends AbstractLabeledComponent<String> {
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     g2d.draw(mainArea);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // Drawn lit, as the Ring and the Strip are: an unlit bar graph is a black block with nothing
       // to say what it is.
       Rectangle2D[] segments = getSegmentRects();
@@ -430,9 +428,9 @@ public class LEDBarGraph extends AbstractLabeledComponent<String> {
         Ellipse2D pin = new Ellipse2D.Double(point.getX() - pinSize / 2,
             point.getY() - pinSize / 2, pinSize, pinSize);
         g2d.setColor(PIN_COLOR);
-        drawingObserver.startTracking();
+        context.getObserver().startTracking();
         g2d.fill(pin);
-        drawingObserver.stopTracking();
+        context.getObserver().stopTracking();
         g2d.setColor(PIN_BORDER_COLOR);
         g2d.draw(pin);
       }

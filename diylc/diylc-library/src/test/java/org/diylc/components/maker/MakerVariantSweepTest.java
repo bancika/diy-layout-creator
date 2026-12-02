@@ -39,10 +39,12 @@ import org.diylc.TestConfiguration;
 import org.diylc.common.ComponentType;
 import org.diylc.common.PropertyWrapper;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
 import org.diylc.presenter.ComponentProcessor;
+import org.diylc.utils.Constants;
 
 /**
  * Sweeps every registered maker component across the cross product of its enum properties.
@@ -210,9 +212,12 @@ public class MakerVariantSweepTest {
       // intact: a drag sets every control point, so moving only the first leaves the rest stale.
       g2d.translate(300, 300);
       try {
-        component.draw(g2d, ComponentState.NORMAL, false, PROJECT, OBSERVER);
-        component.draw(g2d, ComponentState.SELECTED, false, PROJECT, OBSERVER);
-        component.draw(g2d, ComponentState.NORMAL, true, PROJECT, OBSERVER);
+        component.draw(g2d, ComponentState.NORMAL,
+            new DrawingContext(PROJECT, Constants.DEFAULT_THEME, false, false, OBSERVER));
+        component.draw(g2d, ComponentState.SELECTED,
+            new DrawingContext(PROJECT, Constants.DEFAULT_THEME, false, false, OBSERVER));
+        component.draw(g2d, ComponentState.NORMAL,
+            new DrawingContext(PROJECT, Constants.DEFAULT_THEME, true, false, OBSERVER));
         component.drawIcon(g2d, 32, 32);
       } catch (Exception e) {
         problems.add(at + ": draw threw " + e.getClass().getSimpleName() + " -- " + e.getMessage());

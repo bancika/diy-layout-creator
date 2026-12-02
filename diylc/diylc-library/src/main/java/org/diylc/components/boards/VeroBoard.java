@@ -31,10 +31,9 @@ import org.diylc.common.OrientationHV;
 import org.diylc.common.PCBLayer;
 import org.diylc.components.transform.VeroBoardTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -53,8 +52,7 @@ public class VeroBoard extends AbstractVeroBoard implements ILayeredComponent {
   private static final long serialVersionUID = 1L;
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Point2D finalSecondPoint = getFinalSecondPoint();
     
     Shape clip = g2d.getClip();
@@ -62,7 +60,7 @@ public class VeroBoard extends AbstractVeroBoard implements ILayeredComponent {
         && !clip.contains(finalSecondPoint.getX(), firstPoint.getY())) {
       return;
     }
-    super.draw(g2d, componentState, outlineMode, project, drawingObserver);
+    super.draw(g2d, componentState, context);
     if (componentState != ComponentState.DRAGGING) {
       Composite oldComposite = applyAlpha(g2d, componentState);
       double x = firstPoint.getX();
@@ -75,14 +73,14 @@ public class VeroBoard extends AbstractVeroBoard implements ILayeredComponent {
         while (y < finalSecondPoint.getY() - spacing - stripSize / 2) {
           x = firstPoint.getX();
           y += spacing;
-          drawingObserver.startDrawingSide(PCBLayer._1);
+          context.getObserver().startDrawingSide(PCBLayer._1);
           g2d.setColor(stripColor);
-          drawingObserver.startTrackingContinuityArea(true);          
+          context.getObserver().startTrackingContinuityArea(true);          
           g2d.fillRect((int)(x + spacing / 2), (int)(y - stripSize / 2), (int) Math.round(finalSecondPoint.getX() - spacing - x), stripSize);
-          drawingObserver.stopTrackingContinuityArea();
+          context.getObserver().stopTrackingContinuityArea();
           g2d.setColor(stripColor.darker());
           g2d.drawRect((int)(x + spacing / 2), (int)(y - stripSize / 2), (int) Math.round(finalSecondPoint.getX() - spacing - x), stripSize);
-          drawingObserver.stopDrawingSide();
+          context.getObserver().stopDrawingSide();
           while (x < finalSecondPoint.getX() - spacing - holeSize) {
             x += spacing;
             g2d.setColor(Constants.CANVAS_COLOR);
@@ -95,14 +93,14 @@ public class VeroBoard extends AbstractVeroBoard implements ILayeredComponent {
         while (x < finalSecondPoint.getX() - spacing) {
           x += spacing;
           y = firstPoint.getY();
-          drawingObserver.startDrawingSide(PCBLayer._1);
+          context.getObserver().startDrawingSide(PCBLayer._1);
           g2d.setColor(stripColor);
-          drawingObserver.startTrackingContinuityArea(true);
+          context.getObserver().startTrackingContinuityArea(true);
           g2d.fillRect((int)(x - stripSize / 2), (int)(y + spacing / 2), stripSize, (int) Math.round(finalSecondPoint.getY() - spacing - y));
-          drawingObserver.stopTrackingContinuityArea();
+          context.getObserver().stopTrackingContinuityArea();
           g2d.setColor(stripColor.darker());
           g2d.drawRect((int)(x - stripSize / 2), (int)(y + spacing / 2), stripSize, (int) Math.round(finalSecondPoint.getY() - spacing - y));
-          drawingObserver.stopDrawingSide();
+          context.getObserver().stopDrawingSide();
           while (y < finalSecondPoint.getY() - spacing - holeSize) {
             y += spacing;
             g2d.setColor(Constants.CANVAS_COLOR);
@@ -113,7 +111,7 @@ public class VeroBoard extends AbstractVeroBoard implements ILayeredComponent {
         }
       }
       g2d.setComposite(oldComposite);
-      super.drawCoordinates(g2d, spacing, project);
+      super.drawCoordinates(g2d, spacing, context.getProject());
     }
   }
 

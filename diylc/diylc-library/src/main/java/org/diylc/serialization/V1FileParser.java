@@ -172,6 +172,8 @@ public class V1FileParser implements IOldFileParser {
           LOG.debug("Recognized " + nodeName);
           SolderPad pad = new SolderPad();
           pad.setName(nameAttr);
+          // version 1 had no hole types, and pads saved without one are non-plated
+          pad.setHoleType(SolderPad.HoleType.NTPH);
           if (color != null) {
             pad.setLeadColor(color);
           }

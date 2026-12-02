@@ -10,8 +10,10 @@ import javax.swing.ImageIcon;
 import org.diylc.common.Orientation;
 import org.diylc.common.Percentage;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
+import org.diylc.utils.Constants;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -138,7 +140,8 @@ public class ImageTest {
     g2d.setClip(null);
 
     // Should not throw NPE
-    image.draw(g2d, ComponentState.NORMAL, false, new Project(), NOOP_OBSERVER);
+    image.draw(g2d, ComponentState.NORMAL,
+        new DrawingContext(new Project(), Constants.DEFAULT_THEME, false, false, NOOP_OBSERVER));
     g2d.dispose();
   }
 
@@ -161,7 +164,8 @@ public class ImageTest {
     g2d.setClip(new Rectangle(0, 0, 100, 100));
 
     // Must not skip rendering
-    image.draw(g2d, ComponentState.NORMAL, false, new Project(), NOOP_OBSERVER);
+    image.draw(g2d, ComponentState.NORMAL,
+        new DrawingContext(new Project(), Constants.DEFAULT_THEME, false, false, NOOP_OBSERVER));
     g2d.dispose();
 
     // Verify some pixels were drawn in the (0, 0, 100, 100) region
@@ -188,7 +192,9 @@ public class ImageTest {
     Graphics2D g2d = target.createGraphics();
     g2d.setClip(new Rectangle(0, 0, 100, 100));
 
-    image.draw(g2d, ComponentState.NORMAL, false, new Project(), NOOP_OBSERVER);
+    image.draw(g2d, ComponentState.NORMAL,
+
+        new DrawingContext(new Project(), Constants.DEFAULT_THEME, false, false, NOOP_OBSERVER));
     g2d.dispose();
 
     // Target image should remain completely blank

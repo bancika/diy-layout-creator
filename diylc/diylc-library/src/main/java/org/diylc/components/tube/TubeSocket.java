@@ -32,11 +32,9 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.util.Arrays;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.PCBLayer;
 import org.diylc.common.VerticalAlignment;
@@ -45,11 +43,10 @@ import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.semiconductors.PinLabels;
 import org.diylc.components.transform.AngledComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDatasheetSupport;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -280,8 +277,7 @@ public class TubeSocket extends AbstractAngledComponent<String>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
@@ -289,14 +285,13 @@ public class TubeSocket extends AbstractAngledComponent<String>
     Shape[] body = getBody();
     Composite oldComposite = applyAlpha(g2d, componentState);
     if (componentState != ComponentState.DRAGGING) {
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getColor());
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getColor());
       g2d.fill(body[0]);
     }
     g2d.setComposite(oldComposite);
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -308,7 +303,7 @@ public class TubeSocket extends AbstractAngledComponent<String>
     g2d.setColor(finalBorderColor);
     g2d.draw(body[0]);
     
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     
     // Draw pins
 
@@ -332,12 +327,13 @@ public class TubeSocket extends AbstractAngledComponent<String>
       }
       // chassis sockets show their metal solder lugs; PCB pins are drawn like the pins of ICs
       boolean pcb = getMount() == Mount.PCB;
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : pcb ? PIN_COLOR : LUG_COLOR);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : pcb ? PIN_COLOR
+          : LUG_COLOR);
       if (getMount() == Mount.CHASSIS)
-        drawingObserver.startTrackingContinuityArea(true);
+        context.getObserver().startTrackingContinuityArea(true);
       g2d.fill(pinShape);
-      drawingObserver.stopTrackingContinuityArea();
-      if (!outlineMode) {
+      context.getObserver().stopTrackingContinuityArea();
+      if (!context.isOutlineMode()) {
         g2d.setColor(pcb ? PIN_BORDER_COLOR : LUG_BORDER_COLOR);
         g2d.draw(pinShape);
       }
@@ -345,9 +341,11 @@ public class TubeSocket extends AbstractAngledComponent<String>
     
     if (getPinLabels() != PinLabels.NONE) {
       g2d.setColor(getLabelColor());
-      g2d.setFont(project.getFont().deriveFont((float) (project.getFont().getSize2D() * 0.8)));
+      g2d.setFont(context.getProject().getFont()
+          .deriveFont((float) (context.getProject().getFont().getSize2D() * 0.8)));
       String[] labels = getElectrodeLabels().split(",");
-      double electrodeLabelOffset = project.getFont().getSize2D() * (getBase() == Base.B9A && getMount() == Mount.PCB ? 1.5 : 1);
+      double electrodeLabelOffset = context.getProject().getFont().getSize2D()
+          * (getBase() == Base.B9A && getMount() == Mount.PCB ? 1.5 : 1);
       for (int i = 0; i < controlPoints.length - 1; i++) {
         if (getPinLabels() == PinLabels.NUMBERS || i < labels.length) {
           String label = getPinLabels() == PinLabels.NUMBERS ? Integer.toString(i + 1)

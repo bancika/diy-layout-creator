@@ -28,13 +28,12 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.passive.CapacitorDatasheetService.CapacitorDatasheet;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDatasheetSupport;
 import org.diylc.core.Theme;
@@ -45,7 +44,6 @@ import org.diylc.core.annotations.PositiveMeasureValidator;
 import org.diylc.core.measures.Capacitance;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
-import org.diylc.utils.Constants;
 
 @AiNote("'Diameter' is the can as seen from above; 'Height' is drawn only when 'Folded' lays the can on its side")
 @ComponentDescriptor(name = "Electrolytic Capacitor (Radial)", author = "Branislav Stojkovic", category = "Passive",
@@ -176,11 +174,11 @@ public class RadialElectrolytic extends AbstractRadialComponent<Capacitance> imp
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     int height = (int) getHeight().convertToPixels();
     if (polarized) {
       int totalDiameter = getClosestOdd(getLength().convertToPixels());
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         if (folded) {
           Area area = new Area(getBodyShape());
           if (invert) {
@@ -202,9 +200,8 @@ public class RadialElectrolytic extends AbstractRadialComponent<Capacitance> imp
         }
       }
       Color finalTickColor;
-      if (outlineMode) {
-        Theme theme =
-            (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+      if (context.isOutlineMode()) {
+        Theme theme = context.getTheme();
         finalTickColor = theme.getOutlineColor();
       } else {
         finalTickColor = tickColor;

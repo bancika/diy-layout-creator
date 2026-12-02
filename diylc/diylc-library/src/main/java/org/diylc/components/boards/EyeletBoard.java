@@ -28,9 +28,8 @@ import java.awt.geom.Point2D;
 
 import org.diylc.components.transform.AbstractBoardTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.BomPolicy;
@@ -73,8 +72,7 @@ public class EyeletBoard extends AbstractBoard {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Point2D finalSecondPoint = getFinalSecondPoint(); 
     
     Shape clip = g2d.getClip();
@@ -82,7 +80,7 @@ public class EyeletBoard extends AbstractBoard {
         && !clip.contains(finalSecondPoint.getX(), firstPoint.getY())) {
       return;
     }
-    super.draw(g2d, componentState, outlineMode, project, drawingObserver);
+    super.draw(g2d, componentState, context);
     if (componentState != ComponentState.DRAGGING) {
       applyAlpha(g2d, componentState);
       double x = firstPoint.getX();
@@ -106,7 +104,7 @@ public class EyeletBoard extends AbstractBoard {
           g2d.drawOval((int)(x - holeDiameter / 2), (int)(y - holeDiameter / 2), holeDiameter, holeDiameter);
         }
       }
-      super.drawCoordinates(g2d, spacing, project);
+      super.drawCoordinates(g2d, spacing, context.getProject());
     }
   }
 

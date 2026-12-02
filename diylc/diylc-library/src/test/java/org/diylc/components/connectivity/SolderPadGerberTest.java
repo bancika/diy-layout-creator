@@ -36,10 +36,12 @@ import com.bancika.gerberwriter.DrillFormat;
 import org.diylc.common.PCBLayer;
 import org.diylc.components.electromechanical.DrillHole;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.Project;
 import org.diylc.core.gerber.GerberG2DWrapper;
 import org.diylc.core.gerber.GerberLayer;
 import org.diylc.core.gerber.IGerberComponentCustom;
+import org.diylc.utils.Constants;
 import org.junit.Test;
 
 public class SolderPadGerberTest {
@@ -169,7 +171,8 @@ public class SolderPadGerberTest {
     GerberG2DWrapper g2d =
         new GerberG2DWrapper(graphics, "test", new Rectangle2D.Double(-50, -50, 100, 100));
     g2d.startedDrawingComponent();
-    component.draw(g2d, ComponentState.NORMAL, false, new Project(), g2d, g2d);
+    component.draw(g2d, ComponentState.NORMAL,
+        new DrawingContext(new Project(), Constants.DEFAULT_THEME, false, false, g2d), g2d);
     graphics.dispose();
     return g2d;
   }

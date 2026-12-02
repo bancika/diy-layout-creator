@@ -741,6 +741,10 @@
 					<changeType>BUG_FIX</changeType>
 					<description>Project Explorer no longer stays blank when a project contains a resistor symbol with an empty power rating</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Exported images and PDFs, printouts and cloud project thumbnails are always drawn in the white Light canvas theme, whichever theme the canvas is showing</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>

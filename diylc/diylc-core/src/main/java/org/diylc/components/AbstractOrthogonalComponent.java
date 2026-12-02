@@ -36,9 +36,9 @@ import org.diylc.common.LineStyle;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.OrientationHV;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.IHaveLength;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
@@ -131,15 +131,14 @@ public abstract class AbstractOrthogonalComponent<T> extends AbstractTransparent
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
 
     Composite oldComposite = applyAlpha(g2d);
 
-    drawCurve(buildPath(), g2d, componentState, drawingObserver);
+    drawCurve(buildPath(), g2d, componentState, context.getObserver());
 
     g2d.setComposite(oldComposite);
   }

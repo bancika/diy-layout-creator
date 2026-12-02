@@ -33,10 +33,12 @@ import org.diylc.components.AbstractAddressableLedBoard;
 import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.AbstractMakerBoard.LedType;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
+import org.diylc.utils.Constants;
 import org.junit.Assert;
 
 /**
@@ -138,7 +140,8 @@ public class MakerBoardTestSupport {
     Graphics2D g2d = image.createGraphics();
     board.setControlPoint(new Point2D.Double(RENDER_SIZE / 2.0, RENDER_SIZE / 2.0), 0);
     try {
-      board.draw(g2d, ComponentState.NORMAL, false, PROJECT, OBSERVER);
+      board.draw(g2d, ComponentState.NORMAL,
+          new DrawingContext(PROJECT, Constants.DEFAULT_THEME, false, false, OBSERVER));
     } finally {
       g2d.dispose();
     }
@@ -209,9 +212,12 @@ public class MakerBoardTestSupport {
     try {
       for (Orientation orientation : Orientation.values()) {
         board.setOrientation(orientation);
-        board.draw(g2d, ComponentState.NORMAL, false, PROJECT, OBSERVER);
-        board.draw(g2d, ComponentState.SELECTED, false, PROJECT, OBSERVER);
-        board.draw(g2d, ComponentState.NORMAL, true, PROJECT, OBSERVER);
+        board.draw(g2d, ComponentState.NORMAL,
+            new DrawingContext(PROJECT, Constants.DEFAULT_THEME, false, false, OBSERVER));
+        board.draw(g2d, ComponentState.SELECTED,
+            new DrawingContext(PROJECT, Constants.DEFAULT_THEME, false, false, OBSERVER));
+        board.draw(g2d, ComponentState.NORMAL,
+            new DrawingContext(PROJECT, Constants.DEFAULT_THEME, true, false, OBSERVER));
       }
       board.drawIcon(g2d, 32, 32);
     } finally {

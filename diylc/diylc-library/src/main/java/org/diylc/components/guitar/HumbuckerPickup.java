@@ -29,17 +29,14 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.OrientationHV;
 import org.diylc.components.transform.GuitarPickupTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -92,28 +89,27 @@ public class HumbuckerPickup extends AbstractGuitarPickup {
   private PolePieceType coilType2;  
  
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : color);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : color);
     if (getType() != HumbuckerType.Filtertron) {
-      drawingObserver.startTracking();
+      context.getObserver().startTracking();
       g2d.fill(body[0]);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
     }
     if (body[1] != null) {
-      drawingObserver.startTracking();
+      context.getObserver().startTracking();
       g2d.fill(body[1]);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
     }
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       if (body[4] != null) {
         g2d.setColor(getBobinColor1());
         g2d.fill(body[4]);
@@ -125,18 +121,17 @@ public class HumbuckerPickup extends AbstractGuitarPickup {
     }
 
     if (getType() == HumbuckerType.Filtertron) {
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : color);
-      drawingObserver.startTracking();
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : color);
+      context.getObserver().startTracking();
       g2d.fill(body[0]);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
     }
 
     g2d.setComposite(oldComposite);
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -152,9 +147,9 @@ public class HumbuckerPickup extends AbstractGuitarPickup {
     if (body[1] != null)
       g2d.draw(body[1]);
 
-    markContactPoints(g2d, drawingObserver);
+    markContactPoints(g2d, context.getObserver());
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       g2d.setColor(getPoleColor());
       g2d.fill(body[3]);
       g2d.setColor(darkerOrLighter(getPoleColor()));
@@ -179,9 +174,9 @@ public class HumbuckerPickup extends AbstractGuitarPickup {
       g2d.draw(body[0]);
     }
     
-    drawMainLabel(g2d, project, outlineMode, componentState);
+    drawMainLabel(g2d, context, componentState);
     
-    drawTerminalLabels(g2d, finalBorderColor, project);
+    drawTerminalLabels(g2d, finalBorderColor, context.getProject());
   }
  
   @Override

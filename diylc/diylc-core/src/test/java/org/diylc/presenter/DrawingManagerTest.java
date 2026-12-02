@@ -27,18 +27,23 @@ import org.diylc.common.PCBLayer;
 import org.diylc.common.Percentage;
 import org.diylc.core.BoardUndersideDisplay;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoard;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
+import org.diylc.core.Theme;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.testcomponents.MockDIYComponent;
+import org.diylc.utils.Constants;
 import org.junit.Test;
 
 public class DrawingManagerTest {
+
+  private static final Theme DARK_THEME =
+      new Theme("Dark", Color.black, Color.darkGray, null, Color.white);
 
   @ComponentDescriptor(name = "MockBoard", author = "test", category = "Boards", instanceNamePrefix = "B",
       description = "Mock board for testing", zOrder = IDIYComponent.BOARD)
@@ -96,8 +101,7 @@ public class DrawingManagerTest {
     }
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-        IDrawingObserver drawingObserver) {
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
       capturedTransforms.add(new AffineTransform(g2d.getTransform()));
       if (g2d.getComposite() instanceof AlphaComposite) {
         capturedAlphas.add(((AlphaComposite) g2d.getComposite()).getAlpha());
@@ -126,8 +130,7 @@ public class DrawingManagerTest {
     }
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-        IDrawingObserver drawingObserver) {
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
       capturedTransforms.add(new AffineTransform(g2d.getTransform()));
       if (g2d.getComposite() instanceof AlphaComposite) {
         capturedAlphas.add(((AlphaComposite) g2d.getComposite()).getAlpha());
@@ -973,10 +976,40 @@ public class DrawingManagerTest {
     assertTrue(img.getRGB(10, 5) != img.getRGB(80, 5));
   }
 
+  @Test
+  public void testLightThemeReplacesCanvasTheme() {
+    ThemeCapturingComponent component = new ThemeCapturingComponent();
+    Project project = new Project();
+    project.getComponents().add(component);
+    DrawingManager drawingManager = createDrawingManager();
+    drawingManager.setTheme(DARK_THEME);
+
+    BufferedImage img = render(drawingManager, project,
+        EnumSet.of(DrawOption.ZOOM, DrawOption.LIGHT_THEME));
+
+    assertEquals(Color.white.getRGB(), img.getRGB(5, 5));
+    assertSame(Constants.DEFAULT_THEME, component.capturedTheme);
+  }
+
+  @Test
+  public void testCanvasThemeKeptWithoutLightTheme() {
+    DrawingManager drawingManager = createDrawingManager();
+    drawingManager.setTheme(DARK_THEME);
+
+    BufferedImage img = render(drawingManager, new Project(), EnumSet.of(DrawOption.ZOOM));
+
+    assertEquals(Color.black.getRGB(), img.getRGB(5, 5));
+  }
+
   private BufferedImage render(DrawingManager drawingManager, Project project) {
+    return render(drawingManager, project, EnumSet.of(DrawOption.ZOOM));
+  }
+
+  private BufferedImage render(DrawingManager drawingManager, Project project,
+      Set<DrawOption> drawOptions) {
     BufferedImage img = new BufferedImage(1000, 1000, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g2d = img.createGraphics();
-    drawingManager.drawProject(g2d, project, EnumSet.of(DrawOption.ZOOM), null, null,
+    drawingManager.drawProject(g2d, project, drawOptions, null, null,
         Collections.emptyList(), Collections.emptySet(), Collections.emptySet(), null, null, false,
         Collections.emptySet(), 1.0, 1.0, null);
     g2d.dispose();
@@ -1023,12 +1056,11 @@ public class DrawingManagerTest {
     public Point2D labelPosition = null;
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-        Project project, IDrawingObserver drawingObserver) {
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
       drawCount++;
       g2d.fill(new Rectangle2D.Double(500, 500, 20, 20));
       if (labelPosition != null) {
-        drawingObserver.stopTracking();
+        context.getObserver().stopTracking();
         g2d.drawString("R1", (float) labelPosition.getX(), (float) labelPosition.getY());
       }
     }
@@ -1060,12 +1092,11 @@ public class DrawingManagerTest {
     }
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-        Project project, IDrawingObserver drawingObserver) {
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
       drawCount++;
-      drawingObserver.startTrackingContinuityArea(true);
+      context.getObserver().startTrackingContinuityArea(true);
       g2d.fill(new Rectangle2D.Double(500, 500, 20, 20));
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
     }
   }
 
@@ -1082,11 +1113,10 @@ public class DrawingManagerTest {
     }
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-        Project project, IDrawingObserver drawingObserver) {
-      drawingObserver.startTrackingContinuityArea(positive);
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
+      context.getObserver().startTrackingContinuityArea(positive);
       g2d.fill(shape);
-      drawingObserver.stopTrackingContinuityArea();
+      context.getObserver().stopTrackingContinuityArea();
     }
   }
 
@@ -1156,16 +1186,15 @@ public class DrawingManagerTest {
     }
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-        Project project, IDrawingObserver drawingObserver) {
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
       if (bothSides) {
-        drawingObserver.startDrawingBothSides();
+        context.getObserver().startDrawingBothSides();
       } else if (side != null) {
-        drawingObserver.startDrawingSide(side);
+        context.getObserver().startDrawingSide(side);
       }
       g2d.setColor(Color.black);
       g2d.fill(shape);
-      drawingObserver.stopDrawingSide();
+      context.getObserver().stopDrawingSide();
     }
   }
 
@@ -1192,12 +1221,11 @@ public class DrawingManagerTest {
     }
 
     @Override
-    public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-        Project project, IDrawingObserver drawingObserver) {
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
       if (checkPointsClipped(g2d.getClip())) {
         return;
       }
-      super.draw(g2d, componentState, outlineMode, project, drawingObserver);
+      super.draw(g2d, componentState, context);
     }
   }
 
@@ -1350,5 +1378,16 @@ public class DrawingManagerTest {
     @Override
     public void dispose() { delegate.dispose(); }
   }
-}
 
+  public static class ThemeCapturingComponent extends MockDIYComponent {
+
+    private static final long serialVersionUID = 1L;
+
+    public Theme capturedTheme;
+
+    @Override
+    public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
+      capturedTheme = context.getTheme();
+    }
+  }
+}

@@ -27,6 +27,7 @@ import java.awt.Polygon;
 import java.awt.Shape;
 
 import org.diylc.components.AbstractSchematicLeadedSymbol;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
@@ -83,7 +84,7 @@ public abstract class AbstractDiodeSymbol extends AbstractSchematicLeadedSymbol<
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {}
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {}
 
   @Override
   public String getControlPointNodeName(int index) {

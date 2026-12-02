@@ -32,22 +32,19 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.text.DecimalFormat;
 import java.text.Format;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.Display;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.PCBLayer;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -356,21 +353,20 @@ public class MultiSectionCapacitor extends AbstractLabeledComponent<Capacitance[
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     int pinSize = (int) PIN_SIZE.convertToPixels() / 2 * 2;
     Area[] area = getBody();
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(area[0]);
-    drawingObserver.startTracking();
+    context.getObserver().startTracking();
     g2d.setComposite(oldComposite);
     Color finalBorderColor;
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
-    if (outlineMode) {
+    Theme theme = context.getTheme();
+    if (context.isOutlineMode()) {
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -383,31 +379,31 @@ public class MultiSectionCapacitor extends AbstractLabeledComponent<Capacitance[
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     g2d.draw(area[0]);
     
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : baseColor);    
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : baseColor);    
     g2d.fill(area[1]);
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       g2d.setColor(baseColor.darker());    
       g2d.draw(area[1]);
     }
 
     for (Point2D point : controlPoints) {
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(pinColor);
         g2d.fillOval((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
       }
-      g2d.setColor(outlineMode ? theme.getOutlineColor() : pinColor.darker());
+      g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : pinColor.darker());
       g2d.drawOval((int) Math.round(point.getX() - pinSize / 2), (int) Math.round(point.getY() - pinSize / 2), pinSize, pinSize);
     }
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
     
     Color finalLabelColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();

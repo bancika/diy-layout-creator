@@ -31,6 +31,7 @@ import java.awt.geom.RoundRectangle2D;
 import org.diylc.components.passive.AbstractRadialComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -111,7 +112,7 @@ public class Buzzer extends AbstractRadialComponent<Voltage> {
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
 	  
     double width = getLength().convertToPixels();
     

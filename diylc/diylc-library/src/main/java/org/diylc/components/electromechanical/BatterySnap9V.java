@@ -32,20 +32,17 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.BatterySnapTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -89,25 +86,23 @@ public class BatterySnap9V extends AbstractTransparentComponent<String> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     if (componentState != ComponentState.DRAGGING) {
       Composite oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : color);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : color);
       g2d.fill(body[0]);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : METAL_COLOR);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : METAL_COLOR);
       g2d.fill(body[1]);
       g2d.fill(body[2]);
       g2d.setComposite(oldComposite);
     }
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -117,7 +112,7 @@ public class BatterySnap9V extends AbstractTransparentComponent<String> {
               : color.brighter();
     }
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     g2d.setColor(finalBorderColor);
     g2d.draw(body[0]);
@@ -129,11 +124,11 @@ public class BatterySnap9V extends AbstractTransparentComponent<String> {
     Point2D[] points = getControlPoints();
     g2d.setColor(Constants.TRANSPARENT_COLOR);
     int pointSize = getClosestOdd(LEAD_POINT_SIZE.convertToPixels());
-    drawingObserver.startTrackingContinuityArea(true);
+    context.getObserver().startTrackingContinuityArea(true);
     for (Point2D p : points) {
       g2d.fill(new Ellipse2D.Double(p.getX() - pointSize / 2, p.getY() - pointSize / 2, pointSize, pointSize));
     }
-    drawingObserver.stopTrackingContinuityArea();
+    context.getObserver().stopTrackingContinuityArea();
 
     // labels go on the body next to each terminal, since the wires soldered to the terminals would
     // cover anything drawn outside the flat end
@@ -141,8 +136,8 @@ public class BatterySnap9V extends AbstractTransparentComponent<String> {
     double labelOffset = LEAD_FONT_SIZE * 0.8;
     double dx = Math.cos(theta) * labelOffset;
     double dy = Math.sin(theta) * labelOffset;
-    g2d.setColor(outlineMode ? finalBorderColor : LEAD_LABEL_COLOR);
-    g2d.setFont(project.getFont().deriveFont(LEAD_FONT_SIZE * 1f));
+    g2d.setColor(context.isOutlineMode() ? finalBorderColor : LEAD_LABEL_COLOR);
+    g2d.setFont(context.getProject().getFont().deriveFont(LEAD_FONT_SIZE * 1f));
     for (int i = 0; i < points.length; i++) {
       StringUtils.drawCenteredText(g2d, getControlPointNodeName(i), points[i].getX() + dx, points[i].getY() + dy,
           HorizontalAlignment.CENTER, VerticalAlignment.CENTER);

@@ -28,8 +28,7 @@ import java.awt.geom.Point2D;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.boards.AbstractBoard;
 import org.diylc.core.ComponentState;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.annotations.EditableProperty;
 
 //@ComponentDescriptor(name = "Loadline", category = "Misc", author = "Branislav Stojkovic",
@@ -60,8 +59,7 @@ public class Loadline extends AbstractBoard {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Point2D finalSecondPoint = getFinalSecondPoint();
 
     Shape clip = g2d.getClip();
@@ -82,7 +80,7 @@ public class Loadline extends AbstractBoard {
     }
     // Do not track any changes that follow because the whole board has been
     // tracked so far.
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setColor(
         componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
             ? SELECTION_COLOR

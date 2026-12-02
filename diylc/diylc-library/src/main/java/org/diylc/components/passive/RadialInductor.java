@@ -35,6 +35,7 @@ import java.awt.geom.RoundRectangle2D;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -87,7 +88,7 @@ public class RadialInductor extends AbstractRadialComponent<Inductance> {
   }
   
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     if (!getFolded()) {
       if (core == InductorCore.Air) {
         double diameter = getClosestOdd(getLength().convertToPixels());

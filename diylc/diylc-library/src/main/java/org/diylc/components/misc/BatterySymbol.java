@@ -27,6 +27,7 @@ import java.awt.geom.GeneralPath;
 
 import org.diylc.components.AbstractSchematicLeadedSymbol;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -101,7 +102,7 @@ public class BatterySymbol extends AbstractSchematicLeadedSymbol<String> {
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     // Draw + sign.
     g2d.setColor(getBorderColor());
     int plusSize = getClosestOdd(getWidth().convertToPixels() / 4); // 1/4 length of plus sign

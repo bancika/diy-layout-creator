@@ -11,18 +11,15 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.common.Display;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.components.transform.MiniaturePotentiometerTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -247,8 +244,7 @@ public class MiniaturePotentiometer extends AbstractPotentiometer {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -257,14 +253,14 @@ public class MiniaturePotentiometer extends AbstractPotentiometer {
     Shape shaft = getBody()[1];
     Shape thread = getBody()[2];
     
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     
     Composite oldComposite = applyAlpha(g2d, componentState);
     
     if (housing != null) {
       if (type == MiniatureType.RIGHT_ANGLED) {
         Shape threadPath = body.length > 3 ? body[3] : null;
-        if (!outlineMode) {
+        if (!context.isOutlineMode()) {
           if (shaft != null) {
             g2d.setColor(SHAFT_COLOR);
             g2d.fill(shaft);
@@ -293,12 +289,12 @@ public class MiniaturePotentiometer extends AbstractPotentiometer {
         }
       }
       
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
       g2d.fill(housing);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
 
       Color finalBorderColor;
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         finalBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
                 : theme.getOutlineColor();
@@ -315,7 +311,7 @@ public class MiniaturePotentiometer extends AbstractPotentiometer {
         Shape rivet2 = body.length > 4 ? body[4] : null;
         Shape bracket = body.length > 5 ? body[5] : null;
         
-        if (!outlineMode) {
+        if (!context.isOutlineMode()) {
           if (bracket != null) {
             g2d.setColor(METAL_COLOR);
             g2d.fill(bracket);
@@ -377,21 +373,21 @@ public class MiniaturePotentiometer extends AbstractPotentiometer {
     int pinSize = getClosestOdd(PIN_SIZE.convertToPixels());
     for (Point2D point : controlPoints) {
       Rectangle2D rect = new Rectangle2D.Double(point.getX() - pinSize / 2.0, point.getY() - pinSize / 2.0, pinSize, pinSize);
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
         g2d.setColor(PIN_COLOR);
         g2d.fill(rect);
       }
-      g2d.setColor(outlineMode ? theme.getOutlineColor() : PIN_BORDER_COLOR);
+      g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : PIN_BORDER_COLOR);
       g2d.draw(rect);
     }
 
     // Draw label
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
     
     Color finalLabelColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();

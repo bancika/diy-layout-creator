@@ -31,12 +31,10 @@ import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
 import java.util.Arrays;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.Display;
 import org.diylc.common.HorizontalAlignment;
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.PCBLayer;
@@ -45,11 +43,10 @@ import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.transform.DIL_ICTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDatasheetSupport;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -335,37 +332,35 @@ public class DIL_IC extends AbstractLabeledComponent<String>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     Area mainArea = getBody()[0];
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       int pinSize = (int) PIN_SIZE.convertToPixels() / 2 * 2;
       for (Point2D point : controlPoints) {
         Rectangle2D rect = new Rectangle2D.Double(point.getX() - pinSize / 2,
             point.getY() - pinSize / 2, pinSize, pinSize);
         g2d.setColor(PIN_COLOR);
-        drawingObserver.startTracking();
+        context.getObserver().startTracking();
         g2d.fill(rect);
-        drawingObserver.stopTracking();
+        context.getObserver().stopTracking();
         g2d.setColor(PIN_BORDER_COLOR);
         g2d.draw(rect);
       }
     }
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
-    drawingObserver.startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
+    context.getObserver().startTracking();
     g2d.fill(mainArea);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setComposite(oldComposite);
 
     Color finalBorderColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? SELECTION_COLOR
@@ -378,7 +373,7 @@ public class DIL_IC extends AbstractLabeledComponent<String>
     }
     g2d.setColor(finalBorderColor);
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       Area area = new Area(mainArea);
       area.subtract(getBody()[1]);
       g2d.draw(area);
@@ -391,16 +386,15 @@ public class DIL_IC extends AbstractLabeledComponent<String>
     }
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
 
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
 
     Color finalLabelColor;
-    if (outlineMode) {
-      Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-          Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
               ? LABEL_COLOR_SELECTED
@@ -463,7 +457,8 @@ public class DIL_IC extends AbstractLabeledComponent<String>
     // draw pin numbers
     if (getDisplayNumbers() != DisplayNumbers.NO && getDisplayNumbers() != DisplayNumbers.NAMES) {
       int pinSize = (int) PIN_SIZE.convertToPixels();
-      g2d.setFont(project.getFont().deriveFont((float) (project.getFont().getSize2D() * 0.66)));
+      g2d.setFont(context.getProject().getFont()
+          .deriveFont((float) (context.getProject().getFont().getSize2D() * 0.66)));
 
       for (int i = 0; i < controlPoints.length; i++) {
         Point2D point = controlPoints[i];

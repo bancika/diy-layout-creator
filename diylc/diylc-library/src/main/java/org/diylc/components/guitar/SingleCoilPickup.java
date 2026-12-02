@@ -32,18 +32,15 @@ import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.RoundRectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.OrientationHV;
 import org.diylc.components.RoundedPath;
 import org.diylc.components.transform.GuitarPickupTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -105,32 +102,30 @@ public class SingleCoilPickup extends AbstractSingleOrHumbuckerPickup {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Shape[] body = getBody();
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
 
     Composite oldComposite = applyAlpha(g2d, componentState);
     
-    Theme theme =
-        (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
 
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBaseColor());
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBaseColor());
     g2d.fill(body[4]);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getColor());
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getColor());
     if (body[3] == null)
       g2d.fill(body[0]);
     else
       g2d.fill(body[3]);
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
-    markContactPoints(g2d, drawingObserver);
+    markContactPoints(g2d, context.getObserver());
 
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getLugColor());
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getLugColor());
     g2d.fill(body[1]);
-    g2d.setColor(outlineMode ? theme.getOutlineColor() : darkerOrLighter(LUG_COLOR));
+    g2d.setColor(context.isOutlineMode() ? theme.getOutlineColor() : darkerOrLighter(LUG_COLOR));
     g2d.draw(body[1]);
 
     // g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : color);
@@ -138,7 +133,7 @@ public class SingleCoilPickup extends AbstractSingleOrHumbuckerPickup {
     g2d.setComposite(oldComposite);   
 
     Color finalBorderColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -151,7 +146,7 @@ public class SingleCoilPickup extends AbstractSingleOrHumbuckerPickup {
     g2d.setColor(finalBorderColor);
     g2d.draw(body[4]);
 
-    if (outlineMode) {     
+    if (context.isOutlineMode()) {     
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -166,16 +161,16 @@ public class SingleCoilPickup extends AbstractSingleOrHumbuckerPickup {
     if (body[3] != null)
       g2d.draw(body[3]);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       g2d.setColor(getPoleColor());
       g2d.fill(body[2]);
       g2d.setColor(darkerOrLighter(getPoleColor()));
       g2d.draw(body[2]);
     }
 
-    drawMainLabel(g2d, project, outlineMode, componentState);
+    drawMainLabel(g2d, context, componentState);
     
-    drawTerminalLabels(g2d, finalBorderColor, project);
+    drawTerminalLabels(g2d, finalBorderColor, context.getProject());
   }  
   
   @Override

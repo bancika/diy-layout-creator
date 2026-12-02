@@ -132,8 +132,7 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (gamma != null) {
       // recalculate center position and theta, then adjust label point accordingly, while preserving alpha and p
       double x = (getPoints()[1].getX() + getPoints()[0].getX()) / 2.0;
@@ -149,7 +148,7 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
     Shape shape = getBodyShape();
     // If there's no body, just draw the line connecting the ending points.
     if (shape == null) {
-      drawLead(g2d, componentState, drawingObserver, IsCopperArea());
+      drawLead(g2d, componentState, context.getObserver(), IsCopperArea());
       return;
     }
     
@@ -168,14 +167,13 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
               (getFlipStanding() ? getPoints()[1] : getPoints()[0]).getY() - width / 2, width, width);
       shapeRect = body.getBounds();
       Composite oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getStandingBodyColor());
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getStandingBodyColor());
       g2d.fill(body);
       g2d.setComposite(oldComposite);           
       
       Color finalBorderColor;
-      if (outlineMode) {
-        Theme theme =
-            (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+      if (context.isOutlineMode()) {
+        Theme theme = context.getTheme();
         finalBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
                 : theme.getOutlineColor();
@@ -187,20 +185,20 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
 
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
       g2d.setColor(finalBorderColor);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
       
       g2d.draw(body);
       
-      drawingObserver.startTracking();
+      context.getObserver().startTracking();
       
-      if (!outlineMode) {
-        drawLead(g2d, componentState, drawingObserver, false);
+      if (!context.isOutlineMode()) {
+        drawLead(g2d, componentState, context.getObserver(), false);
       }
     } else {
       // Normal mode with component body in the center and two lead parts.
       shapeRect = shape.getBounds();      
       // Go back to the original transformation to draw leads.
-      if (!outlineMode) {
+      if (!context.isOutlineMode()) {
 //        AffineTransform textTransform = g2d.getTransform();
         // if (length.convertToPixels() > points[0].distance(points[1]))
         // {
@@ -256,11 +254,11 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
       // Draw body.
       Composite oldComposite = applyAlpha(g2d, componentState);
       if (getBodyColor() != null) {
-        g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
+        g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
         
-        drawingObserver.startTracking();
+        context.getObserver().startTracking();
         
-        if (!outlineMode && ConfigurationManager.getInstance().readBoolean(IPlugInPort.HI_QUALITY_RENDER_KEY, false)) {
+        if (!context.isOutlineMode() && context.isHiQuality()) {
           Point2D p1 = new Point2D.Double(length / 2, 0);
           Point2D p2 = new Point2D.Double(length / 2, width);
           ShadedPaint paint = theta > 0 && theta < Math.PI ? new ShadedPaint(p2, p1, getBodyColor()) : new ShadedPaint(p1, p2, getBodyColor());
@@ -272,23 +270,22 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
           g2d.fill(shape);
         }
         
-        drawingObserver.stopTracking();
+        context.getObserver().stopTracking();
       }
       
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
       
       Composite newComposite = null;
       if (!decorateAboveBorder())
-        decorateComponentBody(g2d, outlineMode);
+        decorateComponentBody(g2d, context);
       else
         newComposite = g2d.getComposite();
       
       g2d.setComposite(oldComposite);
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(getOutlineStrokeSize()));
       Color finalBorderColor;
-      if (outlineMode) {
-        Theme theme =
-            (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+      if (context.isOutlineMode()) {
+        Theme theme = context.getTheme();
         finalBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
                 : theme.getOutlineColor();
@@ -301,22 +298,22 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
       
       // if we are not filling the shape with color we need to ensure that we track the outline (e.g. with schematic symbols)
       if (getBodyColor() == null)
-        drawingObserver.startTracking();
+        context.getObserver().startTracking();
         
       g2d.draw(shape);
       
       if (getBodyColor() == null)
-        drawingObserver.stopTracking();
+        context.getObserver().stopTracking();
       
       if (decorateAboveBorder()) {
         g2d.setComposite(newComposite);
-        decorateComponentBody(g2d, outlineMode);
+        decorateComponentBody(g2d, context);
         g2d.setComposite(oldComposite);
       }
     }
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     // Override font size
     if (getFontSizeOverride() != null)
@@ -326,9 +323,8 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
       g2d.translate(shapeRect.getX(), shapeRect.getY());
     }
     Color finalLabelColor;
-    if (outlineMode) {
-      Theme theme =
-          (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    if (context.isOutlineMode()) {
+      Theme theme = context.getTheme();
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();
@@ -350,7 +346,8 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
     if (!label.isEmpty()) {
       Rectangle2D textRect = fontMetrics.getStringBounds(label, g2d);
       // Don't offset in outline mode.
-      int offset = outlineMode ? 0 : getLabelOffset((int) length, (int) width, (int) textRect.getWidth());
+      int offset = context.isOutlineMode() ? 0
+          : getLabelOffset((int) length, (int) width, (int) textRect.getWidth());
 
       // Adjust label angle if needed to make sure that it's readable.
       if ((theta >= Math.PI / 2 && theta <= Math.PI) || (theta < -Math.PI / 2 && theta > -Math.PI)) {
@@ -359,7 +356,7 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
         offset = -offset;
       }
 
-      drawingObserver.startTracking();
+      context.getObserver().startTracking();
       if (getMoveLabel()) {
         g2d.setTransform(oldTransform);
         g2d.translate(getPoints()[2].getX(), getPoints()[2].getY());
@@ -381,7 +378,7 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
           g2d.setTransform(oldTransform);
         }
       }
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
     }
 //      if (getLabelOrientation() == LabelOrientation.Horizontal) {        
 //
@@ -482,7 +479,7 @@ public abstract class AbstractLeadedComponent<T> extends AbstractLabeledComponen
     return LineStyle.SOLID;
   }
 
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
     // Do nothing.
   }
   

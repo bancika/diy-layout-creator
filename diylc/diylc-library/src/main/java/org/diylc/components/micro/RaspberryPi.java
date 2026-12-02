@@ -35,9 +35,8 @@ import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.MakerBoardLogos;
 import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -200,8 +199,7 @@ public class RaspberryPi extends AbstractMakerBoard {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -226,16 +224,16 @@ public class RaspberryPi extends AbstractMakerBoard {
 
     Composite oldComposite = applyAlpha(g2d, componentState);
 
-    drawingObserver.startTracking();
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    context.getObserver().startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(boardShape);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
-    g2d.setColor(getFinalBorderColor(componentState, outlineMode));
+    g2d.setColor(getFinalBorderColor(componentState, context));
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.5f));
     g2d.draw(boardShape);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // 4 Mounting holes (diameter 2.7mm, spaced 58mm apart horizontally and 49mm vertically)
       double holeDiameter = new Size(2.7d, SizeUnit.mm).convertToPixels();
       MakerBoardPainter.drawMountingHole(g2d, boardX + new Size(3.5d, SizeUnit.mm).convertToPixels(),
@@ -494,7 +492,7 @@ public class RaspberryPi extends AbstractMakerBoard {
 
     g2d.setTransform(oldTx);
 
-    drawPinHeader(g2d, 0, 44, outlineMode, drawingObserver);
+    drawPinHeader(g2d, 0, 44, context.isOutlineMode(), context.getObserver());
 
     g2d.setComposite(oldComposite);
   }

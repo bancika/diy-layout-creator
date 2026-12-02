@@ -34,7 +34,6 @@ import java.awt.geom.Area;
 import java.awt.geom.Ellipse2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.awt.TwoCircleTangent;
@@ -42,10 +41,9 @@ import org.diylc.common.*;
 import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.components.semiconductors.AbstractTransistorPackage.TransistorDisplay;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDatasheetSupport;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.AiNote;
@@ -329,27 +327,26 @@ public class TransistorTO3 extends AbstractLabeledComponent<String>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     int pinSize = (int) PIN_DIAMETER.convertToPixels() / 2 * 2;
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY, Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1f));
     
     Area mainArea = getBody()[0];
     Area innerArea = getBody()[1];
     Composite oldComposite = applyAlpha(g2d, componentState);
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
-    drawingObserver.startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
+    context.getObserver().startTracking();
     g2d.fill(mainArea);
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
     g2d.setComposite(oldComposite);
     Color finalBorderColor;
     
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalBorderColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
               : theme.getOutlineColor();
@@ -365,7 +362,7 @@ public class TransistorTO3 extends AbstractLabeledComponent<String>
 
     // the pins leave through the bottom of the case, so they are drawn over it to stay visible
     // whatever its alpha
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       for (int i = 0; i < 2; i++) {
         Point2D point = getControlPoint(i);
         g2d.setColor(PIN_COLOR);
@@ -378,14 +375,14 @@ public class TransistorTO3 extends AbstractLabeledComponent<String>
     }
 
     // Draw label.
-    g2d.setFont(project.getFont());
+    g2d.setFont(context.getProject().getFont());
     
     // Override font size
     if (getFontSizeOverride() != null)
       g2d.setFont(g2d.getFont().deriveFont(1f * getFontSizeOverride()));
     
     Color finalLabelColor;
-    if (outlineMode) {
+    if (context.isOutlineMode()) {
       finalLabelColor =
           componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? LABEL_COLOR_SELECTED
               : theme.getOutlineColor();

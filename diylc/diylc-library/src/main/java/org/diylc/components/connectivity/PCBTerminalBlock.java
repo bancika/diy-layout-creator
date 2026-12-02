@@ -27,9 +27,7 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
-import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
 import org.diylc.common.PCBLayer;
@@ -37,10 +35,9 @@ import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.connectivity.PCBTerminalBlock.PCBTerminalBlockCount;
 import org.diylc.components.transform.PCBTerminalBlockTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -201,26 +198,24 @@ public class PCBTerminalBlock extends AbstractTransparentComponent<PCBTerminalBl
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     Shape[] body = getBody();
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-        Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     // Draw body if available.
     if (body != null) {
       Composite oldComposite = applyAlpha(g2d, componentState);
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
       g2d.fill(body[0]);
       // Do not track these changes because the whole switch has been tracked
       // so far.
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
       g2d.setComposite(oldComposite);
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
       Color finalBorderColor;
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         finalBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
                 ? SELECTION_COLOR
@@ -242,7 +237,7 @@ public class PCBTerminalBlock extends AbstractTransparentComponent<PCBTerminalBl
 
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(2f));
     for (Point2D p : controlPoints) {
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         // g2d.setColor(Constants.TRANSPARENT_COLOR);
         // drawingObserver.startTrackingContinuityArea(true);
         // g2d.fillRect((int) Math.round(p.getX() - lugWidth / 2), (int) Math.round(p.getY() - lugHeight / 2), lugWidth,

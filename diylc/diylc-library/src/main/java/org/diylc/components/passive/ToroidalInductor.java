@@ -32,6 +32,7 @@ import org.diylc.common.PCBLayer;
 import org.diylc.components.AbstractLeadedComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.CreationMethod;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -131,8 +132,8 @@ public class ToroidalInductor extends AbstractLeadedComponent<Inductance>
   }
 
   @Override
-  protected void decorateComponentBody(Graphics2D g2d, boolean outlineMode) {
-    if (outlineMode)
+  protected void decorateComponentBody(Graphics2D g2d, DrawingContext context) {
+    if (context.isOutlineMode())
       return;
     Area body = new Area(getBodyShape());
     int leadThickness = (int) getLeadThickness();

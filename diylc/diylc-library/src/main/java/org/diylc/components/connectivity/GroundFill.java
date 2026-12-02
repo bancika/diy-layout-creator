@@ -35,11 +35,10 @@ import org.diylc.components.AbstractComponent;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
 import org.diylc.core.IPCBLayerComponent;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -71,8 +70,7 @@ public class GroundFill extends AbstractTransparentComponent<Void>
   private PCBLayer layer = PCBLayer._1;
   
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     Color fillColor =
         componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING ? SELECTION_COLOR
@@ -84,16 +82,16 @@ public class GroundFill extends AbstractTransparentComponent<Void>
       xPoints[i] = (int)controlPoints[i].getX();
       yPoints[i] = (int)controlPoints[i].getY();
     }
-    drawingObserver.startDrawingSide(getLayer());
-    drawingObserver.startTrackingContinuityArea(true);
+    context.getObserver().startDrawingSide(getLayer());
+    context.getObserver().startTrackingContinuityArea(true);
     Composite oldComposite = applyAlpha(g2d, componentState);
     g2d.fillPolygon(xPoints, yPoints, controlPoints.length);
     g2d.setComposite(oldComposite);
-    drawingObserver.stopTrackingContinuityArea();
-    drawingObserver.stopDrawingSide();
+    context.getObserver().stopTrackingContinuityArea();
+    context.getObserver().stopDrawingSide();
     // Do not track any changes that follow because the whole board has been
     // tracked so far.
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
   }
 
   @EditableProperty(name = "Color")

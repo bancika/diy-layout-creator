@@ -33,7 +33,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.IntStream;
 
-import org.diylc.appframework.miscutils.ConfigurationManager;
 
 import org.diylc.awt.StringUtils;
 import org.diylc.common.*;
@@ -41,11 +40,10 @@ import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.guitar.Freeway3x4_03SwitchPositionPropertyValueSource;
 import org.diylc.components.transform.MiniToggleSwitchTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ISwitch;
-import org.diylc.core.Project;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -227,14 +225,12 @@ public class SlideSwitch extends AbstractTransparentComponent<SlideSwitchType>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
     Shape[] body = getBody();
-    Theme theme = (Theme) ConfigurationManager.getInstance().readObject(IPlugInPort.THEME_KEY,
-        Constants.DEFAULT_THEME);
+    Theme theme = context.getTheme();
     // Draw body if available.
     if (body != null) {
       Composite oldComposite = applyAlpha(g2d, componentState);
@@ -244,13 +240,13 @@ public class SlideSwitch extends AbstractTransparentComponent<SlideSwitchType>
         g2d.fill(body[1]);
       }
 
-      g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : getBodyColor());
+      g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : getBodyColor());
       g2d.fill(body[0]);
-      drawingObserver.stopTracking();
+      context.getObserver().stopTracking();
       g2d.setComposite(oldComposite);
       g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
       Color finalBorderColor;
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         finalBorderColor =
             componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
                 ? SELECTION_COLOR
@@ -285,7 +281,7 @@ public class SlideSwitch extends AbstractTransparentComponent<SlideSwitchType>
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     for (int i = 0; i < controlPoints.length; i++) {
       Point2D p = controlPoints[i];
-      if (outlineMode) {
+      if (context.isOutlineMode()) {
         g2d.setColor(theme.getOutlineColor());
         g2d.drawRect((int) Math.round(p.getX() - lugWidth / 2d), (int) Math.round(p.getY() - lugHeight / 2d), lugWidth,
             lugHeight);

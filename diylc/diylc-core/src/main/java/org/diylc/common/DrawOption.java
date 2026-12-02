@@ -76,5 +76,10 @@ public enum DrawOption {
   /**
    * Paint on the bottom side of a board is drawn at reduced opacity, as if seen through the board.
    */
-  FADE_FAR_SIDE;
+  FADE_FAR_SIDE,
+  /**
+   * The drawing uses the default light theme instead of the theme selected for the canvas, as
+   * exports and printouts do.
+   */
+  LIGHT_THEME;
 }

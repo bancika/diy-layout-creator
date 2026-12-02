@@ -38,11 +38,10 @@ import org.diylc.common.VerticalAlignment;
 import org.diylc.components.AbstractComponent;
 import org.diylc.components.transform.TextTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
 import org.diylc.core.IPCBLayerComponent;
-import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -75,8 +74,7 @@ public class PCBText extends AbstractComponent<Void>
   
   @SuppressWarnings("incomplete-switch")
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode,
-      Project project, IDrawingObserver drawingObserver,
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context,
       IGerberDrawingObserver gerberDrawingObserver) {
     g2d.setColor(componentState == ComponentState.SELECTED ? LABEL_COLOR_SELECTED : color);
     g2d.setFont(font);
@@ -156,11 +154,10 @@ public class PCBText extends AbstractComponent<Void>
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
-    drawingObserver.startDrawingSide(getLayer());
-    this.draw(g2d, componentState, outlineMode, project, drawingObserver, null);
-    drawingObserver.stopDrawingSide();
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
+    context.getObserver().startDrawingSide(getLayer());
+    this.draw(g2d, componentState, context, null);
+    context.getObserver().stopDrawingSide();
   }
 
   @Override

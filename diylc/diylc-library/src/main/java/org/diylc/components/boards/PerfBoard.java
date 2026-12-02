@@ -29,10 +29,9 @@ import java.awt.geom.Point2D;
 import org.diylc.common.PCBLayer;
 import org.diylc.components.transform.AbstractBoardTransformer;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.ILayeredComponent;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.*;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
@@ -59,8 +58,7 @@ public class PerfBoard extends AbstractBoard implements ILayeredComponent {
   protected Color padColor = COPPER_COLOR;
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Point2D finalSecondPoint = getFinalSecondPoint();
     
     Shape clip = g2d.getClip();
@@ -68,7 +66,7 @@ public class PerfBoard extends AbstractBoard implements ILayeredComponent {
         && !clip.contains(finalSecondPoint.getX(), firstPoint.getY())) {
       return;
     }
-    super.draw(g2d, componentState, outlineMode, project, drawingObserver);
+    super.draw(g2d, componentState, context);
     if (componentState != ComponentState.DRAGGING) {
       applyAlpha(g2d, componentState);
       double x = firstPoint.getX();
@@ -82,19 +80,19 @@ public class PerfBoard extends AbstractBoard implements ILayeredComponent {
         y += spacing;
         while (x < finalSecondPoint.getX() - spacing - diameter) {
           x += spacing;
-          drawingObserver.startDrawingSide(PCBLayer._1);
+          context.getObserver().startDrawingSide(PCBLayer._1);
           g2d.setColor(padColor);
           g2d.fillOval((int)(x - diameter / 2), (int)(y - diameter / 2), diameter, diameter);
           g2d.setColor(padColor.darker());
           g2d.drawOval((int)(x - diameter / 2), (int)(y - diameter / 2), diameter, diameter);
-          drawingObserver.stopDrawingSide();
+          context.getObserver().stopDrawingSide();
           g2d.setColor(Constants.CANVAS_COLOR);
           g2d.fillOval((int)(x - holeDiameter / 2), (int)(y - holeDiameter / 2), holeDiameter, holeDiameter);
           g2d.setColor(padColor.darker());
           g2d.drawOval((int)(x - holeDiameter / 2), (int)(y - holeDiameter / 2), holeDiameter, holeDiameter);
         }
       }
-      super.drawCoordinates(g2d, spacing, project);
+      super.drawCoordinates(g2d, spacing, context.getProject());
     }
   }
 

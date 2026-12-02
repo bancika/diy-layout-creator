@@ -38,14 +38,13 @@ import java.util.Set;
 import org.diylc.components.AbstractComponent;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
-import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Project;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
-import org.diylc.utils.Constants;
 
 /**
  * Instantiation of a {@code BuildingBlock} as a single, rigid component rather than a group of
@@ -284,13 +283,12 @@ public class CompositeComponent extends AbstractTransparentComponent<String> {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     Composite oldComposite = applyAlpha(g2d, componentState);
     for (IDIYComponent<?> c : getChildComponents()) {
       // Children always draw in their normal state - the composite draws its own selection
       // outline below instead of letting every child paint its own highlight.
-      c.draw(g2d, componentState, outlineMode, project, drawingObserver);
+      c.draw(g2d, componentState, context);
     }
     g2d.setComposite(oldComposite);
   }

@@ -40,9 +40,9 @@ import org.diylc.components.AbstractMakerBoard;
 import org.diylc.components.MakerBoardLogos;
 import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
+import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
-import org.diylc.core.Project;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -189,8 +189,7 @@ public class RaspberryPiZero extends AbstractMakerBoard {
   }
 
   @Override
-  public void draw(Graphics2D g2d, ComponentState componentState, boolean outlineMode, Project project,
-      IDrawingObserver drawingObserver) {
+  public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
       return;
     }
@@ -215,15 +214,15 @@ public class RaspberryPiZero extends AbstractMakerBoard {
 
     Composite oldComposite = applyAlpha(g2d, componentState);
 
-    drawingObserver.startTracking();
-    g2d.setColor(outlineMode ? Constants.TRANSPARENT_COLOR : bodyColor);
+    context.getObserver().startTracking();
+    g2d.setColor(context.isOutlineMode() ? Constants.TRANSPARENT_COLOR : bodyColor);
     g2d.fill(boardShape);
 
-    g2d.setColor(getFinalBorderColor(componentState, outlineMode));
+    g2d.setColor(getFinalBorderColor(componentState, context));
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1.5f));
     g2d.draw(boardShape);
 
-    if (!outlineMode) {
+    if (!context.isOutlineMode()) {
       // 4 Mounting holes (diameter 2.75mm, located 3.5mm from board edges)
       double holeDiameter = new Size(2.75d, SizeUnit.mm).convertToPixels();
       MakerBoardPainter.drawMountingHole(g2d, boardX + new Size(3.5d, SizeUnit.mm).convertToPixels(),
@@ -326,18 +325,18 @@ public class RaspberryPiZero extends AbstractMakerBoard {
           tvBoxY + spacing / 2.0, HorizontalAlignment.RIGHT, VerticalAlignment.CENTER);
     }
 
-    drawingObserver.stopTracking();
+    context.getObserver().stopTracking();
 
     g2d.setTransform(oldTx);
 
     if (headers) {
-      drawPinHeader(g2d, 0, 40, outlineMode, drawingObserver);
+      drawPinHeader(g2d, 0, 40, context.isOutlineMode(), context.getObserver());
       // RUN and TV are typically left unpopulated even with headers
-      drawPcbSolderPads(g2d, 41, 2, true, outlineMode, drawingObserver);
-      drawPcbSolderPads(g2d, 43, 1, false, outlineMode, drawingObserver);
-      drawPcbSolderPads(g2d, 44, 1, true, outlineMode, drawingObserver);
+      drawPcbSolderPads(g2d, 41, 2, true, context.isOutlineMode(), context.getObserver());
+      drawPcbSolderPads(g2d, 43, 1, false, context.isOutlineMode(), context.getObserver());
+      drawPcbSolderPads(g2d, 44, 1, true, context.isOutlineMode(), context.getObserver());
     } else {
-      drawSolderPads(g2d, outlineMode, drawingObserver);
+      drawSolderPads(g2d, context.isOutlineMode(), context.getObserver());
     }
 
     g2d.setComposite(oldComposite);

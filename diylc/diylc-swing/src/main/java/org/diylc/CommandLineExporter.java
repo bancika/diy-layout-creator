@@ -83,7 +83,7 @@ public class CommandLineExporter {
 
     try {
       ProjectDrawingProvider drawingProvider =
-          new ProjectDrawingProvider(presenter, false, false, false);
+          new ProjectDrawingProvider(presenter, false, false, false, true);
       if (png) {
         DrawingExporter.getInstance().exportPNG(drawingProvider, new File(exportFile));
       } else {
