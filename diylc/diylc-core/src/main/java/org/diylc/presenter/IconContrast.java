@@ -37,7 +37,7 @@ final class IconContrast {
 
   // contrast ratios as defined by WCAG, from 1 (identical) to 21 (black on white)
   private static final double MIN_CONTRAST = 3d;
-  private static final double TARGET_CONTRAST = 7d;
+  private static final double TARGET_CONTRAST = 5.5d;
 
   // background luminance below which white contrasts with it better than black does
   private static final double DARK_BACKGROUND_LUMINANCE = 0.18d;

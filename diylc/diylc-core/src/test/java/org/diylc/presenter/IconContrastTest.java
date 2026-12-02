@@ -45,7 +45,7 @@ public class IconContrastTest {
       g2d.drawLine(4, 16, 28, 16);
     });
     BufferedImage adapted = IconContrast.adapt(image, DARK);
-    assertContrastAtLeast(7, adapted.getRGB(16, 16), DARK);
+    assertContrastAtLeast(5.5, adapted.getRGB(16, 16), DARK);
     assertEquals(0xff, adapted.getRGB(16, 16) >>> 24);
   }
 
