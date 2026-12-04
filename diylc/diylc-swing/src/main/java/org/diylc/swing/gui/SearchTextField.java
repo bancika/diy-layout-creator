@@ -86,8 +86,8 @@ public class SearchTextField extends JTextField {
 
     Graphics2D g2d = (Graphics2D) g;
     g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.5f));
-    Icon icon = IconLoader.TextSearch.getIcon(14);
-    icon.paintIcon(this, g2d, this.getWidth() - 18, 3);
+    Icon icon = IconLoader.Search.getIcon(14);
+    icon.paintIcon(this, g2d, this.getWidth() - 18, (this.getHeight() - icon.getIconHeight()) / 2);
 
     if (this.getText().trim().length() == 0 && !this.hasFocus()) {
       g2d.setColor(Color.gray);
