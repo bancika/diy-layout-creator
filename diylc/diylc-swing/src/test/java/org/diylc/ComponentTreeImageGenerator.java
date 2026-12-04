@@ -24,6 +24,7 @@ package org.diylc;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
+import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
@@ -39,7 +40,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import javax.imageio.ImageIO;
+import javax.swing.JComponent;
 import javax.swing.JFrame;
+import javax.swing.JTextField;
 import javax.swing.JTree;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -47,8 +50,17 @@ import javax.swing.tree.TreePath;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.appframework.miscutils.InMemoryConfigurationManager;
+import org.diylc.common.ComponentType;
+import org.diylc.common.Favorite;
+import org.diylc.common.Favorite.FavoriteType;
+import org.diylc.common.IBlockProcessor;
+import org.diylc.common.IPlugInPort;
+import org.diylc.presenter.BuildingBlockManager;
+import org.diylc.presenter.InstantiationManager;
 import org.diylc.presenter.Presenter;
+import org.diylc.serialization.ProjectFileManager;
 import org.diylc.swing.plugins.tree.TreeNode;
 import org.diylc.swing.plugins.tree.TreePanel;
 import org.diylc.utils.FontScalingUtils;
@@ -56,9 +68,15 @@ import org.diylc.utils.FontScalingUtils;
 /**
  * Renders the component tree, exactly as {@link TreePanel} draws it, into PNG images for the book:
  * one image with every category collapsed, and one image per category with that category expanded
- * and its rows, the category folder first, split into columns. Up to {@code columns} columns are
- * used, each holding at least {@code minColumnItems} rows except the last, which takes whatever
- * remains. When every column can meet the minimum, the rows are spread as evenly as possible.
+ * and its rows split into columns, with the category folder above the first column. Up to
+ * {@code columns} columns are used, each holding at least {@code minColumnItems} rows except the
+ * last, which takes whatever remains. When every column can meet the minimum, the rows are spread
+ * as evenly as possible. The folder counts toward neither.
+ *
+ * <p>With {@code includeSpecialFolders}, the favorites, recently used and building blocks folders
+ * get an image of their own too. They are filled from {@code favorites} and {@code recentlyUsed},
+ * lists of component class names, where a recently used entry can also name a block as
+ * {@code block:<name>}, and from the default building blocks.
  *
  * <p>Arguments: the path to the JSON configuration, and optionally an output directory that
  * overrides the one in the configuration. A relative output directory in the configuration is
@@ -141,6 +159,9 @@ public class ComponentTreeImageGenerator {
   private void run() throws IOException {
     Presenter presenter = new Presenter(new MockView(), InMemoryConfigurationManager.getInstance());
     categories = new HashSet<String>(presenter.getVisibleComponentTypes().keySet());
+    if (config.includeSpecialFolders()) {
+      populateSpecialFolders(presenter);
+    }
 
     treePanel = new TreePanel(presenter, null);
     // tall enough that the scroll bar never shows, the way the panel looks when nothing overflows
@@ -162,33 +183,79 @@ public class ComponentTreeImageGenerator {
         overviewRows.add(row);
       }
     }
-    write(render(Collections.singletonList(overviewRows), overviewRows), OVERVIEW_FILE, written);
+    write(render(Collections.singletonList(overviewRows), overviewRows, true), OVERVIEW_FILE,
+        written);
 
     Map<String, Integer> categoryRows = new LinkedHashMap<String, Integer>();
     for (int row = 0; row < tree.getRowCount(); row++) {
       String category = categoryAt(row);
-      if (categories.contains(category)) {
+      if (category != null && (config.includeSpecialFolders() || categories.contains(category))) {
         categoryRows.put(category, row);
       }
     }
     for (String category : categoryRows.keySet()) {
       collapseAll();
       int folderRow = categoryRows.get(category);
-      tree.expandRow(folderRow);
-      frame.validate();
       int childCount = tree.getModel().getChildCount(tree.getPathForRow(folderRow)
           .getLastPathComponent());
+      if (childCount == 0) {
+        continue;
+      }
+      tree.expandRow(folderRow);
+      frame.validate();
 
       List<Integer> rows = new ArrayList<Integer>();
       for (int row = folderRow; row <= folderRow + childCount; row++) {
         rows.add(row);
       }
-      write(render(splitIntoColumns(rows), rows), CATEGORY_FILE_PREFIX + slug(category) + ".png", written);
+      List<List<Integer>> columns = splitIntoColumns(rows.subList(1, rows.size()));
+      columns.get(0).add(0, folderRow);
+      write(render(columns, rows, false),
+          CATEGORY_FILE_PREFIX + slug(category) + ".png", written);
     }
 
     removeStaleImages(written);
     frame.dispose();
     System.out.println("Wrote " + written.size() + " images to " + outputDirectory);
+  }
+
+  /**
+   * Fills the special folders through the same configuration keys the application uses. The tree
+   * reads them from {@link ConfigurationManager} when it is created, so this has to run before.
+   * Only the blocks are imported, not the default variants, which would change the other images.
+   */
+  private void populateSpecialFolders(Presenter presenter) {
+    Set<String> classNames = new HashSet<String>();
+    for (List<ComponentType> types : presenter.getComponentTypes().values()) {
+      for (ComponentType type : types) {
+        classNames.add(type.getInstanceClass().getCanonicalName());
+      }
+    }
+    ConfigurationManager configManager = ConfigurationManager.getInstance();
+    new BuildingBlockManager(configManager, ProjectFileManager.xStreamSerializer,
+        new InstantiationManager()).importDefaultBlocks();
+
+    List<Favorite> favorites = new ArrayList<Favorite>();
+    for (String className : config.favorites()) {
+      checkComponentClass(classNames, className);
+      favorites.add(new Favorite(FavoriteType.Component, className));
+    }
+    configManager.writeValue(IPlugInPort.FAVORITES_KEY, favorites);
+
+    for (String identifier : config.recentlyUsed()) {
+      if (!identifier.startsWith(IBlockProcessor.BLOCK_PREFIX)) {
+        checkComponentClass(classNames, identifier);
+      }
+    }
+    configManager.writeValue(IPlugInPort.RECENT_COMPONENTS_KEY,
+        new ArrayList<String>(config.recentlyUsed()));
+  }
+
+  // the tree would otherwise fail on an unknown favorite, and silently skip a recent one
+  private static void checkComponentClass(Set<String> classNames, String className) {
+    if (!classNames.contains(className)) {
+      throw new IllegalArgumentException("Unknown component class " + className);
+    }
   }
 
   private List<List<Integer>> splitIntoColumns(List<Integer> rows) {
@@ -207,7 +274,7 @@ public class ComponentTreeImageGenerator {
       } else {
         size = minItems;
       }
-      columns.add(rows.subList(start, start + size));
+      columns.add(new ArrayList<Integer>(rows.subList(start, start + size)));
       start += size;
     }
     return columns;
@@ -231,9 +298,12 @@ public class ComponentTreeImageGenerator {
   /**
    * Draws each list of rows as one column, side by side. Each column is trimmed to the right edge
    * of what it actually draws, because the rows reserve the full wrap width of the panel and would
-   * otherwise leave a gap far wider than {@code columnGap} after short names.
+   * otherwise leave a gap far wider than {@code columnGap} after short names. With
+   * {@code withSearchField}, the search field is drawn above the first column, offset from it the
+   * same way it is in the panel.
    */
-  private BufferedImage render(List<List<Integer>> columns, List<Integer> allRows) {
+  private BufferedImage render(List<List<Integer>> columns, List<Integer> allRows,
+      boolean withSearchField) {
     int rowWidth = 0;
     for (int row : allRows) {
       Rectangle bounds = tree.getRowBounds(row);
@@ -242,27 +312,61 @@ public class ComponentTreeImageGenerator {
     rowWidth = Math.min(rowWidth, tree.getWidth());
 
     double scale = config.scale();
+    // the folder row is shorter than a component row, so the columns after the first start level
+    // with the first component below the folder rather than with the folder itself
+    int followingColumnsY = 0;
+    if (columns.size() > 1) {
+      List<Integer> first = columns.get(0);
+      followingColumnsY = (int) Math.round(
+          (tree.getRowBounds(first.get(1)).y - tree.getRowBounds(first.get(0)).y) * scale);
+    }
     List<BufferedImage> columnImages = new ArrayList<BufferedImage>();
     int contentWidth = 0;
     int contentHeight = 0;
     for (List<Integer> column : columns) {
       BufferedImage columnImage = renderColumn(column, rowWidth, scale);
+      int columnY = columnImages.isEmpty() ? 0 : followingColumnsY;
       columnImages.add(columnImage);
       contentWidth += columnImage.getWidth();
-      contentHeight = Math.max(contentHeight, columnImage.getHeight());
+      contentHeight = Math.max(contentHeight, columnY + columnImage.getHeight());
     }
 
     int padding = (int) Math.round(config.padding() * scale);
     int gap = (int) Math.round(config.columnGap() * scale);
-    BufferedImage image = new BufferedImage(
-        2 * padding + contentWidth + (columns.size() - 1) * gap, 2 * padding + contentHeight,
-        BufferedImage.TYPE_INT_ARGB);
+    contentWidth += (columns.size() - 1) * gap;
+
+    BufferedImage searchImage = null;
+    int searchX = 0;
+    int columnsX = 0;
+    int columnsY = 0;
+    if (withSearchField) {
+      JTextField searchField = treePanel.getSearchField();
+      searchImage = renderComponent(searchField, scale);
+      // the first row is placed where it sits on screen relative to the search field, which
+      // includes the scroll pane border between them
+      Point rowOrigin = SwingUtilities.convertPoint(tree, 0,
+          tree.getRowBounds(columns.get(0).get(0)).y, treePanel);
+      int offsetX = (int) Math.round((searchField.getX() - rowOrigin.x) * scale);
+      searchX = Math.max(0, offsetX);
+      columnsX = Math.max(0, -offsetX);
+      columnsY = (int) Math.round((rowOrigin.y - searchField.getY()) * scale);
+      contentWidth = Math.max(columnsX + contentWidth, searchX + searchImage.getWidth());
+      contentHeight += columnsY;
+    }
+
+    BufferedImage image = new BufferedImage(2 * padding + contentWidth,
+        2 * padding + contentHeight, BufferedImage.TYPE_INT_ARGB);
     Graphics2D g2d = image.createGraphics();
     g2d.setColor(Color.decode(config.background()));
     g2d.fillRect(0, 0, image.getWidth(), image.getHeight());
-    int x = padding;
-    for (BufferedImage columnImage : columnImages) {
-      g2d.drawImage(columnImage, x, padding, null);
+    if (searchImage != null) {
+      g2d.drawImage(searchImage, padding + searchX, padding, null);
+    }
+    int x = padding + columnsX;
+    for (int i = 0; i < columnImages.size(); i++) {
+      BufferedImage columnImage = columnImages.get(i);
+      int columnY = i == 0 ? 0 : followingColumnsY;
+      g2d.drawImage(columnImage, x, padding + columnsY + columnY, null);
       x += columnImage.getWidth() + gap;
     }
     g2d.dispose();
@@ -297,6 +401,22 @@ public class ComponentTreeImageGenerator {
       }
     }
     return image.getSubimage(0, 0, Math.max(1, right), image.getHeight());
+  }
+
+  private BufferedImage renderComponent(JComponent component, double scale) {
+    BufferedImage image = new BufferedImage((int) Math.ceil(component.getWidth() * scale),
+        (int) Math.ceil(component.getHeight() * scale), BufferedImage.TYPE_INT_ARGB);
+    Graphics2D g2d = image.createGraphics();
+    g2d.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
+        RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+    // the Aqua text field leaves a margin around its box for the focus ring, and on screen the
+    // panel shows through it; without that the box's faint border vanishes against the page
+    g2d.setColor(component.getParent().getBackground());
+    g2d.fillRect(0, 0, image.getWidth(), image.getHeight());
+    g2d.scale(scale, scale);
+    component.print(g2d);
+    g2d.dispose();
+    return image;
   }
 
   private int columnHeight(List<Integer> column) {
@@ -335,7 +455,7 @@ public class ComponentTreeImageGenerator {
 
   public record Config(String outputDirectory, int columns, int minColumnItems, int treeWidth,
       double scale, int padding, int columnGap, String background,
-      boolean includeSpecialFolders) {
+      boolean includeSpecialFolders, List<String> favorites, List<String> recentlyUsed) {
 
     public Config {
       if (treeWidth <= 0) {
@@ -346,6 +466,12 @@ public class ComponentTreeImageGenerator {
       }
       if (background == null) {
         background = "#FFFFFF";
+      }
+      if (favorites == null) {
+        favorites = Collections.emptyList();
+      }
+      if (recentlyUsed == null) {
+        recentlyUsed = Collections.emptyList();
       }
     }
   }

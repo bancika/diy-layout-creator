@@ -7,5 +7,21 @@
   "padding": 8,
   "columnGap": 24,
   "background": "#FFFFFF",
-  "includeSpecialFolders": true
+  "includeSpecialFolders": true,
+  "favorites": [
+    "org.diylc.components.passive.Resistor",
+    "org.diylc.components.passive.RadialFilmCapacitor",
+    "org.diylc.components.passive.RadialElectrolytic",
+    "org.diylc.components.semiconductors.TransistorTO92",
+    "org.diylc.components.semiconductors.DIL_IC",
+    "org.diylc.components.passive.PotentiometerPanel"
+  ],
+  "recentlyUsed": [
+    "org.diylc.components.connectivity.HookupWire",
+    "org.diylc.components.semiconductors.LED",
+    "org.diylc.components.semiconductors.DiodePlastic",
+    "org.diylc.components.boards.VeroBoard",
+    "org.diylc.components.electromechanical.OpenJack1_4",
+    "org.diylc.components.electromechanical.MiniToggleSwitch"
+  ]
 }
