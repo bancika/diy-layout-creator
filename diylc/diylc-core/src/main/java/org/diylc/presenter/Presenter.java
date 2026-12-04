@@ -1286,6 +1286,7 @@ public class Presenter implements IPlugInPort {
     }
     List<Point2D> deltas = deltaCalculator.apply(unitBounds);
 
+    boolean sticky = configManager.readBoolean(IPlugInPort.STICKY_POINTS_KEY, true);
     Project oldProject = currentProject.clone();
     for (int i = 0; i < units.size(); i++) {
       int dx = (int) Math.round(deltas.get(i).getX());
@@ -1307,11 +1308,14 @@ public class Presenter implements IPlugInPort {
       if (controlPointMap.isEmpty()) {
         continue;
       }
-      // a component that is a unit of its own must not also be dragged along by another unit,
-      // otherwise it would move twice
-      Set<IDIYComponent<?>> otherUnitComponents = new HashSet<IDIYComponent<?>>(unitComponents);
-      otherUnitComponents.removeAll(units.get(i));
-      includeStuckComponents(controlPointMap, otherUnitComponents);
+      if (sticky) {
+        // a component that is a unit of its own must not also be dragged along by another unit,
+        // otherwise it would move twice
+        Set<IDIYComponent<?>> otherUnitComponents =
+            new HashSet<IDIYComponent<?>>(unitComponents);
+        otherUnitComponents.removeAll(units.get(i));
+        includeStuckComponents(controlPointMap, otherUnitComponents);
+      }
       moveComponents(controlPointMap, dx, dy, false, false);
     }
     notifyProjectModifiedIfNeeded(oldProject, action, true, true);

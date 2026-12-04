@@ -745,6 +745,10 @@
 					<changeType>BUG_FIX</changeType>
 					<description>Exported images and PDFs, printouts and cloud project thumbnails are always drawn in the white Light canvas theme, whichever theme the canvas is showing</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Align &amp; Distribute no longer drags stuck components along when Sticky Points is off, the same as rotating and mirroring</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>
