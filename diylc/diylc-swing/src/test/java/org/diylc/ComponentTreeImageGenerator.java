@@ -71,7 +71,9 @@ import org.diylc.utils.FontScalingUtils;
  * and its rows split into columns, with the category folder above the first column. Up to
  * {@code columns} columns are used, each holding at least {@code minColumnItems} rows except the
  * last, which takes whatever remains. When every column can meet the minimum, the rows are spread
- * as evenly as possible. The folder counts toward neither.
+ * as evenly as possible. The folder counts toward neither. A category whose widest row is wider
+ * than {@code wideColumnWidth} would make too wide an image that way, so it gets no more than
+ * {@code wideColumns} columns, with the rows spread evenly however many that puts in each.
  *
  * <p>With {@code includeSpecialFolders}, the favorites, recently used and building blocks folders
  * get an image of their own too. They are filled from {@code favorites} and {@code recentlyUsed},
@@ -208,7 +210,8 @@ public class ComponentTreeImageGenerator {
       for (int row = folderRow; row <= folderRow + childCount; row++) {
         rows.add(row);
       }
-      List<List<Integer>> columns = splitIntoColumns(rows.subList(1, rows.size()));
+      boolean wide = config.wideColumnWidth() > 0 && contentWidth(rows) > config.wideColumnWidth();
+      List<List<Integer>> columns = splitIntoColumns(rows.subList(1, rows.size()), wide);
       columns.get(0).add(0, folderRow);
       write(render(columns, rows, false),
           CATEGORY_FILE_PREFIX + slug(category) + ".png", written);
@@ -258,10 +261,14 @@ public class ComponentTreeImageGenerator {
     }
   }
 
-  private List<List<Integer>> splitIntoColumns(List<Integer> rows) {
+  private List<List<Integer>> splitIntoColumns(List<Integer> rows, boolean wide) {
     int minItems = config.minColumnItems();
     int columnCount = Math.min(config.columns(), (rows.size() + minItems - 1) / minItems);
     boolean even = rows.size() / columnCount >= minItems;
+    if (wide) {
+      columnCount = Math.min(columnCount, config.wideColumns());
+      even = true;
+    }
     List<List<Integer>> columns = new ArrayList<List<Integer>>();
     int start = 0;
     for (int i = 0; i < columnCount; i++) {
@@ -304,13 +311,7 @@ public class ComponentTreeImageGenerator {
    */
   private BufferedImage render(List<List<Integer>> columns, List<Integer> allRows,
       boolean withSearchField) {
-    int rowWidth = 0;
-    for (int row : allRows) {
-      Rectangle bounds = tree.getRowBounds(row);
-      rowWidth = Math.max(rowWidth, bounds.x + bounds.width);
-    }
-    rowWidth = Math.min(rowWidth, tree.getWidth());
-
+    int rowWidth = rowWidth(allRows);
     double scale = config.scale();
     // the folder row is shorter than a component row, so the columns after the first start level
     // with the first component below the folder rather than with the folder itself
@@ -371,6 +372,23 @@ public class ComponentTreeImageGenerator {
     }
     g2d.dispose();
     return image;
+  }
+
+  private int rowWidth(List<Integer> rows) {
+    int rowWidth = 0;
+    for (int row : rows) {
+      Rectangle bounds = tree.getRowBounds(row);
+      rowWidth = Math.max(rowWidth, bounds.x + bounds.width);
+    }
+    return Math.min(rowWidth, tree.getWidth());
+  }
+
+  /**
+   * The width, in unscaled tree pixels, of what the rows actually draw, which is what the widest
+   * column holding them would measure.
+   */
+  private int contentWidth(List<Integer> rows) {
+    return renderColumn(rows, rowWidth(rows), 1).getWidth();
   }
 
   private BufferedImage renderColumn(List<Integer> column, int rowWidth, double scale) {
@@ -454,8 +472,9 @@ public class ComponentTreeImageGenerator {
   }
 
   public record Config(String outputDirectory, int columns, int minColumnItems, int treeWidth,
-      double scale, int padding, int columnGap, String background,
-      boolean includeSpecialFolders, List<String> favorites, List<String> recentlyUsed) {
+      double scale, int padding, int columnGap, String background, int wideColumnWidth,
+      int wideColumns, boolean includeSpecialFolders, List<String> favorites,
+      List<String> recentlyUsed) {
 
     public Config {
       if (treeWidth <= 0) {
@@ -463,6 +482,9 @@ public class ComponentTreeImageGenerator {
       }
       if (scale <= 0) {
         scale = 2;
+      }
+      if (wideColumns <= 0) {
+        wideColumns = 2;
       }
       if (background == null) {
         background = "#FFFFFF";
