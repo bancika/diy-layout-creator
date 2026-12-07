@@ -738,3 +738,5 @@ Auto|自动
 Engineering Paper|工程纸
 PCB Green|PCB 绿
 High Contrast|高对比度
+Search|搜索
+Search (press %s to jump here)|搜索（按 %s 跳转到此处）

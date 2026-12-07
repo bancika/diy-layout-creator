@@ -736,3 +736,5 @@ Auto|Automatski
 Engineering Paper|Milimetarski papir
 PCB Green|PCB zelena
 High Contrast|Visok kontrast
+Search|Pretraga
+Search (press %s to jump here)|Pretraga (pritisnite %s za skok ovde)

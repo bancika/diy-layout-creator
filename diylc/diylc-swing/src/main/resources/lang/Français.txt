@@ -739,3 +739,5 @@ Auto|Automatique
 Engineering Paper|Papier millimétré
 PCB Green|Vert PCB
 High Contrast|Contraste élevé
+Search|Rechercher
+Search (press %s to jump here)|Rechercher (appuyez sur %s pour venir ici)

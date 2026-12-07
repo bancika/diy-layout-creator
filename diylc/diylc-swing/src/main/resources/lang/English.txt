@@ -737,3 +737,5 @@ Auto
 Engineering Paper
 PCB Green
 High Contrast
+Search
+Search (press %s to jump here)

@@ -738,3 +738,5 @@ Auto|स्वचालित
 Engineering Paper|इंजीनियरिंग पेपर
 PCB Green|PCB हरा
 High Contrast|उच्च कंट्रास्ट
+Search|खोजें
+Search (press %s to jump here)|खोजें (यहाँ आने के लिए %s दबाएँ)

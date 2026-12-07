@@ -25,14 +25,18 @@ import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
+import java.awt.Toolkit;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
+import java.util.Map;
 import java.util.function.Consumer;
 import javax.swing.Icon;
 import javax.swing.JTextField;
+import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
+import org.diylc.lang.LangUtil;
 import org.diylc.utils.IconLoader;
 
 public class SearchTextField extends JTextField {
@@ -84,15 +88,35 @@ public class SearchTextField extends JTextField {
   public void paint(Graphics g) {
     super.paint(g);
 
-    Graphics2D g2d = (Graphics2D) g;
-    g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.5f));
-    Icon icon = IconLoader.Search.getIcon(14);
-    icon.paintIcon(this, g2d, this.getWidth() - 18, (this.getHeight() - icon.getIconHeight()) / 2);
+    Graphics2D g2d = (Graphics2D) g.create();
+    try {
+      if (this.getText().trim().length() == 0 && !this.hasFocus()) {
+        // the look and feel only applies its text rendering hints while painting the field itself
+        Map<?, ?> desktopHints =
+            (Map<?, ?>) Toolkit.getDefaultToolkit().getDesktopProperty("awt.font.desktophints");
+        if (desktopHints != null) {
+          g2d.addRenderingHints(desktopHints);
+        }
+        g2d.setColor(getPlaceholderColor());
+        g2d.setFont(this.getFont());
+        String placeholder = supportsQuickJump
+            ? String.format(LangUtil.translate("Search (press %s to jump here)"), shortcutKey)
+            : LangUtil.translate("Search");
+        g2d.drawString(placeholder, 4, 3 + this.getFont().getSize());
+      }
 
-    if (this.getText().trim().length() == 0 && !this.hasFocus()) {
-      g2d.setColor(Color.gray);
-      g2d.setFont(this.getFont());
-      g2d.drawString(supportsQuickJump ? "Search (press " + shortcutKey + " to jump here)" : "Search", 4, 3 + this.getFont().getSize());
+      g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.5f));
+      Icon icon = IconLoader.Search.getIcon(14);
+      icon.paintIcon(this, g2d, this.getWidth() - 18,
+          (this.getHeight() - icon.getIconHeight()) / 2);
+    } finally {
+      g2d.dispose();
     }
-  }   
+  }
+
+  private static Color getPlaceholderColor() {
+    Color color = UIManager.getColor("TextField.placeholderForeground");
+    // Aqua has no placeholder color
+    return color != null ? color : UIManager.getColor("TextField.inactiveForeground");
+  }
 }

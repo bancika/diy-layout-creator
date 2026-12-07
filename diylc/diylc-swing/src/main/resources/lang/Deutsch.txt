@@ -744,3 +744,5 @@ Auto|Automatisch
 Engineering Paper|Millimeterpapier
 PCB Green|Leiterplattengrün
 High Contrast|Hoher Kontrast
+Search|Suchen
+Search (press %s to jump here)|Suchen (%s drücken, um hierher zu springen)
