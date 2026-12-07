@@ -810,6 +810,7 @@
                                         <unzip src="${project.build.directory}/diylc.jar" dest="${project.build.directory}/jar-contents">
                                             <patternset>
                                                 <include name="com/oracle/appbundler/JavaAppLauncher"/>
+                                                <include name="**/*.dylib"/>
                                             </patternset>
                                         </unzip>
                                         
@@ -832,7 +833,19 @@
                                             <arg value="${project.build.directory}/jar-contents/com/oracle/appbundler/JavaAppLauncher"/>
                                         </exec>
                                         
-                                        <!-- Update the jar with signed launcher -->
+                                        <!-- Native libraries bundled in the jar (FlatLaf) are inspected by notarization too -->
+                                        <apply executable="codesign" failonerror="true" parallel="false">
+                                            <arg value="--force"/>
+                                            <arg value="--sign"/>
+                                            <arg value="${env.APPLE_DEVELOPER_IDENTITY}"/>
+                                            <arg value="--timestamp"/>
+                                            <arg value="--options"/>
+                                            <arg value="runtime"/>
+                                            <arg value="--verbose"/>
+                                            <fileset dir="${project.build.directory}/jar-contents" includes="**/*.dylib"/>
+                                        </apply>
+                                        
+                                        <!-- Update the jar with the signed binaries -->
                                         <jar destfile="${project.build.directory}/diylc.jar" update="true">
                                             <fileset dir="${project.build.directory}/jar-contents"/>
                                         </jar>
@@ -1123,6 +1136,7 @@
                                         <unzip src="${project.build.directory}/diylc.jar" dest="${project.build.directory}/jar-contents">
                                             <patternset>
                                                 <include name="com/oracle/appbundler/JavaAppLauncher"/>
+                                                <include name="**/*.dylib"/>
                                             </patternset>
                                         </unzip>
                                         
@@ -1145,7 +1159,19 @@
                                             <arg value="${project.build.directory}/jar-contents/com/oracle/appbundler/JavaAppLauncher"/>
                                         </exec>
                                         
-                                        <!-- Update the jar with signed launcher -->
+                                        <!-- Native libraries bundled in the jar (FlatLaf) are inspected by notarization too -->
+                                        <apply executable="codesign" failonerror="true" parallel="false">
+                                            <arg value="--force"/>
+                                            <arg value="--sign"/>
+                                            <arg value="${env.APPLE_DEVELOPER_IDENTITY}"/>
+                                            <arg value="--timestamp"/>
+                                            <arg value="--options"/>
+                                            <arg value="runtime"/>
+                                            <arg value="--verbose"/>
+                                            <fileset dir="${project.build.directory}/jar-contents" includes="**/*.dylib"/>
+                                        </apply>
+                                        
+                                        <!-- Update the jar with the signed binaries -->
                                         <jar destfile="${project.build.directory}/diylc.jar" update="true">
                                             <fileset dir="${project.build.directory}/jar-contents"/>
                                         </jar>
