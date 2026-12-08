@@ -43,6 +43,7 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDrawingObserver;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
@@ -52,6 +53,15 @@ import org.diylc.utils.Constants;
 /**
  * Base abstract class for Maker-focused boards, microcontrollers, sensors, displays, and breakout modules.
  */
+@AiNote("Every pin, pad and terminal is a control point at a fixed offset from the first one, "
+    + "which places the whole board; 'Orientation' turns the board clockwise around the first "
+    + "control point")
+@AiNote("Netlists name a pin by its node name with any parenthesized function list dropped (D3 "
+    + "(~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to "
+    + "pins by node name, never by the printed label")
+@AiNote("Pins of one board are one net when their node names match after dropping a trailing "
+    + "_<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, "
+    + "3V3_EN). Pins named NC, RSV or IC join nothing")
 public abstract class AbstractMakerBoard extends AbstractTransparentComponent<Void> {
 
   private static final long serialVersionUID = 1L;

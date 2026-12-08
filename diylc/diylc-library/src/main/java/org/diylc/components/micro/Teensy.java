@@ -40,6 +40,7 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -48,6 +49,11 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is GND at the top of the left row; the right row is 0.6in to its right "
+    + "and starts with VIN. Netlists name I/O pins by bare number (13, 23) and power pins VIN "
+    + "(Vin on Teensy_3_2), 3.3V_n, VBAT and VUSB")
+@AiNote("On Teensy_3_2 the AGND pin is a separate net from GND; on Teensy_4_1 ETH_GND is a "
+    + "separate node too, while the USB host header's GND_5 and GND_6 join GND")
 @ComponentDescriptor(name = "Teensy", category = "Controllers",
     author = "Branislav Stojkovic",
     description = "PJRC Teensy 4.0 / 4.1 (Cortex-M7) and Teensy 3.2 (Cortex-M4) Development Board",
@@ -121,7 +127,7 @@ public class Teensy extends AbstractMakerBoard {
   // Right row (24..47, top to bottom): VIN, GND, 3.3V, 23..13, GND, 41..33
   // Middle cluster (48..52, left to right): VBAT, 3.3V, GND, Program, On/Off
   // Ethernet header (53..58, 2x3): ETH_Rx+, ETH_LED, ETH_Tx-, ETH_Rx-, ETH_GND, ETH_Tx+
-  // USB Host header (59..63, 1x5): USB_5V, USB_D-, USB_D+, USB_GND1, USB_GND2
+  // USB Host header (59..63, 1x5): USB_5V, USB_D-, USB_D+, GND, GND
   // VUSB (64, near VIN): VUSB
   public static final String[] PIN_NAMES_41 = new String[] {
       // Left row (0..23)
@@ -141,7 +147,7 @@ public class Teensy extends AbstractMakerBoard {
       // Ethernet header (53..58, 3x2)
       "ETH_TX-", "ETH_LED", "ETH_RX+", "ETH_TX+", "ETH_GND", "ETH_RX-",
       // USB Host header (59..63, 1x5)
-      "USB_5V", "USB_D-", "USB_D+", "USB_GND1", "USB_GND2",
+      "USB_5V", "USB_D-", "USB_D+", "GND_5 (USB)", "GND_6 (USB)",
       // VUSB (64)
       "VUSB"
   };

@@ -22,6 +22,7 @@
 package org.diylc.plugins.chatbot.service;
 
 import java.awt.Color;
+import java.lang.reflect.Array;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
@@ -135,6 +136,17 @@ class AiPropertyApplier {
   private static Object parseValue(Class<?> type, String value) throws Exception {
     if (type == String.class) {
       return value;
+    }
+    // one entry per section, separated by slashes, as typed into the property editor; an empty
+    // entry leaves that section unset
+    if (type.isArray()) {
+      String[] parts = value.split("/", -1);
+      Object array = Array.newInstance(type.getComponentType(), parts.length);
+      for (int i = 0; i < parts.length; i++) {
+        String part = parts[i].trim();
+        Array.set(array, i, part.isEmpty() ? null : parseValue(type.getComponentType(), part));
+      }
+      return array;
     }
     if (type == Boolean.class || type == boolean.class) {
       return Boolean.parseBoolean(value);

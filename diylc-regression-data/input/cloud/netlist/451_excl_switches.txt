@@ -16,10 +16,10 @@ Switch setup: [ ALL ]
 	C9.1 <-> R7.2 <-> V3.5
 	C9.2 <-> R11.2 <-> V4.5
 	IEC1.Line <-> Power.2
-	J2.J2Sleeve <-> J2.J2Tip <-> VR1.3
-	J3.J3Sleeve <-> J3.J3Tip <-> VR3.1
-	J4.J4Sleeve <-> J8.J8Sleeve <-> J9.J9Sleeve
-	J5.J5Sleeve <-> J6.J6Sleeve <-> J7.J7Sleeve
+	J2.Sleeve <-> J2.Tip <-> VR1.3
+	J3.Sleeve <-> J3.Tip <-> VR3.1
+	J4.Sleeve <-> J8.Sleeve <-> J9.Sleeve
+	J5.Sleeve <-> J6.Sleeve <-> J7.Sleeve
 	R10.1 <-> R3.1 <-> R4.1 <-> R9.2 <-> V4.3
 	R14.2 <-> R16.1
 	R16.2 <-> V2.2 <-> V2.4

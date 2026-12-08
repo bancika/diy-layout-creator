@@ -312,7 +312,7 @@ public class RCAJack extends AbstractMultiPartComponent<String> {
   
   @Override
   public String getControlPointNodeName(int index) {
-    return getName() + (index == 0 ? "Tip" : "Sleeve");
+    return index == 0 ? "Tip" : "Sleeve";
   }
   
   @Override

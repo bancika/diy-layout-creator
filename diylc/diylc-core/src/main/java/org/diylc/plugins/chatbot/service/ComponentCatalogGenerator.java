@@ -226,6 +226,13 @@ public class ComponentCatalogGenerator {
           if (!units.isEmpty()) {
             prop.put("possibleUnits", units);
           }
+        } else if (propType.isArray()
+            && AbstractMeasure.class.isAssignableFrom(propType.getComponentType())) {
+          prop.put("format", "(value)(unit) per entry, entries separated by /, e.g. 50uF/50uF");
+          List<String> units = extractUnits(propType.getComponentType());
+          if (!units.isEmpty()) {
+            prop.put("possibleUnits", units);
+          }
         }
 
         // Include enum possible values (using name() instead of toString()), leaving out the
@@ -367,6 +374,14 @@ public class ComponentCatalogGenerator {
     // Measures - format with unit
     if (value instanceof AbstractMeasure) {
       return formatMeasure((AbstractMeasure<?>) value);
+    }
+    if (value instanceof AbstractMeasure[]) {
+      if (Arrays.stream((AbstractMeasure<?>[]) value).allMatch(m -> m == null)) {
+        return null;
+      }
+      return Arrays.stream((AbstractMeasure<?>[]) value)
+          .map(m -> m == null ? "" : formatMeasure(m))
+          .collect(Collectors.joining("/"));
     }
 
     // Enums

@@ -82,8 +82,8 @@ public class LEDMatrixTest {
 
   @Test
   public void controlPointsAreTheTwoHeadersInOrder() {
-    String[] expected = new String[] {"VCC_IN", "GND_IN", "DIN", "CS_IN", "CLK_IN", "VCC_OUT",
-        "GND_OUT", "DOUT", "CS_OUT", "CLK_OUT"};
+    String[] expected = new String[] {"VCC_1 (IN)", "GND_1 (IN)", "DIN", "CS_1 (IN)",
+        "CLK_1 (IN)", "VCC_2 (OUT)", "GND_2 (OUT)", "DOUT", "CS_2 (OUT)", "CLK_2 (OUT)"};
 
     for (Modules modules : Modules.values()) {
       LEDMatrix matrix = of(modules);

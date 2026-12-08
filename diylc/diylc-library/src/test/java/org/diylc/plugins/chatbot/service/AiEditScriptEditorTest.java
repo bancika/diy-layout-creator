@@ -48,6 +48,7 @@ import org.diylc.components.electromechanical.ClosedJack1_4;
 import org.diylc.components.guitar.HumbuckerPickup;
 import org.diylc.components.guitar.SingleCoilPickup;
 import org.diylc.components.passive.AxialFilmCapacitor;
+import org.diylc.components.passive.MultiSectionCapacitor;
 import org.diylc.components.passive.Resistor;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Project;
@@ -182,6 +183,22 @@ public class AiEditScriptEditorTest {
     assertEquals(Resistance.parseResistance("4.7K"),
         ((Resistor) project.getComponents().get(0)).getValue());
     assertTrue(editor.getWarnings().isEmpty());
+  }
+
+  @Test
+  public void modifySetsEverySectionOfAMultiSectionCapacitor() {
+    MultiSectionCapacitor capacitor = new MultiSectionCapacitor();
+    capacitor.setName("C1");
+    Project project = projectWith(capacitor);
+    AiEditOperation modify = operation("modify", "C1");
+    modify.setProperties(Map.of("Value", "50uF/ /22uF"));
+
+    AiEditScriptEditor editor = new AiEditScriptEditor(script(modify));
+    editor.edit(project, new HashSet<IDIYComponent<?>>());
+
+    assertTrue(editor.getWarnings().toString(), editor.getWarnings().isEmpty());
+    assertArrayEquals(new Capacitance[] {new Capacitance(50d, CapacitanceUnit.uF), null,
+        new Capacitance(22d, CapacitanceUnit.uF)}, capacitor.getValue());
   }
 
   @Test

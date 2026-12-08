@@ -773,6 +773,18 @@
 					<changeType>BUG_FIX</changeType>
 					<description>Corrected the descriptions of several components shown in the toolbox tooltips, such as 'Terminal Strip', 'Pin Header', 'Resistor' and the LED and transformer schematic symbols</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>The AI Assistant could not set the values of a 'Multi-Section Capacitor'</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Netlists name the terminals of the BJT schematic symbol 1, 2 and 3 and those of 'RCA Jack' Tip and Sleeve, instead of repeating the component name</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Pins that are one net on the real board are now joined in netlists: the ICSP power pins of Arduino Uno, Mega and Nano, the extra GND and 5V pins of Arduino Mega, the USB host GND pins of Teensy 4.1, the commons of '7-Segment Display' and the pass-through pins of 'LED Matrix'</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>

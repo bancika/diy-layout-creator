@@ -51,7 +51,8 @@
       "notes" : [ "Use for a curved copper trace on a PCB layout; for a straight one use Copper Trace" ]
     }, {
       "name" : "Cut Line",
-      "className" : "connectivity.CutLine"
+      "className" : "connectivity.CutLine",
+      "notes" : [ "Drawing only: it marks where a board is to be cut and neither splits nor joins copper; to break a Vero Board strip use Trace Cut" ]
     }, {
       "name" : "Dot",
       "className" : "connectivity.Dot",
@@ -85,7 +86,7 @@
     }, {
       "name" : "Solder Pad",
       "className" : "connectivity.SolderPad",
-      "notes" : [ "Use on Blank Board and PCB layouts; Perf Board, Vero Board, TriPad Board and the proto boards already have their own pads; a pad with Hole Type 'Plated Through Hole' is on both copper layers and joins them, so its Layer is ignored" ]
+      "notes" : [ "Use on Blank Board and PCB layouts; Perf Board, Vero Board, TriPad Board and the proto boards already have their own pads; a pad with 'Hole Type' PTH is on both copper layers and joins them, so its 'Layer' is ignored" ]
     }, {
       "name" : "Trace Cut",
       "className" : "connectivity.TraceCut"
@@ -186,7 +187,8 @@
       "className" : "electromechanical.CliffJack1_8"
     }, {
       "name" : "Closed 1/4\" Jack",
-      "className" : "electromechanical.ClosedJack1_4"
+      "className" : "electromechanical.ClosedJack1_4",
+      "notes" : [ "Use for a plain mono or stereo jack; it has no switch lugs, so for a switched jack use Open 1/4\" Jack with 'Type' SWITCHED or Cliff 1/4\" Jack" ]
     }, {
       "name" : "DIP Switch",
       "className" : "electromechanical.DIPSwitch"
@@ -204,7 +206,8 @@
       "className" : "electromechanical.MiniToggleSwitch"
     }, {
       "name" : "Neutrik 1/4\" Jack",
-      "className" : "electromechanical.NeutrikJack1_4"
+      "className" : "electromechanical.NeutrikJack1_4",
+      "notes" : [ "Not recognised as the output jack by the guitar diagram analysis; for an analyzable guitar wiring diagram use Open 1/4\" Jack, Closed 1/4\" Jack or Cliff 1/4\" Jack" ]
     }, {
       "name" : "Open 1/4\" Jack",
       "className" : "electromechanical.OpenJack1_4"
@@ -225,7 +228,8 @@
       "className" : "electromechanical.RCAJack"
     }, {
       "name" : "Rotary Selector Switch",
-      "className" : "electromechanical.RotarySelectorSwitch"
+      "className" : "electromechanical.RotarySelectorSwitch",
+      "notes" : [ "Does not switch in analysis: it has no 'Selected Position' and Common never connects to a position lug, whatever 'Timing' says. When the switching must show in netlists use Rotary Switch (Open) or Rotary Switch (Sealed)" ]
     }, {
       "name" : "Rotary Switch (Open)",
       "className" : "electromechanical.RotarySwitchOpen"
@@ -291,7 +295,8 @@
       "notes" : [ "Use for round holes: the mounting holes of a Blank Board, and the holes for jacks, pots, switches and LEDs in an Enclosure; for other openings in an Enclosure use the Rectangular, Elliptical or Polygonal Cutout" ]
     }, {
       "name" : "Elliptical Cutout",
-      "className" : "chassis.EllipticalCutout"
+      "className" : "chassis.EllipticalCutout",
+      "notes" : [ "For a round hole use Drill Hole, which is placed by its centre and 'Diameter'" ]
     }, {
       "name" : "Enclosure",
       "className" : "chassis.ChassisPanel",
@@ -317,13 +322,15 @@
       "className" : "misc.Image"
     }, {
       "name" : "Label",
-      "className" : "misc.Label"
+      "className" : "misc.Label",
+      "notes" : [ "Text only, it connects nothing: to name or join a net use Common Node, for text in copper use PCB Text and for a paragraph that wraps use Auto-Wrap Label" ]
     }, {
       "name" : "PCB Buzzer",
       "className" : "misc.Buzzer"
     }, {
       "name" : "PCB Text",
-      "className" : "misc.PCBText"
+      "className" : "misc.PCBText",
+      "notes" : [ "Copper text for PCB artwork; for silkscreen or plain text use Label" ]
     }, {
       "name" : "SVG Image",
       "className" : "misc.SVGImage"
@@ -458,7 +465,8 @@
       "className" : "passive.ResistorSymbol"
     }, {
       "name" : "Right Angle Line (Schematic)",
-      "className" : "connectivity.OrthogonalLine"
+      "className" : "connectivity.OrthogonalLine",
+      "notes" : [ "Its first and last control points always connect like a wire, in netlists and in Highlight Connected Areas, whatever its 'Style' and arrows, so use it for schematic wiring; for an annotation arrow or a dashed outline use Line, which then connects nothing" ]
     }, {
       "name" : "Schottky Diode (Schematic)",
       "className" : "semiconductors.SchottkyDiodeSymbol"
@@ -520,17 +528,20 @@
     } ],
     "Shapes" : [ {
       "name" : "Ellipse",
-      "className" : "shapes.Ellipse"
+      "className" : "shapes.Ellipse",
+      "notes" : [ "Use for drawn areas and outlines; for a copper area on a PCB use Ground Fill" ]
     }, {
       "name" : "Line",
       "className" : "connectivity.Line",
       "notes" : [ "A SOLID Line without arrows is a straight wire in schematics: its two ends connect whatever they touch. With an arrow, or with 'Style' DASHED or DOTTED, it connects nothing and serves annotations, mechanical links between parts and outlines" ]
     }, {
       "name" : "Polygon",
-      "className" : "shapes.Polygon"
+      "className" : "shapes.Polygon",
+      "notes" : [ "Use for drawn areas and outlines; for a copper area on a PCB use Ground Fill" ]
     }, {
       "name" : "Rectangle",
-      "className" : "shapes.Rectangle"
+      "className" : "shapes.Rectangle",
+      "notes" : [ "Use for drawn areas and outlines; for a copper area on a PCB use Ground Fill" ]
     } ],
     "Tubes" : [ {
       "name" : "4-pin Jumbo Tube Socket",

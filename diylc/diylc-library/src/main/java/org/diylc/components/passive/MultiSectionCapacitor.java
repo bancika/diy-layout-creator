@@ -59,6 +59,9 @@ import org.diylc.utils.Constants;
 
 @AiNote("Each entry in 'Value' is one section; '+1', '+2', ... are the positive lugs of the sections in the order of the entries, and all sections share the '-' lug")
 @AiNote("The '-' lug is the anchor and the can is centred below it in DEFAULT 'Orientation'. With one section the '+' lug is 0.4 x 'Diameter' straight below the anchor; with two the '+' lugs sit 0.3 x 'Diameter' below it, one to the right and one to the left; with three or more all lugs lie evenly spaced clockwise from the anchor on a circle of 0.6 x 'Diameter' whose top is the anchor. The other orientations rotate this around the anchor")
+@AiNote("'Value' is written as one capacitance per section separated by slashes, e.g."
+    + " 50uF/50uF/25uF, and the number of entries sets the number of '+' lugs; a new part has three"
+    + " sections")
 @ComponentDescriptor(name = "Multi-Section Capacitor", author = "Branislav Stojkovic", category = "Passive",
     instanceNamePrefix = "C", description = "Multi-section vertically mounted electrolytic capacitor, similar to JJ, CE and others",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE, enableCache = true)
@@ -129,8 +132,9 @@ public class MultiSectionCapacitor extends AbstractLabeledComponent<Capacitance[
         sb.append("/");
       sb.append(c == null || c.getValue() == null ? "" : format.format(c.getValue()));
     }
-    if (value[0] != null)
-      sb.append(" " + value[0].getUnit() == null ? "" : value[0].getUnit());
+    if (value[0] != null && value[0].getUnit() != null) {
+      sb.append(value[0].getUnit());
+    }
     return sb.toString();
   }
 

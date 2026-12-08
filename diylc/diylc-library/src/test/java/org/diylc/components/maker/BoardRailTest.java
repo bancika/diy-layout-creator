@@ -28,7 +28,11 @@ import org.junit.Test;
 import org.diylc.TestConfiguration;
 import org.diylc.core.IDIYComponent;
 import org.diylc.netlist.Node;
+import org.diylc.components.displays.LEDMatrix;
+import org.diylc.components.displays.SevenSegmentDisplay;
 import org.diylc.components.displays.WS2812BStrip;
+import org.diylc.components.micro.ArduinoMega;
+import org.diylc.components.micro.ArduinoNano;
 import org.diylc.components.micro.ArduinoUno;
 import org.diylc.components.micro.ESP32DevKit;
 import org.diylc.components.micro.ESP8266NodeMCU;
@@ -80,6 +84,41 @@ public class BoardRailTest {
     assertJoined(teensy, "3.3V_1", "3.3V_2 (250mA)");
   }
 
+  /**
+   * Power pins on a secondary header - an ICSP block, a USB host header, a module's output - are
+   * wired to the board's own rails, so they are named into them rather than given a qualifier.
+   */
+  @Test
+  public void secondaryHeaderPowerPinsJoinTheBoardRails() throws Exception {
+    ArduinoUno uno = new ArduinoUno();
+    assertJoined(uno, "GND_1", "GND_4 (ICSP)");
+    assertJoined(uno, "5V", "5V_1 (ICSP)");
+
+    ArduinoMega mega = new ArduinoMega();
+    assertJoined(mega, "GND_1", "GND_4 (EXT)");
+    assertJoined(mega, "GND_1", "GND_6 (ICSP)");
+    assertJoined(mega, "5V", "5V_2 (EXT)");
+    assertJoined(mega, "5V", "5V_3 (ICSP)");
+
+    ArduinoNano nano = new ArduinoNano();
+    assertJoined(nano, "GND_1", "GND_3 (ICSP)");
+    assertJoined(nano, "5V", "5V_1 (ICSP)");
+
+    Teensy teensy = new Teensy();
+    teensy.setVersion(Teensy.TeensyVersion.Teensy_4_1);
+    assertJoined(teensy, "GND_1", "GND_5 (USB)");
+    assertJoined(teensy, "GND_1", "GND_6 (USB)");
+
+    SevenSegmentDisplay display = new SevenSegmentDisplay();
+    assertJoined(display, "COM_1", "COM_2");
+
+    LEDMatrix matrix = new LEDMatrix();
+    assertJoined(matrix, "VCC_1 (IN)", "VCC_2 (OUT)");
+    assertJoined(matrix, "GND_1 (IN)", "GND_2 (OUT)");
+    assertJoined(matrix, "CS_1 (IN)", "CS_2 (OUT)");
+    assertJoined(matrix, "CLK_1 (IN)", "CLK_2 (OUT)");
+  }
+
   @Test
   public void connectorSignalsSharingAPrefixAreNotJoined() throws Exception {
     Teensy teensy = new Teensy();
@@ -87,7 +126,7 @@ public class BoardRailTest {
     assertSeparate(teensy, "ETH_TX-", "ETH_RX+");
     assertSeparate(teensy, "ETH_TX-", "ETH_GND");
     assertSeparate(teensy, "USB_D-", "USB_D+");
-    assertSeparate(teensy, "USB_5V", "USB_GND1");
+    assertSeparate(teensy, "USB_5V", "GND_5 (USB)");
   }
 
   @Test
@@ -118,6 +157,10 @@ public class BoardRailTest {
     RaspberryPiPico pico = new RaspberryPiPico();
     assertSeparate(pico, "GP0", "GP1");
     assertSeparate(pico, "GP0", "GP28");
+
+    // the matrix's data is shifted through the MAX7219, not passed straight through
+    LEDMatrix matrix = new LEDMatrix();
+    assertSeparate(matrix, "DIN", "DOUT");
   }
 
   private static void assertJoined(IDIYComponent<?> board, String first, String second) {

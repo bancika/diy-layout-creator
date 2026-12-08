@@ -42,6 +42,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -50,6 +51,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The bare displays have two rows in DIP order: control point 0 is pin 1 at the bottom "
+    + "left, pins run right along the bottom row and back right to left along the top row, 0.6in "
+    + "above (0.4in on FourDigit_0_36_12Pin). TM1637_Module_4Pin has one column CLK, DIO, VCC, "
+    + "GND running down from control point 0")
+@AiNote("Netlists name pins by segment, A-G and DP, and the commons COM_1 and COM_2 on the "
+    + "1-digit part or D1-D4 (digit commons, not data pins) on the others. COM_1 and COM_2 are one "
+    + "net. 'Common' changes no pin; it only goes into the BOM")
 @ComponentDescriptor(name = "7-Segment Display", category = "Displays & Outputs",
     author = "Branislav Stojkovic", description = "7-Segment LED Display (1-Digit, 2-Digit, 4-Digit, or TM1637 I2C Driver Module)",
     instanceNamePrefix = "DISP", zOrder = IDIYComponent.COMPONENT,
@@ -82,11 +90,11 @@ public class SevenSegmentDisplay extends AbstractMakerBoard {
   /**
    * Pin arrays are in DIP order: index 0 is pin 1 at the bottom left, counting right along the
    * bottom row and then back right-to-left along the top, which is how {@code updateControlPoints}
-   * places the control points. The two commons are the same net on the part and are numbered only
-   * to keep the node names distinct.
+   * places the control points. The two commons are the same net on the part, so they share a rail
+   * name and differ only in the numeric suffix the netlist drops.
    */
   public static final String[] PIN_NAMES_1DIGIT = new String[] {
-      "E", "D", "COM1", "C", "DP", "B", "A", "COM2", "F", "G"
+      "E", "D", "COM_1", "C", "DP", "B", "A", "COM_2", "F", "G"
   };
 
   /** The two-digit member of the same family as the 5641AS, with two digit commons instead of

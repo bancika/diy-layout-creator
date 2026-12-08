@@ -41,6 +41,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -48,6 +49,17 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is the reserved NC pin at the left end of the power header on the bottom "
+    + "edge. With 'Orientation' DEFAULT the power header, A0-A7 and A8-A15 run right from it, the "
+    + "digital headers run along the top edge 1.9in above it, and the 2x18 D22-D53 block stands "
+    + "at the right end")
+@AiNote("Netlist names are D0-D53, A0-A15, 3.3V, 5V, VIN, IOREF, RESET, AREF, SDA and SCL; the "
+    + "board prints RX0, TX0, ~2 to ~13 and bare 14 to 53. The SDA and SCL pins next to AREF are "
+    + "separate nodes from D20 and D21")
+@AiNote("GND_1 to GND_6 are one net and 5V, 5V_1, 5V_2 and 5V_3 another: GND_4, GND_5, 5V_1 and "
+    + "5V_2 are the pins at the ends of the 2x18 block, 5V_3 and GND_6 those of the main ICSP "
+    + "header. The other ICSP pins (MISO, SCK, MOSI, RST_ICSP and the *_16U2 header) are separate "
+    + "nodes in netlists")
 @ComponentDescriptor(name = "Arduino Mega 2560", category = "Controllers",
     author = "Branislav Stojkovic", description = "Arduino Mega 2560 R3 High-I/O Microcontroller Board",
     instanceNamePrefix = "MCU", zOrder = IDIYComponent.BOARD,
@@ -78,9 +90,9 @@ public class ArduinoMega extends AbstractMakerBoard {
       "D22", "D23", "D24", "D25", "D26", "D27", "D28", "D29", "D30", "D31", "D32", "D33",
       "D34", "D35", "D36", "D37", "D38", "D39", "D40", "D41", "D42", "D43", "D44", "D45",
       "D46", "D47", "D48", "D49", "D50 (MISO)", "D51 (MOSI)", "D52 (SCK)", "D53 (SS)",
-      "GND_EXT1", "GND_EXT2", "5V_EXT1", "5V_EXT2",
+      "GND_4 (EXT)", "GND_5 (EXT)", "5V_1 (EXT)", "5V_2 (EXT)",
       // Main ICSP Header (86..91, ATmega2560)
-      "MISO", "5V_ICSP", "SCK", "MOSI", "RST_ICSP", "GND_ICSP",
+      "MISO", "5V_3 (ICSP)", "SCK", "MOSI", "RST_ICSP", "GND_6 (ICSP)",
       // Top-Left ICSP Header (92..97, ATmega16U2)
       "MISO_16U2", "5V_16U2", "SCK_16U2", "MOSI_16U2", "RST_16U2", "GND_16U2"
   };

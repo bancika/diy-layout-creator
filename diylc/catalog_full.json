@@ -7,7 +7,7 @@
     "namePrefix" : "Board",
     "description" : "Blank circuit board",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Use 'Explicit' value for 'Dimension Mode' when placing a new board. The single control point places the top-left corner and 'Explicit Length' and 'Explicit Width' properties determine the dimensions", "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "Use this board as a base of PCB, eyelet and turret boards unless asked otherwise", "When the board needs mounting holes, because the request asks for them or the board goes into an enclosure, also select Drill Hole and use one Drill Hole per hole" ],
+    "notes" : [ "Use 'Explicit' value for 'Dimension Mode' when placing a new board. The single control point places the top-left corner and 'Explicit Length' and 'Explicit Width' properties determine the dimensions", "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "Use this board as a base of PCB, eyelet and turret boards unless asked otherwise", "When the board needs mounting holes, because the request asks for them or the board goes into an enclosure, also select Drill Hole and use one Drill Hole per hole", "It has no copper and connects nothing. Gerber export makes each Blank Board its own PCB, holding the parts whose first control point lies on it; parts on no Blank Board are left out" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -72,7 +72,7 @@
     "namePrefix" : "BB",
     "description" : "Prototyping solderless breadboard",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The control point is the top-left corner of the body and 'Orientation' rotates the board around it. The body is 2.3in wide and 3.1in (Half) or 6.4in (Full) long", "With 'Orientation' DEFAULT, terminal row n is n x 0.1in below the control point; columns a-e are 0.6-1.0in and f-j 1.3-1.7in to the right of it. Holes a-e of a row are connected, as are f-j; DIP ICs straddle the gap between e and f", "Each side has two power rail columns connected along their full length: '+' at 0.2in and '-' at 0.3in on the left, '+' at 2.0in and '-' at 2.1in on the right. Rail holes come in groups of five" ],
+    "notes" : [ "The control point is the top-left corner of the body and 'Orientation' rotates the board around it. The body is 2.3in wide and 3.1in (Half) or 6.4in (Full) long", "With 'Orientation' DEFAULT, terminal row n is n x 0.1in below the control point; columns a-e are 0.6-1.0in and f-j 1.3-1.7in to the right of it. Holes a-e of a row are connected, as are f-j; DIP ICs straddle the gap between e and f", "Each side has two power rail columns connected along their full length: '+' at 0.2in and '-' at 0.3in on the left, '+' at 2.0in and '-' at 2.1in on the right. Rail holes come in groups of five", "With 'Power Strip' Inline the rail holes start 0.2in (Half) or 0.3in (Full) below the control point, and 0.05in higher with Offset; they continue 0.1in apart with every sixth position left empty" ],
     "properties" : [ {
       "name" : "Name",
       "type" : "String"
@@ -99,7 +99,7 @@
     "namePrefix" : "BB",
     "description" : "David Haillant's eurorack format stripboard for prototyping and building simple modules",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'" ],
+    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "With 'Orientation' DEFAULT the 2in x 4in body starts 0.1in above the control point and pad rows are 0.1in apart. Rows 0.3in to 3.1in below it are split into two strips, 0.7-1.0in and 1.1-1.5in right of the control point; the vertical buses are GND at 0.6in and 1.7in, '-' at 1.6in and '+' at 1.8in", "The 2x8 power header is 3.7-3.8in below the control point; its pin pairs, 0.75in to 1.45in right of it, are in order Conn1, GND, GND, GND, Conn2, +5V, CV and Gate. All GND pins, both GND buses and the large GND pad are one node. Conn1 reaches the '-' bus and Conn2 the '+' bus only through a part placed across the vertical pad pairs 3.4-3.5in below the control point, at 0.9in for Conn1 and 1.0in for Conn2, such as a protection diode" ],
     "properties" : [ {
       "name" : "Board Color",
       "type" : "Color",
@@ -151,7 +151,7 @@
     "namePrefix" : "Board",
     "description" : "Perforated board with eyelets",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Use 'Explicit' value for 'Dimension Mode' when placing a new board. The single control point places the top-left corner and 'Explicit Length' and 'Explicit Width' properties determine the dimensions", "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "Use this type of board only when explicitly asked for a prefabricated grid eyelet board; most eyelet boards are built on blank boards", "This board comes with pre-installed eyelets spaced apart equally", "'Spacing' sets the center-to-center pitch of the eyelet grid; the first row and column of eyelet centers sit one 'Spacing' in from the top and left edges", "Typically requires no additional eyelets or turrets" ],
+    "notes" : [ "Use 'Explicit' value for 'Dimension Mode' when placing a new board. The single control point places the top-left corner and 'Explicit Length' and 'Explicit Width' properties determine the dimensions", "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "Use this type of board only when explicitly asked for a prefabricated grid eyelet board; most eyelet boards are built on blank boards", "This board comes with pre-installed eyelets spaced apart equally", "'Spacing' sets the center-to-center pitch of the eyelet grid; the first row and column of eyelet centers sit one 'Spacing' in from the top and left edges", "The eyelets are only drawn and conduct nothing: leads and wires connect only where their ends meet at the same point. End all the leads of a node on the same eyelet centre, or place an Eyelet component on that eyelet so that every end inside it connects" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -338,7 +338,7 @@
     "namePrefix" : "BB",
     "description" : "A prototyping board for modular synths, central bus with V+ GND and V-",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "The control point is the top-left corner of the 2in x 4in body and 'Orientation' rotates the board around it", "With 'Orientation' DEFAULT, pad row n (1-33) is (0.4 + n x 0.1)in below the control point. Each row is split into separately connected groups, labeled by column: 1-2, 3-5, 6-8, 9-11, 12-14 and 15-16, at 0.1-0.2, 0.4-0.6, 0.7-0.9, 1.2-1.4, 1.5-1.7 and 1.8-1.9in to the right of it" ],
+    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "The control point is the top-left corner of the 2in x 4in body and 'Orientation' rotates the board around it", "With 'Orientation' DEFAULT, pad row n (1-33) is (0.4 + n x 0.1)in below the control point. Each row is split into separately connected groups, labeled by column: 1-2, 3-5, 6-8, 9-11, 12-14 and 15-16, at 0.1-0.2, 0.4-0.6, 0.7-0.9, 1.2-1.4, 1.5-1.7 and 1.8-1.9in to the right of it", "With 'Orientation' DEFAULT the 6 x 3 power entry pads at the top right, 0.05-0.3in below the control point, are one node per column: +5V at 1.4in, +12V at 1.5in, GND at 1.6-1.8in and -12V at 1.9in right of the control point" ],
     "properties" : [ {
       "name" : "Board Color",
       "type" : "Color",
@@ -400,7 +400,7 @@
     "namePrefix" : "Board",
     "description" : "Perforated board with solder pads",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Use 'Explicit' value for 'Dimension Mode' when placing a new board. The single control point places the top-left corner and 'Explicit Length' and 'Explicit Width' properties determine the dimensions", "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "This board comes with drilled copper pads spaced apart equally", "'Spacing' sets the center-to-center pitch of the pad grid; the first row and column of pad centers sit one 'Spacing' in from the top and left edges" ],
+    "notes" : [ "Use 'Explicit' value for 'Dimension Mode' when placing a new board. The single control point places the top-left corner and 'Explicit Length' and 'Explicit Width' properties determine the dimensions", "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "This board comes with drilled copper pads spaced apart equally", "'Spacing' sets the center-to-center pitch of the pad grid; the first row and column of pad centers sit one 'Spacing' in from the top and left edges", "The pads conduct nothing and are not connected to each other: leads connect only where their ends meet at the same point, or through Hookup Wire, Jumper or Copper Trace added between the pads" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -496,7 +496,7 @@
     "namePrefix" : "BB",
     "description" : "Prototyping board similar to Radio Shack 276-168B or MPJA 33304",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'" ],
+    "notes" : [ "Set 'Underside Display' only if explicitly asked to. The values other than 'NONE' render the mirror image of the board in the provided direction with the offset controlled by 'Underside Offset'", "The main area is 25 columns by 30 rows of pads. Counting from 1 at the top left with 'Orientation' DEFAULT, rows 2-29 join columns 2-4, 7-9, 12-14, 17-19 and 22-24 in threes; columns 1, 6, 11, 16 and 21 are joined to the whole first row, and columns 5, 10, 15, 20 and 25 to the whole last row, forming two interleaved buses", "The 15 pairs of pads above the main area are joined in twos" ],
     "properties" : [ {
       "name" : "Board Color",
       "type" : "Color",
@@ -553,7 +553,7 @@
     "namePrefix" : "TS",
     "description" : "Row of terminals for point-to-point construction",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Each terminal is an independent connection point; the mounting lugs are not connection points" ],
+    "notes" : [ "Each terminal is an independent connection point. A mounting lug is part of the terminal it hangs from, the middle one (the later of the two for an even count) with 'Mounting Lugs' Central, the first and last with Outside. It is not connected to the chassis, so draw that ground connection explicitly", "The control points are the terminals, 'Terminal Spacing' apart (0.375in by default): the first at the placed point and the rest below it with 'Orientation' DEFAULT, left of it with _90, above it with _180 and right of it with _270. A lead or wire connects when its end lands on a terminal" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -608,7 +608,7 @@
     "namePrefix" : "TS",
     "description" : "Row of terminals, each with two connected solder holes, for point-to-point construction",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Each terminal is one node made of its A and B holes, plus C when 'Center Terminal' is on; separate terminals are not connected" ],
+    "notes" : [ "Each terminal is one node made of its A and B holes, plus C when 'Center Terminal' is on; separate terminals are not connected", "With 'Orientation' DEFAULT the control point is hole A1, the terminals follow downward 'Terminal Spacing' apart (0.25in by default) and each B hole is 'Hole Spacing' (0.5in by default) to the right of its A hole, with C midway between them", "Holes are named A1, B1, C1, A2 and so on in netlists" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1058,7 +1058,7 @@
     "namePrefix" : "Trace",
     "description" : "Straight copper trace",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "Use for copper on PCB layouts; for a wire link use Jumper or Hookup Wire", "A single straight segment on the copper side chosen by 'Layer'; chain segments end to end for bends, or use Curved Trace", "The whole length is copper: any terminal or copper on the same layer that it touches or crosses is connected, not just its ends, so traces of different nets must not cross" ],
+    "notes" : [ "Use for copper on PCB layouts; for a wire link use Jumper or Hookup Wire", "A single straight segment on the copper side chosen by 'Layer'; chain segments end to end for bends, or use Curved Trace", "The whole length is copper: any terminal or copper on the same layer that it touches or crosses is connected, not just its ends, so traces of different nets must not cross", "'Layer' defaults to _1, the Bottom copper; set _2 for the Top layer" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1105,7 +1105,7 @@
     "namePrefix" : "Trace",
     "description" : "Curved copper trace",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "Use for a curved copper trace on a PCB layout; for a straight one use Copper Trace", "The whole length is copper: any terminal or copper on the same layer that it touches or crosses is connected, not just its ends, so traces of different nets must not cross", "Only the first and last control points are the trace ends; the points between them are curve handles the trace does not necessarily pass through" ],
+    "notes" : [ "Use for a curved copper trace on a PCB layout; for a straight one use Copper Trace", "The whole length is copper: any terminal or copper on the same layer that it touches or crosses is connected, not just its ends, so traces of different nets must not cross", "Only the first and last control points are the trace ends; the points between them are curve handles the trace does not necessarily pass through", "'Layer' defaults to _1, the Bottom copper; set _2 for the Top layer" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1206,6 +1206,7 @@
     "namePrefix" : "CL",
     "description" : "Cut line",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Drawing only: it marks where a board is to be cut and neither splits nor joins copper; to break a Vero Board strip use Trace Cut", "Its single control point is the start of the line, which runs 'Length' down with 'Orientation' VERTICAL, the default, or to the right with HORIZONTAL" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1270,7 +1271,7 @@
     "namePrefix" : "Eyelet",
     "description" : "Eyelet or turret terminal",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Every lead, wire or terminal end placed inside its 'Size' circle is connected to it, so bring all the ends that share a node to the same eyelet" ],
+    "notes" : [ "Every lead, wire or terminal end placed inside its 'Size' circle is connected to it, so bring all the ends that share a node to the same eyelet", "'Node Name' only labels the eyelet in netlists; eyelets with the same name are not connected" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1311,6 +1312,7 @@
     "namePrefix" : "GF",
     "description" : "Polygonal ground fill area",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "A solid copper polygon on 'Layer', _1 (Bottom) by default: every pad, trace or terminal on that layer that it overlaps joins it. It leaves no clearance around anything, so keep the pads and traces of other nets outside it", "Its control points are the corners of the polygon in order, by default a 1.5in by 1.2in rectangle; 'Edges' _3 to _8 sets how many there are" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1342,7 +1344,7 @@
     "namePrefix" : "W",
     "description" : "Insulated flexible wire, straight or curved",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "Use for insulated wiring on or off the board, such as runs to pots, jacks and switches; for a bare link between two holes use Jumper, and for each conductor of a twisted pair in a circuit that must be analyzable use one Hookup Wire, since Twisted Leads is a single conductor drawn for looks", "Only the first and last control points are wire ends; the points between them are curve handles the wire does not necessarily pass through" ],
+    "notes" : [ "Use for insulated wiring on or off the board, such as runs to pots, jacks and switches; for a bare link between two holes use Jumper, and for each conductor of a twisted pair in a circuit that must be analyzable use one Hookup Wire, since Twisted Leads is a single conductor drawn for looks", "Only the first and last control points are wire ends; the points between them are curve handles the wire does not necessarily pass through", "Only its two ends connect: the body can cross other wires, traces and parts without touching them electrically, and an end that lands partway along another wire does not connect to it" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1446,7 +1448,7 @@
     "namePrefix" : "J",
     "description" : "Straight bare wire link between two holes",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "Use for a bare-wire link between two holes, typically on perf and strip boards; for insulated or off-board wiring use Hookup Wire, and for copper on a PCB use Copper Trace" ],
+    "notes" : [ "Use for a bare-wire link between two holes, typically on perf and strip boards; for insulated or off-board wiring use Hookup Wire, and for copper on a PCB use Copper Trace", "Only its two ends connect; strips, pads or traces that the body passes over between them do not" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1474,6 +1476,7 @@
     "namePrefix" : "Probe",
     "description" : "Multimeter Probe",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Place exactly two probes, each with its control point, the tip, on one of the two points to measure between; the Virtual Multimeter analysis does not run with any other number", "The tip is a conductive circle 0.05in in radius that joins anything inside it, so put it on a single terminal or trace. It appears in netlists as a node named Tip, such as Probe1.Tip" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1506,6 +1509,7 @@
     "namePrefix" : "TB",
     "description" : "Horizontal PCB terminal block with configurable pitch",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Point 0 is the first terminal; in 'Orientation' DEFAULT the others follow below it in a column 'Pitch' apart, 0.2in by default, and _90, _180 and _270 turn the column clockwise around point 0. 'Pins' sets how many there are, _3 by default, and each is a separate connection", "With 'Node Names' empty the terminals are not named in netlists. Set it to a comma-separated list in terminal order, such as IN,OUT,GND; a blank entry falls back to the terminal number. The names are labels only and connect nothing" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1625,6 +1629,7 @@
     "namePrefix" : "W",
     "description" : "Wire that runs horizontally and vertically and turns at right angles",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "Only the first and last control points are wire ends and connect: the body can cross other wires and parts without connecting, and an end that lands partway along another wire does not connect to it", "The route passes through every control point: from each point it runs horizontally to the next point's column and then vertically to it, so each point in between is a corner, and one in line with its neighbour removes a segment. 'Point Count' THREE, FOUR or FIVE sets how many points there are" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1713,6 +1718,7 @@
     "namePrefix" : "SL",
     "description" : "Locking terminal lug commonly used for chassis ground connections",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The whole lug conducts: any lead, wire or terminal end that lands on it connects to it. Point 0 is the centre of the large mounting hole; points 1 and 2, the small solder holes, are 8.4mm and 10.4mm below it in 'Orientation' DEFAULT, and _90, _180 and _270 turn the lug clockwise around point 0" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1738,7 +1744,7 @@
     "namePrefix" : "Pad",
     "description" : "Copper solder pad, round or square",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Use on Blank Board and PCB layouts; Perf Board, Vero Board, TriPad Board and the proto boards already have their own pads; a pad with Hole Type 'Plated Through Hole' is on both copper layers and joins them, so its Layer is ignored" ],
+    "notes" : [ "Use on Blank Board and PCB layouts; Perf Board, Vero Board, TriPad Board and the proto boards already have their own pads; a pad with 'Hole Type' PTH is on both copper layers and joins them, so its 'Layer' is ignored", "'Hole Type' defaults to PTH, so a new pad is on both copper layers; with NTPH or NONE it stays on its 'Layer', _1 (Bottom) by default", "'Node Name' only labels the pad in netlists; pads with the same name are not connected. In a building block it becomes the block's terminal name" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -1831,7 +1837,7 @@
     "namePrefix" : "Turret",
     "description" : "Turret terminal lug",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Every lead, wire or terminal end placed inside its 'Size' circle is connected to it, so bring all the ends that share a node to the same turret" ],
+    "notes" : [ "Every lead, wire or terminal end placed inside its 'Size' circle is connected to it, so bring all the ends that share a node to the same turret", "'Node Name' only labels the turret in netlists; turrets with the same name are not connected" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -2023,6 +2029,7 @@
     "namePrefix" : "MCU",
     "description" : "Arduino Mega 2560 R3 High-I/O Microcontroller Board",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is the reserved NC pin at the left end of the power header on the bottom edge. With 'Orientation' DEFAULT the power header, A0-A7 and A8-A15 run right from it, the digital headers run along the top edge 1.9in above it, and the 2x18 D22-D53 block stands at the right end", "Netlist names are D0-D53, A0-A15, 3.3V, 5V, VIN, IOREF, RESET, AREF, SDA and SCL; the board prints RX0, TX0, ~2 to ~13 and bare 14 to 53. The SDA and SCL pins next to AREF are separate nodes from D20 and D21", "GND_1 to GND_6 are one net and 5V, 5V_1, 5V_2 and 5V_3 another: GND_4, GND_5, 5V_1 and 5V_2 are the pins at the ends of the 2x18 block, 5V_3 and GND_6 those of the main ICSP header. The other ICSP pins (MISO, SCK, MOSI, RST_ICSP and the *_16U2 header) are separate nodes in netlists" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -2291,22 +2298,22 @@
         "label" : "D53 (SS)"
       }, {
         "i" : 82,
-        "label" : "GND_EXT1"
+        "label" : "GND_4 (EXT)"
       }, {
         "i" : 83,
-        "label" : "GND_EXT2"
+        "label" : "GND_5 (EXT)"
       }, {
         "i" : 84,
-        "label" : "5V_EXT1"
+        "label" : "5V_1 (EXT)"
       }, {
         "i" : 85,
-        "label" : "5V_EXT2"
+        "label" : "5V_2 (EXT)"
       }, {
         "i" : 86,
         "label" : "MISO"
       }, {
         "i" : 87,
-        "label" : "5V_ICSP"
+        "label" : "5V_3 (ICSP)"
       }, {
         "i" : 88,
         "label" : "SCK"
@@ -2318,7 +2325,7 @@
         "label" : "RST_ICSP"
       }, {
         "i" : 91,
-        "label" : "GND_ICSP"
+        "label" : "GND_6 (ICSP)"
       }, {
         "i" : 92,
         "label" : "MISO_16U2"
@@ -2346,6 +2353,7 @@
     "namePrefix" : "MCU",
     "description" : "Arduino Nano Breadboard-Friendly Microcontroller Board (classic, Every, 33 IoT, 33 BLE, RP2040 Connect, Nano ESP32, Nano R4)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is D1 at the top of the left row. With 'Orientation' DEFAULT the left row runs down D1, D0, RST1, GND_1, D2-D12 and the right row, 0.6in to its right, runs VIN, GND_2, RST2, 5V, A7-A0, AREF, 3.3V, D13, so the board straddles a breadboard's centre channel. Some versions rename RST2, 5V or AREF (REC, BOOT, B1, VUSB, B0)", "All 'Version' values share the 2x15 rows; only CLASSIC adds the 2x3 ICSP block (control points 30-35) and NANO_R4 adds one QWIIC point at the centre of its socket. RST1 and RST2 are separate nodes, while the ICSP block's 5V_1 and GND_3 join 5V and GND" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -2475,7 +2483,7 @@
           "label" : "MISO"
         }, {
           "i" : 31,
-          "label" : "5V_ICSP"
+          "label" : "5V_1 (ICSP)"
         }, {
           "i" : 32,
           "label" : "SCK"
@@ -2487,7 +2495,7 @@
           "label" : "RST_ICSP"
         }, {
           "i" : 35,
-          "label" : "GND_ICSP"
+          "label" : "GND_3 (ICSP)"
         } ]
       }, {
         "when" : {
@@ -3166,6 +3174,7 @@
     "namePrefix" : "MCU",
     "description" : "Arduino Uno R3 / R4 WiFi / R4 Minima / Leonardo Microcontroller Board",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is the reserved first pin of the power header on the bottom edge (NC, or BOOT on R4_MINIMA and R4_WIFI). With 'Orientation' DEFAULT the power header and A0-A5 run right from it, and the digital header runs along the top edge 1.9in above it, numbered right to left from D0", "Netlist names are D0-D13, A0-A5, 3.3V, 5V, VIN, IOREF, RESET, AREF, SDA and SCL; the board prints RX0, TX1, ~3, 3V3 and bare numbers. SDA and SCL are separate nodes from A4 and A5 (from D2 and D3 on LEONARDO), and the ICSP pins (MISO, SCK, MOSI, RST_ICSP and the *_16U2 header) from the header pins. The main ICSP header's 5V_1 and GND_4 join 5V and GND", "Only REV3 and R4_WIFI have the second ICSP header (*_16U2). R4_WIFI adds an OFF, GND, VRTC header whose GND joins the board ground, and R4_MINIMA's SWD connector is a single control point named SWD" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -3297,7 +3306,7 @@
           "label" : "MISO"
         }, {
           "i" : 33,
-          "label" : "5V_ICSP"
+          "label" : "5V_1 (ICSP)"
         }, {
           "i" : 34,
           "label" : "SCK"
@@ -3309,7 +3318,7 @@
           "label" : "RST_ICSP"
         }, {
           "i" : 37,
-          "label" : "GND_ICSP"
+          "label" : "GND_4 (ICSP)"
         } ]
       }, {
         "when" : {
@@ -3416,7 +3425,7 @@
           "label" : "MISO"
         }, {
           "i" : 33,
-          "label" : "5V_ICSP"
+          "label" : "5V_1 (ICSP)"
         }, {
           "i" : 34,
           "label" : "SCK"
@@ -3428,7 +3437,7 @@
           "label" : "RST_ICSP"
         }, {
           "i" : 37,
-          "label" : "GND_ICSP"
+          "label" : "GND_4 (ICSP)"
         }, {
           "i" : 38,
           "label" : "MISO_16U2"
@@ -3553,7 +3562,7 @@
           "label" : "MISO"
         }, {
           "i" : 33,
-          "label" : "5V_ICSP"
+          "label" : "5V_1 (ICSP)"
         }, {
           "i" : 34,
           "label" : "SCK"
@@ -3565,7 +3574,7 @@
           "label" : "RST_ICSP"
         }, {
           "i" : 37,
-          "label" : "GND_ICSP"
+          "label" : "GND_4 (ICSP)"
         }, {
           "i" : 38,
           "label" : "SWD"
@@ -3675,7 +3684,7 @@
           "label" : "MISO"
         }, {
           "i" : 33,
-          "label" : "5V_ICSP"
+          "label" : "5V_1 (ICSP)"
         }, {
           "i" : 34,
           "label" : "SCK"
@@ -3687,7 +3696,7 @@
           "label" : "RST_ICSP"
         }, {
           "i" : 37,
-          "label" : "GND_ICSP"
+          "label" : "GND_4 (ICSP)"
         }, {
           "i" : 38,
           "label" : "MISO_16U2"
@@ -3725,6 +3734,7 @@
     "namePrefix" : "MCU",
     "description" : "ESP32 DevKit Wi-Fi and Bluetooth Development Board (30-Pin / 38-Pin / 44-Pin S3 / 30-Pin C3 / 32-Pin C6)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is the top pin of the left row; both rows run down, 1.0in apart on DevKit_V1_30Pin and DevKitC_V4_38Pin and 0.9in apart on ESP32_S3_DevKitC_44Pin, ESP32_C3_DevKitM_1 and ESP32_C6_DevKitC_1", "Netlists name GPIO pins GPIOn (GPIO32), while the board prints D32 (V1), IO32 (V4, C3) or 32 (S3, C6). Some pins keep other names: EN or RST, VP and VN (GPIO36, GPIO39), TX0, RX0, TX2, RX2 on the V1 and TX, RX elsewhere, and the V4's flash pins D0-D3, CMD and CLK, which are not GPIO0-GPIO3" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -4311,6 +4321,7 @@
     "namePrefix" : "MCU",
     "description" : "ESP8266 NodeMCU V2/V3 Wi-Fi Development Board",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is A0 at the top of the left row; the right row is 0.9in to its right and starts with D0", "Netlists use the printed Dn names, which are not GPIO numbers: D0-D8 are GPIO16, 5, 4, 0, 2, 14, 12, 13 and 15. The flash pins keep the names SD0-SD3, CMD and CLK, and RSV_1 and RSV_2 are not joined to anything" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -4434,6 +4445,7 @@
     "namePrefix" : "SBC",
     "description" : "Raspberry Pi 3/4/5 Single Board Computer with 40-pin GPIO",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is GPIO header pin 1. With 'Orientation' DEFAULT the odd pins run right from it and each even pin sits 0.1in above the odd pin before it, so control point n is header pin n+1 for the 40 GPIO pins; points 40-43 are the 2x2 PoE header", "Netlist names are 3.3V, 5V, GND, ID_SD, ID_SC and GPIOn with any function, such as GPIO2/SDA or GPIO14/TXD; all GND pins are one net, as are the 5V and the 3.3V pins. Points 44 and 45 are the DISP and CAM connectors on PI_3_B and PI_4_B; PI_5 has PCIe, MIPI 1, MIPI 0 and UART at points 44-47" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -4904,6 +4916,7 @@
     "namePrefix" : "MCU",
     "description" : "Raspberry Pi Pico / Pico W (RP2040) and Pico 2 / Pico 2 W (RP2350) Microcontroller Board",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is GP0 (pin 1) at the top of the left row; the right row is 0.7in to its right and runs from VBUS (pin 40) at the top down to pin 21. Points 40-42 are the SWD pads SWCLK, GND_SWD and SWDIO", "Netlist names are GP0-GP28, VBUS, VSYS, 3V3, 3V3_EN, ADC_VREF and RUN; the eight GND_n pins are one net, while 3V3_EN and GND_SWD are separate nodes" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -5071,6 +5084,7 @@
     "namePrefix" : "SBC",
     "description" : "Raspberry Pi Zero / Zero W / Zero 2 W Compact Single Board Computer",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "The 40-pin header is laid out and named as on Raspberry Pi: control point 0 is pin 1, odd pins run right from it and even pins sit 0.1in above. Points 40-44 are the camera connector (MIPI) and the RUN 1, RUN 2, TV 1 and TV 2 pads, each a separate node" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -5244,6 +5258,7 @@
     "namePrefix" : "MCU",
     "description" : "PJRC Teensy 4.0 / 4.1 (Cortex-M7) and Teensy 3.2 (Cortex-M4) Development Board",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is GND at the top of the left row; the right row is 0.6in to its right and starts with VIN. Netlists name I/O pins by bare number (13, 23) and power pins VIN (Vin on Teensy_3_2), 3.3V_n, VBAT and VUSB", "On Teensy_3_2 the AGND pin is a separate net from GND; on Teensy_4_1 ETH_GND is a separate node too, while the USB host header's GND_5 and GND_6 join GND" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -5680,10 +5695,10 @@
           "label" : "USB_D+"
         }, {
           "i" : 62,
-          "label" : "USB_GND1"
+          "label" : "GND_5 (USB)"
         }, {
           "i" : 63,
-          "label" : "USB_GND2"
+          "label" : "GND_6 (USB)"
         }, {
           "i" : 64,
           "label" : "VUSB"
@@ -5697,6 +5712,7 @@
     "namePrefix" : "MCU",
     "description" : "WeMos D1 Mini ESP8266 Wi-Fi Development Board",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is RST at the top of the left row, which runs down RST, A0, D0, D5, D6, D7, D8, 3V3; the right row is 0.9in to its right and reads TX, RX, D1, D2, D3, D4, G, 5V from the top", "Netlists use the printed Dn names, which are not GPIO numbers (D1 is GPIO5, D2 GPIO4, D3 GPIO0, D4 GPIO2, D0 GPIO16, D5-D8 GPIO14, 12, 13, 15), and G for ground" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -5778,6 +5794,7 @@
     "namePrefix" : "DISP",
     "description" : "7-Segment LED Display (1-Digit, 2-Digit, 4-Digit, or TM1637 I2C Driver Module)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "The bare displays have two rows in DIP order: control point 0 is pin 1 at the bottom left, pins run right along the bottom row and back right to left along the top row, 0.6in above (0.4in on FourDigit_0_36_12Pin). TM1637_Module_4Pin has one column CLK, DIO, VCC, GND running down from control point 0", "Netlists name pins by segment, A-G and DP, and the commons COM_1 and COM_2 on the 1-digit part or D1-D4 (digit commons, not data pins) on the others. COM_1 and COM_2 are one net. 'Common' changes no pin; it only goes into the BOM" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -5836,7 +5853,7 @@
           "label" : "D"
         }, {
           "i" : 2,
-          "label" : "COM1"
+          "label" : "COM_1"
         }, {
           "i" : 3,
           "label" : "C"
@@ -5851,7 +5868,7 @@
           "label" : "A"
         }, {
           "i" : 7,
-          "label" : "COM2"
+          "label" : "COM_2"
         }, {
           "i" : 8,
           "label" : "F"
@@ -6002,6 +6019,7 @@
     "namePrefix" : "LCD",
     "description" : "HD44780-Compatible Character LCD Display (Parallel / I2C Backpack)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "With I2C_Backpack control point 0 is GND at the top of a column GND, VCC, SDA, SCL on the left edge. With Parallel_16Pin the 16 pins run right from control point 0 along the top edge as VSS, VDD, VO, RS, R/W, E, DB0-DB7, LEDA, LEDK, which are also the netlist names" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6122,6 +6140,7 @@
     "namePrefix" : "BAR",
     "description" : "Segmented LED bar in a DIP package, for VU and level meters",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "A DIP part: control point 0 is pin 1. With 'Orientation' DEFAULT pins 1 to N run down and the second row, 0.3in to the right, runs from N+1 at the bottom back up, so pin 2N sits beside pin 1; the other orientations rotate this clockwise around pin 1. 'Segments' gives two pins per segment, and the netlist names are the pin numbers" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6209,6 +6228,7 @@
     "namePrefix" : "DISP",
     "description" : "MAX7219 Dot LED Matrix Display Module (Cascadable SPI)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 starts the input header VCC_1, GND_1, DIN, CS_1, CLK_1; the output header VCC_2, GND_2, DOUT, CS_2, CLK_2 lies parallel to it. On Single_8x8 both are rows running right with the output row above; on the other 'Modules' values both are columns running down with the output column to the right", "The input and output pins of VCC, GND, CS and CLK are passed through on the module, so VCC_1 and VCC_2 are one net and so on; DIN and DOUT are separate nodes" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6241,34 +6261,34 @@
     "pinout" : {
       "pins" : [ {
         "i" : 0,
-        "label" : "VCC_IN"
+        "label" : "VCC_1 (IN)"
       }, {
         "i" : 1,
-        "label" : "GND_IN"
+        "label" : "GND_1 (IN)"
       }, {
         "i" : 2,
         "label" : "DIN"
       }, {
         "i" : 3,
-        "label" : "CS_IN"
+        "label" : "CS_1 (IN)"
       }, {
         "i" : 4,
-        "label" : "CLK_IN"
+        "label" : "CLK_1 (IN)"
       }, {
         "i" : 5,
-        "label" : "VCC_OUT"
+        "label" : "VCC_2 (OUT)"
       }, {
         "i" : 6,
-        "label" : "GND_OUT"
+        "label" : "GND_2 (OUT)"
       }, {
         "i" : 7,
         "label" : "DOUT"
       }, {
         "i" : 8,
-        "label" : "CS_OUT"
+        "label" : "CS_2 (OUT)"
       }, {
         "i" : 9,
-        "label" : "CLK_OUT"
+        "label" : "CLK_2 (OUT)"
       } ]
     }
   }, {
@@ -6278,6 +6298,7 @@
     "namePrefix" : "LED",
     "description" : "Single-LED Addressable RGB WS2812B NeoPixel Breakout",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Data enters at IN or DIN and leaves at OUT or DOUT, which feeds the IN or DIN of the next board in a chain; the two are separate nodes. 'LED Type' changes only the drawn colours and the BOM", "Control point 0 is GND_1 at the top of the left pad column GND_1, VIN_1, IN, 0.1in apart; the right column GND_2, VIN_2, OUT is about 0.44in to its right" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6330,6 +6351,7 @@
     "namePrefix" : "LED",
     "description" : "Addressable RGB WS2812B NeoPixel Jewel (7 LEDs)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Data enters at IN or DIN and leaves at OUT or DOUT, which feeds the IN or DIN of the next board in a chain; the two are separate nodes. 'LED Type' changes only the drawn colours and the BOM", "The five pads sit on a 9mm circle inside the LED ring, in control point order OUT, G_1, G_2, PWR, IN running clockwise; with 'Orientation' DEFAULT OUT is up and to the left of the centre" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6379,6 +6401,7 @@
     "namePrefix" : "LED",
     "description" : "Addressable RGB WS2812B NeoPixel Matrix Panel (8x8, 64 LEDs)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Data enters at IN or DIN and leaves at OUT or DOUT, which feeds the IN or DIN of the next board in a chain; the two are separate nodes. 'LED Type' changes only the drawn colours and the BOM", "Control point 0 is DIN near the top left corner, with +5V_1 and GND_1 following 0.1in apart to the right. DOUT sits near the bottom right corner, with +5V_2 and GND_2 0.1in apart to its left" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6431,6 +6454,7 @@
     "namePrefix" : "LED",
     "description" : "Addressable RGB WS2812B NeoPixel Ring (12/16/24 LEDs)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Data enters at IN or DIN and leaves at OUT or DOUT, which feeds the IN or DIN of the next board in a chain; the two are separate nodes. 'LED Type' changes only the drawn colours and the BOM", "The control points are the pads around the rim, clockwise: OUT, IN, GND, PWR on _12_LED; IN, OUT, G_1, G_2, V+_1, V+_2 on _16_LED; OUT, IN, G_1, G_2, PWR_1, PWR_2 on _24_LED" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6534,6 +6558,7 @@
     "namePrefix" : "LED",
     "description" : "8-LED Addressable RGB WS2812B NeoPixel Stick",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Data enters at IN or DIN and leaves at OUT or DOUT, which feeds the IN or DIN of the next board in a chain; the two are separate nodes. 'LED Type' changes only the drawn colours and the BOM", "Control point 0 is the top pad of the input end, a column GND_1, DIN, +5V_1, GND_2 running down 0.1in apart; the output column GND_3, DOUT, +5V_2, GND_4 is about 1.89in to its right" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6592,6 +6617,7 @@
     "namePrefix" : "LED",
     "description" : "Addressable RGB WS2812B LED Strip (30, 60 or 144 LEDs per metre)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Data enters at IN or DIN and leaves at OUT or DOUT, which feeds the IN or DIN of the next board in a chain; the two are separate nodes. 'LED Type' changes only the drawn colours and the BOM", "Control point 0 is +5V_1 at the input cut; the input column runs +5V_1, DIN, GND_1 down 0.1in apart, and the output column +5V_2, DOUT, GND_2 lies one tape length to the right, 'LEDs' x 1000 / 'Density' mm. The tape prints DIN and DOUT as DI and DO" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6653,6 +6679,7 @@
     "namePrefix" : "LCD",
     "description" : "84x48 graphic LCD module with a PCD8544 controller and an SPI interface",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is RST at the left end of the 8-pin row along the bottom edge; the pins run right as RST, CE, DC, DIN, CLK, VCC, BL, GND, which are also the netlist names" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6716,6 +6743,7 @@
     "namePrefix" : "DISP",
     "description" : "Monochrome OLED Display Module (SSD1306 / SH1106, I2C or SPI)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Pins run 0.1in apart from control point 0: down the left edge on SSD1306_0_91 with I2C_4Pin, otherwise right along the top edge. In order, they are GND, VCC, SCL, SDA for I2C_4Pin, GND, VCC, SCL, SDA, RES, DC for SPI_6Pin, the same plus CS for SPI_7Pin, and SDA, SCL, DC, RES, CS, VDD, VIN, GND for SPI_8Pin", "On SPI the clock and data pins keep the names SCL and SDA. VDD and VIN on SPI_8Pin are separate supplies" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -6861,6 +6889,7 @@
     "namePrefix" : "DISP",
     "description" : "Color TFT LCD display module with an SPI interface",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every pin, pad and terminal is a control point at a fixed offset from the first one, which places the whole board; 'Orientation' turns the board clockwise around the first control point", "Netlists name a pin by its node name with any parenthesized function list dropped (D3 (~) becomes D3). The label printed on the board often differs (~3, 3V3, IO32), so refer to pins by node name, never by the printed label", "Pins of one board are one net when their node names match after dropping a trailing _<number>: GND_1, GND_2 and GND are joined. Any other suffix keeps pins apart (MISO_16U2, 3V3_EN). Pins named NC, RSV or IC join nothing", "Control point 0 is the first pin of the main row, which runs right 0.1in apart. ILI9341_2_4, ILI9341_2_8 and ST7735_1_8_SD add a 4-pin SD card row on the opposite edge: SD_CS, SD_MOSI, SD_MISO, SD_SCK, printed without SD_", "Main row netlist names: VCC, GND, CS, RESET, DC, MOSI, SCK, LED, MISO, T_CLK, T_CS, T_DIN, T_DO, T_IRQ on the ILI9341 boards (printed RST, SDI, SDO, TCK, TCS, TDI, TDO, IRQ); RST, CS, DC, SDA, SCL, GND, VCC on GC9A01_1_28; GND, VCC, SCL, SDA, RES, DC, CS, BLK on the others" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7173,6 +7202,7 @@
     "namePrefix" : "BTR",
     "description" : "PCB-mount 18650 Li-ion Battery Holder (1S or 2S)",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the + terminal and the - terminal is 77mm from it along the holder, to the right in DEFAULT 'Orientation'; the body is centred on the line between them and the other orientations rotate it around the + terminal", "_2S holds two cells side by side but still has only the two end terminals, + and -, standing for one 7.4V series pack" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7244,7 +7274,7 @@
     "namePrefix" : "J",
     "description" : "Cliff-style closed panel mount 1/4\" phono jack",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is a corner lug; with 'Orientation' DEFAULT the lugs sit on the corners of a 0.6in square to the right of and below it, Tip Switch and Tip down the left side and Sleeve Switch and Sleeve down the right, and STEREO adds Ring Switch and Ring midway along the top and bottom edges. The body is centred on the square with its threaded nose pointing right, and the other orientations rotate all of this clockwise around the first lug" ],
+    "notes" : [ "The first control point is a corner lug; with 'Orientation' DEFAULT the lugs sit on the corners of a 0.6in square to the right of and below it, Tip Switch and Tip down the left side and Sleeve Switch and Sleeve down the right, and STEREO adds Ring Switch and Ring midway along the top and bottom edges. The body is centred on the square with its threaded nose pointing right, and the other orientations rotate all of this clockwise around the first lug", "Tip Switch, Ring Switch and Sleeve Switch are separate terminals: the jack's internal switch is not modelled, so the netlist never joins a switch lug to its contact, with or without a plug" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7323,6 +7353,7 @@
     "namePrefix" : "J",
     "description" : "Cliff-style closed 1/8\" phono jack",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the Tip Switch lug; with 'Orientation' DEFAULT the Tip lug is 9.4mm below it, Sleeve Switch and Sleeve form the next column 3.8mm to the right, and STEREO adds Ring Switch and Ring as a third column another 3.8mm over. The other orientations rotate this clockwise around the first lug", "Tip Switch, Ring Switch and Sleeve Switch are separate terminals: the jack's internal switch is not modelled, so the netlist never joins a switch lug to its contact, with or without a plug" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7405,7 +7436,7 @@
     "namePrefix" : "J",
     "description" : "Enclosed panel mount 1/4\" phono jack",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the Tip lug; with 'Orientation' DEFAULT the Sleeve lug is 0.8in to the right of it, near the far end of the body, and for STEREO the Ring lug is 0.2in below the Tip lug. The body runs to the right from the Tip lug with the threaded bushing beyond it, and the other orientations rotate all of this around the Tip lug" ],
+    "notes" : [ "The first control point is the Tip lug; with 'Orientation' DEFAULT the Sleeve lug is 0.8in to the right of it, near the far end of the body, and for STEREO the Ring lug is 0.2in below the Tip lug. The body runs to the right from the Tip lug with the threaded bushing beyond it, and the other orientations rotate all of this around the Tip lug", "Use for a plain mono or stereo jack; it has no switch lugs, so for a switched jack use Open 1/4\" Jack with 'Type' SWITCHED or Cliff 1/4\" Jack" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7469,6 +7500,7 @@
     "namePrefix" : "SW",
     "description" : "Dual-in-line package switch",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is pin 1; with 'Orientation' DEFAULT pins 1 to n run down from it 'Pin Spacing' apart and pins n+1 to 2n run down a second row 'Row Spacing' to the right, so pin n+k is across from pin k, where n is 'Switches'. Switch k joins pins k and n+k when ON. The other orientations rotate this clockwise around pin 1", "'Selected Position' is a number from 0 to 2^n - 1 whose bits, least significant first, turn switches 1 to n ON: 0 is all OFF, 1 is only switch 1 ON (ON-OFF-OFF-...), 3 switches 1 and 2 ON. None (null, the default) connects nothing in a netlist that leaves switches out", "A netlist that includes switches enumerates every combination of every switch in the project and fails when the total exceeds 1024; a DIP switch alone has 2^n positions (256 for the default 8), so set its 'Selected Position' and use the netlist without switches instead" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7750,7 +7782,7 @@
     "namePrefix" : "FH",
     "description" : "Panel mounted fuse holder",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The two control points are the lugs, 0.2in apart: the second is below the first with 'Orientation' VERTICAL and to its right with HORIZONTAL, and the round body is centred between them" ],
+    "notes" : [ "The two control points are the lugs, 0.2in apart: the second is below the first with 'Orientation' VERTICAL and to its right with HORIZONTAL, and the round body is centred between them", "The two lugs are separate terminals that the netlist never joins, fuse or no fuse; 'Fuse' is stored only and changes neither the drawing nor the connectivity" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7850,7 +7882,7 @@
     "namePrefix" : "RY",
     "description" : "Miniature PCB mount relay, like Omron G5V-1/G5V-2 or Fujitsu FTR-B3",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the first column of pins runs down from it, the second column sits to the right and the indent is at the anchor's end. The other orientations rotate this around the anchor", "Pin offsets down each column from the anchor: Miniature DPDT 0, 0.3, 0.5 and 0.7in, SPDT 0, 0.5 and 0.7in, columns 0.3in apart; Ultra_miniature DPDT 0, 0.2, 0.3 and 0.4in, SPDT 0, 0.3 and 0.4in, columns 0.2in apart" ],
+    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the first column of pins runs down from it, the second column sits to the right and the indent is at the anchor's end. The other orientations rotate this around the anchor", "Pin offsets down each column from the anchor: Miniature DPDT 0, 0.3, 0.5 and 0.7in, SPDT 0, 0.5 and 0.7in, columns 0.3in apart; Ultra_miniature DPDT 0, 0.2, 0.3 and 0.4in, SPDT 0, 0.3 and 0.4in, columns 0.2in apart", "The relay is not a switch in analysis: it has no 'Selected Position', and COM never connects to NC or NO in netlists, whatever the coil does" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7960,7 +7992,7 @@
     "namePrefix" : "SW",
     "description" : "Panel mounted mini toggle switch",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' VERTICAL each pole is a column of three lugs (two for SPST) running down from it 'Spacing' apart, and further poles sit 'Spacing' apart to the right. HORIZONTAL turns this 90 degrees counterclockwise around the anchor, so each pole runs to the right and further poles stack upward" ],
+    "notes" : [ "The first control point is the anchor; with 'Orientation' VERTICAL each pole is a column of three lugs (two for SPST) running down from it 'Spacing' apart, and further poles sit 'Spacing' apart to the right. HORIZONTAL turns this 90 degrees counterclockwise around the anchor, so each pole runs to the right and further poles stack upward", "In each pole the middle lug is the common. 'Selected Position' 0 (ON1) joins it to the first lug and 1 (ON2) to the last; the On/Off/On (_off) types put OFF at 1, which joins nothing, and ON2 at 2. SPST closes only at 0 (ON1); its position 1, named ON2, is open. None (null, the default) connects nothing in a netlist that leaves switches out" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -8331,6 +8363,7 @@
     "namePrefix" : "J",
     "description" : "1/4\" mono/stereo phono jack based on Neutrik NMJx series, PCB or Panel-mount",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Not recognised as the output jack by the guitar diagram analysis; for an analyzable guitar wiring diagram use Open 1/4\" Jack, Closed 1/4\" Jack or Cliff 1/4\" Jack", "The first control point is pin 1, a corner pin; with 'Orientation' DEFAULT pin 2 is 16.23mm below it, pins 3 and 4 are 0.5in to the right of pins 1 and 2, and STEREO adds pins 5 and 6 midway between them on the top and bottom edges. The other orientations rotate this clockwise around pin 1. 'Mount' does not move the pins", "Netlists name the pins 1 to 4, or 1 to 6 for STEREO, not Tip, Ring and Sleeve" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -8381,7 +8414,7 @@
     "namePrefix" : "J",
     "description" : "Switchcraft-style open panel mount 1/4\" phono jack, stereo and mono",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the Tip lug; with 'Angle' 0 the jack's centre is 0.5in below it and the other lugs sit around that centre: Sleeve to the upper right and, for STEREO, Ring to the lower right; for SWITCHED, Sleeve to the lower left and Shunt to the upper left. 'Angle' rotates the whole jack clockwise around the Tip lug, in degrees" ],
+    "notes" : [ "The first control point is the Tip lug; with 'Angle' 0 the jack's centre is 0.5in below it and the other lugs sit around that centre: Sleeve to the upper right and, for STEREO, Ring to the lower right; for SWITCHED, Sleeve to the lower left and Shunt to the upper left. 'Angle' rotates the whole jack clockwise around the Tip lug, in degrees", "MONO has Tip and Sleeve, STEREO adds Ring and SWITCHED adds Shunt. The jack's switch is not modelled, so the netlist never joins Shunt to Tip. Each lug is conductive along its length, so any wire end that lands on it connects" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -8457,6 +8490,7 @@
     "namePrefix" : "J",
     "description" : "Switchcraft-style open panel mount 1/8\" phono jack, stereo and mono",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the Tip lug; with 'Angle' 0 the jack's centre is 0.25in below it and the other lugs sit around that centre: Sleeve to the upper right and, for STEREO, Ring to the lower right; for SWITCHED, Sleeve to the lower left and Shunt to the upper left. 'Angle' rotates the whole jack clockwise around the Tip lug, in degrees", "MONO has Tip and Sleeve, STEREO adds Ring and SWITCHED adds Shunt. The jack's switch is not modelled, so the netlist never joins Shunt to Tip. Each lug is conductive along its length, so any wire end that lands on it connects" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -8560,7 +8594,7 @@
     "namePrefix" : "PH",
     "description" : "PCB mount male pin header with editable number of pins and pin spacing",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is pin 1; with 'Orientation' DEFAULT 'Columns' sets how many pins run straight down from it and 'Rows' how many such lines sit side by side to the right, all 'Spacing' apart, so the default 2 'Rows' x 5 'Columns' is two vertical lines of five pins. The other orientations rotate this around pin 1", "Pins are numbered down the first line and then down the next, so in the default header pin 6 is beside pin 1; 'Node Names' is a comma-separated list in that order, and a blank entry keeps the pin's number" ],
+    "notes" : [ "The first control point is pin 1; with 'Orientation' DEFAULT 'Columns' sets how many pins run straight down from it and 'Rows' how many such lines sit side by side to the right, all 'Spacing' apart, so the default 2 'Rows' x 5 'Columns' is two vertical lines of five pins. The other orientations rotate this around pin 1", "Pins are numbered down the first line and then down the next, so in the default header pin 6 is beside pin 1; 'Node Names' is a comma-separated list in that order, and a blank entry keeps the pin's number", "Pins whose 'Node Names' entries are the same, or differ only by a trailing _1, _2 ... suffix (GND_1, GND_2), are joined into one net in the netlist; entries named NC, RSV or IC are never joined" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -8623,7 +8657,7 @@
     "namePrefix" : "J",
     "description" : "Panel mount plastic DC jack",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The Switch lug is 0.1in to the right of and 0.1in below the Sleeve lug, and the Center lug 0.1in to the left of and 0.2in below it; the round body is centred 0.1in below the Sleeve lug" ],
+    "notes" : [ "The Switch lug is 0.1in to the right of and 0.1in below the Sleeve lug, and the Center lug 0.1in to the left of and 0.2in below it; the round body is centred 0.1in below the Sleeve lug", "The first control point is the Sleeve lug. 'Polarity' only prints marks: with the default CENTER_NEGATIVE the Sleeve lug is + and the Center lug -, with CENTER_POSITIVE the reverse", "The Switch lug is a separate terminal: the switch that opens when a plug goes in is not modelled, so the netlist never joins Switch to another lug" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -8696,7 +8730,7 @@
     "namePrefix" : "SW",
     "description" : "Single pole rotary switch, typically used for impedance selector",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the Common lug and the centre of the switch is 20mm above it in DEFAULT 'Orientation'; the position lugs 1, 2, ... follow in 45 degree steps counterclockwise around that centre, so lug 1 is to the lower right. The other orientations rotate everything around the Common lug" ],
+    "notes" : [ "The first control point is the Common lug and the centre of the switch is 20mm above it in DEFAULT 'Orientation'; the position lugs 1, 2, ... follow in 45 degree steps counterclockwise around that centre, so lug 1 is to the lower right. The other orientations rotate everything around the Common lug", "Does not switch in analysis: it has no 'Selected Position' and Common never connects to a position lug, whatever 'Timing' says. When the switching must show in netlists use Rotary Switch (Open) or Rotary Switch (Sealed)" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -8764,6 +8798,7 @@
     "namePrefix" : "SW",
     "description" : "Open rotary switch in several different switching configurations",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the centre of the switch, not a terminal. Each pole's position lugs sit on a 20mm-diameter circle 30 degrees apart, the two poles' arcs on opposite sides, and the two common lugs on an 11mm-diameter circle above and below the centre; 4P types add an outer ring of lugs (30mm) and commons (32mm) for the other two poles. 'Angle' rotates the whole switch and 'Angle Offset' (-15 by default) turns the lug rings relative to the commons", "'Selected Position' p (0-based, named p+1) joins each common to one lug of its pole. None (null, the default) connects nothing in a netlist that leaves switches out" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -9162,6 +9197,7 @@
     "namePrefix" : "SW",
     "description" : "Sealed plastic rotary switch in several different switching configurations",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the centre of the switch, not a terminal. Outer lugs 1 to 12 sit on a 21.5mm-diameter circle 30 degrees apart, with 'Angle' 0 lug 1 15 degrees below the 3 o'clock direction and the rest following counterclockwise; the common lugs A, B, ... sit on an 8mm-diameter circle. 'Angle' rotates everything clockwise around the centre", "'Type' splits the outer lugs among the poles in order: 4P3T (the default) gives common A lugs 1-3, B 4-6, C 7-9 and D 10-12; 2P6T has commons A and C with lugs 1-6 and 7-12. 'Selected Position' p (0-based, named p+1) joins each common to the (p+1)th lug of its group. None (null, the default) connects nothing in a netlist that leaves switches out" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -9507,6 +9543,7 @@
     "namePrefix" : "SW",
     "description" : "Panel mounted slide switch",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the first lug of the first pole; with 'Orientation' VERTICAL each pole is a column of lugs running down from it 'Row Spacing' (0.25in) apart and the second pole sits 'Column Spacing' (0.2in) to the right. SPDT is one column of three lugs, DPDT two columns of three and DP3T (the default) two columns of four. HORIZONTAL turns this 90 degrees counterclockwise around the first lug", "'Selected Position' 0 (ON1) joins the first and second lug of each pole, 1 (ON2) the second and third, and 2 (ON3, DP3T only) the third and fourth. None (null, the default) connects nothing in a netlist that leaves switches out" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -9636,6 +9673,7 @@
     "namePrefix" : "SW",
     "description" : "4-pin tactile momentary switch",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is pin 1; with 'Orientation' DEFAULT pin 2 is 'Pin Spacing' (4.5mm) below it and pins 3 and 4 sit 'Row Spacing' (6.5mm) to the right of pins 1 and 2. The other orientations rotate this clockwise around pin 1", "'Selected Position' 0 (Released, the default) connects nothing, so the pin pairs a real tact switch joins permanently are not joined in analysis. 1 (Pressed) joins pins by 'Pin Pairing Mode': Opposite (the default) joins 1-3 and 2-4, Diagonal 1-4 and 2-3, Adjacent 1-2 and 3-4" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -9729,6 +9767,7 @@
     "namePrefix" : "J",
     "description" : "Thonkiconn style 3.5mm jack",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The three pins sit in a line: Ground at the first control point, Switch (MONO_SWITCHED) or Ring (STEREO) 3.1mm above it and Tip 11.4mm above it with 'Orientation' DEFAULT; the other orientations rotate this clockwise around Ground", "Switch is a separate terminal: the jack's normalling switch is not modelled, so the netlist never joins Switch to Tip" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -9807,7 +9846,7 @@
     "namePrefix" : "SW",
     "description" : "Freeway 3X3-03 (Standard) Toggle Switch",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is pad CA at the top of the board. With 'Orientation' DEFAULT, CB is 6mm to its right, the B pads run down a column 12mm to its right and the A pads up a column 6mm to its left, 4.5mm apart from 2mm to 24.5mm below CA, and GND is 27mm below CA and 3mm to the right. The other orientations rotate this clockwise around CA" ],
+    "notes" : [ "The first control point is pad CA at the top of the board. With 'Orientation' DEFAULT, CB is 6mm to its right, the B pads run down a column 12mm to its right and the A pads up a column 6mm to its left, 4.5mm apart from 2mm to 24.5mm below CA, and GND is 27mm below CA and 3mm to the right. The other orientations rotate this clockwise around CA", "'Selected Position' is empty by default, and a switch with no selected position connects none of its terminals in Highlight Connected Areas or in a netlist built for the current switch state. Netlists that include switches and the Guitar Wiring Analyzer go through every position on their own, so it need not be set for analysis" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -9906,7 +9945,7 @@
     "namePrefix" : "SW",
     "description" : "Freeway 3X3-05 (Ultra) Toggle Switch",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is pad 1B, the pad just left of the top of the round switch. The 28 pads sit on a circle of 15.3mm radius around the switch centre, which is 15.2mm below and 1.7mm right of 1B, and continue counterclockwise from it, so the first 14 (the B pads) form the left half and the rest (the A pads) the right half. 'Orientation' rotates the switch clockwise around 1B" ],
+    "notes" : [ "The first control point is pad 1B, the pad just left of the top of the round switch. The 28 pads sit on a circle of 15.3mm radius around the switch centre, which is 15.2mm below and 1.7mm right of 1B, and continue counterclockwise from it, so the first 14 (the B pads) form the left half and the rest (the A pads) the right half. 'Orientation' rotates the switch clockwise around 1B", "'Selected Position' is empty by default, and a switch with no selected position connects none of its terminals in Highlight Connected Areas or in a netlist built for the current switch state. Netlists that include switches and the Guitar Wiring Analyzer go through every position on their own, so it need not be set for analysis" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -10044,7 +10083,7 @@
     "namePrefix" : "SW",
     "description" : "Several variations of Freeway Blade switches",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the first terminal; with 'Angle' 0 the terminals run up from it in a straight line 0.15in apart. 'Angle' rotates the switch clockwise in degrees" ],
+    "notes" : [ "The first control point is the first terminal; with 'Angle' 0 the terminals run up from it in a straight line 0.15in apart. 'Angle' rotates the switch clockwise in degrees", "'Selected Position' is empty by default, and a switch with no selected position connects none of its terminals in Highlight Connected Areas or in a netlist built for the current switch state. Netlists that include switches and the Guitar Wiring Analyzer go through every position on their own, so it need not be set for analysis" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -10473,7 +10512,7 @@
     "namePrefix" : "SW",
     "description" : "Les Paul style 3 position toggle switch",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Drawn from the bottom, where the solder lugs are. The first control point is the anchor at the top of the switch, not a switched terminal; with 'Orientation' DEFAULT the terminals sit in a row 1.3in below it, centred under it, 0.2in apart, or 0.1in apart with a gap in the middle when 'Middle Terminals' is Disconnected" ],
+    "notes" : [ "Drawn from the bottom, where the solder lugs are. The first control point is the anchor at the top of the switch, not a switched terminal; with 'Orientation' DEFAULT the terminals sit in a row 1.3in below it, centred under it, 0.2in apart, or 0.1in apart with a gap in the middle when 'Middle Terminals' is Disconnected", "'Selected Position' is empty by default, and a switch with no selected position connects none of its terminals in Highlight Connected Areas or in a netlist built for the current switch state. Netlists that include switches and the Guitar Wiring Analyzer go through every position on their own, so it need not be set for analysis" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -10545,7 +10584,7 @@
     "namePrefix" : "SW",
     "description" : "Strat-style lever switch",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the first terminal; with 'Angle' 0 the terminals run down from it 0.1in apart (0.15in for DP3T_5pos_Import and DP3T_5pos_2502N), every second one offset 0.1in to the right on the zig-zag types. 'Angle' rotates the switch clockwise in degrees" ],
+    "notes" : [ "The first control point is the first terminal; with 'Angle' 0 the terminals run down from it 0.1in apart (0.15in for DP3T_5pos_Import and DP3T_5pos_2502N), every second one offset 0.1in to the right on the zig-zag types. 'Angle' rotates the switch clockwise in degrees", "'Selected Position' is empty by default, and a switch with no selected position connects none of its terminals in Highlight Connected Areas or in a netlist built for the current switch state. Netlists that include switches and the Guitar Wiring Analyzer go through every position on their own, so it need not be set for analysis" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -11050,7 +11089,7 @@
     "namePrefix" : "SW",
     "description" : "Fender S1 4 pole pushbutton switch",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor, not a terminal, 0.05in below the centre of the 1in disc. The twelve lugs sit in four groups of three on a 4.5mm grid around the disc centre: with 'Orientation' DEFAULT lugs 2-4 run left to right 9mm above the centre, 5-7 top to bottom 9mm right of it, 8-10 left to right 9mm below it and 11-13 top to bottom 9mm left of it; the other orientations rotate this clockwise around the anchor", "Give the switch the same 'Orientation' as the panel potentiometer it is mounted on; the switching is not symmetric under rotation, and DEFAULT matches the pot's DEFAULT" ],
+    "notes" : [ "The first control point is the anchor, not a terminal, 0.05in below the centre of the 1in disc. The twelve lugs sit in four groups of three on a 4.5mm grid around the disc centre: with 'Orientation' DEFAULT lugs 2-4 run left to right 9mm above the centre, 5-7 top to bottom 9mm right of it, 8-10 left to right 9mm below it and 11-13 top to bottom 9mm left of it; the other orientations rotate this clockwise around the anchor", "Give the switch the same 'Orientation' as the panel potentiometer it is mounted on; the switching is not symmetric under rotation, and DEFAULT matches the pot's DEFAULT", "'Selected Position' is empty by default, and a switch with no selected position connects none of its terminals in Highlight Connected Areas or in a netlist built for the current switch state. Netlists that include switches and the Guitar Wiring Analyzer go through every position on their own, so it need not be set for analysis" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -11128,7 +11167,7 @@
     "namePrefix" : "SW",
     "description" : "Several variations of Schaller Megaswitch",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the first terminal; with 'Angle' 0 the terminals run up from it in a straight line 0.15in apart. Type M has two columns of twelve 0.1in apart, about 2.6mm between columns: A to L run up from the first point, M to X come back down the column to its right, so X sits beside A. 'Angle' rotates the switch clockwise in degrees" ],
+    "notes" : [ "The first control point is the first terminal; with 'Angle' 0 the terminals run up from it in a straight line 0.15in apart. Type M has two columns of twelve 0.1in apart, about 2.6mm between columns: A to L run up from the first point, M to X come back down the column to its right, so X sits beside A. 'Angle' rotates the switch clockwise in degrees", "'Selected Position' is empty by default, and a switch with no selected position connects none of its terminals in Highlight Connected Areas or in a netlist built for the current switch state. Netlists that include switches and the Guitar Wiring Analyzer go through every position on their own, so it need not be set for analysis" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -11570,6 +11609,7 @@
     "namePrefix" : "DS",
     "description" : "Control panel dial scale",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The single control point is the centre of the scale; place it on the centre of the pot's Drill Hole. 'Diameter' (1in by default) is the circle the marks sit on", "The scale sweeps 300 degrees clockwise from the 7 o'clock to the 5 o'clock position" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -11645,6 +11685,7 @@
     "namePrefix" : "ELC",
     "description" : "Elliptical chassis cutout",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Drawing only: it conducts nothing, connects nothing and never appears in the BOM", "For a round hole use Drill Hole, which is placed by its centre and 'Diameter'", "The two control points are opposite corners of the rectangle that holds the ellipse" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -11732,6 +11773,7 @@
     "namePrefix" : "POLYC",
     "description" : "Polygonal chassis cutout",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Drawing only: it conducts nothing, connects nothing and never appears in the BOM", "Each control point is a corner, joined in order and closed back to the first; set 'Edges' (_3 to _8) first, then place every corner" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -11769,6 +11811,7 @@
     "namePrefix" : "RECTC",
     "description" : "Rectangular chassis cutout, with or without rounded edges",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Drawing only: it conducts nothing, connects nothing and never appears in the BOM", "The two control points are opposite corners of the cutout" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -11807,6 +11850,7 @@
     "namePrefix" : "LAB",
     "description" : "User defined label with auto-wrapped text",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The two control points are opposite corners of the text box; the 'Value' text starts at the top-left corner and wraps at the right edge. Unlike Label, it connects nothing, has no 'Orientation' and is not exported to the Gerber silkscreen" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -11870,6 +11914,7 @@
     "namePrefix" : "CN",
     "description" : "Label that ties all nodes together",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Every Common Node with the same 'Value' is one node in the netlist, with no wire drawn between them, and the netlist names that node after the 'Value'. The match is exact and case sensitive: 'GND' and 'gnd' are separate nodes", "The single control point is the centre of the label, and its drawn outline, sized to the text, conducts: a lead or wire whose end lands inside it joins the node", "The text is set in 'Value'; the 'Label' property is the text color, not the text" ],
     "properties" : [ {
       "name" : "Background",
       "type" : "Color",
@@ -11908,6 +11953,7 @@
     "namePrefix" : "Img",
     "description" : "User defined image",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "With 'Sizing Mode' Scale the single control point is the top-left corner and 'Scale' sets the size; with TwoPoints the image is stretched between its two control points as opposite corners, which can distort it. 'Orientation' rotates it around the top-left corner" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -11939,6 +11985,7 @@
     "namePrefix" : "LAB",
     "description" : "User defined label",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Text only, it connects nothing: to name or join a net use Common Node, for text in copper use PCB Text and for a paragraph that wraps use Auto-Wrap Label", "The single control point is the text anchor: 'Horizontal Alignment' and 'Vertical Alignment' (CENTER by default) set how the text sits on it and 'Orientation' rotates the text around it. Gerber export puts it on the top silkscreen" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -11986,7 +12033,7 @@
     "namePrefix" : "BZ",
     "description" : "Vertically mounted buzzer, active or passive",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side" ],
+    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side", "Its leads are named 1 and 2 in netlists, 1 at the first control point" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -12097,6 +12144,7 @@
     "namePrefix" : "L",
     "description" : "Mirrored text for PCB artwork",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Copper text for PCB artwork; for silkscreen or plain text use Label", "The text is always drawn mirrored, as bottom copper reads from the component side. Gerber export puts it on the copper layer set in 'Layer' (_1, Bottom, by default), and a light 'Color' is exported as text etched out of the surrounding copper, such as a Ground Fill. It does not conduct in the netlist" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -12149,6 +12197,7 @@
     "namePrefix" : "Svg",
     "description" : "Scalable Vector Graphics",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "With 'Sizing Mode' Scale the single control point is the top-left corner and 'Scale' sets the size; with TwoPoints the drawing is stretched between its two control points as opposite corners, which can distort it. 'Orientation' rotates it around the top-left corner" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -12180,6 +12229,7 @@
     "namePrefix" : "TM",
     "description" : "Measures distance between the two points",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "Its label shows the straight-line distance between its two control points in 'Unit' (mm by default), rounded to 'Decimals' places", "It is drawing only: it conducts nothing, its ends are not netlist nodes and it never appears in the BOM" ],
     "properties" : [ {
       "name" : "Arrow Size",
       "type" : "Size",
@@ -12325,6 +12375,7 @@
     "namePrefix" : "X",
     "description" : "Radial crystal oscillator",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The two control points are the holes; the body's own pins are 'Pin Spacing' (0.2in) apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Pin Spacing' apart for straight leads", "'Length' (0.4in) and 'Width' (0.15in) are the body as seen from above: 'Length' runs along the line between the pins and 'Width' across it. 'Value' is the frequency" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -12410,7 +12461,7 @@
     "namePrefix" : "C",
     "description" : "Axial electrolytic capacitor, similar to Sprague Atom, F&T, etc",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "It has no standing mode: keep the control points at least 'Length' apart, or the body is drawn past the holes" ],
+    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "It has no standing mode: keep the control points at least 'Length' apart, or the body is drawn past the holes", "With 'Polarized' on, the default, the first control point is the '+' lead and the second the '-' lead, named '+' and '-' in the netlist, and the marker band is at the '-' end. With 'Polarized' off the leads are named '1' and '2'" ],
     "datasheetModels" : [ "F&T Typ A", "Illinois TTA", "JJ ANH", "Sprague TVA Atom" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -12530,7 +12581,7 @@
     "namePrefix" : "C",
     "description" : "Vertically mounted electrolytic capacitor, polarized or bipolar",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Diameter' is the can as seen from above; 'Height' is drawn only when 'Folded' lays the can on its side" ],
+    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Diameter' is the can as seen from above; 'Height' is drawn only when 'Folded' lays the can on its side", "With 'Polarized' on, the default, the first control point is the '+' lead and the second the '-' lead, named '+' and '-' in the netlist, and the stripe on the can is on the '-' side. With 'Polarized' off the leads are named '1' and '2'" ],
     "datasheetModels" : [ "Elna Silmic II", "Nichicon FG", "Nichicon FW", "Nichicon KZ", "Panasonic FC", "Panasonic FM", "Panasonic NHG" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -12660,7 +12711,7 @@
     "namePrefix" : "C",
     "description" : "Axial film capacitor, similar to Mallory 150s",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.5in by default) the part is drawn standing, its body over the first point, or over the second with 'Reverse (standing)'; to keep it lying on a tighter footprint, reduce 'Length'" ],
+    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.5in by default) the part is drawn standing, its body over the first point, or over the second with 'Reverse (standing)'; to keep it lying on a tighter footprint, reduce 'Length'", "'Outer Foil Mark' draws the outer foil band at the end of the body nearer the second control point, so put the outer foil lead on the second point" ],
     "datasheetModels" : [ "Mallory 150", "Solen Fast" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -12762,7 +12813,7 @@
     "namePrefix" : "C",
     "description" : "Radial film capacitor, similar to Sprague Orange Drop",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Length' and 'Width' are the body as seen from above: 'Length' runs along the line between the leads and 'Width' across it, i.e. the datasheet width and thickness; body height is not drawn" ],
+    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Length' and 'Width' are the body as seen from above: 'Length' runs along the line between the leads and 'Width' across it, i.e. the datasheet width and thickness; body height is not drawn", "'Outer Foil Mark' draws the outer foil band on the side of the body nearer the second control point, so put the outer foil lead on the second point" ],
     "datasheetModels" : [ "Epcos MKT (5mm)", "Epcos MKT (7.5mm)", "Epcos MKT (10mm)", "Orange Drop 225P", "Orange Drop 715P", "Orange Drop 716P", "WIMA FKP-02 (2.5mm)", "WIMA FKP-2 (5mm)", "WIMA FKS-2 (5mm)", "WIMA MKP-2 (5mm)", "WIMA MKP-4", "WIMA MKS-02 (2.5mm)", "WIMA MKS-2 (5mm)", "WIMA MKS-4" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -12871,7 +12922,7 @@
     "namePrefix" : "R",
     "description" : "Power resistor with heatsink; similar to Arcol HS series",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "A datasheet model is an Arcol HS part such as HS25 or HS100 and sets 'Power Rating' and the whole housing - body size, lips, mounting holes, lead length and diameter - but never the resistance; set 'Value' separately" ],
+    "notes" : [ "A datasheet model is an Arcol HS part such as HS25 or HS100 and sets 'Power Rating' and the whole housing - body size, lips, mounting holes, lead length and diameter - but never the resistance; set 'Value' separately", "The two control points are the lead ends and are kept 'Length' + 2 x 'Lead Length' apart (51mm for the default HS25 housing): on creation and whenever 'Length', 'Width' or 'Lead Length' changes they are moved back to that span about their midpoint, keeping their direction, so only the midpoint and the angle between them can be chosen" ],
     "datasheetModels" : [ "HS10", "HS15", "HS25", "HS50", "HS75", "HS100", "HS150", "HS200", "HS250", "HS300" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -13103,6 +13154,7 @@
     "namePrefix" : "L",
     "description" : "Ferrite core toroidal inductor mounted vertically",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them, drawn edge-on: 'Length' (8mm) is its thickness along the line between the points and 'Width' (14mm) its diameter", "It has no standing mode: keep the control points at least 'Length' apart, or the body is drawn past the holes" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -13282,7 +13334,7 @@
     "namePrefix" : "TR",
     "description" : "Miniature PCB-mount signal transformer with EI core",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the top primary pin; with 'Orientation' DEFAULT the primary pins run down from it and the secondary pins form a matching column 'Winding Spacing' to the right. Each winding spans 2 x 'Lead Spacing', with a centre tap pin midway when 'Primary CT' or 'Secondary CT' is set and only its two ends otherwise. Pins are numbered down the primary, then down the secondary, and the other orientations rotate this around the first pin" ],
+    "notes" : [ "The first control point is the top primary pin; with 'Orientation' DEFAULT the primary pins run down from it and the secondary pins form a matching column 'Winding Spacing' to the right. Each winding spans 2 x 'Lead Spacing', with a centre tap pin midway when 'Primary CT' or 'Secondary CT' is set and only its two ends otherwise. Pins are numbered down the primary, then down the secondary, and the other orientations rotate this around the first pin", "'Primary CT' and 'Secondary CT' are on by default, giving six pins: 1 to 3 on the primary with 2 the centre tap, and 4 to 6 on the secondary with 5 the tap. Turning a tap off removes its pin and renumbers the pins after it" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -13421,7 +13473,7 @@
     "namePrefix" : "C",
     "description" : "Multi-section vertically mounted electrolytic capacitor, similar to JJ, CE and others",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Each entry in 'Value' is one section; '+1', '+2', ... are the positive lugs of the sections in the order of the entries, and all sections share the '-' lug", "The '-' lug is the anchor and the can is centred below it in DEFAULT 'Orientation'. With one section the '+' lug is 0.4 x 'Diameter' straight below the anchor; with two the '+' lugs sit 0.3 x 'Diameter' below it, one to the right and one to the left; with three or more all lugs lie evenly spaced clockwise from the anchor on a circle of 0.6 x 'Diameter' whose top is the anchor. The other orientations rotate this around the anchor" ],
+    "notes" : [ "Each entry in 'Value' is one section; '+1', '+2', ... are the positive lugs of the sections in the order of the entries, and all sections share the '-' lug", "The '-' lug is the anchor and the can is centred below it in DEFAULT 'Orientation'. With one section the '+' lug is 0.4 x 'Diameter' straight below the anchor; with two the '+' lugs sit 0.3 x 'Diameter' below it, one to the right and one to the left; with three or more all lugs lie evenly spaced clockwise from the anchor on a circle of 0.6 x 'Diameter' whose top is the anchor. The other orientations rotate this around the anchor", "'Value' is written as one capacitance per section separated by slashes, e.g. 50uF/50uF/25uF, and the number of entries sets the number of '+' lugs; a new part has three sections" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -13481,7 +13533,9 @@
       "defaultValue" : "#759DAF"
     }, {
       "name" : "Value",
-      "type" : "Capacitance[]"
+      "type" : "Capacitance[]",
+      "format" : "(value)(unit) per entry, entries separated by /, e.g. 50uF/50uF",
+      "possibleUnits" : [ "pF", "nF", "uF", "mF", "F" ]
     }, {
       "name" : "Voltage",
       "type" : "Voltage",
@@ -13510,7 +13564,7 @@
     "namePrefix" : "VR",
     "description" : "Metal body panel mount potentiometer with solder lugs or PCB terminals (Alpha, CTS, Bourns)",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Leave 'View' at its default, ShaftDown, unless asked otherwise: the pot is seen from the back, and with 'Orientation' DEFAULT its lugs face down", "The first control point is the anchor; with 'Orientation' DEFAULT the other two lugs run to the right of it 'Spacing' apart, and the other orientations rotate this around the anchor", "Orient the pot so its lugs face the rest of the circuit: they face down in DEFAULT, left in _90, up in _180 and right in _270", "Unless told otherwise, use one of two standard sizes, picked by the type of circuit and the space available: the 25mm pot, which the defaults already describe ('Diameter' 1in, 'Spacing' 0.3in), or the 16mm pot ('Diameter' 16mm, 'Spacing' 0.2in)" ],
+    "notes" : [ "Leave 'View' at its default, ShaftDown, unless asked otherwise: the pot is seen from the back, and with 'Orientation' DEFAULT its lugs face down", "The first control point is the anchor; with 'Orientation' DEFAULT the other two lugs run to the right of it 'Spacing' apart, and the other orientations rotate this around the anchor", "Orient the pot so its lugs face the rest of the circuit: they face down in DEFAULT, left in _90, up in _180 and right in _270", "Unless told otherwise, use one of two standard sizes, picked by the type of circuit and the space available: the 25mm pot, which the defaults already describe ('Diameter' 1in, 'Spacing' 0.3in), or the 16mm pot ('Diameter' 16mm, 'Spacing' 0.2in)", "The netlist names the lugs by number and the middle control point is always the wiper, lug 2. With 'View' ShaftDown or TerminalsDown the anchor is lug 3 and the far lug is lug 1; with ShaftUp or TerminalsUp the anchor is lug 1" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -13674,6 +13728,7 @@
     "namePrefix" : "VR",
     "description" : "9mm Alpha style miniature potentiometers",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The three pins are in a row 0.1in apart, running right from the first control point with 'Orientation' DEFAULT; the other orientations rotate this around it. The first point is pin 3, the middle one the wiper, pin 2, and the last pin 1, which is how the netlist names them", "The body is centred on the wiper pin and lies above the row in DEFAULT 'Orientation'; a RIGHT_ANGLED pot's shaft points up, away from the pins" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -13845,7 +13900,7 @@
     "namePrefix" : "C",
     "description" : "Vertically mounted tantalum capacitor",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side" ],
+    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side", "The first control point is the '+' lead and the '+' mark is drawn on its side. 'Invert Polarity' only moves the mark to the second point, and the netlist names the leads '1' and '2' either way, so leave it off and put the '+' lead first" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -13957,7 +14012,7 @@
     "namePrefix" : "VR",
     "description" : "Various types of board mounted trimmer potentiometers",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the third lug is 0.2in below it (0.4in for FLAT_XLARGE) and the wiper sits halfway between them, offset to the right by 0.2in for FLAT_SMALL and FLAT_XSMALL, 0.4in for FLAT_SMALL2 and FLAT_LARGE, 0.5in for FLAT_XLARGE, 0.1in for VERTICAL_OFFSET, 0.2in for VERTICAL_OFFSET_BIG_GAP and not at all for VERTICAL_INLINE. The other orientations rotate this around the anchor" ],
+    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the third lug is 0.2in below it (0.4in for FLAT_XLARGE) and the wiper sits halfway between them, offset to the right by 0.2in for FLAT_SMALL and FLAT_XSMALL, 0.4in for FLAT_SMALL2 and FLAT_LARGE, 0.5in for FLAT_XLARGE, 0.1in for VERTICAL_OFFSET, 0.2in for VERTICAL_OFFSET_BIG_GAP and not at all for VERTICAL_INLINE. The other orientations rotate this around the anchor", "The control points are, in order, pin 1 (the anchor), pin 2 (the wiper) and pin 3, and the netlist names them '1', '2' and '3'" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14021,6 +14076,7 @@
     "namePrefix" : "C",
     "description" : "Surface mount capacitor",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The two control points are the end caps, the 'Size' length less 0.8mm apart (2.4mm on _1206): the second is below the first with 'Orientation' DEFAULT, left of it with _90, above it with _180 and right of it with _270", "It has no copper of its own; Gerber export puts only its outline on the silkscreen of its 'Board Side'. On a PCB put a Solder Pad with 'Hole Type' NONE under each end, its 'Layer' set to the same side ('Board Side' defaults to _2, Top; Solder Pad to _1, Bottom)" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14084,6 +14140,7 @@
     "namePrefix" : "R",
     "description" : "Surface mount resistor",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The two control points are the end caps, the 'Size' length less 0.8mm apart (2.4mm on _1206): the second is below the first with 'Orientation' DEFAULT, left of it with _90, above it with _180 and right of it with _270", "It has no copper of its own; Gerber export puts only its outline on the silkscreen of its 'Board Side'. On a PCB put a Solder Pad with 'Hole Type' NONE under each end, its 'Layer' set to the same side ('Board Side' defaults to _2, Top; Solder Pad to _1, Bottom)" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14147,6 +14204,7 @@
     "namePrefix" : "Q",
     "description" : "Bipolar junction transistor schematic symbol",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor terminal. 'Orientation' _90, _180 and _270 turn the other terminals clockwise around it, then 'Flip' X mirrors them left to right and Y top to bottom across it. One more control point places the label and connects nothing", "The terminals are not joined inside the symbol; each connects only to a wire end or terminal that lands on it", "In 'Orientation' DEFAULT point 0 is the base, on the left, and points 1 and 2 are 0.2in to the right and 0.2in above and below it. With 'Polarity' NPN point 1 is the collector and point 2 the emitter; PNP swaps them", "Netlists name the terminals 1 (point 0, the base), 2 and 3, like the other three-leg symbols" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -14184,16 +14242,8 @@
       "type" : "String"
     } ],
     "pinout" : {
-      "pins" : [ {
-        "i" : 0,
-        "label" : ".0"
-      }, {
-        "i" : 1,
-        "label" : ".1"
-      }, {
-        "i" : 2,
-        "label" : ".2"
-      } ]
+      "pinCount" : 3,
+      "labels" : "sequential"
     }
   }, {
     "name" : "Battery (Schematic)",
@@ -14202,6 +14252,7 @@
     "namePrefix" : "B",
     "description" : "Battery schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the + terminal, beside the long plate, and the second is -; netlists name them + and -" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14286,6 +14337,7 @@
     "namePrefix" : "LMP",
     "description" : "Bulb schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "Netlists name the ends + (first control point) and -, although a bulb has no polarity" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14370,6 +14422,7 @@
     "namePrefix" : "BZ",
     "description" : "Buzzer schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the + terminal and the second is -; netlists name them + and -" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14454,6 +14507,7 @@
     "namePrefix" : "C",
     "description" : "Capacitor schematic symbol with an optional polarity sign",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "With 'Polarized' on, the first control point is + and the second -, and netlists name them so; otherwise they are named 1 and 2" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14554,6 +14608,7 @@
     "namePrefix" : "I",
     "description" : "Current Source schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the + terminal and the second is -; netlists name them + and -" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14643,6 +14698,7 @@
     "namePrefix" : "D",
     "description" : "Diode schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the anode and the second the cathode, named A and K in netlists" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -14714,6 +14770,7 @@
     "namePrefix" : "V",
     "description" : "Diode tube symbol",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor, at the control grid on tubes that have one. 'Flip' X or Y first mirrors the terminals across it, then 'Orientation' _90, _180 and _270 turn them clockwise around it. Netlists name each terminal by its control point index plus 1", "Heater terminals exist only while 'Heaters' is on; leave it off when the heaters are drawn elsewhere. The electrodes are not joined inside the symbol", "Point 0 is only an anchor, not a terminal. In 'Orientation' DEFAULT point 1, the plate, is 0.3in right of and 0.3in above it; points 2, 3 and 4 sit in a row 0.3in below it at 0.2, 0.3 and 0.4in to the right: 2 is the cathode and 3 and 4 are the heater ends. With 'Directly heated' points 2 and 4 are the filament ends and point 3 connects nothing" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -14825,6 +14882,7 @@
     "namePrefix" : "V",
     "description" : "Duo-diode tube symbol",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor, at the control grid on tubes that have one. 'Flip' X or Y first mirrors the terminals across it, then 'Orientation' _90, _180 and _270 turn them clockwise around it. Netlists name each terminal by its control point index plus 1", "Heater terminals exist only while 'Heaters' is on; leave it off when the heaters are drawn elsewhere. The electrodes are not joined inside the symbol", "Point 0 is only an anchor, not a terminal. In 'Orientation' DEFAULT the two plates are points 1 and 5, 0.3in above it at 0.2 and 0.4in to the right; points 2, 3 and 4 sit in a row 0.3in below it at 0.2, 0.3 and 0.4in to the right: 2 is the shared cathode and 3 and 4 are the heater ends. With 'Directly heated' points 2 and 4 are the filament ends and point 3 connects nothing" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -14945,6 +15003,7 @@
     "namePrefix" : "F",
     "description" : "Fuse schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "Netlists name the ends 1 and 2, for the first and second control point" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15024,7 +15083,7 @@
     "namePrefix" : "GND",
     "description" : "Ground schematic symbol",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "Every Ground Symbol is the same GND node, so give each ground point its own nearby symbol rather than wiring the grounds together" ],
+    "notes" : [ "Every Ground Symbol is the same GND node, so give each ground point its own nearby symbol rather than wiring the grounds together", "It also joins every Common Node whose 'Value' is exactly GND, and netlists name the node GND", "Its single control point is the connection at the top of the symbol, which hangs below it in 'Orientation' DEFAULT; _90, _180 and _270 turn it clockwise around the point" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -15065,6 +15124,7 @@
     "namePrefix" : "IC",
     "description" : "IC symbol with 3 or 5 contacts",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Point 0 is the top input and point 1 the bottom input, 0.2in below it; point 2, the output, is 0.6in right of point 0 and 0.1in below it. With 'Contacts' _5, the default, points 3 and 4 are supply terminals 0.3in right of point 0, 0.1in above it and 0.3in below it. Netlists name them 1 to 5", "Point 0 is drawn as the - input and point 1 as +; 'Flip' swaps only those marks, not the terminals. The symbol cannot be rotated, so lay out signals flowing left to right" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15117,6 +15177,7 @@
     "namePrefix" : "L",
     "description" : "Inductor schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "Netlists name the ends 1 and 2, for the first and second control point" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15205,6 +15266,7 @@
     "namePrefix" : "Q",
     "description" : "JFET transistor schematic symbol",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor terminal. 'Orientation' _90, _180 and _270 turn the other terminals clockwise around it, then 'Flip' X mirrors them left to right and Y top to bottom across it. One more control point places the label and connects nothing", "The terminals are not joined inside the symbol; each connects only to a wire end or terminal that lands on it", "In 'Orientation' DEFAULT point 0 is the gate, on the left, and points 1 and 2, the two ends of the channel, are 0.2in to the right and 0.2in above and below it; netlists name them 1, 2 and 3. 'Channel' NEGATIVE is N-channel and POSITIVE P-channel" ],
     "properties" : [ {
       "name" : "Channel",
       "type" : "FETPolarity",
@@ -15252,6 +15314,7 @@
     "namePrefix" : "D",
     "description" : "LED schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the anode and the second the cathode, named A and K in netlists" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15323,6 +15386,7 @@
     "namePrefix" : "LG",
     "description" : "Basic logic gate schematic symbols",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "'Type' defaults to Not. Not and Buffer have input point 0 and output point 1, 0.6in to its right; the other types have inputs 0 and 1, 0.2in apart vertically, and output 2, 0.6in right of point 0 and 0.1in below it. Netlists name them 1, 2 and 3", "The symbol cannot be rotated or mirrored, so lay out signals flowing left to right" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15414,6 +15478,7 @@
     "namePrefix" : "Q",
     "description" : "MOSFET transistor schematic symbol",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor terminal. 'Orientation' _90, _180 and _270 turn the other terminals clockwise around it, then 'Flip' X mirrors them left to right and Y top to bottom across it. One more control point places the label and connects nothing", "The terminals are not joined inside the symbol; each connects only to a wire end or terminal that lands on it", "In 'Orientation' DEFAULT point 0 is the gate, on the left, and points 1 and 2, the two ends of the channel, are 0.2in to the right and 0.2in above and below it; netlists name them 1, 2 and 3. 'Channel' NEGATIVE is N-channel and POSITIVE P-channel" ],
     "properties" : [ {
       "name" : "Channel",
       "type" : "FETPolarity",
@@ -15461,6 +15526,7 @@
     "namePrefix" : "V",
     "description" : "Pentode tube symbol",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor, at the control grid on tubes that have one. 'Flip' X or Y first mirrors the terminals across it, then 'Orientation' _90, _180 and _270 turn them clockwise around it. Netlists name each terminal by its control point index plus 1", "Heater terminals exist only while 'Heaters' is on; leave it off when the heaters are drawn elsewhere. The electrodes are not joined inside the symbol", "In 'Orientation' DEFAULT point 0 is the control grid; point 1, the plate, is 0.3in right of and 0.4in above it; point 2, the cathode, is 0.2in right and 0.2in below; point 3, the screen grid, is 0.6in right and 0.1in above; point 4, the suppressor grid, is 0.2in above point 0; points 5 and 6, the heater ends, are 0.2in below it at 0.3 and 0.4in to the right", "'Suppressor grid' is on by default. Turned off, the suppressor is drawn tied to the cathode inside the envelope and point 4 connects nothing" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -15557,6 +15623,7 @@
     "namePrefix" : "J",
     "description" : "Connectors typically used for analog audio signals",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor terminal. 'Orientation' _90, _180 and _270 turn the other terminals clockwise around it, then 'Flip' X mirrors them left to right and Y top to bottom across it. One more control point places the label and connects nothing", "The terminals are not joined inside the symbol; each connects only to a wire end or terminal that lands on it", "In 'Orientation' DEFAULT point 0 is the Tip terminal and the Sleeve terminal is 0.2in below it. With 'Type' STEREO the Ring terminal sits between them, 0.1in below Tip; on MONO that point is not a terminal. Netlists name them Tip, Ring and Sleeve" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -15629,6 +15696,7 @@
     "namePrefix" : "D",
     "description" : "Photo Diode schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the anode and the second the cathode, named A and K in netlists" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15700,6 +15768,7 @@
     "namePrefix" : "VR",
     "description" : "Potentiometer symbol",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor terminal. 'Orientation' _90, _180 and _270 turn the other terminals clockwise around it, then 'Flip' X mirrors them left to right and Y top to bottom across it. One more control point places the label and connects nothing", "The terminals are not joined inside the symbol; each connects only to a wire end or terminal that lands on it", "In 'Orientation' DEFAULT point 0 is the wiper, on the left, and points 1 and 2, the ends of the track, are 0.2in to the right and 0.2in above and below it. Netlists name them 1 (wiper), 2 and 3, unlike a physical pot whose wiper is lug 2", "The track drawn between the two ends does not connect them to each other or to the wiper" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -15747,6 +15816,7 @@
     "namePrefix" : "R",
     "description" : "Resistor schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "Netlists name the ends 1 and 2, for the first and second control point" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15832,6 +15902,7 @@
     "namePrefix" : "LN",
     "description" : "Line with rounded right angle turns and optional arrows",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "Its first and last control points always connect like a wire, in netlists and in Highlight Connected Areas, whatever its 'Style' and arrows, so use it for schematic wiring; for an annotation arrow or a dashed outline use Line, which then connects nothing", "End it exactly on a terminal or on the end of another wire; an end that lands partway along another wire does not connect to it. Never run it from one terminal of a part to another terminal of the same part, as that shorts the part", "The route passes through every control point: from each point it runs horizontally to the next point's column and then vertically to it, so each point in between is a corner, and one in line with its neighbour removes a segment. 'Point Count' THREE, FOUR or FIVE sets how many points there are" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15926,6 +15997,7 @@
     "namePrefix" : "D",
     "description" : "Schottky diode schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the anode and the second the cathode, named A and K in netlists" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -15997,6 +16069,7 @@
     "namePrefix" : "SW",
     "description" : "Schematic symbol of various types of latching switches",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Point 0 is the common terminal of the first pole and its throws are the next points, 0.3in to the right, 0.1in apart from top to bottom and centred on the common. Each further pole repeats this below, its common next in point order, and 'Orientation' turns the whole switch clockwise. Netlists name each terminal by its control point index plus 1", "Position n connects each common to its nth throw. In _2x3xOFF the middle position connects nothing, and in _3x5xSHORT positions 2 and 4 connect the common to two neighbouring throws at once", "'Selected Position' is empty by default, and a switch with no selected position connects none of its terminals in Highlight Connected Areas or in a netlist built for the current switch state. Netlists that include switches go through every position on their own, so it need not be set for analysis" ],
     "properties" : [ {
       "name" : "Configuration",
       "type" : "SwitchConfiguration",
@@ -16432,7 +16505,7 @@
     "namePrefix" : "L",
     "description" : "Transformer coil symbol. Use multiple instances together with \"Transformer Core\"<br>to draw transformer schematics.",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The two control points are the ends of the winding, 'Size' apart: in 'Orientation' DEFAULT the second is below the first and the winding is drawn to the right of them, and _90, _180 and _270 turn this clockwise, putting the second point to the left of, above and to the right of the first" ],
+    "notes" : [ "The two control points are the ends of the winding, 'Size' apart: in 'Orientation' DEFAULT the second is below the first and the winding is drawn to the right of them, and _90, _180 and _270 turn this clockwise, putting the second point to the left of, above and to the right of the first", "Each coil is a separate two-terminal part with its ends named 1 and 2 in netlists; a Transformer Core drawn next to coils neither couples nor connects them" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -16469,6 +16542,7 @@
     "namePrefix" : "T",
     "description" : "Transformer core symbol. Use multiple instances together with \"Transformer Coil\"<br>to draw transformer schematics.",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "Drawing only: its two control points are the ends of the core lines, it connects nothing and it does not join the coils beside it" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -16485,6 +16559,7 @@
     "namePrefix" : "V",
     "description" : "Triode tube symbol",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Control point 0 is the anchor, at the control grid on tubes that have one. 'Flip' X or Y first mirrors the terminals across it, then 'Orientation' _90, _180 and _270 turn them clockwise around it. Netlists name each terminal by its control point index plus 1", "Heater terminals exist only while 'Heaters' is on; leave it off when the heaters are drawn elsewhere. The electrodes are not joined inside the symbol", "In 'Orientation' DEFAULT point 0 is the grid; point 1, the plate, is 0.3in right of and 0.3in above it; points 2, 3 and 4 sit in a row 0.3in below it at 0.2, 0.3 and 0.4in to the right: 2 is the cathode and 3 and 4 are the heater ends. With 'Directly heated' points 2 and 4 are the filament ends and point 3 connects nothing", "For a dual triode such as a 12AX7, draw each half as its own symbol with 'Envelope' SECTION_A on one and SECTION_B on the other" ],
     "properties" : [ {
       "name" : "Color",
       "type" : "Color",
@@ -16586,6 +16661,7 @@
     "namePrefix" : "V",
     "description" : "Voltage Source schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the + terminal and the second is -; netlists name them + and -. 'Source Type' DC draws + and - signs, AC a sine wave" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -16675,6 +16751,7 @@
     "namePrefix" : "D",
     "description" : "Zener diode schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "The first control point is the anode and the second the cathode, named A and K in netlists" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -16746,6 +16823,7 @@
     "namePrefix" : "BR",
     "description" : "Few variations of bridge rectifier chips",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The four control points are pins 1 to 4, named 1, 2, 3, 4 in the netlist: pin 1 is +, pins 2 and 3 are the AC (~) inputs and pin 4 is -. The first control point is pin 1, and the other orientations rotate the layout clockwise around it", "With 'Orientation' DEFAULT, 'Type' MiniDIP1 (0.3in x 0.2in) and MiniRound1 (0.2in square) put pin 2 right of pin 1, pin 3 below pin 2 and pin 4 below pin 1, so + and - share the left side; MiniDIP2, MiniRound2 and SquareBR3 (0.425in square) swap pins 3 and 4, putting + and - on a diagonal; InLine runs the four pins straight down 0.2in apart" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -16822,7 +16900,7 @@
     "namePrefix" : "IC",
     "description" : "Dual-in-line package IC",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the first row of pins runs down from it 'Pin Spacing' apart, the second row sits 'Row Spacing' to the right and the notch is at the anchor's end. The other orientations rotate this around the anchor", "'Pin Names' is a comma-separated list of pin names in pin-number order, starting with pin 1 next to the notch; a pin without a name is called by its number. Pins named alike up to a trailing '_1', '_2' are one net inside the package, e.g. GND_1 and GND_2, while 1IN- and 2IN- are inputs of two separate sections", "A datasheet model is a part number such as TL072 or NE555 and sets 'Pins', 'Row Spacing', 'Pin Names' and 'Value'. Set 'Value' to the same part number together with the model" ],
+    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the first row of pins runs down from it 'Pin Spacing' apart, the second row sits 'Row Spacing' to the right and the notch is at the anchor's end. The other orientations rotate this around the anchor", "'Pin Names' is a comma-separated list of pin names in pin-number order, starting with pin 1 next to the notch; a pin without a name is called by its number. Pins named alike up to a trailing '_1', '_2' are one net inside the package, e.g. GND_1 and GND_2, while 1IN- and 2IN- are inputs of two separate sections", "A datasheet model is a part number such as TL072 or NE555 and sets 'Pins', 'Row Spacing', 'Pin Names' and 'Value'. Set 'Value' to the same part number together with the model", "'Pin Labels' also decides which control point is which pin number, and so which 'Pin Names' entry and netlist name each pin gets. With NO, NAMES (default) and DIP, pins 1 to n/2 run down the first row and the rest come back up the second, the normal IC top view; DIP_MIRROR is the solder-side view, pin 1 at the top of the second row; CONNECTOR numbers a two-row header across the rows, odd pins in the first row and even in the second, and CONNECTOR_MIRROR the other way round" ],
     "datasheetModels" : [ "BL3207", "BL3208A", "BL3208B", "MN3005", "MN3007", "MN3008", "MN3205", "MN3207", "MN3208", "V3207", "MN3101", "MN3102", "V3102", "74HC14", "74HC4051", "74HC4052", "74HC4053", "CD4001", "CD40106", "CD4011", "CD4013", "CD4016", "CD4017", "CD4040", "CD4046", "CD4049", "CD4051", "CD4052", "CD4053", "CD4060", "CD4066", "CD4069", "CD4093", "ICL7660", "LT1054", "MAX1044", "TC1044", "LM311", "LM339", "LM393", "NE570", "NE571", "PT2399", "SA571", "ATmega328P", "ATtiny13A", "ATtiny85", "AS2164", "AS3080", "CA3080", "LM13600", "LM13700", "SSM2164", "V2164", "JRC4558", "LF353", "LM358", "LM4562", "LM833", "LME49720", "MC1458", "NE5532", "OP275", "OPA2132", "OPA2134", "OPA2227", "OPA2604", "RC4558", "RC4580", "TL022", "TL062", "TL072", "TL082", "LF347", "LM324", "OPA4132", "OPA4134", "TL064", "TL074", "TL084", "CA3140", "LF351", "LF356", "LM308", "LM741", "NE5534", "OP07", "OPA132", "OPA134", "TL061", "TL071", "TL081", "UA741", "4N25", "4N35", "6N137", "6N138", "6N139", "H11L1", "PC817", "LM380", "LM386", "TDA2822", "TDA7052", "ICM7555", "ICM7556", "LM555", "NE555", "NE556", "TLC555", "TLC556" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -17090,7 +17168,7 @@
     "namePrefix" : "D",
     "description" : "Glass diode, like most small signal diodes.",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.2in by default) the part is drawn standing, its body over the first point, or over the second with 'Reverse (standing)'; to keep it lying on a tighter footprint, reduce 'Length'", "A datasheet model is a part number such as 1N4148, BAT46 or 1N34A and sets 'Value', 'Length', 'Width' and the body colours to match its package; set 'Value' to the same part number together with the model" ],
+    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.2in by default) the part is drawn standing, its body over the first point, or over the second with 'Reverse (standing)'; to keep it lying on a tighter footprint, reduce 'Length'", "A datasheet model is a part number such as 1N4148, BAT46 or 1N34A and sets 'Value', 'Length', 'Width' and the body colours to match its package; set 'Value' to the same part number together with the model", "The first control point is the anode and the second the cathode; the netlist names them A and K. The band is drawn at the cathode end" ],
     "datasheetModels" : [ "BYV26C", "BYV26E", "1N270", "1N34A", "1N60", "1N60P", "AA119", "AA143", "OA47", "OA90", "OA91", "OA95", "1N5711", "BAT41", "BAT42", "BAT43", "BAT46", "BAT48", "BAT85", "BAT86", "1N3600", "1N4148", "1N4151", "1N4448", "1N914", "1N916", "1S1588", "1S2473", "1SS133", "BA221", "BAV21", "MA150", "MA856", "1N4728A", "1N4729A", "1N4730A", "1N4731A", "1N4732A", "1N4733A", "1N4734A", "1N4735A", "1N4736A", "1N4737A", "1N4738A", "1N4739A", "1N4740A", "1N4741A", "1N4742A", "1N4743A", "1N4744A", "1N4745A", "1N4746A", "1N4747A", "1N4748A", "1N4749A", "1N4750A", "1N4751A", "1N4752A", "1N4753A", "1N4754A", "1N4755A", "1N4756A", "1N4757A", "1N4758A", "1N4759A", "1N4760A", "1N4761A", "1N4762A", "1N4763A", "1N4764A", "1N5221B", "1N5222B", "1N5223B", "1N5224B", "1N5225B", "1N5226B", "1N5227B", "1N5228B", "1N5229B", "1N5230B", "1N5231B", "1N5232B", "1N5233B", "1N5234B", "1N5235B", "1N5236B", "1N5237B", "1N5238B", "1N5239B", "1N5240B", "1N5241B", "1N5242B", "1N5243B", "1N5244B", "1N5245B", "1N5246B", "1N5247B", "1N5248B", "1N5249B", "1N5250B", "1N5251B", "1N5252B", "1N5253B", "1N5254B", "1N5255B", "1N5256B", "1N5257B", "1N5258B", "1N5259B", "1N5260B", "1N5261B", "1N5262B", "1N5263B", "1N5264B", "1N5265B", "1N5266B", "1N5267B", "1N746A", "1N747A", "1N748A", "1N749A", "1N750A", "1N751A", "1N752A", "1N753A", "1N754A", "1N755A", "1N756A", "1N757A", "1N758A", "1N759A", "BZX55C10", "BZX55C11", "BZX55C12", "BZX55C13", "BZX55C15", "BZX55C16", "BZX55C18", "BZX55C20", "BZX55C22", "BZX55C24", "BZX55C27", "BZX55C2V4", "BZX55C2V7", "BZX55C30", "BZX55C33", "BZX55C36", "BZX55C39", "BZX55C3V0", "BZX55C3V3", "BZX55C3V6", "BZX55C3V9", "BZX55C43", "BZX55C47", "BZX55C4V3", "BZX55C4V7", "BZX55C51", "BZX55C56", "BZX55C5V1", "BZX55C5V6", "BZX55C62", "BZX55C68", "BZX55C6V2", "BZX55C6V8", "BZX55C75", "BZX55C7V5", "BZX55C8V2", "BZX55C9V1", "BZX79C10", "BZX79C11", "BZX79C12", "BZX79C13", "BZX79C15", "BZX79C16", "BZX79C18", "BZX79C20", "BZX79C22", "BZX79C24", "BZX79C27", "BZX79C2V4", "BZX79C2V7", "BZX79C30", "BZX79C33", "BZX79C36", "BZX79C39", "BZX79C3V0", "BZX79C3V3", "BZX79C3V6", "BZX79C3V9", "BZX79C43", "BZX79C47", "BZX79C4V3", "BZX79C4V7", "BZX79C51", "BZX79C56", "BZX79C5V1", "BZX79C5V6", "BZX79C62", "BZX79C68", "BZX79C6V2", "BZX79C6V8", "BZX79C75", "BZX79C7V5", "BZX79C8V2", "BZX79C9V1", "BZX85C10", "BZX85C11", "BZX85C12", "BZX85C13", "BZX85C15", "BZX85C16", "BZX85C18", "BZX85C20", "BZX85C22", "BZX85C24", "BZX85C27", "BZX85C30", "BZX85C33", "BZX85C36", "BZX85C39", "BZX85C3V3", "BZX85C3V6", "BZX85C3V9", "BZX85C43", "BZX85C47", "BZX85C4V3", "BZX85C4V7", "BZX85C51", "BZX85C56", "BZX85C5V1", "BZX85C5V6", "BZX85C62", "BZX85C68", "BZX85C6V2", "BZX85C6V8", "BZX85C75", "BZX85C7V5", "BZX85C8V2", "BZX85C9V1" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -17188,7 +17266,7 @@
     "namePrefix" : "D",
     "description" : "Plastic diode, like most rectifier, zener, schottky, etc.",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.25in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'", "A datasheet model is a part number such as 1N4007, 1N5819 or UF4007 and sets 'Value', 'Length', 'Width' and the body colours to match its package; set 'Value' to the same part number together with the model" ],
+    "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.25in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'", "A datasheet model is a part number such as 1N4007, 1N5819 or UF4007 and sets 'Value', 'Length', 'Width' and the body colours to match its package; set 'Value' to the same part number together with the model", "The first control point is the anode and the second the cathode; the netlist names them A and K. The band is drawn at the cathode end" ],
     "datasheetModels" : [ "1N4933", "1N4934", "1N4935", "1N4936", "1N4937", "BA157", "BA158", "BA159", "BY399", "FR101", "FR102", "FR103", "FR104", "FR105", "FR106", "FR107", "HER101", "HER102", "HER103", "HER104", "HER105", "HER106", "HER107", "HER108", "MUR120", "MUR140", "MUR160", "MUR460", "UF4001", "UF4002", "UF4003", "UF4004", "UF4005", "UF4006", "UF4007", "UF5400", "UF5401", "UF5402", "UF5404", "UF5406", "UF5407", "UF5408", "1N4001", "1N4002", "1N4003", "1N4004", "1N4005", "1N4006", "1N4007", "1N5391", "1N5392", "1N5393", "1N5394", "1N5395", "1N5396", "1N5397", "1N5398", "1N5399", "1N5400", "1N5401", "1N5402", "1N5404", "1N5406", "1N5407", "1N5408", "6A10", "BY255", "11DQ04", "1N5817", "1N5818", "1N5819", "1N5820", "1N5821", "1N5822", "SB120", "SB130", "SB140", "SB150", "SB160", "SB560", "SR160" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -17281,7 +17359,7 @@
     "namePrefix" : "D",
     "description" : "Light Emitting Diode",
     "creationMethod" : "POINT_BY_POINT",
-    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Size' is the lens diameter seen from above; 'Width' is used only when 'Shape' is RECTANGLE" ],
+    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Size' is the lens diameter seen from above; 'Width' is used only when 'Shape' is RECTANGLE", "The first control point is the anode and the second the cathode; the netlist names them A and K" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -17370,7 +17448,7 @@
     "namePrefix" : "IC",
     "description" : "Multiwatt package IC typically used for audio amplifiers of high power applications",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The leads are staggered in two rows and numbered alternately along the package: pin 1 is the first control point, pins 1, 3, 5, ... form the row bent forward in front of the body, away from the heatsink tab, and pins 2, 4, ... the row that leaves the body from underneath. 'Type' picks the package: Multiwatt 11 for LM3886 or TDA7265, Multiwatt 15 for TDA7293 or TDA7294", "'Pin Names' is a comma-separated list of pin names in pin-number order; a pin without a name is called by its number. Pins named alike up to a trailing '_1', '_2' are one net inside the package", "A datasheet model is a part number such as LM3886 and sets 'Type', 'Pin Names' and 'Value'. Set 'Value' to the same part number together with the model" ],
+    "notes" : [ "The leads are staggered in two rows and numbered alternately along the package: pin 1 is the first control point, pins 1, 3, 5, ... form the row bent forward in front of the body, away from the heatsink tab, and pins 2, 4, ... the row that leaves the body from underneath. 'Type' picks the package: Multiwatt 11 for LM3886 or TDA7265, Multiwatt 15 for TDA7293 or TDA7294", "'Pin Names' is a comma-separated list of pin names in pin-number order; a pin without a name is called by its number. Pins named alike up to a trailing '_1', '_2' are one net inside the package", "A datasheet model is a part number such as LM3886 and sets 'Type', 'Pin Names' and 'Value'. Set 'Value' to the same part number together with the model", "The metal tab is drawn only: it is not a terminal and is part of no net. Connect the pin it is tied to on the real part instead" ],
     "datasheetModels" : [ "LM3886", "TDA7265", "TDA7293", "TDA7294" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -17622,7 +17700,7 @@
     "namePrefix" : "Q",
     "description" : "Transistor with small metal body",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the third pin is 2 x 'Pin spacing' below it and the middle pin 'Pin spacing' below and 'Pin spacing' to the left, a triangle under the round can. 'Folded' puts the three pins in a straight line down from the anchor and lays the body flat on the right of them. The other orientations rotate this around the anchor", "On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in to land all three pins on holes", "'Pinout' values list pins 1, 2, 3 in control point order. Seen from above, a metal can's leads run counter-clockwise from the tab, which sits beside pin 1; most parts, silicon TO-18/TO-39 and germanium alike, are E-B-C" ],
+    "notes" : [ "Netlist pin names are the letters of 'Pinout' in control point order, e.g. E, B, C for BJT_EBC or I, G, O for REGULATOR_IGO. 'Pinout' is empty by default and the pins are then named 1, 2, 3 with no function, so always set it; a datasheet model sets it too", "The first control point is the anchor; with 'Orientation' DEFAULT the third pin is 2 x 'Pin spacing' below it and the middle pin 'Pin spacing' below and 'Pin spacing' to the left, a triangle under the round can. 'Folded' puts the three pins in a straight line down from the anchor and lays the body flat on the right of them. The other orientations rotate this around the anchor", "On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in to land all three pins on holes", "'Pinout' values list pins 1, 2, 3 in control point order. Seen from above, a metal can's leads run counter-clockwise from the tab, which sits beside pin 1; most parts, silicon TO-18/TO-39 and germanium alike, are E-B-C" ],
     "datasheetModels" : [ "2N1613", "2N1711", "2N2219A", "2N2222A", "2N2369A", "2N3053", "2N3866", "BC107", "BC108", "BC109", "BFY51", "2N2905A", "2N2907A", "BC177", "BC178", "BC179", "2N1306", "2N1308", "AC127", "AC176", "AC187", "2N1305", "2N1307", "2N404", "AC125", "AC126", "AC128", "AC188", "NKT275", "OC44", "OC45", "OC71", "OC75", "OC76", "OC81" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -18062,7 +18140,7 @@
     "namePrefix" : "Q",
     "description" : "Transistors with a hole for heat sink mounting",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor and pin 1; with 'Orientation' DEFAULT the three pins run straight down from it 0.1in apart, and the other orientations rotate this around the anchor", "'Pinout' values list the pins as a datasheet does, facing the printed front with the metal back away and the legs down, left to right; BD139-style parts are E-C-B" ],
+    "notes" : [ "Netlist pin names are the letters of 'Pinout' in control point order, e.g. E, B, C for BJT_EBC or I, G, O for REGULATOR_IGO. 'Pinout' is empty by default and the pins are then named 1, 2, 3 with no function, so always set it; a datasheet model sets it too", "The first control point is the anchor and pin 1; with 'Orientation' DEFAULT the three pins run straight down from it 0.1in apart, and the other orientations rotate this around the anchor", "'Pinout' values list the pins as a datasheet does, facing the printed front with the metal back away and the legs down, left to right; BD139-style parts are E-C-B" ],
     "datasheetModels" : [ "2SC3423", "2SD669A", "BD135", "BD137", "BD139", "BD237", "BF469", "KSC3503", "MJE180", "MJE340", "2SA1360", "2SB649A", "BD136", "BD138", "BD140", "BD238", "BF470", "KSA1381", "MJE170", "MJE350", "BD681", "BD682" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -18498,7 +18576,7 @@
     "namePrefix" : "Q",
     "description" : "Transistors with metal tab for heat sink mounting",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the three pins run straight down from it 0.1in apart, and the other orientations rotate this around the anchor", "Seen from above, the metal tab is on the right of the pin row in DEFAULT orientation and the printed front faces left; 'Folded' lays the body flat on the right of the pin row, 'Lead Length' away from it, with the tab and its mounting hole at the far end", "'Pinout' values list the pins as a datasheet does, facing the printed front with the legs down, left to right; pick the value that matches the part's datasheet as written" ],
+    "notes" : [ "Netlist pin names are the letters of 'Pinout' in control point order, e.g. E, B, C for BJT_EBC or I, G, O for REGULATOR_IGO. 'Pinout' is empty by default and the pins are then named 1, 2, 3 with no function, so always set it; a datasheet model sets it too", "The first control point is the anchor; with 'Orientation' DEFAULT the three pins run straight down from it 0.1in apart, and the other orientations rotate this around the anchor", "Seen from above, the metal tab is on the right of the pin row in DEFAULT orientation and the printed front faces left; 'Folded' lays the body flat on the right of the pin row, 'Lead Length' away from it, with the tab and its mounting hole at the far end", "'Pinout' values list the pins as a datasheet does, facing the printed front with the legs down, left to right; pick the value that matches the part's datasheet as written", "The metal tab is drawn only: it is not a terminal and is part of no net. Connect the pin it is tied to on the real part instead" ],
     "datasheetModels" : [ "BD243C", "BD911", "MJE15028", "MJE15030", "MJE15032", "MJE3055T", "TIP29C", "TIP31C", "TIP41C", "BD244C", "BD912", "MJE15029", "MJE15031", "MJE15033", "MJE2955T", "TIP30C", "TIP32C", "TIP42C", "TIP120", "TIP121", "TIP122", "TIP125", "TIP126", "TIP127", "FQP30N06L", "IRF3205", "IRF510", "IRF520", "IRF530", "IRF540N", "IRF610", "IRF640", "IRF840", "IRFZ44N", "IRLZ44N", "IRF9510", "IRF9520", "IRF9530", "IRF9540N", "IRF9610", "IRF9640", "7805", "7806", "7808", "7809", "7812", "7815", "7818", "7824", "LD1117V", "LD1117V33", "LD1117V50", "LM1084-ADJ", "LM1085-ADJ", "LM1086-3.3", "LM1086-5.0", "LM1086-ADJ", "LM1117T-3.3", "LM1117T-5.0", "LM1117T-ADJ", "LM2940CT-12", "LM2940CT-5.0", "LM317T", "LM338T", "LM350T", "7905", "7906", "7908", "7909", "7912", "7915", "7918", "7924", "LM337T" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -18944,7 +19022,7 @@
     "namePrefix" : "Q",
     "description" : "Transistor with large metal body",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is pin 1; with 'Orientation' DEFAULT pin 2 is 10.9mm below it and the mounting holes lie left and right of the pins, which sit 1.8mm left of the case centre. The third control point is the case, at the centre of the left mounting hole: connect a wire or solder lug there to reach the collector", "'Pinout' values list pin 1, pin 2, then the case, e.g. B-E-C for a 2N3055 whose case is the collector" ],
+    "notes" : [ "The first control point is pin 1; with 'Orientation' DEFAULT pin 2 is 10.9mm below it and the mounting holes lie left and right of the pins, which sit 1.8mm left of the case centre. The third control point is the case, at the centre of the left mounting hole: connect a wire or solder lug there to reach the collector", "'Pinout' values list pin 1, pin 2, then the case, e.g. B-E-C for a 2N3055 whose case is the collector", "Netlist pin names are the letters of 'Pinout' for pin 1, pin 2 and the case, e.g. B, E, C for BJT_BEC. 'Pinout' is empty by default and the pins are then named 1, 2, 3 with no function, so always set it; a datasheet model sets it too" ],
     "datasheetModels" : [ "2N3055", "2N3442", "2N3773", "MJ15003", "MJ15015", "MJ15022", "MJ15024", "2N6609", "MJ15004", "MJ15016", "MJ15023", "MJ15025", "MJ2955", "MJ11016", "MJ11032", "MJ11015", "MJ11033", "IRF150", "LM309K", "LM317K", "LM323K", "LM338K", "LM340K-12", "LM340K-15", "LM340K-5.0", "LM350K", "LM337K" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -19365,7 +19443,7 @@
     "namePrefix" : "Q",
     "description" : "Transistor with small plastic or epoxy body",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the anchor; with 'Orientation' DEFAULT the three pins run straight down from it 'Pin spacing' apart, and the other orientations rotate this around the anchor", "Seen from above, the flat face is on the left of the pin row in DEFAULT orientation; 'Folded' lays the body flat on the right of the pin row instead", "'Pinout' values list the pins as a datasheet does, facing the flat side with the legs down, left to right; pick the value that matches the part's datasheet as written", "On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in, or use two or three jumpers acting as flexible leads and connecting TO-92 terminals to the holes on the board" ],
+    "notes" : [ "Netlist pin names are the letters of 'Pinout' in control point order, e.g. E, B, C for BJT_EBC or I, G, O for REGULATOR_IGO. 'Pinout' is empty by default and the pins are then named 1, 2, 3 with no function, so always set it; a datasheet model sets it too", "The first control point is the anchor; with 'Orientation' DEFAULT the three pins run straight down from it 'Pin spacing' apart, and the other orientations rotate this around the anchor", "Seen from above, the flat face is on the left of the pin row in DEFAULT orientation; 'Folded' lays the body flat on the right of the pin row instead", "'Pinout' values list the pins as a datasheet does, facing the flat side with the legs down, left to right; pick the value that matches the part's datasheet as written", "On a 0.1in grid board the default 0.05in 'Pin spacing' puts the middle pin between holes: set 'Pin spacing' to 0.1in, or use two or three jumpers acting as flexible leads and connecting TO-92 terminals to the holes on the board" ],
     "datasheetModels" : [ "2N3904", "2N4124", "2N4401", "2N5088", "2N5089", "2N5210", "2N5551", "2SC1815", "2SC1845", "2SC2240", "2SC2458", "2SC945", "BC182", "BC182L", "BC183", "BC184", "BC184L", "BC237", "BC238", "BC239", "BC337", "BC338", "BC546", "BC547", "BC548", "BC549", "BC550", "BC639", "BF199", "BF494", "KSC1845", "MPS5179", "MPSA06", "MPSA18", "MPSA42", "MPSH10", "P2N2222A", "PN2222A", "S8050", "S9013", "S9014", "S9018", "2N3906", "2N4126", "2N4403", "2N5087", "2N5401", "2SA1015", "2SA1048", "2SA733", "2SA970", "2SA992", "BC212", "BC212L", "BC213", "BC214", "BC214L", "BC327", "BC328", "BC556", "BC557", "BC558", "BC559", "BC560", "BC640", "KSA992", "KSP2907A", "KSP2907AC", "MPSA56", "MPSA92", "PN2907A", "S8550", "S9012", "S9015", "MPSA13", "MPSA14", "MPSA63", "MPSA64", "2N3819", "2N5457", "2N5458", "2N5459", "2N5484", "2N5485", "2N5486", "2SK170", "BF245A", "BF245B", "BF245C", "BF256A", "BF256B", "BF256C", "J111", "J112", "J113", "J201", "J202", "J310", "LSK170", "MPF102", "PN4416", "2N3820", "2N5460", "2N5461", "2N5462", "2SJ74", "J174", "J175", "J176", "J177", "LSJ74", "2N7000", "BS170", "LND150", "BS250", "78L05", "78L06", "78L08", "78L09", "78L12", "78L15", "LM2936Z-5.0", "LM317LZ", "LP2950-5.0", "LR8", "79L05", "79L06", "79L08", "79L09", "79L12", "79L15", "LM337LZ", "TL431" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -19801,6 +19879,7 @@
     "namePrefix" : "ELL",
     "description" : "Elliptical area",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Drawing only: it conducts nothing, connects nothing and never appears in the BOM", "The two control points are opposite corners of the shape's bounding box. With 'Dimension Mode' Explicit the first control point is the top-left corner and 'Explicit Length' (horizontal) and 'Explicit Width' (vertical) set the size", "Use for drawn areas and outlines; for a copper area on a PCB use Ground Fill" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -19903,6 +19982,7 @@
     "namePrefix" : "POLY",
     "description" : "Polygonal area",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Drawing only: it conducts nothing, connects nothing and never appears in the BOM", "Use for drawn areas and outlines; for a copper area on a PCB use Ground Fill", "Each control point is a corner, joined in order and closed back to the first; set 'Edges' (_3 to _8) first, then place every corner" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -19940,6 +20020,7 @@
     "namePrefix" : "RECT",
     "description" : "Rectangular area, with or without rounded edges",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "Drawing only: it conducts nothing, connects nothing and never appears in the BOM", "The two control points are opposite corners of the shape's bounding box. With 'Dimension Mode' Explicit the first control point is the top-left corner and 'Explicit Length' (horizontal) and 'Explicit Width' (vertical) set the size", "Use for drawn areas and outlines; for a copper area on a PCB use Ground Fill" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -19993,6 +20074,7 @@
     "namePrefix" : "J",
     "description" : "4-pin Jumbo ceramic tube socket for 211, 805 and 845 tubes",
     "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The first control point is the socket centre, not a pin. The four solder terminals are the next control points, on a circle of 98.5mm diameter around it: with 'Angle' 0, G is down-right of the centre, F1 down-left, P up-left and F2 up-right, 45 degrees off the axes, and the two mounting holes lie left and right of the centre. 'Angle' rotates this clockwise in degrees", "The netlist names the terminals G, F1, P and F2; F1 and F2 are the two filament ends and are separate nets" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",

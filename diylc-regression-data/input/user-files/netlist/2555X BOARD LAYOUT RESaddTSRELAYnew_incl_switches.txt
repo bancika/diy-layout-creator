@@ -39,16 +39,16 @@ Switch setup: [ SW1.ON1:SW6.ON1 ]
 	C29.2 <-> PRESENCE.1
 	C3.1 <-> R8.2 <-> R9.2
 	C3.2 <-> C4.2 <-> R5.2 <-> V1.6
-	C30.+ <-> C31.+ <-> C33.- <-> D10.A <-> D9.A <-> J30.J30Sleeve <-> R43.1 <-> V1.5
+	C30.+ <-> C31.+ <-> C33.- <-> D10.A <-> D9.A <-> J30.Sleeve <-> R43.1 <-> V1.5
 	C30.- <-> R36.1 <-> R37.1 <-> R42.1 <-> R43.2
 	C32.+1 <-> R34.2 <-> R35.2 <-> R40.2 <-> R41.2
 	C32.+2 <-> R41.1 <-> R48.1 <-> V6.6
-	C32.- <-> J29.J29Sleeve
+	C32.- <-> J29.Sleeve
 	C33.+1 <-> C33.+2 <-> D6.K <-> D8.K <-> FH2.1
 	C34.2 <-> C5.2 <-> R6.1 <-> RY1.COM1
 	C35.1 <-> PRESENCE.3 <-> RESONANCE.2 <-> RESONANCE.3
 	C4.1 <-> C7.+1 <-> C7.+2 <-> R10.1 <-> R10.2 <-> R18.2 <-> R19.2 <-> R4.2 <-> R40.1 <-> R5.1 <-> R6.2 <-> R7.2 <-> V1.7
-	C7.- <-> J59.J59Sleeve
+	C7.- <-> J59.Sleeve
 	C9.1 <-> R18.1
 	C9.2 <-> R17.1 <-> R20.1 <-> V2.7
 	CLEAN GAIN.2 <-> RY1.NC1
@@ -61,9 +61,9 @@ Switch setup: [ SW1.ON1:SW6.ON1 ]
 	DUAL BASS-CLEAN.1 <-> R27.1
 	FEEDBACK (NFB).1 <-> R38.2
 	FH1.1 <-> IEC1.Neutral
-	IEC1.Earth <-> J32.J32Sleeve
-	J36.J36Sleeve <-> J60.Sleeve <-> J61.Sleeve <-> V5.8
-	J38.J38Sleeve <-> V7.1 <-> V7.8
+	IEC1.Earth <-> J32.Sleeve
+	J36.Sleeve <-> J60.Sleeve <-> J61.Sleeve <-> V5.8
+	J38.Sleeve <-> V7.1 <-> V7.8
 	J60.Tip <-> J61.Tip
 	LEAD GAIN.2 <-> RY1.NO1
 	LEAD VOL.2 <-> R16.1
@@ -124,16 +124,16 @@ Switch setup: [ SW1.ON1:SW6.ON2 ]
 	C29.2 <-> PRESENCE.1
 	C3.1 <-> R8.2 <-> R9.2
 	C3.2 <-> C4.2 <-> R5.2 <-> V1.6
-	C30.+ <-> C31.+ <-> C33.- <-> D10.A <-> D9.A <-> J30.J30Sleeve <-> R43.1 <-> V1.5
+	C30.+ <-> C31.+ <-> C33.- <-> D10.A <-> D9.A <-> J30.Sleeve <-> R43.1 <-> V1.5
 	C30.- <-> R36.1 <-> R37.1 <-> R42.1 <-> R43.2
 	C32.+1 <-> R34.2 <-> R35.2 <-> R40.2 <-> R41.2
 	C32.+2 <-> R41.1 <-> R48.1 <-> V6.6
-	C32.- <-> J29.J29Sleeve
+	C32.- <-> J29.Sleeve
 	C33.+1 <-> C33.+2 <-> D6.K <-> D8.K <-> FH2.1
 	C34.2 <-> C5.2 <-> R6.1 <-> RY1.COM1
 	C35.1 <-> PRESENCE.3 <-> RESONANCE.2 <-> RESONANCE.3
 	C4.1 <-> C7.+1 <-> C7.+2 <-> R10.1 <-> R10.2 <-> R18.2 <-> R19.2 <-> R4.2 <-> R40.1 <-> R5.1 <-> R6.2 <-> R7.2 <-> V1.7
-	C7.- <-> J59.J59Sleeve
+	C7.- <-> J59.Sleeve
 	C9.1 <-> R18.1
 	C9.2 <-> R17.1 <-> R20.1 <-> V2.7
 	CLEAN GAIN.2 <-> RY1.NC1
@@ -146,9 +146,9 @@ Switch setup: [ SW1.ON1:SW6.ON2 ]
 	DUAL BASS-CLEAN.1 <-> R27.1
 	FEEDBACK (NFB).1 <-> R38.2
 	FH1.1 <-> IEC1.Neutral
-	IEC1.Earth <-> J32.J32Sleeve
-	J36.J36Sleeve <-> J60.Sleeve <-> J61.Sleeve <-> V5.8
-	J38.J38Sleeve <-> V7.1 <-> V7.8
+	IEC1.Earth <-> J32.Sleeve
+	J36.Sleeve <-> J60.Sleeve <-> J61.Sleeve <-> V5.8
+	J38.Sleeve <-> V7.1 <-> V7.8
 	J60.Tip <-> J61.Tip
 	LEAD GAIN.2 <-> RY1.NO1
 	LEAD VOL.2 <-> R16.1
@@ -209,16 +209,16 @@ Switch setup: [ SW1.OFF:SW6.ON1, SW1.ON2:SW6.ON1 ]
 	C29.2 <-> PRESENCE.1
 	C3.1 <-> R8.2 <-> R9.2
 	C3.2 <-> C4.2 <-> R5.2 <-> V1.6
-	C30.+ <-> C31.+ <-> C33.- <-> D10.A <-> D9.A <-> J30.J30Sleeve <-> R43.1 <-> V1.5
+	C30.+ <-> C31.+ <-> C33.- <-> D10.A <-> D9.A <-> J30.Sleeve <-> R43.1 <-> V1.5
 	C30.- <-> R36.1 <-> R37.1 <-> R42.1 <-> R43.2
 	C32.+1 <-> R34.2 <-> R35.2 <-> R40.2 <-> R41.2
 	C32.+2 <-> R41.1 <-> R48.1 <-> V6.6
-	C32.- <-> J29.J29Sleeve
+	C32.- <-> J29.Sleeve
 	C33.+1 <-> C33.+2 <-> D6.K <-> D8.K <-> FH2.1
 	C34.2 <-> C5.2 <-> R6.1 <-> RY1.COM1
 	C35.1 <-> PRESENCE.3 <-> RESONANCE.2 <-> RESONANCE.3
 	C4.1 <-> C7.+1 <-> C7.+2 <-> R10.1 <-> R10.2 <-> R18.2 <-> R19.2 <-> R4.2 <-> R40.1 <-> R5.1 <-> R6.2 <-> R7.2 <-> V1.7
-	C7.- <-> J59.J59Sleeve
+	C7.- <-> J59.Sleeve
 	C9.1 <-> R18.1
 	C9.2 <-> R17.1 <-> R20.1 <-> V2.7
 	CLEAN GAIN.2 <-> RY1.NC1
@@ -232,9 +232,9 @@ Switch setup: [ SW1.OFF:SW6.ON1, SW1.ON2:SW6.ON1 ]
 	DUAL BASS-CLEAN.1 <-> R27.1
 	FEEDBACK (NFB).1 <-> R38.2
 	FH1.1 <-> IEC1.Neutral
-	IEC1.Earth <-> J32.J32Sleeve
-	J36.J36Sleeve <-> J60.Sleeve <-> J61.Sleeve <-> V5.8
-	J38.J38Sleeve <-> V7.1 <-> V7.8
+	IEC1.Earth <-> J32.Sleeve
+	J36.Sleeve <-> J60.Sleeve <-> J61.Sleeve <-> V5.8
+	J38.Sleeve <-> V7.1 <-> V7.8
 	J60.Tip <-> J61.Tip
 	LEAD GAIN.2 <-> RY1.NO1
 	LEAD VOL.2 <-> R16.1
@@ -295,16 +295,16 @@ Switch setup: [ SW1.OFF:SW6.ON2, SW1.ON2:SW6.ON2 ]
 	C29.2 <-> PRESENCE.1
 	C3.1 <-> R8.2 <-> R9.2
 	C3.2 <-> C4.2 <-> R5.2 <-> V1.6
-	C30.+ <-> C31.+ <-> C33.- <-> D10.A <-> D9.A <-> J30.J30Sleeve <-> R43.1 <-> V1.5
+	C30.+ <-> C31.+ <-> C33.- <-> D10.A <-> D9.A <-> J30.Sleeve <-> R43.1 <-> V1.5
 	C30.- <-> R36.1 <-> R37.1 <-> R42.1 <-> R43.2
 	C32.+1 <-> R34.2 <-> R35.2 <-> R40.2 <-> R41.2
 	C32.+2 <-> R41.1 <-> R48.1 <-> V6.6
-	C32.- <-> J29.J29Sleeve
+	C32.- <-> J29.Sleeve
 	C33.+1 <-> C33.+2 <-> D6.K <-> D8.K <-> FH2.1
 	C34.2 <-> C5.2 <-> R6.1 <-> RY1.COM1
 	C35.1 <-> PRESENCE.3 <-> RESONANCE.2 <-> RESONANCE.3
 	C4.1 <-> C7.+1 <-> C7.+2 <-> R10.1 <-> R10.2 <-> R18.2 <-> R19.2 <-> R4.2 <-> R40.1 <-> R5.1 <-> R6.2 <-> R7.2 <-> V1.7
-	C7.- <-> J59.J59Sleeve
+	C7.- <-> J59.Sleeve
 	C9.1 <-> R18.1
 	C9.2 <-> R17.1 <-> R20.1 <-> V2.7
 	CLEAN GAIN.2 <-> RY1.NC1
@@ -318,9 +318,9 @@ Switch setup: [ SW1.OFF:SW6.ON2, SW1.ON2:SW6.ON2 ]
 	DUAL BASS-CLEAN.1 <-> R27.1
 	FEEDBACK (NFB).1 <-> R38.2
 	FH1.1 <-> IEC1.Neutral
-	IEC1.Earth <-> J32.J32Sleeve
-	J36.J36Sleeve <-> J60.Sleeve <-> J61.Sleeve <-> V5.8
-	J38.J38Sleeve <-> V7.1 <-> V7.8
+	IEC1.Earth <-> J32.Sleeve
+	J36.Sleeve <-> J60.Sleeve <-> J61.Sleeve <-> V5.8
+	J38.Sleeve <-> V7.1 <-> V7.8
 	J60.Tip <-> J61.Tip
 	LEAD GAIN.2 <-> RY1.NO1
 	LEAD VOL.2 <-> R16.1

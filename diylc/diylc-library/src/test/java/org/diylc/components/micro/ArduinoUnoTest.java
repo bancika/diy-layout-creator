@@ -49,7 +49,7 @@ public class ArduinoUnoTest {
     Assert.assertEquals("D8", r3.getControlPointNodeName(22));
     Assert.assertEquals("SCL", r3.getControlPointNodeName(31));
     Assert.assertEquals("MISO", r3.getControlPointNodeName(32));
-    Assert.assertEquals("GND_ICSP", r3.getControlPointNodeName(37));
+    Assert.assertEquals("GND_4 (ICSP)", r3.getControlPointNodeName(37));
     Assert.assertEquals("MISO_16U2", r3.getControlPointNodeName(38));
     Assert.assertEquals("GND_16U2", r3.getControlPointNodeName(43));
 

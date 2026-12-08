@@ -82,7 +82,8 @@ public class SevenSegmentDisplayTest {
    */
   @Test
   public void pinNamesAreInDipOrder() {
-    Assert.assertArrayEquals(new String[] {"E", "D", "COM1", "C", "DP", "B", "A", "COM2", "F", "G"},
+    Assert.assertArrayEquals(
+        new String[] {"E", "D", "COM_1", "C", "DP", "B", "A", "COM_2", "F", "G"},
         SevenSegmentDisplay.PIN_NAMES_1DIGIT);
     Assert.assertArrayEquals(new String[] {"E", "D", "DP", "C", "G", "B", "D2", "D1", "F", "A"},
         SevenSegmentDisplay.PIN_NAMES_2DIGIT);

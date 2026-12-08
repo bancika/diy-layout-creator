@@ -38,6 +38,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -46,6 +47,12 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 starts the input header VCC_1, GND_1, DIN, CS_1, CLK_1; the output "
+    + "header VCC_2, GND_2, DOUT, CS_2, CLK_2 lies parallel to it. On Single_8x8 both are "
+    + "rows running right with the output row above; on the other 'Modules' values both are "
+    + "columns running down with the output column to the right")
+@AiNote("The input and output pins of VCC, GND, CS and CLK are passed through on the module, so "
+    + "VCC_1 and VCC_2 are one net and so on; DIN and DOUT are separate nodes")
 @ComponentDescriptor(name = "LED Matrix", category = "Displays & Outputs",
     author = "Branislav Stojkovic", description = "MAX7219 Dot LED Matrix Display Module (Cascadable SPI)",
     instanceNamePrefix = "DISP", zOrder = IDIYComponent.COMPONENT,
@@ -71,8 +78,8 @@ public class LEDMatrix extends AbstractMakerBoard {
   public static Size CHIP_GAP = new Size(1.9d, SizeUnit.mm);
 
   public static final String[] PIN_NAMES = new String[] {
-      "VCC_IN", "GND_IN", "DIN", "CS_IN", "CLK_IN",
-      "VCC_OUT", "GND_OUT", "DOUT", "CS_OUT", "CLK_OUT"
+      "VCC_1 (IN)", "GND_1 (IN)", "DIN", "CS_1 (IN)", "CLK_1 (IN)",
+      "VCC_2 (OUT)", "GND_2 (OUT)", "DOUT", "CS_2 (OUT)", "CLK_2 (OUT)"
   };
 
   private Modules modules = Modules.Single_8x8;

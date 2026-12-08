@@ -41,6 +41,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -49,6 +50,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is D1 at the top of the left row. With 'Orientation' DEFAULT the left "
+    + "row runs down D1, D0, RST1, GND_1, D2-D12 and the right row, 0.6in to its right, runs VIN, "
+    + "GND_2, RST2, 5V, A7-A0, AREF, 3.3V, D13, so the board straddles a breadboard's centre "
+    + "channel. Some versions rename RST2, 5V or AREF (REC, BOOT, B1, VUSB, B0)")
+@AiNote("All 'Version' values share the 2x15 rows; only CLASSIC adds the 2x3 ICSP block (control "
+    + "points 30-35) and NANO_R4 adds one QWIIC point at the centre of its socket. RST1 and RST2 "
+    + "are separate nodes, while the ICSP block's 5V_1 and GND_3 join 5V and GND")
 @ComponentDescriptor(name = "Arduino Nano", category = "Controllers",
     author = "Branislav Stojkovic",
     description = "Arduino Nano Breadboard-Friendly Microcontroller Board (classic, Every, 33 IoT, "
@@ -81,7 +89,7 @@ public class ArduinoNano extends AbstractMakerBoard {
       // Right row (15..29, top to bottom)
       "VIN", "GND_2", "RST2", "5V", "A7", "A6", "A5", "A4", "A3", "A2", "A1", "A0", "AREF", "3.3V", "D13",
       // ICSP (30..35)
-      "MISO", "5V_ICSP", "SCK", "MOSI", "RST_ICSP", "GND_ICSP"
+      "MISO", "5V_1 (ICSP)", "SCK", "MOSI", "RST_ICSP", "GND_3 (ICSP)"
   };
 
   // Every board after the classic keeps the same 2x15 pin positions but has no 2x3 ICSP block --

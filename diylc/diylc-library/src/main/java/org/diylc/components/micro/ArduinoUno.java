@@ -42,6 +42,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -50,6 +51,18 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is the reserved first pin of the power header on the bottom edge (NC, or "
+    + "BOOT on R4_MINIMA and R4_WIFI). With 'Orientation' DEFAULT the power header and A0-A5 run "
+    + "right from it, and the digital header runs along the top edge 1.9in above it, numbered "
+    + "right to left from D0")
+@AiNote("Netlist names are D0-D13, A0-A5, 3.3V, 5V, VIN, IOREF, RESET, AREF, SDA and SCL; the "
+    + "board prints RX0, TX1, ~3, 3V3 and bare numbers. SDA and SCL are separate nodes from A4 "
+    + "and A5 (from D2 and D3 on LEONARDO), and the ICSP pins (MISO, SCK, MOSI, RST_ICSP and the "
+    + "*_16U2 header) from the header pins. The main ICSP header's 5V_1 and GND_4 join 5V and "
+    + "GND")
+@AiNote("Only REV3 and R4_WIFI have the second ICSP header (*_16U2). R4_WIFI adds an OFF, GND, "
+    + "VRTC header whose GND joins the board ground, and R4_MINIMA's SWD connector is a single "
+    + "control point named SWD")
 @ComponentDescriptor(name = "Arduino Uno", category = "Controllers",
     author = "Branislav Stojkovic",
     description = "Arduino Uno R3 / R4 WiFi / R4 Minima / Leonardo Microcontroller Board",
@@ -82,7 +95,7 @@ public class ArduinoUno extends AbstractMakerBoard {
       // Digital High (22..31)
       "D8", "D9 (~)", "D10 (~)", "D11 (~)", "D12", "D13", "GND_3", "AREF", "SDA", "SCL",
       // Main ICSP Header (32..37, ATmega328P)
-      "MISO", "5V_ICSP", "SCK", "MOSI", "RST_ICSP", "GND_ICSP",
+      "MISO", "5V_1 (ICSP)", "SCK", "MOSI", "RST_ICSP", "GND_4 (ICSP)",
       // Top-Left ICSP Header (38..43, ATmega16U2)
       "MISO_16U2", "5V_16U2", "SCK_16U2", "MOSI_16U2", "RST_16U2", "GND_16U2"
   };
@@ -119,7 +132,7 @@ public class ArduinoUno extends AbstractMakerBoard {
       // Digital High (22..31)
       "D8", "D9 (~)", "D10 (~)", "D11 (~)", "D12", "D13", "GND_3", "AREF", "SDA", "SCL",
       // Main ICSP Header (32..37, ATmega32U4)
-      "MISO", "5V_ICSP", "SCK", "MOSI", "RST_ICSP", "GND_ICSP"
+      "MISO", "5V_1 (ICSP)", "SCK", "MOSI", "RST_ICSP", "GND_4 (ICSP)"
   };
 
   public static final String[] SILK_NAMES_LEONARDO = new String[] {
@@ -148,7 +161,7 @@ public class ArduinoUno extends AbstractMakerBoard {
       // Digital High (22..31)
       "D8", "D9 (~)", "D10 (~)", "D11 (~)", "D12", "D13", "GND_3", "AREF", "SDA", "SCL",
       // Main ICSP Header (32..37, RA4M1)
-      "MISO", "5V_ICSP", "SCK", "MOSI", "RST_ICSP", "GND_ICSP",
+      "MISO", "5V_1 (ICSP)", "SCK", "MOSI", "RST_ICSP", "GND_4 (ICSP)",
       // SWD Connector (38)
       "SWD"
   };

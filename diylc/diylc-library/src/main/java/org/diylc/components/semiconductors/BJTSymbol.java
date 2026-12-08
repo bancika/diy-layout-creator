@@ -33,10 +33,16 @@ import org.diylc.common.ObjectCache;
 import org.diylc.components.Abstract3LegSymbol;
 import org.diylc.components.transform.ThreeLegTransformer;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 
+@AiNote("In 'Orientation' DEFAULT point 0 is the base, on the left, and points 1 and 2 are 0.2in "
+    + "to the right and 0.2in above and below it. With 'Polarity' NPN point 1 is the collector and "
+    + "point 2 the emitter; PNP swaps them")
+@AiNote("Netlists name the terminals 1 (point 0, the base), 2 and 3, like the other three-leg "
+    + "symbols")
 @ComponentDescriptor(name = "BJT", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "Q", description = "Bipolar junction transistor schematic symbol",
     zOrder = IDIYComponent.COMPONENT, transformer = ThreeLegTransformer.class, keywordPolicy = KeywordPolicy.SHOW_TAG_AND_VALUE, keywordTag = "Schematic")
@@ -119,10 +125,5 @@ public class BJTSymbol extends Abstract3LegSymbol {
     this.polarity = polarity;
 
     body = null;
-  }
-  
-  @Override
-  public String getControlPointNodeName(int index) {
-    return getName() + "." + index;
   }
 }

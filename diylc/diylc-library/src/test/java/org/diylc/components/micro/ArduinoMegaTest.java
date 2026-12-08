@@ -51,10 +51,10 @@ public class ArduinoMegaTest {
     Assert.assertEquals("D21 (SCL)", mega.getControlPointNodeName(49));
     Assert.assertEquals("D22", mega.getControlPointNodeName(50));
     Assert.assertEquals("D53 (SS)", mega.getControlPointNodeName(81));
-    Assert.assertEquals("GND_EXT1", mega.getControlPointNodeName(82));
-    Assert.assertEquals("5V_EXT2", mega.getControlPointNodeName(85));
+    Assert.assertEquals("GND_4 (EXT)", mega.getControlPointNodeName(82));
+    Assert.assertEquals("5V_2 (EXT)", mega.getControlPointNodeName(85));
     Assert.assertEquals("MISO", mega.getControlPointNodeName(86));
-    Assert.assertEquals("GND_ICSP", mega.getControlPointNodeName(91));
+    Assert.assertEquals("GND_6 (ICSP)", mega.getControlPointNodeName(91));
     Assert.assertEquals("MISO_16U2", mega.getControlPointNodeName(92));
     Assert.assertEquals("GND_16U2", mega.getControlPointNodeName(97));
 
