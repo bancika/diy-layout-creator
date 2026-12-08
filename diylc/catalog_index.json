@@ -1,5 +1,5 @@
 {
-  "version" : "6.12.0",
+  "version" : "6.13.0",
   "categories" : {
     "Boards" : [ {
       "name" : "Blank Board",
@@ -524,7 +524,7 @@
     }, {
       "name" : "Line",
       "className" : "connectivity.Line",
-      "notes" : [ "Use for drawing only: plain lines in a diagram, or an arrow that points out a part or an area to annotate the layout; it connects nothing, so never use it as a wire" ]
+      "notes" : [ "A SOLID Line without arrows is a straight wire in schematics: its two ends connect whatever they touch. With an arrow, or with 'Style' DASHED or DOTTED, it connects nothing and serves annotations, mechanical links between parts and outlines" ]
     }, {
       "name" : "Polygon",
       "className" : "shapes.Polygon"

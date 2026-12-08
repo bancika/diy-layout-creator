@@ -23,7 +23,7 @@
         <!-- the release version lives in diylc-core/src/main/resources/update.xml; build-all-profiles.sh
              passes it in with -Drevision, and this default is only for IDE and development builds.
              ReleaseHistoryTest fails when the two drift apart -->
-        <revision>6.12.0</revision>
+        <revision>6.13.0</revision>
         <project.build.sourceEncoding>ISO-8859-1</project.build.sourceEncoding>
         <maven.compiler.source>21</maven.compiler.source>
         <maven.compiler.target>21</maven.compiler.target>

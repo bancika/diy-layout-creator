@@ -38,6 +38,8 @@ import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.CreationMethod;
 import org.diylc.core.DrawingContext;
+import org.diylc.core.IConnective;
+import org.diylc.core.IContinuity;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.AiNote.Scope;
@@ -47,9 +49,14 @@ import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
-@AiNote(value = "Use for drawing only: plain lines in a diagram, or an arrow that points out a "
-    + "part or an area to annotate the layout; it connects nothing, so never use it as a wire",
+@AiNote(value = "A SOLID Line without arrows is a straight wire in schematics: its two ends "
+    + "connect whatever they touch. With an arrow, or with 'Style' DASHED or DOTTED, it connects "
+    + "nothing and serves annotations, mechanical links between parts and outlines",
     scope = Scope.SELECTION)
+@AiNote("As a wire, end it exactly on a terminal or on the end of another wire; an end that lands "
+    + "partway along another wire does not connect to it. Never run it from one terminal of a "
+    + "part to another terminal of the same part, even hidden under the symbol, as that shorts "
+    + "the part")
 @AiNote("As an annotation arrow, set 'End Arrow' so the tip lands on the second control point, "
     + "on the thing being pointed out, and make it stand out from the layout: 'Thickness' of 2 "
     + "to 3px, 'Arrow Size' about twice the thickness and a 'Color' that contrasts with the parts "
@@ -59,7 +66,7 @@ import org.diylc.core.measures.SizeUnit;
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "LN", description = "Line with optional arrows",
     zOrder = IDIYComponent.COMPONENT, bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false,
     transformer = SimpleComponentTransformer.class)
-public class Line extends AbstractLeadedComponent<Void> {
+public class Line extends AbstractLeadedComponent<Void> implements IConnective, IContinuity {
 
   private static final long serialVersionUID = 1L;
 
@@ -275,8 +282,18 @@ public class Line extends AbstractLeadedComponent<Void> {
   }
   
   @Override
-  public String getControlPointNodeName(int index) {   
+  public String getControlPointNodeName(int index) {
     return null;
+  }
+
+  // a solid line is schematic wiring; an arrow marks an annotation and a dashed or dotted line a
+  // mechanical link or a boundary, neither of which may join what its ends touch
+  @Override
+  public boolean arePointsConnected(int index1, int index2) {
+    if (getStyle() != LineStyle.SOLID || getArrowStart() || getArrowEnd()) {
+      return false;
+    }
+    return index1 <= 1 && index2 <= 1 && index1 != index2;
   }
 
   @Deprecated
