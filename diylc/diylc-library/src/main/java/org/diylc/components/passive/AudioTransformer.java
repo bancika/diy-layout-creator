@@ -58,6 +58,9 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("The first control point is the top primary pin; with 'Orientation' DEFAULT the primary pins run down from it and the secondary pins form a matching column 'Winding Spacing' to the right. Each winding spans 2 x 'Lead Spacing', with a centre tap pin midway when 'Primary CT' or 'Secondary CT' is set and only its two ends otherwise. Pins are numbered down the primary, then down the secondary, and the other orientations rotate this around the first pin")
+@AiNote("'Primary CT' and 'Secondary CT' are on by default, giving six pins: 1 to 3 on the primary"
+    + " with 2 the centre tap, and 4 to 6 on the secondary with 5 the tap. Turning a tap off"
+    + " removes its pin and renumbers the pins after it")
 @ComponentDescriptor(name = "Mini Signal Transformer", author = "Branislav Stojkovic", category = "Passive",
     instanceNamePrefix = "TR", description = "Miniature PCB-mount signal transformer with EI core",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE)

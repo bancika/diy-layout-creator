@@ -44,7 +44,9 @@ import org.diylc.utils.Constants;
 @AiNote(value = "Use this type of board only when explicitly asked for a prefabricated grid eyelet board; most eyelet boards are built on blank boards", scope = Scope.SELECTION)
 @AiNote("This board comes with pre-installed eyelets spaced apart equally")
 @AiNote("'Spacing' sets the center-to-center pitch of the eyelet grid; the first row and column of eyelet centers sit one 'Spacing' in from the top and left edges")
-@AiNote("Typically requires no additional eyelets or turrets")
+@AiNote("The eyelets are only drawn and conduct nothing: leads and wires connect only where their "
+    + "ends meet at the same point. End all the leads of a node on the same eyelet centre, or "
+    + "place an Eyelet component on that eyelet so that every end inside it connects")
 @ComponentDescriptor(name = "Eyelet Board", category = "Boards", author = "Branislav Stojkovic",
     zOrder = IDIYComponent.BOARD, instanceNamePrefix = "Board", description = "Perforated board with eyelets",
     bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME,  keywordPolicy = KeywordPolicy.SHOW_TYPE_NAME,

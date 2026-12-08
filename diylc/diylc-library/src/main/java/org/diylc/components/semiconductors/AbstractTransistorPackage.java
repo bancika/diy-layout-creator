@@ -40,10 +40,14 @@ import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDatasheetSupport;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.gerber.IGerberComponentSimple;
 import org.diylc.netlist.ISpiceMapper;
 
+@AiNote("Netlist pin names are the letters of 'Pinout' in control point order, e.g. E, B, C "
+    + "for BJT_EBC or I, G, O for REGULATOR_IGO. 'Pinout' is empty by default and the pins are "
+    + "then named 1, 2, 3 with no function, so always set it; a datasheet model sets it too")
 public abstract class AbstractTransistorPackage extends AbstractLabeledComponent<String> implements ISpiceMapper, IGerberComponentSimple,
     IDatasheetSupport, IBoardSideComponent {
   

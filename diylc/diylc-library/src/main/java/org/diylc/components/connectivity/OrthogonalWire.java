@@ -39,11 +39,19 @@ import org.diylc.core.IConnective;
 import org.diylc.core.IContinuity;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.utils.Constants;
 
+@AiNote("Only the first and last control points are wire ends and connect: the body can cross "
+    + "other wires and parts without connecting, and an end that lands partway along another wire "
+    + "does not connect to it")
+@AiNote("The route passes through every control point: from each point it runs horizontally to the "
+    + "next point's column and then vertically to it, so each point in between is a corner, and "
+    + "one in line with its neighbour removes a segment. 'Point Count' THREE, FOUR or FIVE sets "
+    + "how many points there are")
 @ComponentDescriptor(name = "Right Angle Wire", author = "Branislav Stojkovic", category = "Connectivity",
     instanceNamePrefix = "W", description = "Wire that runs horizontally and vertically and turns at right angles",
     zOrder = IDIYComponent.WIRING, flexibleZOrder = true, bomPolicy = BomPolicy.NEVER_SHOW,

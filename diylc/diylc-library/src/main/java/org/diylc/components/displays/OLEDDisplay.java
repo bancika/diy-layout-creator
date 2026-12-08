@@ -42,6 +42,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -50,6 +51,12 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Pins run 0.1in apart from control point 0: down the left edge on SSD1306_0_91 with "
+    + "I2C_4Pin, otherwise right along the top edge. In order, they are GND, VCC, SCL, SDA for "
+    + "I2C_4Pin, GND, VCC, SCL, SDA, RES, DC for SPI_6Pin, the same plus CS for SPI_7Pin, and "
+    + "SDA, SCL, DC, RES, CS, VDD, VIN, GND for SPI_8Pin")
+@AiNote("On SPI the clock and data pins keep the names SCL and SDA. VDD and VIN on SPI_8Pin are "
+    + "separate supplies")
 @ComponentDescriptor(name = "OLED Display", category = "Displays & Outputs",
     author = "Branislav Stojkovic",
     description = "Monochrome OLED Display Module (SSD1306 / SH1106, I2C or SPI)",

@@ -57,6 +57,9 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("The first control point is a corner lug; with 'Orientation' DEFAULT the lugs sit on the corners of a 0.6in square to the right of and below it, Tip Switch and Tip down the left side and Sleeve Switch and Sleeve down the right, and STEREO adds Ring Switch and Ring midway along the top and bottom edges. The body is centred on the square with its threaded nose pointing right, and the other orientations rotate all of this clockwise around the first lug")
+@AiNote("Tip Switch, Ring Switch and Sleeve Switch are separate terminals: the jack's internal "
+    + "switch is not modelled, so the netlist never joins a switch lug to its contact, with or "
+    + "without a plug")
 @ComponentDescriptor(name = "Cliff 1/4\" Jack", category = "Electro-Mechanical", author = "Branislav Stojkovic",
     description = "Cliff-style closed panel mount 1/4\" phono jack",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "J", transformer = CliffJackTransformer.class,

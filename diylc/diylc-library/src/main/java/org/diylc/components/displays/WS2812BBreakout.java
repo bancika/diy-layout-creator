@@ -37,6 +37,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -44,6 +45,8 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is GND_1 at the top of the left pad column GND_1, VIN_1, IN, 0.1in "
+    + "apart; the right column GND_2, VIN_2, OUT is about 0.44in to its right")
 @ComponentDescriptor(name = "NeoPixel Breakout", category = "Displays & Outputs",
     author = "Branislav Stojkovic",
     description = "Single-LED Addressable RGB WS2812B NeoPixel Breakout",

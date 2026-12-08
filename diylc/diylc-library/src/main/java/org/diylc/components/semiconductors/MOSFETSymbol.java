@@ -31,10 +31,14 @@ import org.diylc.common.ObjectCache;
 import org.diylc.components.Abstract3LegSymbol;
 import org.diylc.components.transform.ThreeLegTransformer;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 
+@AiNote("In 'Orientation' DEFAULT point 0 is the gate, on the left, and points 1 and 2, the two "
+    + "ends of the channel, are 0.2in to the right and 0.2in above and below it; netlists name "
+    + "them 1, 2 and 3. 'Channel' NEGATIVE is N-channel and POSITIVE P-channel")
 @ComponentDescriptor(name = "MOSFET", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "Q", description = "MOSFET transistor schematic symbol",
     zOrder = IDIYComponent.COMPONENT, transformer = ThreeLegTransformer.class, keywordPolicy = KeywordPolicy.SHOW_TAG_AND_VALUE, keywordTag = "Schematic")

@@ -36,6 +36,7 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -43,6 +44,9 @@ import org.diylc.core.annotations.MultiLineText;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("The two control points are opposite corners of the text box; the 'Value' text starts at "
+    + "the top-left corner and wraps at the right edge. Unlike Label, it connects nothing, has no "
+    + "'Orientation' and is not exported to the Gerber silkscreen")
 @ComponentDescriptor(name = "Auto-Wrap Label", author = "Branislav Stojkovic", category = "Misc",
 description = "User defined label with auto-wrapped text", instanceNamePrefix = "LAB", zOrder = IDIYComponent.TEXT, flexibleZOrder = true,
 bomPolicy = BomPolicy.NEVER_SHOW, transformer = TextTransformer.class)

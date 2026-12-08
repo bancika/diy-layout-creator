@@ -41,12 +41,20 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The first control point is the socket centre, not a pin. The four solder terminals are "
+    + "the next control points, on a circle of 98.5mm diameter around it: with 'Angle' 0, G is "
+    + "down-right of the centre, F1 down-left, P up-left and F2 up-right, 45 degrees off the "
+    + "axes, and the two mounting holes lie left and right of the centre. 'Angle' rotates this "
+    + "clockwise in degrees")
+@AiNote("The netlist names the terminals G, F1, P and F2; F1 and F2 are the two filament ends "
+    + "and are separate nets")
 @ComponentDescriptor(name = "4-pin Jumbo Tube Socket", category = "Tubes",
     author = "Branislav Stojkovic", description = "4-pin Jumbo ceramic tube socket for 211, 805 and 845 tubes",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "J", enableCache = true,

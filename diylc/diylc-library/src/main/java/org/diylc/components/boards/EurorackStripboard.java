@@ -40,6 +40,7 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -47,6 +48,15 @@ import org.diylc.core.annotations.KeywordPolicy;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("With 'Orientation' DEFAULT the 2in x 4in body starts 0.1in above the control point and "
+    + "pad rows are 0.1in apart. Rows 0.3in to 3.1in below it are split into two strips, 0.7-1.0in "
+    + "and 1.1-1.5in right of the control point; the vertical buses are GND at 0.6in and 1.7in, "
+    + "'-' at 1.6in and '+' at 1.8in")
+@AiNote("The 2x8 power header is 3.7-3.8in below the control point; its pin pairs, 0.75in to "
+    + "1.45in right of it, are in order Conn1, GND, GND, GND, Conn2, +5V, CV and Gate. All GND "
+    + "pins, both GND buses and the large GND pad are one node. Conn1 reaches the '-' bus and "
+    + "Conn2 the '+' bus only through a part placed across the vertical pad pairs 3.4-3.5in below "
+    + "the control point, at 0.9in for Conn1 and 1.0in for Conn2, such as a protection diode")
 @ComponentDescriptor(name = "Eurorack Stripboard", category = "Boards",
     author = "Branislav Stojkovic",
     description = "David Haillant's eurorack format stripboard for prototyping and building simple modules",

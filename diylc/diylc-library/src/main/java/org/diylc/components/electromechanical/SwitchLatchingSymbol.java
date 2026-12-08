@@ -34,6 +34,7 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.ISwitch;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.DynamicEditableProperty;
 import org.diylc.core.annotations.EditableProperty;
@@ -41,6 +42,17 @@ import org.diylc.core.annotations.KeywordPolicy;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("Point 0 is the common terminal of the first pole and its throws are the next points, "
+    + "0.3in to the right, 0.1in apart from top to bottom and centred on the common. Each further "
+    + "pole repeats this below, its common next in point order, and 'Orientation' turns the whole "
+    + "switch clockwise. Netlists name each terminal by its control point index plus 1")
+@AiNote("Position n connects each common to its nth throw. In _2x3xOFF the middle position "
+    + "connects nothing, and in _3x5xSHORT positions 2 and 4 connect the common to two "
+    + "neighbouring throws at once")
+@AiNote("'Selected Position' is empty by default, and a switch with no selected position connects "
+    + "none of its terminals in Highlight Connected Areas or in a netlist built for the current "
+    + "switch state. Netlists that include switches go through every position on their own, so it "
+    + "need not be set for analysis")
 @ComponentDescriptor(name = "Switch (Latching)", author = "Branislav Stojkovic",
     category = "Schematic Symbols", instanceNamePrefix = "SW",
     description = "Schematic symbol of various types of latching switches",

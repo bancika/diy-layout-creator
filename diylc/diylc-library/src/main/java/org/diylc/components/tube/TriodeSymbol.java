@@ -32,10 +32,17 @@ import org.diylc.common.ObjectCache;
 import org.diylc.components.transform.TubeSymbolTransformer;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 
+@AiNote("In 'Orientation' DEFAULT point 0 is the grid; point 1, the plate, is 0.3in right of and "
+    + "0.3in above it; points 2, 3 and 4 sit in a row 0.3in below it at 0.2, 0.3 and 0.4in to the "
+    + "right: 2 is the cathode and 3 and 4 are the heater ends. With 'Directly heated' points 2 "
+    + "and 4 are the filament ends and point 3 connects nothing")
+@AiNote("For a dual triode such as a 12AX7, draw each half as its own symbol with 'Envelope' "
+    + "SECTION_A on one and SECTION_B on the other")
 @ComponentDescriptor(name = "Triode", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "V", description = "Triode tube symbol",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE,

@@ -48,6 +48,9 @@ import org.diylc.core.measures.SizeUnit;
 
 @AiNote("The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing")
 @AiNote("It has no standing mode: keep the control points at least 'Length' apart, or the body is drawn past the holes")
+@AiNote("With 'Polarized' on, the default, the first control point is the '+' lead and the second"
+    + " the '-' lead, named '+' and '-' in the netlist, and the marker band is at the '-' end."
+    + " With 'Polarized' off the leads are named '1' and '2'")
 @ComponentDescriptor(name = "Electrolytic Capacitor (Axial)", author = "Branislav Stojkovic",
     category = "Passive", creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "C",
     description = "Axial electrolytic capacitor, similar to Sprague Atom, F&T, etc",

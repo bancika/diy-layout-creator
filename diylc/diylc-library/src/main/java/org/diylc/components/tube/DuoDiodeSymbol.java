@@ -33,10 +33,16 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.IPropertyValidator;
 import org.diylc.core.ValidationException;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 
+@AiNote("Point 0 is only an anchor, not a terminal. In 'Orientation' DEFAULT the two plates are "
+    + "points 1 and 5, 0.3in above it at 0.2 and 0.4in to the right; points 2, 3 and 4 sit in a "
+    + "row 0.3in below it at 0.2, 0.3 and 0.4in to the right: 2 is the shared cathode and 3 and 4 "
+    + "are the heater ends. With 'Directly heated' points 2 and 4 are the filament ends and point "
+    + "3 connects nothing")
 @ComponentDescriptor(name = "Duo-Diode", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "V", description = "Duo-diode tube symbol", zOrder = IDIYComponent.COMPONENT,
     keywordPolicy = KeywordPolicy.SHOW_VALUE, transformer = TubeSymbolTransformer.class)

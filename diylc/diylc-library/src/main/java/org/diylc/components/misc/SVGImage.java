@@ -47,6 +47,10 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.*;
 
+@AiNote("With 'Sizing Mode' Scale the single control point is the top-left corner and 'Scale' "
+    + "sets the size; with TwoPoints the drawing is stretched between its two control points as "
+    + "opposite corners, which can distort it. 'Orientation' rotates it around the top-left "
+    + "corner")
 @ComponentDescriptor(name = "SVG Image", author = "Branislav Stojkovic", category = "Misc",
     description = "Scalable Vector Graphics", instanceNamePrefix = "Svg",
     zOrder = IDIYComponent.COMPONENT, flexibleZOrder = true, bomPolicy = BomPolicy.NEVER_SHOW,

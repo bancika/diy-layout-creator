@@ -58,6 +58,10 @@ import org.diylc.utils.Constants;
 import org.diylc.utils.SwitchUtils;
 
 @AiNote("The first control point is the anchor; with 'Orientation' VERTICAL each pole is a column of three lugs (two for SPST) running down from it 'Spacing' apart, and further poles sit 'Spacing' apart to the right. HORIZONTAL turns this 90 degrees counterclockwise around the anchor, so each pole runs to the right and further poles stack upward")
+@AiNote("In each pole the middle lug is the common. 'Selected Position' 0 (ON1) joins it to the "
+    + "first lug and 1 (ON2) to the last; the On/Off/On (_off) types put OFF at 1, which joins "
+    + "nothing, and ON2 at 2. SPST closes only at 0 (ON1); its position 1, named ON2, is open. "
+    + "None (null, the default) connects nothing in a netlist that leaves switches out")
 @ComponentDescriptor(name = "Mini Toggle Switch", category = "Electro-Mechanical", author = "Branislav Stojkovic",
     description = "Panel mounted mini toggle switch", zOrder = IDIYComponent.COMPONENT,
     instanceNamePrefix = "SW", enableCache = true, transformer = MiniToggleSwitchTransformer.class)

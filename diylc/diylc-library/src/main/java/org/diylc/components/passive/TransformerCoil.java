@@ -44,6 +44,8 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
 @AiNote("The two control points are the ends of the winding, 'Size' apart: in 'Orientation' DEFAULT the second is below the first and the winding is drawn to the right of them, and _90, _180 and _270 turn this clockwise, putting the second point to the left of, above and to the right of the first")
+@AiNote("Each coil is a separate two-terminal part with its ends named 1 and 2 in netlists; a "
+    + "Transformer Core drawn next to coils neither couples nor connects them")
 @ComponentDescriptor(name = "Transformer Coil", author = "Branislav Stojkovic", category = "Schematic Symbols", instanceNamePrefix = "L",
     description = "Transformer coil symbol. Use multiple instances together with \"Transformer Core\"<br>to draw transformer schematics.",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_TAG,

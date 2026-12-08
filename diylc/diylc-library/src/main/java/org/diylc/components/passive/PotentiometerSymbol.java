@@ -34,10 +34,15 @@ import org.diylc.components.Abstract3LegSymbol;
 import org.diylc.components.semiconductors.SymbolFlipping;
 import org.diylc.components.transform.ThreeLegTransformer;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 
+@AiNote("In 'Orientation' DEFAULT point 0 is the wiper, on the left, and points 1 and 2, the ends "
+    + "of the track, are 0.2in to the right and 0.2in above and below it. Netlists name them 1 "
+    + "(wiper), 2 and 3, unlike a physical pot whose wiper is lug 2")
+@AiNote("The track drawn between the two ends does not connect them to each other or to the wiper")
 @ComponentDescriptor(name = "Potentiometer", author = "MCbx", category = "Schematic Symbols",
     instanceNamePrefix = "VR", description = "Potentiometer symbol",
     zOrder = IDIYComponent.COMPONENT, transformer = ThreeLegTransformer.class, keywordPolicy = KeywordPolicy.SHOW_TAG, 

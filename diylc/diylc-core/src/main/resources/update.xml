@@ -766,6 +766,10 @@
 					<description>A solid 'Line' without arrows now connects its two ends like a wire, so schematics drawn with lines show up in netlists and circuit analysis; a line with an arrow or a dashed or dotted style still connects nothing</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>The AI Assistant knows how every component is placed and what it connects to, including which pins share a net, which parts never switch in analysis and which parts conduct nothing</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
 					<description>Corrected the descriptions of several components shown in the toolbox tooltips, such as 'Terminal Strip', 'Pin Header', 'Resistor' and the LED and transformer schematic symbols</description>
 				</org.diylc.appframework.update.Change>

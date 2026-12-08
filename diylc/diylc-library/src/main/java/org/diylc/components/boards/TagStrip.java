@@ -49,7 +49,14 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
-@AiNote("Each terminal is an independent connection point; the mounting lugs are not connection points")
+@AiNote("Each terminal is an independent connection point. A mounting lug is part of the terminal "
+    + "it hangs from, the middle one (the later of the two for an even count) with 'Mounting Lugs' "
+    + "Central, the first and last with Outside. It is not connected to the chassis, so draw that "
+    + "ground connection explicitly")
+@AiNote("The control points are the terminals, 'Terminal Spacing' apart (0.375in by default): the "
+    + "first at the placed point and the rest below it with 'Orientation' DEFAULT, left of it with "
+    + "_90, above it with _180 and right of it with _270. A lead or wire connects when its end "
+    + "lands on a terminal")
 @ComponentDescriptor(name = "Tag Strip", author = "Branislav Stojkovic", category = "Boards",
     instanceNamePrefix = "TS", description = "Row of terminals for point-to-point construction",
     zOrder = IDIYComponent.BOARD, keywordPolicy = KeywordPolicy.SHOW_TYPE_NAME, transformer = TagStripTransformer.class)

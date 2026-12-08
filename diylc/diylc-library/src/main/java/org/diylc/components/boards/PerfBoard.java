@@ -39,6 +39,9 @@ import org.diylc.utils.Constants;
 
 @AiNote("This board comes with drilled copper pads spaced apart equally")
 @AiNote("'Spacing' sets the center-to-center pitch of the pad grid; the first row and column of pad centers sit one 'Spacing' in from the top and left edges")
+@AiNote("The pads conduct nothing and are not connected to each other: leads connect only where "
+    + "their ends meet at the same point, or through Hookup Wire, Jumper or Copper Trace added "
+    + "between the pads")
 @ComponentDescriptor(name = "Perf Board w/ Pads", category = "Boards", author = "Branislav Stojkovic",
     zOrder = IDIYComponent.BOARD, instanceNamePrefix = "Board", description = "Perforated board with solder pads",
     bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME, keywordPolicy = KeywordPolicy.SHOW_TAG,

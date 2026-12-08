@@ -40,6 +40,8 @@ import org.diylc.core.IConnective;
 import org.diylc.core.IContinuity;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
+import org.diylc.core.annotations.AiNote;
+import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -47,6 +49,17 @@ import org.diylc.core.annotations.KeywordPolicy;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote(value = "Its first and last control points always connect like a wire, in netlists and in "
+    + "Highlight Connected Areas, whatever its 'Style' and arrows, so use it for schematic wiring; "
+    + "for an annotation arrow or a dashed outline use Line, which then connects "
+    + "nothing", scope = Scope.SELECTION)
+@AiNote("End it exactly on a terminal or on the end of another wire; an end that lands partway "
+    + "along another wire does not connect to it. Never run it from one terminal of a part to "
+    + "another terminal of the same part, as that shorts the part")
+@AiNote("The route passes through every control point: from each point it runs horizontally to the "
+    + "next point's column and then vertically to it, so each point in between is a corner, and "
+    + "one in line with its neighbour removes a segment. 'Point Count' THREE, FOUR or FIVE sets "
+    + "how many points there are")
 @ComponentDescriptor(name = "Right Angle Line", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "LN", description = "Line with rounded right angle turns and optional arrows",
     zOrder = IDIYComponent.WIRING, flexibleZOrder = true, bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false,

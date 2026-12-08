@@ -28,10 +28,13 @@ import java.awt.Shape;
 
 import org.diylc.components.AbstractSchematicLeadedSymbol;
 import org.diylc.core.DrawingContext;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("The first control point is the anode and the second the cathode, named A and K in "
+    + "netlists")
 public abstract class AbstractDiodeSymbol extends AbstractSchematicLeadedSymbol<String> {
 
   private static final long serialVersionUID = 1L;

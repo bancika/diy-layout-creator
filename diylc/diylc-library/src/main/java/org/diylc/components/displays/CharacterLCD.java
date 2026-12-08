@@ -43,6 +43,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -52,6 +53,9 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.presenter.CalcUtils;
 import org.diylc.utils.Constants;
 
+@AiNote("With I2C_Backpack control point 0 is GND at the top of a column GND, VCC, SDA, SCL on "
+    + "the left edge. With Parallel_16Pin the 16 pins run right from control point 0 along the "
+    + "top edge as VSS, VDD, VO, RS, R/W, E, DB0-DB7, LEDA, LEDK, which are also the netlist names")
 @ComponentDescriptor(name = "Character LCD", category = "Displays & Outputs",
     author = "Branislav Stojkovic", description = "HD44780-Compatible Character LCD Display (Parallel / I2C Backpack)",
     instanceNamePrefix = "LCD", zOrder = IDIYComponent.COMPONENT,

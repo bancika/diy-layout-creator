@@ -46,12 +46,17 @@ import org.diylc.core.CreationMethod;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Project;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("Its label shows the straight-line distance between its two control points in 'Unit' "
+    + "(mm by default), rounded to 'Decimals' places")
+@AiNote("It is drawing only: it conducts nothing, its ends are not netlist nodes and it never "
+    + "appears in the BOM")
 @ComponentDescriptor(name = "Tape Measure", author = "Branislav Stojkovic", category = "Misc",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "TM", description = "Measures distance between the two points",
     zOrder = IDIYComponent.COMPONENT, bomPolicy = BomPolicy.NEVER_SHOW,

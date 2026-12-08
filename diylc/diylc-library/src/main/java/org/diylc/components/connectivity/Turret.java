@@ -45,6 +45,8 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("Every lead, wire or terminal end placed inside its 'Size' circle is connected to it, so bring all the ends that share a node to the same turret")
+@AiNote("'Node Name' only labels the turret in netlists; turrets with the same name are not "
+    + "connected")
 @ComponentDescriptor(name = "Turret Lug", category = "Connectivity", author = "Branislav Stojkovic",
     description = "Turret terminal lug", instanceNamePrefix = "Turret",
     zOrder = IDIYComponent.TRACE + 0.1, bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME, autoEdit = false,

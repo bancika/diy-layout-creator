@@ -59,6 +59,10 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.SwitchUtils;
 
 @AiNote("The first control point is pad CA at the top of the board. With 'Orientation' DEFAULT, CB is 6mm to its right, the B pads run down a column 12mm to its right and the A pads up a column 6mm to its left, 4.5mm apart from 2mm to 24.5mm below CA, and GND is 27mm below CA and 3mm to the right. The other orientations rotate this clockwise around CA")
+@AiNote("'Selected Position' is empty by default, and a switch with no selected position "
+    + "connects none of its terminals in Highlight Connected Areas or in a netlist built for the "
+    + "current switch state. Netlists that include switches and the Guitar Wiring Analyzer go "
+    + "through every position on their own, so it need not be set for analysis")
 @ComponentDescriptor(name = "Freeway 3X3-03 Switch", category = "Guitar",
     author = "Branislav Stojkovic", description = "Freeway 3X3-03 (Standard) Toggle Switch",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "SW",

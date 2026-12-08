@@ -42,6 +42,7 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.core.measures.Voltage;
 
 @AiNote("'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side")
+@AiNote("Its leads are named 1 and 2 in netlists, 1 at the first control point")
 @ComponentDescriptor(name = "PCB Buzzer", author = "M0JXD", category = "Misc",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "BZ",
     description = "Vertically mounted buzzer, active or passive", zOrder = IDIYComponent.COMPONENT,

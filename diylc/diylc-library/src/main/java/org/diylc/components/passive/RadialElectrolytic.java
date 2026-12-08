@@ -46,6 +46,9 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
 @AiNote("'Diameter' is the can as seen from above; 'Height' is drawn only when 'Folded' lays the can on its side")
+@AiNote("With 'Polarized' on, the default, the first control point is the '+' lead and the second"
+    + " the '-' lead, named '+' and '-' in the netlist, and the stripe on the can is on the '-'"
+    + " side. With 'Polarized' off the leads are named '1' and '2'")
 @ComponentDescriptor(name = "Electrolytic Capacitor (Radial)", author = "Branislav Stojkovic", category = "Passive",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "C",
     description = "Vertically mounted electrolytic capacitor, polarized or bipolar", zOrder = IDIYComponent.COMPONENT,

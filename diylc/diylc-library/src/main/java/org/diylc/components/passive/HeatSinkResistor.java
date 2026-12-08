@@ -57,6 +57,10 @@ import org.diylc.core.Project;
 import org.diylc.core.Theme;
 
 @AiNote("A datasheet model is an Arcol HS part such as HS25 or HS100 and sets 'Power Rating' and the whole housing - body size, lips, mounting holes, lead length and diameter - but never the resistance; set 'Value' separately")
+@AiNote("The two control points are the lead ends and are kept 'Length' + 2 x 'Lead Length' apart"
+    + " (51mm for the default HS25 housing): on creation and whenever 'Length', 'Width' or 'Lead"
+    + " Length' changes they are moved back to that span about their midpoint, keeping their"
+    + " direction, so only the midpoint and the angle between them can be chosen")
 @ComponentDescriptor(name = "Heat Sink Resistor", author = "Branislav Stojkovic", category = "Passive",
     creationMethod = CreationMethod.SINGLE_CLICK, instanceNamePrefix = "R",
     description = "Power resistor with heatsink; similar to Arcol HS series",

@@ -49,6 +49,10 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("The first control point is the first terminal; with 'Angle' 0 the terminals run up from it in a straight line 0.15in apart. 'Angle' rotates the switch clockwise in degrees")
+@AiNote("'Selected Position' is empty by default, and a switch with no selected position "
+    + "connects none of its terminals in Highlight Connected Areas or in a netlist built for the "
+    + "current switch state. Netlists that include switches and the Guitar Wiring Analyzer go "
+    + "through every position on their own, so it need not be set for analysis")
 @ComponentDescriptor(name = "Freeway Blade", category = "Guitar", author = "Martin Morrell", description = "Several variations of Freeway Blade switches", zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "SW", keywordPolicy = KeywordPolicy.SHOW_TAG, keywordTag = "Guitar Wiring Diagram", transformer = AngledComponentTransformer.class)
 public class FreewayBlade extends AbstractAngledComponent<String> implements ISwitch {
 

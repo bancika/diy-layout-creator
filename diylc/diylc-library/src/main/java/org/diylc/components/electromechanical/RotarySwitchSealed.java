@@ -46,6 +46,7 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.ISwitch;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.DynamicEditableProperty;
 import org.diylc.core.annotations.EditableProperty;
@@ -55,6 +56,14 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The first control point is the centre of the switch, not a terminal. Outer lugs 1 to 12 "
+    + "sit on a 21.5mm-diameter circle 30 degrees apart, with 'Angle' 0 lug 1 15 degrees below the "
+    + "3 o'clock direction and the rest following counterclockwise; the common lugs A, B, ... sit "
+    + "on an 8mm-diameter circle. 'Angle' rotates everything clockwise around the centre")
+@AiNote("'Type' splits the outer lugs among the poles in order: 4P3T (the default) gives common A "
+    + "lugs 1-3, B 4-6, C 7-9 and D 10-12; 2P6T has commons A and C with lugs 1-6 and 7-12. "
+    + "'Selected Position' p (0-based, named p+1) joins each common to the (p+1)th lug of its "
+    + "group. None (null, the default) connects nothing in a netlist that leaves switches out")
 @ComponentDescriptor(name = "Rotary Switch (Sealed)", author = "Branislav Stojkovic", category = "Electro-Mechanical",
     instanceNamePrefix = "SW", description = "Sealed plastic rotary switch in several different switching configurations",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE, enableCache = true,

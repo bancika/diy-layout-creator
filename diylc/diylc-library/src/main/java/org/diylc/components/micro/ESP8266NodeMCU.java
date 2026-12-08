@@ -41,6 +41,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -49,6 +50,11 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is A0 at the top of the left row; the right row is 0.9in to its right "
+    + "and starts with D0")
+@AiNote("Netlists use the printed Dn names, which are not GPIO numbers: D0-D8 are GPIO16, 5, 4, "
+    + "0, 2, 14, 12, 13 and 15. The flash pins keep the names SD0-SD3, CMD and CLK, and RSV_1 and "
+    + "RSV_2 are not joined to anything")
 @ComponentDescriptor(name = "ESP8266 NodeMCU", category = "Controllers",
     author = "Branislav Stojkovic", description = "ESP8266 NodeMCU V2/V3 Wi-Fi Development Board",
     instanceNamePrefix = "MCU", zOrder = IDIYComponent.COMPONENT,

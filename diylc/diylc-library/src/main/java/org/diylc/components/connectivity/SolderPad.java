@@ -53,7 +53,11 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
-@AiNote(value = "Use on Blank Board and PCB layouts; Perf Board, Vero Board, TriPad Board and the proto boards already have their own pads; a pad with Hole Type 'Plated Through Hole' is on both copper layers and joins them, so its Layer is ignored", scope = Scope.SELECTION)
+@AiNote(value = "Use on Blank Board and PCB layouts; Perf Board, Vero Board, TriPad Board and the proto boards already have their own pads; a pad with 'Hole Type' PTH is on both copper layers and joins them, so its 'Layer' is ignored", scope = Scope.SELECTION)
+@AiNote("'Hole Type' defaults to PTH, so a new pad is on both copper layers; with NTPH or NONE it "
+    + "stays on its 'Layer', _1 (Bottom) by default")
+@AiNote("'Node Name' only labels the pad in netlists; pads with the same name are not connected. "
+    + "In a building block it becomes the block's terminal name")
 @ComponentDescriptor(name = "Solder Pad", category = "Connectivity", author = "Branislav Stojkovic",
     description = "Copper solder pad, round or square", instanceNamePrefix = "Pad",
     zOrder = IDIYComponent.TRACE + 0.1, bomPolicy = BomPolicy.NEVER_SHOW,

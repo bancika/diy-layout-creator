@@ -53,6 +53,10 @@ import org.diylc.utils.Constants;
 import org.diylc.utils.SwitchUtils;
 
 @AiNote("The first control point is the first terminal; with 'Angle' 0 the terminals run down from it 0.1in apart (0.15in for DP3T_5pos_Import and DP3T_5pos_2502N), every second one offset 0.1in to the right on the zig-zag types. 'Angle' rotates the switch clockwise in degrees")
+@AiNote("'Selected Position' is empty by default, and a switch with no selected position "
+    + "connects none of its terminals in Highlight Connected Areas or in a netlist built for the "
+    + "current switch state. Netlists that include switches and the Guitar Wiring Analyzer go "
+    + "through every position on their own, so it need not be set for analysis")
 @ComponentDescriptor(name = "Lever Switch", category = "Guitar", author = "Branislav Stojkovic",
     description = "Strat-style lever switch", zOrder = IDIYComponent.COMPONENT,
     instanceNamePrefix = "SW", keywordPolicy = KeywordPolicy.SHOW_TAG,

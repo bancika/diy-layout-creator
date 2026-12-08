@@ -42,10 +42,16 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("Control point 0 is the anchor terminal. 'Orientation' _90, _180 and _270 turn the other "
+    + "terminals clockwise around it, then 'Flip' X mirrors them left to right and Y top to bottom "
+    + "across it. One more control point places the label and connects nothing")
+@AiNote("The terminals are not joined inside the symbol; each connects only to a wire end or "
+    + "terminal that lands on it")
 public abstract class Abstract3LegSymbol extends AbstractComponent<String> {
 
   private static final long serialVersionUID = 1L;

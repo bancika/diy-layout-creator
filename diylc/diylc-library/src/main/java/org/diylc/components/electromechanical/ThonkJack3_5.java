@@ -27,12 +27,18 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The three pins sit in a line: Ground at the first control point, Switch (MONO_SWITCHED) "
+    + "or Ring (STEREO) 3.1mm above it and Tip 11.4mm above it with 'Orientation' DEFAULT; the "
+    + "other orientations rotate this clockwise around Ground")
+@AiNote("Switch is a separate terminal: the jack's normalling switch is not modelled, so the "
+    + "netlist never joins Switch to Tip")
 @ComponentDescriptor(name = "Thonk 3.5mm Jack", author = "DIYLC", category = "Electro-Mechanical",
     creationMethod = CreationMethod.SINGLE_CLICK, instanceNamePrefix = "J",
     description = "Thonkiconn style 3.5mm jack", zOrder = IDIYComponent.COMPONENT,

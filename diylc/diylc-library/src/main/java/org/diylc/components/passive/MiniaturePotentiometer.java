@@ -21,12 +21,19 @@ import org.diylc.core.CreationMethod;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The three pins are in a row 0.1in apart, running right from the first control point with"
+    + " 'Orientation' DEFAULT; the other orientations rotate this around it. The first point is"
+    + " pin 3, the middle one the wiper, pin 2, and the last pin 1, which is how the netlist names"
+    + " them")
+@AiNote("The body is centred on the wiper pin and lies above the row in DEFAULT 'Orientation'; a"
+    + " RIGHT_ANGLED pot's shaft points up, away from the pins")
 @ComponentDescriptor(name = "Potentiometer (Miniature)", author = "Branislav Stojkovic", category = "Passive",
     creationMethod = CreationMethod.SINGLE_CLICK, instanceNamePrefix = "VR",
     description = "9mm Alpha style miniature potentiometers", zOrder = IDIYComponent.COMPONENT,

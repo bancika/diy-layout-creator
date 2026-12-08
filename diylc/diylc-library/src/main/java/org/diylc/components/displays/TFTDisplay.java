@@ -44,6 +44,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -52,6 +53,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is the first pin of the main row, which runs right 0.1in apart. "
+    + "ILI9341_2_4, ILI9341_2_8 and ST7735_1_8_SD add a 4-pin SD card row on the opposite edge: "
+    + "SD_CS, SD_MOSI, SD_MISO, SD_SCK, printed without SD_")
+@AiNote("Main row netlist names: VCC, GND, CS, RESET, DC, MOSI, SCK, LED, MISO, T_CLK, T_CS, "
+    + "T_DIN, T_DO, T_IRQ on the ILI9341 boards (printed RST, SDI, SDO, TCK, TCS, TDI, TDO, IRQ); "
+    + "RST, CS, DC, SDA, SCL, GND, VCC on GC9A01_1_28; GND, VCC, SCL, SDA, RES, DC, CS, BLK on "
+    + "the others")
 @ComponentDescriptor(name = "TFT Display", category = "Displays & Outputs",
     author = "Branislav Stojkovic",
     description = "Color TFT LCD display module with an SPI interface",

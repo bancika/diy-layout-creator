@@ -51,6 +51,10 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("Drawn from the bottom, where the solder lugs are. The first control point is the anchor at the top of the switch, not a switched terminal; with 'Orientation' DEFAULT the terminals sit in a row 1.3in below it, centred under it, 0.2in apart, or 0.1in apart with a gap in the middle when 'Middle Terminals' is Disconnected")
+@AiNote("'Selected Position' is empty by default, and a switch with no selected position "
+    + "connects none of its terminals in Highlight Connected Areas or in a netlist built for the "
+    + "current switch state. Netlists that include switches and the Guitar Wiring Analyzer go "
+    + "through every position on their own, so it need not be set for analysis")
 @ComponentDescriptor(name = "LP Toggle Switch", category = "Guitar", author = "Branislav Stojkovic",
     description = "Les Paul style 3 position toggle switch", zOrder = IDIYComponent.COMPONENT,
     instanceNamePrefix = "SW")

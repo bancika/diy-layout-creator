@@ -41,6 +41,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -49,6 +50,11 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is RST at the top of the left row, which runs down RST, A0, D0, D5, D6, "
+    + "D7, D8, 3V3; the right row is 0.9in to its right and reads TX, RX, D1, D2, D3, D4, G, 5V "
+    + "from the top")
+@AiNote("Netlists use the printed Dn names, which are not GPIO numbers (D1 is GPIO5, D2 GPIO4, D3 "
+    + "GPIO0, D4 GPIO2, D0 GPIO16, D5-D8 GPIO14, 12, 13, 15), and G for ground")
 @ComponentDescriptor(name = "WeMos D1 Mini", category = "Controllers",
     author = "Branislav Stojkovic", description = "WeMos D1 Mini ESP8266 Wi-Fi Development Board",
     instanceNamePrefix = "MCU", zOrder = IDIYComponent.COMPONENT,

@@ -42,12 +42,19 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.gerber.IGerberComponentSimple;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The two control points are the end caps, the 'Size' length less 0.8mm apart (2.4mm on "
+    + "_1206): the second is below the first with 'Orientation' DEFAULT, left of it with _90, "
+    + "above it with _180 and right of it with _270")
+@AiNote("It has no copper of its own; Gerber export puts only its outline on the silkscreen of "
+    + "its 'Board Side'. On a PCB put a Solder Pad with 'Hole Type' NONE under each end, its "
+    + "'Layer' set to the same side ('Board Side' defaults to _2, Top; Solder Pad to _1, Bottom)")
 public abstract class PassiveSMDComponent<T> extends AbstractLabeledComponent<T>
     implements IGerberComponentSimple, IBoardSideComponent {
 

@@ -49,6 +49,10 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
 import org.diylc.core.annotations.*;
 
+@AiNote("With 'Sizing Mode' Scale the single control point is the top-left corner and 'Scale' "
+    + "sets the size; with TwoPoints the image is stretched between its two control points as "
+    + "opposite corners, which can distort it. 'Orientation' rotates it around the top-left "
+    + "corner")
 @ComponentDescriptor(name = "Image", author = "Branislav Stojkovic", category = "Misc",
     description = "User defined image", instanceNamePrefix = "Img", zOrder = IDIYComponent.COMPONENT,
     flexibleZOrder = true, bomPolicy = BomPolicy.NEVER_SHOW, transformer = ImageTransformer.class)

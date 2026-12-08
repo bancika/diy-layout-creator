@@ -26,11 +26,13 @@ import java.awt.geom.Point2D;
 
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.PositiveMeasureValidator;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("Drawing only: it conducts nothing, connects nothing and never appears in the BOM")
 public abstract class AbstractShape extends AbstractTransparentComponent<Void> {
 
   private static final long serialVersionUID = 1L;

@@ -42,6 +42,8 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
 @AiNote("'Size' is the lens diameter seen from above; 'Width' is used only when 'Shape' is RECTANGLE")
+@AiNote("The first control point is the anode and the second the cathode; the netlist names them "
+    + "A and K")
 @ComponentDescriptor(name = "LED", author = "Branislav Stojkovic", category = "Semiconductors",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "D", description = "Light Emitting Diode",
     zOrder = IDIYComponent.COMPONENT, transformer = SimpleComponentTransformer.class)

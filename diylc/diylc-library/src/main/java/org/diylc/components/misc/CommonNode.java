@@ -40,10 +40,17 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.ICommonNode;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 
+@AiNote("Every Common Node with the same 'Value' is one node in the netlist, with no wire drawn "
+    + "between them, and the netlist names that node after the 'Value'. The match is exact and "
+    + "case sensitive: 'GND' and 'gnd' are separate nodes")
+@AiNote("The single control point is the centre of the label, and its drawn outline, sized to the "
+    + "text, conducts: a lead or wire whose end lands inside it joins the node")
+@AiNote("The text is set in 'Value'; the 'Label' property is the text color, not the text")
 @ComponentDescriptor(name = "Common Node", author = "Branislav Stojkovic", category = "Misc",
     description = "Label that ties all nodes together", instanceNamePrefix = "CN",
     zOrder = IDIYComponent.TEXT, flexibleZOrder = true, bomPolicy = BomPolicy.NEVER_SHOW,

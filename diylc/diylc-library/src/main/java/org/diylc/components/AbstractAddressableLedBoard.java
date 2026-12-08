@@ -23,6 +23,7 @@ package org.diylc.components;
 
 import java.awt.Color;
 
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 
 /**
@@ -36,6 +37,9 @@ import org.diylc.core.annotations.EditableProperty;
  *
  * @author Branislav Stojkovic
  */
+@AiNote("Data enters at IN or DIN and leaves at OUT or DOUT, which feeds the IN or DIN of the "
+    + "next board in a chain; the two are separate nodes. 'LED Type' changes only the drawn "
+    + "colours and the BOM")
 public abstract class AbstractAddressableLedBoard extends AbstractMakerBoard {
 
   private static final long serialVersionUID = 1L;

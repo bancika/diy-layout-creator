@@ -39,10 +39,16 @@ import org.diylc.components.semiconductors.SymbolFlipping;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.Theme;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("Control point 0 is the anchor, at the control grid on tubes that have one. 'Flip' X or Y "
+    + "first mirrors the terminals across it, then 'Orientation' _90, _180 and _270 turn them "
+    + "clockwise around it. Netlists name each terminal by its control point index plus 1")
+@AiNote("Heater terminals exist only while 'Heaters' is on; leave it off when the heaters are "
+    + "drawn elsewhere. The electrodes are not joined inside the symbol")
 public abstract class AbstractTubeSymbol extends AbstractComponent<String> {
 
   private static final long serialVersionUID = 1L;

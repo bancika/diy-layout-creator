@@ -52,6 +52,10 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("The Switch lug is 0.1in to the right of and 0.1in below the Sleeve lug, and the Center lug 0.1in to the left of and 0.2in below it; the round body is centred 0.1in below the Sleeve lug")
+@AiNote("The first control point is the Sleeve lug. 'Polarity' only prints marks: with the default "
+    + "CENTER_NEGATIVE the Sleeve lug is + and the Center lug -, with CENTER_POSITIVE the reverse")
+@AiNote("The Switch lug is a separate terminal: the switch that opens when a plug goes in is not "
+    + "modelled, so the netlist never joins Switch to another lug")
 @ComponentDescriptor(name = "Plastic DC Jack", category = "Electro-Mechanical", author = "Branislav Stojkovic",
     description = "Panel mount plastic DC jack", zOrder = IDIYComponent.COMPONENT,
     instanceNamePrefix = "J", autoEdit = false, enableCache = true)

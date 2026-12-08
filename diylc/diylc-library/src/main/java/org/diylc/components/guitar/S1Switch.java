@@ -56,6 +56,10 @@ import org.diylc.utils.Constants;
 
 @AiNote("The first control point is the anchor, not a terminal, 0.05in below the centre of the 1in disc. The twelve lugs sit in four groups of three on a 4.5mm grid around the disc centre: with 'Orientation' DEFAULT lugs 2-4 run left to right 9mm above the centre, 5-7 top to bottom 9mm right of it, 8-10 left to right 9mm below it and 11-13 top to bottom 9mm left of it; the other orientations rotate this clockwise around the anchor")
 @AiNote("Give the switch the same 'Orientation' as the panel potentiometer it is mounted on; the switching is not symmetric under rotation, and DEFAULT matches the pot's DEFAULT")
+@AiNote("'Selected Position' is empty by default, and a switch with no selected position "
+    + "connects none of its terminals in Highlight Connected Areas or in a netlist built for the "
+    + "current switch state. Netlists that include switches and the Guitar Wiring Analyzer go "
+    + "through every position on their own, so it need not be set for analysis")
 @ComponentDescriptor(name = "S1 Switch", category = "Guitar", author = "Branislav Stojkovic",
     description = "Fender S1 4 pole pushbutton switch", zOrder = IDIYComponent.COMPONENT,
     instanceNamePrefix = "SW", enableCache = true, transformer = S1SwitchTransformer.class)

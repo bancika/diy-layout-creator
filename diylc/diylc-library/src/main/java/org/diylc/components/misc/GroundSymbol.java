@@ -43,6 +43,10 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("Every Ground Symbol is the same GND node, so give each ground point its own nearby symbol rather than wiring the grounds together")
+@AiNote("It also joins every Common Node whose 'Value' is exactly GND, and netlists name the node "
+    + "GND")
+@AiNote("Its single control point is the connection at the top of the symbol, which hangs below it "
+    + "in 'Orientation' DEFAULT; _90, _180 and _270 turn it clockwise around the point")
 @ComponentDescriptor(name = "Ground", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "GND", description = "Ground schematic symbol",
     zOrder = IDIYComponent.COMPONENT, bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false)

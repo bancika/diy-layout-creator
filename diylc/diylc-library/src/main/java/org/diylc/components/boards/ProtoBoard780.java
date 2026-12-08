@@ -35,6 +35,7 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -42,6 +43,11 @@ import org.diylc.core.annotations.KeywordPolicy;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("The main area is 25 columns by 30 rows of pads. Counting from 1 at the top left with "
+    + "'Orientation' DEFAULT, rows 2-29 join columns 2-4, 7-9, 12-14, 17-19 and 22-24 in threes; "
+    + "columns 1, 6, 11, 16 and 21 are joined to the whole first row, and columns 5, 10, 15, 20 "
+    + "and 25 to the whole last row, forming two interleaved buses")
+@AiNote("The 15 pairs of pads above the main area are joined in twos")
 @ComponentDescriptor(name = "Proto Board 780 Holes", category = "Boards",
     author = "Branislav Stojkovic",
     description = "Prototyping board similar to Radio Shack 276-168B or MPJA 33304",

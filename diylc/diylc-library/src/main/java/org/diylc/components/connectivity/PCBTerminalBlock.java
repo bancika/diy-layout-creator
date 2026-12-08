@@ -40,6 +40,7 @@ import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.gerber.IGerberComponentSimple;
@@ -47,6 +48,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Point 0 is the first terminal; in 'Orientation' DEFAULT the others follow below it in a "
+    + "column 'Pitch' apart, 0.2in by default, and _90, _180 and _270 turn the column clockwise "
+    + "around point 0. 'Pins' sets how many there are, _3 by default, and each is a separate "
+    + "connection")
+@AiNote("With 'Node Names' empty the terminals are not named in netlists. Set it to a "
+    + "comma-separated list in terminal order, such as IN,OUT,GND; a blank entry falls back to the "
+    + "terminal number. The names are labels only and connect nothing")
 @ComponentDescriptor(name = "PCB Terminal Block", category = "Connectivity",
     author = "Branislav Stojkovic", description = "Horizontal PCB terminal block with configurable pitch",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "TB",

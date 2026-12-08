@@ -27,10 +27,14 @@ import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.common.IPlugInPort;
 import org.diylc.components.boards.ShapeModeValidator;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("The two control points are opposite corners of the shape's bounding box. With "
+    + "'Dimension Mode' Explicit the first control point is the top-left corner and 'Explicit "
+    + "Length' (horizontal) and 'Explicit Width' (vertical) set the size")
 public abstract class AbstractShapeWithDimensions extends AbstractShape {
 
   private static final long serialVersionUID = 1L;

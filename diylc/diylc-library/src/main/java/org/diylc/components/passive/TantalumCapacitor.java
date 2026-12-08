@@ -44,6 +44,9 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
 @AiNote("'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side")
+@AiNote("The first control point is the '+' lead and the '+' mark is drawn on its side. 'Invert"
+    + " Polarity' only moves the mark to the second point, and the netlist names the leads '1' and"
+    + " '2' either way, so leave it off and put the '+' lead first")
 @ComponentDescriptor(name = "Tantalum Capacitor", author = "Branislav Stojkovic", category = "Passive",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "C",
     description = "Vertically mounted tantalum capacitor", zOrder = IDIYComponent.COMPONENT,

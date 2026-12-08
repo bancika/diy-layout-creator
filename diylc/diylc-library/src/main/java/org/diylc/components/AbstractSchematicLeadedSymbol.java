@@ -28,8 +28,15 @@ import java.awt.geom.Rectangle2D;
 
 import org.diylc.common.LabelPosition;
 import org.diylc.core.ComponentState;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.EditableProperty;
 
+@AiNote("The first two control points are the lead ends and the only terminals; the body is "
+    + "centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a "
+    + "third control point places the label and connects nothing")
+@AiNote("A terminal connects only to a wire end or terminal that lands on it. The symbol does not "
+    + "join its two ends, so never run a wire from one end to the other, even hidden under the "
+    + "body, as that shorts the part")
 public abstract class AbstractSchematicLeadedSymbol<T> extends AbstractLeadedComponent<T> {
 
   private static final long serialVersionUID = 1L;

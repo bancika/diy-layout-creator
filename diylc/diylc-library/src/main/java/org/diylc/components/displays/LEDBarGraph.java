@@ -38,6 +38,7 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -61,6 +62,10 @@ import org.diylc.utils.Constants;
  *
  * @author Branislav Stojkovic
  */
+@AiNote("A DIP part: control point 0 is pin 1. With 'Orientation' DEFAULT pins 1 to N run down "
+    + "and the second row, 0.3in to the right, runs from N+1 at the bottom back up, so pin 2N "
+    + "sits beside pin 1; the other orientations rotate this clockwise around pin 1. 'Segments' "
+    + "gives two pins per segment, and the netlist names are the pin numbers")
 @ComponentDescriptor(name = "LED Bar Graph", author = "Branislav Stojkovic",
     category = "Displays & Outputs", instanceNamePrefix = "BAR",
     description = "Segmented LED bar in a DIP package, for VU and level meters",

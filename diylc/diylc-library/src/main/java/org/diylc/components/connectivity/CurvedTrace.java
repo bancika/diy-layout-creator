@@ -54,6 +54,7 @@ import org.diylc.core.measures.SizeUnit;
 @AiNote(value = "Use for a curved copper trace on a PCB layout; for a straight one use Copper Trace", scope = Scope.SELECTION)
 @AiNote("The whole length is copper: any terminal or copper on the same layer that it touches or crosses is connected, not just its ends, so traces of different nets must not cross")
 @AiNote("Only the first and last control points are the trace ends; the points between them are curve handles the trace does not necessarily pass through")
+@AiNote("'Layer' defaults to _1, the Bottom copper; set _2 for the Top layer")
 @ComponentDescriptor(name = "Curved Trace", author = "Branislav Stojkovic", category = "Connectivity",
     instanceNamePrefix = "Trace", description = "Curved copper trace",
     zOrder = IDIYComponent.TRACE, bomPolicy = BomPolicy.NEVER_SHOW,

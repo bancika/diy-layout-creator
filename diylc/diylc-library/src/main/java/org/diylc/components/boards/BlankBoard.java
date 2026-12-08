@@ -43,6 +43,9 @@ import org.diylc.core.annotations.EditableProperty;
 @AiNote(value = "When the board needs mounting holes, because the request asks for them or the "
     + "board goes into an enclosure, also select Drill Hole and use one Drill Hole per hole",
     scope = Scope.SELECTION)
+@AiNote("It has no copper and connects nothing. Gerber export makes each Blank Board its own PCB, "
+    + "holding the parts whose first control point lies on it; parts on no Blank Board are left "
+    + "out")
 @ComponentDescriptor(name = "Blank Board", category = "Boards", author = "Branislav Stojkovic",
         zOrder = IDIYComponent.BOARD, instanceNamePrefix = "Board", description = "Blank circuit board",
         bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME, transformer = SimpleComponentTransformer.class)

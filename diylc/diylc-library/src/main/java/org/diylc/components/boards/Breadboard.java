@@ -51,6 +51,9 @@ import org.diylc.core.measures.SizeUnit;
 @AiNote("The control point is the top-left corner of the body and 'Orientation' rotates the board around it. The body is 2.3in wide and 3.1in (Half) or 6.4in (Full) long")
 @AiNote("With 'Orientation' DEFAULT, terminal row n is n x 0.1in below the control point; columns a-e are 0.6-1.0in and f-j 1.3-1.7in to the right of it. Holes a-e of a row are connected, as are f-j; DIP ICs straddle the gap between e and f")
 @AiNote("Each side has two power rail columns connected along their full length: '+' at 0.2in and '-' at 0.3in on the left, '+' at 2.0in and '-' at 2.1in on the right. Rail holes come in groups of five")
+@AiNote("With 'Power Strip' Inline the rail holes start 0.2in (Half) or 0.3in (Full) below the "
+    + "control point, and 0.05in higher with Offset; they continue 0.1in apart with every sixth "
+    + "position left empty")
 @ComponentDescriptor(name = "Breadboard", category = "Boards", author = "Branislav Stojkovic",
     description = "Prototyping solderless breadboard", instanceNamePrefix = "BB",
     zOrder = IDIYComponent.BOARD, bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME,

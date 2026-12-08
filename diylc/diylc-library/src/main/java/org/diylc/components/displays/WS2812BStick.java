@@ -38,6 +38,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -45,6 +46,9 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is the top pad of the input end, a column GND_1, DIN, +5V_1, GND_2 "
+    + "running down 0.1in apart; the output column GND_3, DOUT, +5V_2, GND_4 is about 1.89in to "
+    + "its right")
 @ComponentDescriptor(name = "NeoPixel Stick", category = "Displays & Outputs",
     author = "Branislav Stojkovic", description = "8-LED Addressable RGB WS2812B NeoPixel Stick",
     instanceNamePrefix = "LED", zOrder = IDIYComponent.COMPONENT,

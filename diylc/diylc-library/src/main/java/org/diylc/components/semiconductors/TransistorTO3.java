@@ -57,6 +57,9 @@ import org.diylc.utils.Constants;
 
 @AiNote("The first control point is pin 1; with 'Orientation' DEFAULT pin 2 is 10.9mm below it and the mounting holes lie left and right of the pins, which sit 1.8mm left of the case centre. The third control point is the case, at the centre of the left mounting hole: connect a wire or solder lug there to reach the collector")
 @AiNote("'Pinout' values list pin 1, pin 2, then the case, e.g. B-E-C for a 2N3055 whose case is the collector")
+@AiNote("Netlist pin names are the letters of 'Pinout' for pin 1, pin 2 and the case, e.g. B, "
+    + "E, C for BJT_BEC. 'Pinout' is empty by default and the pins are then named 1, 2, 3 with "
+    + "no function, so always set it; a datasheet model sets it too")
 @ComponentDescriptor(name = "Transistor (TO-3)", author = "Branislav Stojkovic", category = "Semiconductors",
     instanceNamePrefix = "Q", description = "Transistor with large metal body",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE, enableCache = true,

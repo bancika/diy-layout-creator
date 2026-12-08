@@ -36,6 +36,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -46,6 +47,9 @@ import org.diylc.utils.Constants;
 // A sibling of WS2812BRing rather than another RingSize constant: the Jewel is a solid disc
 // with no inner rim, six LEDs on a circle with a seventh in the middle, pads inside that circle
 // rather than out by the rim, and two mounting holes no ring has.
+@AiNote("The five pads sit on a 9mm circle inside the LED ring, in control point order OUT, G_1, "
+    + "G_2, PWR, IN running clockwise; with 'Orientation' DEFAULT OUT is up and to the left of "
+    + "the centre")
 @ComponentDescriptor(name = "NeoPixel Jewel", category = "Displays & Outputs",
     author = "Branislav Stojkovic",
     description = "Addressable RGB WS2812B NeoPixel Jewel (7 LEDs)",

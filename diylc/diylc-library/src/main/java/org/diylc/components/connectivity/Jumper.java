@@ -43,6 +43,8 @@ import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 
 @AiNote(value = "Use for a bare-wire link between two holes, typically on perf and strip boards; for insulated or off-board wiring use Hookup Wire, and for copper on a PCB use Copper Trace", scope = Scope.SELECTION)
+@AiNote("Only its two ends connect; strips, pads or traces that the body passes over between them "
+    + "do not")
 @ComponentDescriptor(name = "Jumper", author = "Branislav Stojkovic", category = "Connectivity",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "J", description = "Straight bare wire link between two holes",
     zOrder = IDIYComponent.TRACE, bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false,

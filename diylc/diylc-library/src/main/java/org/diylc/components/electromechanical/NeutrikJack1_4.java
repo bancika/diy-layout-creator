@@ -45,12 +45,22 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
+import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote(value = "Not recognised as the output jack by the guitar diagram analysis; for an "
+    + "analyzable guitar wiring diagram use Open 1/4\" Jack, Closed 1/4\" Jack or Cliff "
+    + "1/4\" Jack", scope = Scope.SELECTION)
+@AiNote("The first control point is pin 1, a corner pin; with 'Orientation' DEFAULT pin 2 is "
+    + "16.23mm below it, pins 3 and 4 are 0.5in to the right of pins 1 and 2, and STEREO adds pins "
+    + "5 and 6 midway between them on the top and bottom edges. The other orientations rotate this "
+    + "clockwise around pin 1. 'Mount' does not move the pins")
+@AiNote("Netlists name the pins 1 to 4, or 1 to 6 for STEREO, not Tip, Ring and Sleeve")
 @ComponentDescriptor(name = "Neutrik 1/4\" Jack", category = "Electro-Mechanical", author = "Branislav Stojkovic",
     description = "1/4\" mono/stereo phono jack based on Neutrik NMJx series, PCB or Panel-mount",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "J", transformer = NeutrikJack1_4Transformer.class,

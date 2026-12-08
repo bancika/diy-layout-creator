@@ -38,12 +38,20 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
+import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.MultiLineText;
 import org.diylc.core.gerber.IGerberComponentSimple;
 
+@AiNote(value = "Text only, it connects nothing: to name or join a net use Common Node, for text "
+    + "in copper use PCB Text and for a paragraph that wraps use Auto-Wrap Label",
+    scope = Scope.SELECTION)
+@AiNote("The single control point is the text anchor: 'Horizontal Alignment' and 'Vertical "
+    + "Alignment' (CENTER by default) set how the text sits on it and 'Orientation' rotates the "
+    + "text around it. Gerber export puts it on the top silkscreen")
 @ComponentDescriptor(name = "Label", author = "Branislav Stojkovic", category = "Misc",
     description = "User defined label", instanceNamePrefix = "LAB", zOrder = IDIYComponent.TEXT, flexibleZOrder = true,
     bomPolicy = BomPolicy.NEVER_SHOW, transformer = TextTransformer.class)

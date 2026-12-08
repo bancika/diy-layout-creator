@@ -41,6 +41,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -50,6 +51,8 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.presenter.CalcUtils;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is RST at the left end of the 8-pin row along the bottom edge; the pins "
+    + "run right as RST, CE, DC, DIN, CLK, VCC, BL, GND, which are also the netlist names")
 @ComponentDescriptor(name = "Nokia 5110 LCD", category = "Displays & Outputs",
     author = "Branislav Stojkovic",
     description = "84x48 graphic LCD module with a PCD8544 controller and an SPI interface",

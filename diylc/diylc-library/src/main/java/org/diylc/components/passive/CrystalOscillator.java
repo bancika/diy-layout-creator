@@ -35,6 +35,7 @@ import org.diylc.core.CreationMethod;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.gerber.IGerberComponentSimple;
@@ -42,6 +43,11 @@ import org.diylc.core.measures.Frequency;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("The two control points are the holes; the body's own pins are 'Pin Spacing' (0.2in) apart"
+    + " and centred between them, with lead wire drawn out to each hole. Place the points exactly"
+    + " 'Pin Spacing' apart for straight leads")
+@AiNote("'Length' (0.4in) and 'Width' (0.15in) are the body as seen from above: 'Length' runs along"
+    + " the line between the pins and 'Width' across it. 'Value' is the frequency")
 @ComponentDescriptor(name = "Crystal Oscillator", author = "Branislav Stojkovic", category = "Passive",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "X",
     description = "Radial crystal oscillator", zOrder = IDIYComponent.COMPONENT,

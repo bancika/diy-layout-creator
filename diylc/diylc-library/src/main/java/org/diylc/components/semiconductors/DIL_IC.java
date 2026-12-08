@@ -62,6 +62,12 @@ import org.diylc.utils.Constants;
 @AiNote("The first control point is the anchor; with 'Orientation' DEFAULT the first row of pins runs down from it 'Pin Spacing' apart, the second row sits 'Row Spacing' to the right and the notch is at the anchor's end. The other orientations rotate this around the anchor")
 @AiNote("'Pin Names' is a comma-separated list of pin names in pin-number order, starting with pin 1 next to the notch; a pin without a name is called by its number. Pins named alike up to a trailing '_1', '_2' are one net inside the package, e.g. GND_1 and GND_2, while 1IN- and 2IN- are inputs of two separate sections")
 @AiNote("A datasheet model is a part number such as TL072 or NE555 and sets 'Pins', 'Row Spacing', 'Pin Names' and 'Value'. Set 'Value' to the same part number together with the model")
+@AiNote("'Pin Labels' also decides which control point is which pin number, and so which "
+    + "'Pin Names' entry and netlist name each pin gets. With NO, NAMES (default) and DIP, pins "
+    + "1 to n/2 run down the first row and the rest come back up the second, the normal IC top "
+    + "view; DIP_MIRROR is the solder-side view, pin 1 at the top of the second row; CONNECTOR "
+    + "numbers a two-row header across the rows, odd pins in the first row and even in the "
+    + "second, and CONNECTOR_MIRROR the other way round")
 @ComponentDescriptor(name = "DIP IC", author = "Branislav Stojkovic", category = "Semiconductors",
     instanceNamePrefix = "IC", description = "Dual-in-line package IC",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE,

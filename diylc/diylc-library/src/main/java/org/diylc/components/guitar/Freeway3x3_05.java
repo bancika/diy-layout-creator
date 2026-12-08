@@ -49,6 +49,10 @@ import java.util.Random;
 import static org.diylc.core.measures.SizeUnit.px;
 
 @AiNote("The first control point is pad 1B, the pad just left of the top of the round switch. The 28 pads sit on a circle of 15.3mm radius around the switch centre, which is 15.2mm below and 1.7mm right of 1B, and continue counterclockwise from it, so the first 14 (the B pads) form the left half and the rest (the A pads) the right half. 'Orientation' rotates the switch clockwise around 1B")
+@AiNote("'Selected Position' is empty by default, and a switch with no selected position "
+    + "connects none of its terminals in Highlight Connected Areas or in a netlist built for the "
+    + "current switch state. Netlists that include switches and the Guitar Wiring Analyzer go "
+    + "through every position on their own, so it need not be set for analysis")
 @ComponentDescriptor(name = "Freeway 3X3-05 (Ultra) Switch", category = "Guitar",
     author = "Martin Morrell", description = "Freeway 3X3-05 (Ultra) Toggle Switch",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "SW",

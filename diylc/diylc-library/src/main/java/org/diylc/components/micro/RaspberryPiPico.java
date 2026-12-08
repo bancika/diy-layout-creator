@@ -43,6 +43,7 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -51,6 +52,11 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is GP0 (pin 1) at the top of the left row; the right row is 0.7in to its "
+    + "right and runs from VBUS (pin 40) at the top down to pin 21. Points 40-42 are the SWD pads "
+    + "SWCLK, GND_SWD and SWDIO")
+@AiNote("Netlist names are GP0-GP28, VBUS, VSYS, 3V3, 3V3_EN, ADC_VREF and RUN; the eight GND_n "
+    + "pins are one net, while 3V3_EN and GND_SWD are separate nodes")
 @ComponentDescriptor(name = "Raspberry Pi Pico", category = "Controllers",
     author = "Branislav Stojkovic",
     description = "Raspberry Pi Pico / Pico W (RP2040) and Pico 2 / Pico 2 W (RP2350) Microcontroller Board",

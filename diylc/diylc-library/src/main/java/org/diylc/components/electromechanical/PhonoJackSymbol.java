@@ -32,10 +32,14 @@ import org.diylc.components.semiconductors.SymbolFlipping;
 import org.diylc.components.transform.ThreeLegTransformer;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 
+@AiNote("In 'Orientation' DEFAULT point 0 is the Tip terminal and the Sleeve terminal is 0.2in "
+    + "below it. With 'Type' STEREO the Ring terminal sits between them, 0.1in below Tip; on MONO "
+    + "that point is not a terminal. Netlists name them Tip, Ring and Sleeve")
 @ComponentDescriptor(name = "Phono Jack", author = "Branislav Stojkovic",
     category = "Schematic Symbols", instanceNamePrefix = "J",
     description = "Connectors typically used for analog audio signals", zOrder = IDIYComponent.COMPONENT,

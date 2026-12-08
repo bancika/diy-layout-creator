@@ -36,6 +36,7 @@ import org.diylc.common.PCBLayer;
 import org.diylc.components.AbstractLabeledComponent;
 import org.diylc.components.guitar.LeverSwitchPositionPropertyValueSource;
 import org.diylc.core.*;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.DynamicEditableProperty;
 import org.diylc.core.annotations.EditableProperty;
@@ -45,6 +46,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The first control point is pin 1; with 'Orientation' DEFAULT pin 2 is 'Pin Spacing' "
+    + "(4.5mm) below it and pins 3 and 4 sit 'Row Spacing' (6.5mm) to the right of pins 1 and 2. "
+    + "The other orientations rotate this clockwise around pin 1")
+@AiNote("'Selected Position' 0 (Released, the default) connects nothing, so the pin pairs a real "
+    + "tact switch joins permanently are not joined in analysis. 1 (Pressed) joins pins by 'Pin "
+    + "Pairing Mode': Opposite (the default) joins 1-3 and 2-4, Diagonal 1-4 and 2-3, Adjacent 1-2 "
+    + "and 3-4")
 @ComponentDescriptor(name = "Tactile Micro-Switch", author = "Branislav Stojkovic",
     category = "Electro-Mechanical", instanceNamePrefix = "SW",
     description = "4-pin tactile momentary switch", zOrder = IDIYComponent.COMPONENT,

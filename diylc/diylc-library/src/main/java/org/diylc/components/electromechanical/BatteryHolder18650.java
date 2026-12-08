@@ -43,6 +43,7 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -51,6 +52,11 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The first control point is the + terminal and the - terminal is 77mm from it along the "
+    + "holder, to the right in DEFAULT 'Orientation'; the body is centred on the line between them "
+    + "and the other orientations rotate it around the + terminal")
+@AiNote("_2S holds two cells side by side but still has only the two end terminals, + and -, "
+    + "standing for one 7.4V series pack")
 @ComponentDescriptor(name = "18650 Battery Holder", category = "Electro-Mechanical",
     author = "Branislav Stojkovic", description = "PCB-mount 18650 Li-ion Battery Holder (1S or 2S)",
     instanceNamePrefix = "BTR", zOrder = IDIYComponent.COMPONENT,

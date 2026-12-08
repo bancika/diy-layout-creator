@@ -46,6 +46,7 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.ISwitch;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.DynamicEditableProperty;
 import org.diylc.core.annotations.EditableProperty;
@@ -56,6 +57,14 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 import org.diylc.utils.SwitchUtils;
 
+@AiNote("The first control point is the first lug of the first pole; with 'Orientation' VERTICAL "
+    + "each pole is a column of lugs running down from it 'Row Spacing' (0.25in) apart and the "
+    + "second pole sits 'Column Spacing' (0.2in) to the right. SPDT is one column of three lugs, "
+    + "DPDT two columns of three and DP3T (the default) two columns of four. HORIZONTAL turns this "
+    + "90 degrees counterclockwise around the first lug")
+@AiNote("'Selected Position' 0 (ON1) joins the first and second lug of each pole, 1 (ON2) the "
+    + "second and third, and 2 (ON3, DP3T only) the third and fourth. None (null, the default) "
+    + "connects nothing in a netlist that leaves switches out")
 @ComponentDescriptor(name = "Slide Switch", category = "Electro-Mechanical",
     author = "Branislav Stojkovic", description = "Panel mounted slide switch",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "SW",

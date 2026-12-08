@@ -43,6 +43,7 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -50,6 +51,12 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Point 0 is the top input and point 1 the bottom input, 0.2in below it; point 2, the "
+    + "output, is 0.6in right of point 0 and 0.1in below it. With 'Contacts' _5, the default, "
+    + "points 3 and 4 are supply terminals 0.3in right of point 0, 0.1in above it and 0.3in below "
+    + "it. Netlists name them 1 to 5")
+@AiNote("Point 0 is drawn as the - input and point 1 as +; 'Flip' swaps only those marks, not the "
+    + "terminals. The symbol cannot be rotated, so lay out signals flowing left to right")
 @ComponentDescriptor(name = "IC", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "IC", description = "IC symbol with 3 or 5 contacts",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_TAG_AND_VALUE, keywordTag = "Schematic")

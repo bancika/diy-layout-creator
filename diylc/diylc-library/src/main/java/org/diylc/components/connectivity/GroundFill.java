@@ -40,6 +40,7 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.ILayeredComponent;
 import org.diylc.core.IPCBLayerComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -49,6 +50,11 @@ import org.diylc.core.gerber.IGerberComponentSimple;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("A solid copper polygon on 'Layer', _1 (Bottom) by default: every pad, trace or terminal "
+    + "on that layer that it overlaps joins it. It leaves no clearance around anything, so keep "
+    + "the pads and traces of other nets outside it")
+@AiNote("Its control points are the corners of the polygon in order, by default a 1.5in by 1.2in "
+    + "rectangle; 'Edges' _3 to _8 sets how many there are")
 @ComponentDescriptor(name = "Ground Fill", author = "Branislav Stojkovic", category = "Connectivity",
     instanceNamePrefix = "GF", description = "Polygonal ground fill area", zOrder = IDIYComponent.TRACE,
     bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false, transformer = SimpleComponentTransformer.class)

@@ -38,6 +38,7 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.ISwitch;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.DynamicEditableProperty;
 import org.diylc.core.annotations.EditableProperty;
@@ -47,6 +48,17 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The first control point is pin 1; with 'Orientation' DEFAULT pins 1 to n run down from it "
+    + "'Pin Spacing' apart and pins n+1 to 2n run down a second row 'Row Spacing' to the right, so "
+    + "pin n+k is across from pin k, where n is 'Switches'. Switch k joins pins k and n+k when ON. "
+    + "The other orientations rotate this clockwise around pin 1")
+@AiNote("'Selected Position' is a number from 0 to 2^n - 1 whose bits, least significant first, "
+    + "turn switches 1 to n ON: 0 is all OFF, 1 is only switch 1 ON (ON-OFF-OFF-...), 3 switches 1 "
+    + "and 2 ON. None (null, the default) connects nothing in a netlist that leaves switches out")
+@AiNote("A netlist that includes switches enumerates every combination of every switch in the "
+    + "project and fails when the total exceeds 1024; a DIP switch alone has 2^n positions (256 "
+    + "for the default 8), so set its 'Selected Position' and use the netlist without switches "
+    + "instead")
 @ComponentDescriptor(name = "DIP Switch", author = "Branislav Stojkovic",
     category = "Electro-Mechanical", instanceNamePrefix = "SW",
     description = "Dual-in-line package switch", zOrder = IDIYComponent.COMPONENT,

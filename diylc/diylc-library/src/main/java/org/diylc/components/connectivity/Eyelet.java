@@ -47,6 +47,8 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("Every lead, wire or terminal end placed inside its 'Size' circle is connected to it, so bring all the ends that share a node to the same eyelet")
+@AiNote("'Node Name' only labels the eyelet in netlists; eyelets with the same name are not "
+    + "connected")
 @ComponentDescriptor(name = "Eyelet", category = "Connectivity", author = "Branislav Stojkovic",
     description = "Eyelet or turret terminal", instanceNamePrefix = "Eyelet",
     zOrder = IDIYComponent.TRACE + 0.1, bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME, autoEdit = false,

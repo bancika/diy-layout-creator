@@ -32,10 +32,17 @@ import org.diylc.common.ObjectCache;
 import org.diylc.components.transform.TubeSymbolTransformer;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 
+@AiNote("In 'Orientation' DEFAULT point 0 is the control grid; point 1, the plate, is 0.3in right "
+    + "of and 0.4in above it; point 2, the cathode, is 0.2in right and 0.2in below; point 3, the "
+    + "screen grid, is 0.6in right and 0.1in above; point 4, the suppressor grid, is 0.2in above "
+    + "point 0; points 5 and 6, the heater ends, are 0.2in below it at 0.3 and 0.4in to the right")
+@AiNote("'Suppressor grid' is on by default. Turned off, the suppressor is drawn tied to the "
+    + "cathode inside the envelope and point 4 connects nothing")
 @ComponentDescriptor(name = "Pentode", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "V", description = "Pentode tube symbol", 
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE,

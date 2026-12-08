@@ -40,6 +40,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -49,6 +50,9 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.presenter.CalcUtils;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is +5V_1 at the input cut; the input column runs +5V_1, DIN, GND_1 down "
+    + "0.1in apart, and the output column +5V_2, DOUT, GND_2 lies one tape length to the right, "
+    + "'LEDs' x 1000 / 'Density' mm. The tape prints DIN and DOUT as DI and DO")
 @ComponentDescriptor(name = "NeoPixel Strip", category = "Displays & Outputs",
     author = "Branislav Stojkovic",
     description = "Addressable RGB WS2812B LED Strip (30, 60 or 144 LEDs per metre)",

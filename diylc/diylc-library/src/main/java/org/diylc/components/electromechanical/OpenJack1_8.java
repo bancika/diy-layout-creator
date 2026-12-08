@@ -46,12 +46,20 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The first control point is the Tip lug; with 'Angle' 0 the jack's centre is 0.25in below "
+    + "it and the other lugs sit around that centre: Sleeve to the upper right and, for STEREO, "
+    + "Ring to the lower right; for SWITCHED, Sleeve to the lower left and Shunt to the upper "
+    + "left. 'Angle' rotates the whole jack clockwise around the Tip lug, in degrees")
+@AiNote("MONO has Tip and Sleeve, STEREO adds Ring and SWITCHED adds Shunt. The jack's switch is "
+    + "not modelled, so the netlist never joins Shunt to Tip. Each lug is conductive along its "
+    + "length, so any wire end that lands on it connects")
 @ComponentDescriptor(name = "Open 1/8\" Jack", category = "Electro-Mechanical", author = "Branislav Stojkovic",
     description = "Switchcraft-style open panel mount 1/8\" phono jack, stereo and mono",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "J", transformer = OpenJackTransformer.class, enableCache = true)

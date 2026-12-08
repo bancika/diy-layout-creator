@@ -41,6 +41,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -55,6 +56,9 @@ import org.diylc.utils.Constants;
 // than derived, because a panel from another maker need not share them: the board is exactly
 // eight pitches across, the pixel grid is centred leaving half a pitch outside the outer
 // pixels, and the port row lands in the gap between the first and second rows of pixels.
+@AiNote("Control point 0 is DIN near the top left corner, with +5V_1 and GND_1 following 0.1in "
+    + "apart to the right. DOUT sits near the bottom right corner, with +5V_2 and GND_2 0.1in "
+    + "apart to its left")
 @ComponentDescriptor(name = "NeoPixel Panel", category = "Displays & Outputs",
     author = "Branislav Stojkovic",
     description = "Addressable RGB WS2812B NeoPixel Matrix Panel (8x8, 64 LEDs)",

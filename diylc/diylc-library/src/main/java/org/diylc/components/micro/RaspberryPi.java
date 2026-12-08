@@ -37,6 +37,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -44,6 +45,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is GPIO header pin 1. With 'Orientation' DEFAULT the odd pins run right "
+    + "from it and each even pin sits 0.1in above the odd pin before it, so control point n is "
+    + "header pin n+1 for the 40 GPIO pins; points 40-43 are the 2x2 PoE header")
+@AiNote("Netlist names are 3.3V, 5V, GND, ID_SD, ID_SC and GPIOn with any function, such as "
+    + "GPIO2/SDA or GPIO14/TXD; all GND pins are one net, as are the 5V and the 3.3V pins. Points "
+    + "44 and 45 are the DISP and CAM connectors on PI_3_B and PI_4_B; PI_5 has PCIe, MIPI 1, "
+    + "MIPI 0 and UART at points 44-47")
 @ComponentDescriptor(name = "Raspberry Pi", category = "Controllers",
     author = "Branislav Stojkovic", description = "Raspberry Pi 3/4/5 Single Board Computer with 40-pin GPIO",
     instanceNamePrefix = "SBC", zOrder = IDIYComponent.BOARD,

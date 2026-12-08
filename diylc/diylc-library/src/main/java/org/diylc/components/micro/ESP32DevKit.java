@@ -42,6 +42,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -50,6 +51,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Control point 0 is the top pin of the left row; both rows run down, 1.0in apart on "
+    + "DevKit_V1_30Pin and DevKitC_V4_38Pin and 0.9in apart on ESP32_S3_DevKitC_44Pin, "
+    + "ESP32_C3_DevKitM_1 and ESP32_C6_DevKitC_1")
+@AiNote("Netlists name GPIO pins GPIOn (GPIO32), while the board prints D32 (V1), IO32 (V4, C3) "
+    + "or 32 (S3, C6). Some pins keep other names: EN or RST, VP and VN (GPIO36, GPIO39), TX0, "
+    + "RX0, TX2, RX2 on the V1 and TX, RX elsewhere, and the V4's flash pins D0-D3, CMD and CLK, "
+    + "which are not GPIO0-GPIO3")
 @ComponentDescriptor(name = "ESP32 DevKit", category = "Controllers",
     author = "Branislav Stojkovic",
     description = "ESP32 DevKit Wi-Fi and Bluetooth Development Board "

@@ -43,6 +43,7 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDrawingObserver;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -51,6 +52,9 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The 40-pin header is laid out and named as on Raspberry Pi: control point 0 is pin 1, "
+    + "odd pins run right from it and even pins sit 0.1in above. Points 40-44 are the camera "
+    + "connector (MIPI) and the RUN 1, RUN 2, TV 1 and TV 2 pads, each a separate node")
 @ComponentDescriptor(name = "Raspberry Pi Zero", category = "Controllers",
     author = "Branislav Stojkovic",
     description = "Raspberry Pi Zero / Zero W / Zero 2 W Compact Single Board Computer",

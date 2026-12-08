@@ -48,6 +48,10 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("Each terminal is one node made of its A and B holes, plus C when 'Center Terminal' is on; separate terminals are not connected")
+@AiNote("With 'Orientation' DEFAULT the control point is hole A1, the terminals follow downward "
+    + "'Terminal Spacing' apart (0.25in by default) and each B hole is 'Hole Spacing' (0.5in by "
+    + "default) to the right of its A hole, with C midway between them")
+@AiNote("Holes are named A1, B1, C1, A2 and so on in netlists")
 @ComponentDescriptor(name = "Terminal Strip", author = "Branislav Stojkovic", category = "Boards",
     instanceNamePrefix = "TS",
     description = "Row of terminals, each with two connected solder holes, for point-to-point "

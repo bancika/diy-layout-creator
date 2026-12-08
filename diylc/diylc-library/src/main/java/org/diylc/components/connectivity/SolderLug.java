@@ -39,12 +39,17 @@ import org.diylc.core.IConnective;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The whole lug conducts: any lead, wire or terminal end that lands on it connects to it. "
+    + "Point 0 is the centre of the large mounting hole; points 1 and 2, the small solder holes, "
+    + "are 8.4mm and 10.4mm below it in 'Orientation' DEFAULT, and _90, _180 and _270 turn the lug "
+    + "clockwise around point 0")
 @ComponentDescriptor(name = "Solder Lug", category = "Connectivity", author = "Branislav Stojkovic",
     description = "Locking terminal lug commonly used for chassis ground connections",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "SL", enableCache = true)

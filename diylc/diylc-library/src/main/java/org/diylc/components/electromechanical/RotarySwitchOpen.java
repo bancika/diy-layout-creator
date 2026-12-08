@@ -53,6 +53,7 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.ISwitch;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.DynamicEditableProperty;
 import org.diylc.core.annotations.EditableProperty;
@@ -64,6 +65,14 @@ import org.diylc.presenter.AreaUtils;
 import org.diylc.utils.Constants;
 import org.diylc.utils.SwitchUtils;
 
+@AiNote("The first control point is the centre of the switch, not a terminal. Each pole's position "
+    + "lugs sit on a 20mm-diameter circle 30 degrees apart, the two poles' arcs on opposite sides, "
+    + "and the two common lugs on an 11mm-diameter circle above and below the centre; 4P types add "
+    + "an outer ring of lugs (30mm) and commons (32mm) for the other two poles. 'Angle' rotates "
+    + "the whole switch and 'Angle Offset' (-15 by default) turns the lug rings relative to the "
+    + "commons")
+@AiNote("'Selected Position' p (0-based, named p+1) joins each common to one lug of its pole. None "
+    + "(null, the default) connects nothing in a netlist that leaves switches out")
 @ComponentDescriptor(name = "Rotary Switch (Open)", author = "Branislav Stojkovic",
     category = "Electro-Mechanical", instanceNamePrefix = "SW",
     description = "Open rotary switch in several different switching configurations",

@@ -34,6 +34,7 @@ import org.diylc.common.Percentage;
 import org.diylc.components.AbstractTransparentComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.*;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -42,6 +43,11 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("Place exactly two probes, each with its control point, the tip, on one of the two points "
+    + "to measure between; the Virtual Multimeter analysis does not run with any other number")
+@AiNote("The tip is a conductive circle 0.05in in radius that joins anything inside it, so put it "
+    + "on a single terminal or trace. It appears in netlists as a node named Tip, such as "
+    + "Probe1.Tip")
 @ComponentDescriptor(name = "Multimeter Probe", category = "Connectivity",
     author = "Branislav Stojkovic", description = "Multimeter Probe", instanceNamePrefix = "Probe",
     zOrder = IDIYComponent.TEXT, bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false,

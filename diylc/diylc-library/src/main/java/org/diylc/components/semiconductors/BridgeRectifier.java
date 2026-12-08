@@ -43,6 +43,7 @@ import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -53,6 +54,13 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.core.measures.Voltage;
 import org.diylc.utils.Constants;
 
+@AiNote("The four control points are pins 1 to 4, named 1, 2, 3, 4 in the netlist: pin 1 is +, "
+    + "pins 2 and 3 are the AC (~) inputs and pin 4 is -. The first control point is pin 1, and "
+    + "the other orientations rotate the layout clockwise around it")
+@AiNote("With 'Orientation' DEFAULT, 'Type' MiniDIP1 (0.3in x 0.2in) and MiniRound1 (0.2in "
+    + "square) put pin 2 right of pin 1, pin 3 below pin 2 and pin 4 below pin 1, so + and - "
+    + "share the left side; MiniDIP2, MiniRound2 and SquareBR3 (0.425in square) swap pins 3 and "
+    + "4, putting + and - on a diagonal; InLine runs the four pins straight down 0.2in apart")
 @ComponentDescriptor(name = "Bridge Rectifier", author = "Branislav Stojkovic",
     category = "Semiconductors", instanceNamePrefix = "BR",
     description = "Few variations of bridge rectifier chips", zOrder = IDIYComponent.COMPONENT,

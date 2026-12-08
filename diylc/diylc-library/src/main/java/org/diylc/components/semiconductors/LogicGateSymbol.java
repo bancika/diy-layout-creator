@@ -41,6 +41,7 @@ import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
@@ -48,6 +49,10 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("'Type' defaults to Not. Not and Buffer have input point 0 and output point 1, 0.6in to "
+    + "its right; the other types have inputs 0 and 1, 0.2in apart vertically, and output 2, 0.6in "
+    + "right of point 0 and 0.1in below it. Netlists name them 1, 2 and 3")
+@AiNote("The symbol cannot be rotated or mirrored, so lay out signals flowing left to right")
 @ComponentDescriptor(name = "Logic Gate", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "LG", description = "Basic logic gate schematic symbols",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_TAG_AND_VALUE, keywordTag = "Schematic")

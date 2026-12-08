@@ -43,6 +43,8 @@ import org.diylc.core.IDIYComponent;
 import org.diylc.core.ILayeredComponent;
 import org.diylc.core.IPCBLayerComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
+import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -50,6 +52,12 @@ import org.diylc.core.gerber.GerberLayer;
 import org.diylc.core.gerber.IGerberComponentCustom;
 import org.diylc.core.gerber.IGerberDrawingObserver;
 
+@AiNote(value = "Copper text for PCB artwork; for silkscreen or plain text use Label",
+    scope = Scope.SELECTION)
+@AiNote("The text is always drawn mirrored, as bottom copper reads from the component side. "
+    + "Gerber export puts it on the copper layer set in 'Layer' (_1, Bottom, by default), and a "
+    + "light 'Color' is exported as text etched out of the surrounding copper, such as a Ground "
+    + "Fill. It does not conduct in the netlist")
 @ComponentDescriptor(name = "PCB Text", author = "Branislav Stojkovic", category = "Misc",
     description = "Mirrored text for PCB artwork", instanceNamePrefix = "L", zOrder = IDIYComponent.TRACE,
     flexibleZOrder = false, bomPolicy = BomPolicy.NEVER_SHOW, transformer = TextTransformer.class)

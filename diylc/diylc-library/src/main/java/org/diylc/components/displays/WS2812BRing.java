@@ -40,6 +40,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
@@ -48,6 +49,8 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The control points are the pads around the rim, clockwise: OUT, IN, GND, PWR on _12_LED; "
+    + "IN, OUT, G_1, G_2, V+_1, V+_2 on _16_LED; OUT, IN, G_1, G_2, PWR_1, PWR_2 on _24_LED")
 @ComponentDescriptor(name = "NeoPixel Ring", category = "Displays & Outputs",
     author = "Branislav Stojkovic", description = "Addressable RGB WS2812B NeoPixel Ring (12/16/24 LEDs)",
     instanceNamePrefix = "LED", zOrder = IDIYComponent.COMPONENT,

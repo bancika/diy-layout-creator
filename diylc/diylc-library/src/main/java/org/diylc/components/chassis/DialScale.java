@@ -35,12 +35,16 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote("The single control point is the centre of the scale; place it on the centre of the pot's "
+    + "Drill Hole. 'Diameter' (1in by default) is the circle the marks sit on")
+@AiNote("The scale sweeps 300 degrees clockwise from the 7 o'clock to the 5 o'clock position")
 @ComponentDescriptor(name = "Dial Scale", author = "Branislav Stojkovic", category = "Hardware",
     instanceNamePrefix = "DS", description = "Control panel dial scale", zOrder = IDIYComponent.CHASSIS + 0.1,
     bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false, transformer = SimpleComponentTransformer.class)

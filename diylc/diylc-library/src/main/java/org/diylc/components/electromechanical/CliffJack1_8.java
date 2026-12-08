@@ -44,6 +44,7 @@ import org.diylc.core.IBoardSideComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Theme;
 import org.diylc.core.VisibilityPolicy;
+import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.gerber.IGerberComponentSimple;
@@ -51,6 +52,13 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
+@AiNote("The first control point is the Tip Switch lug; with 'Orientation' DEFAULT the Tip lug is "
+    + "9.4mm below it, Sleeve Switch and Sleeve form the next column 3.8mm to the right, and "
+    + "STEREO adds Ring Switch and Ring as a third column another 3.8mm over. The other "
+    + "orientations rotate this clockwise around the first lug")
+@AiNote("Tip Switch, Ring Switch and Sleeve Switch are separate terminals: the jack's internal "
+    + "switch is not modelled, so the netlist never joins a switch lug to its contact, with or "
+    + "without a plug")
 @ComponentDescriptor(name = "Cliff 1/8\" Jack", category = "Electro-Mechanical",
     author = "Branislav Stojkovic", description = "Cliff-style closed 1/8\" phono jack",
     zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "J",
