@@ -39,12 +39,22 @@ import org.diylc.core.ComponentState;
 import org.diylc.core.CreationMethod;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.annotations.AiNote;
+import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
+@AiNote(value = "Use for drawing only: plain lines in a diagram, or an arrow that points out a "
+    + "part or an area to annotate the layout; it connects nothing, so never use it as a wire",
+    scope = Scope.SELECTION)
+@AiNote("As an annotation arrow, set 'End Arrow' so the tip lands on the second control point, "
+    + "on the thing being pointed out, and make it stand out from the layout: 'Thickness' of 2 "
+    + "to 3px, 'Arrow Size' about twice the thickness and a 'Color' that contrasts with the parts "
+    + "around it, such as red or blue. Put the explanation in a Label next to the first control "
+    + "point")
 @ComponentDescriptor(name = "Line", author = "Branislav Stojkovic", category = "Shapes",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "LN", description = "Line with optional arrows",
     zOrder = IDIYComponent.COMPONENT, bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false,

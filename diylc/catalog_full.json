@@ -1,5 +1,5 @@
 {
-  "version" : "6.11.0",
+  "version" : "6.12.0",
   "components" : [ {
     "name" : "Blank Board",
     "className" : "boards.BlankBoard",
@@ -19848,6 +19848,7 @@
     "namePrefix" : "LN",
     "description" : "Line with optional arrows",
     "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "Use for drawing only: plain lines in a diagram, or an arrow that points out a part or an area to annotate the layout; it connects nothing, so never use it as a wire", "As an annotation arrow, set 'End Arrow' so the tip lands on the second control point, on the thing being pointed out, and make it stand out from the layout: 'Thickness' of 2 to 3px, 'Arrow Size' about twice the thickness and a 'Color' that contrasts with the parts around it, such as red or blue. Put the explanation in a Label next to the first control point" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",

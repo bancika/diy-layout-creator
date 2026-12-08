@@ -1,5 +1,5 @@
 {
-  "version" : "6.11.0",
+  "version" : "6.12.0",
   "categories" : {
     "Boards" : [ {
       "name" : "Blank Board",
@@ -523,7 +523,8 @@
       "className" : "shapes.Ellipse"
     }, {
       "name" : "Line",
-      "className" : "connectivity.Line"
+      "className" : "connectivity.Line",
+      "notes" : [ "Use for drawing only: plain lines in a diagram, or an arrow that points out a part or an area to annotate the layout; it connects nothing, so never use it as a wire" ]
     }, {
       "name" : "Polygon",
       "className" : "shapes.Polygon"
