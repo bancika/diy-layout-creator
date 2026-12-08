@@ -49,7 +49,9 @@ import org.diylc.utils.Constants;
 
 @AiNote("Each terminal is one node made of its A and B holes, plus C when 'Center Terminal' is on; separate terminals are not connected")
 @ComponentDescriptor(name = "Terminal Strip", author = "Branislav Stojkovic", category = "Boards",
-    instanceNamePrefix = "TS", description = "Row of terminals for point-to-point construction",
+    instanceNamePrefix = "TS",
+    description = "Row of terminals, each with two connected solder holes, for point-to-point "
+        + "construction",
     zOrder = IDIYComponent.BOARD, keywordPolicy = KeywordPolicy.SHOW_TYPE_NAME,
     transformer = TerminalStripTransformer.class)
 public class TerminalStrip extends AbstractTransparentComponent<String> implements IConnective, IContinuity {

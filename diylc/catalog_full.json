@@ -606,7 +606,7 @@
     "className" : "boards.TerminalStrip",
     "category" : "Boards",
     "namePrefix" : "TS",
-    "description" : "Row of terminals for point-to-point construction",
+    "description" : "Row of terminals, each with two connected solder holes, for point-to-point construction",
     "creationMethod" : "SINGLE_CLICK",
     "notes" : [ "Each terminal is one node made of its A and B holes, plus C when 'Center Terminal' is on; separate terminals are not connected" ],
     "properties" : [ {
@@ -8558,7 +8558,7 @@
     "className" : "electromechanical.PinHeader",
     "category" : "Electro-Mechanical",
     "namePrefix" : "PH",
-    "description" : "PCB mount male pin header with editable number or pins and pin spacing",
+    "description" : "PCB mount male pin header with editable number of pins and pin spacing",
     "creationMethod" : "SINGLE_CLICK",
     "notes" : [ "The first control point is pin 1; with 'Orientation' DEFAULT 'Columns' sets how many pins run straight down from it and 'Rows' how many such lines sit side by side to the right, all 'Spacing' apart, so the default 2 'Rows' x 5 'Columns' is two vertical lines of five pins. The other orientations rotate this around pin 1", "Pins are numbered down the first line and then down the next, so in the default header pin 6 is beside pin 1; 'Node Names' is a comma-separated list in that order, and a blank entry keeps the pin's number" ],
     "properties" : [ {
@@ -11845,7 +11845,7 @@
     "className" : "misc.BOM",
     "category" : "Misc",
     "namePrefix" : "BOM",
-    "description" : "",
+    "description" : "Bill of materials drawn on the canvas, generated from the project's components and their values",
     "creationMethod" : "SINGLE_CLICK",
     "notes" : [ "Its content is generated from every component in the project that has a value; place at most one, outside the layout, and set 'Width' to the width its columns may fill" ],
     "properties" : [ {
@@ -11984,7 +11984,7 @@
     "className" : "misc.Buzzer",
     "category" : "Misc",
     "namePrefix" : "BZ",
-    "description" : "Vertically mounted Buzzer, active or passive",
+    "description" : "Vertically mounted buzzer, active or passive",
     "creationMethod" : "POINT_BY_POINT",
     "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side" ],
     "properties" : [ {
@@ -13743,7 +13743,7 @@
     "className" : "passive.Resistor",
     "category" : "Passive",
     "namePrefix" : "R",
-    "description" : "Resistor layout symbol",
+    "description" : "Axial through-hole resistor with color bands",
     "creationMethod" : "POINT_BY_POINT",
     "notes" : [ "The two control points are the holes the leads go into and the body is centred between them; 'Length' is the body length, not the hole spacing", "If the control points are closer together than 'Length' (0.5in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'", "A datasheet model sets the body size, shape and colors of a resistor family at one power rating but never the resistance; set 'Power Rating' together with the model to pick the matching size" ],
     "datasheetModels" : [ "Carbon Comp", "Carbon Film", "Metal Film", "Metal Oxide", "Ceramic", "Dale CMF55", "Dale CMF60" ],
@@ -15250,7 +15250,7 @@
     "className" : "semiconductors.LEDSymbol",
     "category" : "Schematic Symbols",
     "namePrefix" : "D",
-    "description" : "Diode schematic symbol",
+    "description" : "LED schematic symbol",
     "creationMethod" : "POINT_BY_POINT",
     "properties" : [ {
       "name" : "Alpha",
@@ -16430,7 +16430,7 @@
     "className" : "passive.TransformerCoil",
     "category" : "Schematic Symbols",
     "namePrefix" : "L",
-    "description" : "Transformer coil symbol. Use multiple instances together with \"Transformer Core Symbol\"<br>to draw transformer schematics.",
+    "description" : "Transformer coil symbol. Use multiple instances together with \"Transformer Core\"<br>to draw transformer schematics.",
     "creationMethod" : "SINGLE_CLICK",
     "notes" : [ "The two control points are the ends of the winding, 'Size' apart: in 'Orientation' DEFAULT the second is below the first and the winding is drawn to the right of them, and _90, _180 and _270 turn this clockwise, putting the second point to the left of, above and to the right of the first" ],
     "properties" : [ {
@@ -16467,7 +16467,7 @@
     "className" : "passive.TransformerCore",
     "category" : "Schematic Symbols",
     "namePrefix" : "T",
-    "description" : "Transformer core symbol. Use multiple instances together with \"Transformer Coil Symbol\"<br>to draw transformer schematics.",
+    "description" : "Transformer core symbol. Use multiple instances together with \"Transformer Coil\"<br>to draw transformer schematics.",
     "creationMethod" : "POINT_BY_POINT",
     "properties" : [ {
       "name" : "Color",

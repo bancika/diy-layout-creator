@@ -54,7 +54,8 @@ import org.diylc.core.measures.SizeUnit;
 @AiNote("If the control points are closer together than 'Length' (0.5in by default) the part is drawn standing, its body over the first point; to keep it lying on a tighter footprint, reduce 'Length'")
 @AiNote("A datasheet model sets the body size, shape and colors of a resistor family at one power rating but never the resistance; set 'Power Rating' together with the model to pick the matching size")
 @ComponentDescriptor(name = "Resistor", author = "Branislav Stojkovic", category = "Passive",
-    creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "R", description = "Resistor layout symbol",
+    creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "R",
+    description = "Axial through-hole resistor with color bands",
     zOrder = IDIYComponent.COMPONENT, transformer = SimpleComponentTransformer.class, enableCache = true,
     enableDatasheet = true, datasheetCreationStepCount = 2)
 public class Resistor extends AbstractLeadedComponent<Resistance>

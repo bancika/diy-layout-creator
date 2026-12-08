@@ -34,7 +34,7 @@ import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.KeywordPolicy;
 
 @ComponentDescriptor(name = "LED", author = "Branislav Stojkovic", category = "Schematic Symbols",
-    creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "D", description = "Diode schematic symbol",
+    creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "D", description = "LED schematic symbol",
     zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_TAG, keywordTag = "Schematic",
     transformer = SimpleComponentTransformer.class)
 public class LEDSymbol extends DiodeSymbol {

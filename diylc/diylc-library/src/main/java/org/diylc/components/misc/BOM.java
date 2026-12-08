@@ -45,7 +45,9 @@ import org.diylc.utils.BomEntry;
 import org.diylc.utils.BomMaker;
 
 @AiNote("Its content is generated from every component in the project that has a value; place at most one, outside the layout, and set 'Width' to the width its columns may fill")
-@ComponentDescriptor(name = "Bill of Materials", author = "Branislav Stojkovic", category = "Misc", description = "",
+@ComponentDescriptor(name = "Bill of Materials", author = "Branislav Stojkovic", category = "Misc",
+    description = "Bill of materials drawn on the canvas, generated from the project's components "
+        + "and their values",
     instanceNamePrefix = "BOM", zOrder = IDIYComponent.TEXT, bomPolicy = BomPolicy.NEVER_SHOW,
     autoEdit = false)
 public class BOM extends AbstractComponent<Void> {

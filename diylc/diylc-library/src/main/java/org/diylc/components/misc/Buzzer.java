@@ -44,7 +44,7 @@ import org.diylc.core.measures.Voltage;
 @AiNote("'Diameter' is the body as seen from above; 'Height' is drawn only when 'Folded' lays the part on its side")
 @ComponentDescriptor(name = "PCB Buzzer", author = "M0JXD", category = "Misc",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "BZ",
-    description = "Vertically mounted Buzzer, active or passive", zOrder = IDIYComponent.COMPONENT,
+    description = "Vertically mounted buzzer, active or passive", zOrder = IDIYComponent.COMPONENT,
     transformer = SimpleComponentTransformer.class)
 public class Buzzer extends AbstractRadialComponent<Voltage> {
   // This component was forked from the Radial Capacitor, massive thanks to Bancika!
