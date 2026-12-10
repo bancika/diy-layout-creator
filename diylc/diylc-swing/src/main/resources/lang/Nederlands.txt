@@ -748,3 +748,4 @@ High Contrast|Hoog contrast
 Search|Zoeken
 Search (press %s to jump here)|Zoeken (druk op %s om hierheen te springen)
 Could not open the file dialog. %s|Kon het bestandsdialoogvenster niet openen. %s
+%s already exists. Do you want to replace it?|%s bestaat al. Wilt u het vervangen?

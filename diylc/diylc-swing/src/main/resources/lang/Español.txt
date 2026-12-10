@@ -743,3 +743,4 @@ High Contrast|Alto contraste
 Search|Buscar
 Search (press %s to jump here)|Buscar (pulse %s para saltar aquí)
 Could not open the file dialog. %s|No se pudo abrir el diálogo de archivos. %s
+%s already exists. Do you want to replace it?|%s ya existe. ¿Desea reemplazarlo?

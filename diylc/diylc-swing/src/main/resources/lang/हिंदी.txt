@@ -741,3 +741,4 @@ High Contrast|उच्च कंट्रास्ट
 Search|खोजें
 Search (press %s to jump here)|खोजें (यहाँ आने के लिए %s दबाएँ)
 Could not open the file dialog. %s|फ़ाइल संवाद नहीं खोल सके। %s
+%s already exists. Do you want to replace it?|%s पहले से मौजूद है। क्या आप इसे बदलना चाहते हैं?

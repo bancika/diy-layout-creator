@@ -770,6 +770,10 @@
 					<description>The AI Assistant knows how every component is placed and what it connects to, including which pins share a net, which parts never switch in analysis and which parts conduct nothing</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>When the file dialog cannot open, as happens on some Windows machines where Open, Save As and Import did nothing, DIYLC falls back to the native Windows file dialog</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
 					<description>Corrected the descriptions of several components shown in the toolbox tooltips, such as 'Terminal Strip', 'Pin Header', 'Resistor' and the LED and transformer schematic symbols</description>
 				</org.diylc.appframework.update.Change>

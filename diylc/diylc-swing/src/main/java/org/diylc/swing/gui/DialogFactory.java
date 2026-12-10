@@ -18,9 +18,15 @@
 package org.diylc.swing.gui;
 
 import java.awt.Component;
+import java.awt.Dialog;
+import java.awt.FileDialog;
+import java.awt.Frame;
 import java.awt.Window;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.Icon;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
@@ -28,6 +34,7 @@ import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileFilter;
 import org.apache.log4j.Logger;
 import org.diylc.appframework.miscutils.ConfigurationManager;
+import org.diylc.appframework.miscutils.Utils;
 import org.diylc.swingframework.AboutDialog;
 import org.diylc.swingframework.IFileChooserAccessory;
 import org.diylc.swingframework.ProgressDialog;
@@ -55,6 +62,8 @@ public class DialogFactory {
   private static DialogFactory instance;
 
   private static final String PATH_KEY = "lastPath";
+
+  private static final Pattern FILE_PATTERN = Pattern.compile("\\*\\.[\\w*]+");
 
   public static DialogFactory getInstance() {
     if (instance == null) {
@@ -113,8 +122,8 @@ public class DialogFactory {
 
       return processFileChooserResult(result, openFileChooser, defaultExtension);
     } catch (Exception | InternalError e) {
-      showFileChooserError(mainFrame, e);
-      return null;
+      return firstFile(showNativeFileDialog(mainFrame, fileFilter, initialFile, defaultExtension,
+          false, false, e));
     }
   }
   
@@ -129,8 +138,8 @@ public class DialogFactory {
 
       return processFileChooserResult(result, openFileChooser, defaultExtension);
     } catch (Exception | InternalError e) {
-      showFileChooserError(owner, e);
-      return null;
+      return firstFile(showNativeFileDialog(owner, fileFilter, initialFile, defaultExtension, false,
+          false, e));
     }
   }
 
@@ -145,8 +154,8 @@ public class DialogFactory {
 
       return processFileChooserResult(result, openFileChooser, defaultExtension);
     } catch (Exception | InternalError e) {
-      showFileChooserError(ownerFrame, e);
-      return null;
+      return firstFile(showNativeFileDialog(ownerFrame, fileFilter, initialFile, defaultExtension,
+          false, false, e));
     }
   }
 
@@ -161,8 +170,8 @@ public class DialogFactory {
 
       return processFileMultiChooserResult(result, openFileChooser, defaultExtension);
     } catch (Exception | InternalError e) {
-      showFileChooserError(ownerFrame, e);
-      return null;
+      return showNativeFileDialog(ownerFrame, fileFilter, initialFile, defaultExtension, false,
+          true, e);
     }
   }
 
@@ -177,9 +186,84 @@ public class DialogFactory {
 
       return processFileChooserResult(result, saveFileChooser, defaultExtension);
     } catch (Exception | InternalError e) {
-      showFileChooserError(owner, e);
+      return firstFile(showNativeFileDialog(owner, fileFilter, initialFile, defaultExtension, true,
+          false, e));
+    }
+  }
+
+  // JFileChooser lists folders through the Windows shell and fails on machines where the shell
+  // does not hand out some of its folders (e.g. Network), so fall back to the native dialog
+  private File[] showNativeFileDialog(Window owner, FileFilter fileFilter, File initialFile,
+      String defaultExtension, boolean save, boolean allowMultiSelect, Throwable chooserError) {
+    LOG.warn("Could not show the file chooser, falling back to the native file dialog",
+        chooserError);
+    Window parent = owner == null ? mainFrame : owner;
+    try {
+      String title = LangUtil.translate(save ? "Save As" : "Open");
+      int mode = save ? FileDialog.SAVE : FileDialog.LOAD;
+      FileDialog dialog;
+      if (parent instanceof Dialog) {
+        dialog = new FileDialog((Dialog) parent, title, mode);
+      } else {
+        dialog = new FileDialog(parent instanceof Frame ? (Frame) parent : mainFrame, title, mode);
+      }
+      dialog.setFilenameFilter((dir, name) -> fileFilter.accept(new File(dir, name)));
+      dialog.setMultipleMode(allowMultiSelect);
+
+      File directory = initialFile != null && initialFile.getParentFile() != null
+          ? initialFile.getParentFile() : lastDirectory;
+      if (directory != null) {
+        dialog.setDirectory(directory.getAbsolutePath());
+      }
+      if (initialFile != null) {
+        dialog.setFile(initialFile.getName());
+      } else if (Utils.isWindows()) {
+        // Windows ignores the FilenameFilter but filters by a wildcard file name
+        dialog.setFile(getFileNamePattern(fileFilter, defaultExtension));
+      }
+
+      dialog.setVisible(true);
+
+      File[] files = dialog.getFiles();
+      if (files.length == 0) {
+        return null;
+      }
+      lastDirectory = files[0].getParentFile();
+      ConfigurationManager.getInstance().writeValue(PATH_KEY, lastDirectory.getAbsolutePath());
+      if (allowMultiSelect) {
+        return files;
+      }
+      File file = files[0];
+      if (!file.getName().contains(".")) {
+        file = new File(file.getAbsolutePath() + "." + defaultExtension);
+        // the native dialog asked about overwriting only the name without the extension
+        if (save && file.exists() && JOptionPane.showConfirmDialog(parent,
+            String.format(LangUtil.translate("%s already exists. Do you want to replace it?"),
+                file.getAbsolutePath()),
+            LangUtil.translate("Warning"), JOptionPane.YES_NO_OPTION,
+            JOptionPane.WARNING_MESSAGE) != JOptionPane.YES_OPTION) {
+          return null;
+        }
+      }
+      return new File[] {file};
+    } catch (Exception | InternalError e) {
+      showFileChooserError(parent, e);
       return null;
     }
+  }
+
+  // filter descriptions list their wildcards, e.g. "Image Files (*.png, *.jpg, *.gif)"
+  private String getFileNamePattern(FileFilter fileFilter, String defaultExtension) {
+    List<String> patterns = new ArrayList<>();
+    Matcher matcher = FILE_PATTERN.matcher(fileFilter.getDescription());
+    while (matcher.find()) {
+      patterns.add(matcher.group());
+    }
+    return patterns.isEmpty() ? "*." + defaultExtension : String.join(";", patterns);
+  }
+
+  private File firstFile(File[] files) {
+    return files == null ? null : files[0];
   }
 
   private void showFileChooserError(Component owner, Throwable t) {
