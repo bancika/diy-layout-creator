@@ -98,6 +98,11 @@ public class DIYLCStarter {
 			LOG.error("Could not initialize log4j configuration", e);
 		}
 
+		// without this, exceptions thrown on the EDT only reach System.err, which the Windows
+		// launcher discards, so a failing menu action leaves no trace in the log
+		Thread.setDefaultUncaughtExceptionHandler(
+				(thread, t) -> LOG.error("Uncaught exception in thread " + thread.getName(), t));
+
 		initializeConfiguration();
 
       	if (exportMode) {

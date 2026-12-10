@@ -738,3 +738,4 @@ PCB Green|PCB zelena
 High Contrast|Visok kontrast
 Search|Pretraga
 Search (press %s to jump here)|Pretraga (pritisnite %s za skok ovde)
+Could not open the file dialog. %s|Neuspelo otvaranje dijaloga za izbor datoteke. %s

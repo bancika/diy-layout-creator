@@ -746,3 +746,4 @@ PCB Green|Leiterplattengrün
 High Contrast|Hoher Kontrast
 Search|Suchen
 Search (press %s to jump here)|Suchen (%s drücken, um hierher zu springen)
+Could not open the file dialog. %s|Der Dateidialog konnte nicht geöffnet werden. %s

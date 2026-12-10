@@ -741,3 +741,4 @@ PCB Green|Vert PCB
 High Contrast|Contraste élevé
 Search|Rechercher
 Search (press %s to jump here)|Rechercher (appuyez sur %s pour venir ici)
+Could not open the file dialog. %s|Impossible d'ouvrir la boîte de dialogue de fichiers. %s

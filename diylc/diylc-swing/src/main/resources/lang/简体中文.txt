@@ -740,3 +740,4 @@ PCB Green|PCB 绿
 High Contrast|高对比度
 Search|搜索
 Search (press %s to jump here)|搜索（按 %s 跳转到此处）
+Could not open the file dialog. %s|无法打开文件对话框。%s

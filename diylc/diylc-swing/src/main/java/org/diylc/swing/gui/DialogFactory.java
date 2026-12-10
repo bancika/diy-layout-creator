@@ -17,13 +17,16 @@
  */
 package org.diylc.swing.gui;
 
+import java.awt.Component;
 import java.awt.Window;
 import java.io.File;
 import java.util.List;
 import javax.swing.Icon;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileFilter;
+import org.apache.log4j.Logger;
 import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.swingframework.AboutDialog;
 import org.diylc.swingframework.IFileChooserAccessory;
@@ -31,6 +34,7 @@ import org.diylc.swingframework.ProgressDialog;
 
 import org.diylc.common.IPlugInPort;
 import org.diylc.common.PropertyWrapper;
+import org.diylc.lang.LangUtil;
 import org.diylc.netlist.ParsedNetlistEntry;
 import org.diylc.plugins.cloud.model.UserEntity;
 import org.diylc.swing.gui.components.OverwritePromptFileChooser;
@@ -45,6 +49,8 @@ import org.diylc.swing.plugins.file.NetlistImportDialog;
 import org.diylc.utils.BomEntry;
 
 public class DialogFactory {
+
+  private static final Logger LOG = Logger.getLogger(DialogFactory.class);
 
   private static DialogFactory instance;
 
@@ -98,52 +104,89 @@ public class DialogFactory {
 
   public File showOpenDialog(FileFilter fileFilter, File initialFile, String defaultExtension,
       IFileChooserAccessory accessory) {
-    JFileChooser openFileChooser = new JFileChooser();
-    initializeFileChooser(openFileChooser, fileFilter, initialFile, defaultExtension, accessory, false);
+    try {
+      JFileChooser openFileChooser = new JFileChooser();
+      initializeFileChooser(openFileChooser, fileFilter, initialFile, defaultExtension, accessory,
+          false);
 
-    int result = openFileChooser.showOpenDialog(mainFrame);
+      int result = openFileChooser.showOpenDialog(mainFrame);
 
-    return processFileChooserResult(result, openFileChooser, defaultExtension);
+      return processFileChooserResult(result, openFileChooser, defaultExtension);
+    } catch (Exception | InternalError e) {
+      showFileChooserError(mainFrame, e);
+      return null;
+    }
   }
   
   public File showOpenDialog(Window owner, FileFilter fileFilter, File initialFile, String defaultExtension,
       IFileChooserAccessory accessory) {
-    JFileChooser openFileChooser = new JFileChooser();
-    initializeFileChooser(openFileChooser, fileFilter, initialFile, defaultExtension, accessory, false);
+    try {
+      JFileChooser openFileChooser = new JFileChooser();
+      initializeFileChooser(openFileChooser, fileFilter, initialFile, defaultExtension, accessory,
+          false);
 
-    int result = openFileChooser.showOpenDialog(owner);
+      int result = openFileChooser.showOpenDialog(owner);
 
-    return processFileChooserResult(result, openFileChooser, defaultExtension);
+      return processFileChooserResult(result, openFileChooser, defaultExtension);
+    } catch (Exception | InternalError e) {
+      showFileChooserError(owner, e);
+      return null;
+    }
   }
 
   public File showOpenDialog(FileFilter fileFilter, File initialFile, String defaultExtension,
       IFileChooserAccessory accessory, JFrame ownerFrame) {
-    JFileChooser openFileChooser = new JFileChooser();
-    initializeFileChooser(openFileChooser, fileFilter, initialFile, defaultExtension, accessory, false);
+    try {
+      JFileChooser openFileChooser = new JFileChooser();
+      initializeFileChooser(openFileChooser, fileFilter, initialFile, defaultExtension, accessory,
+          false);
 
-    int result = openFileChooser.showOpenDialog(ownerFrame);
+      int result = openFileChooser.showOpenDialog(ownerFrame);
 
-    return processFileChooserResult(result, openFileChooser, defaultExtension);
+      return processFileChooserResult(result, openFileChooser, defaultExtension);
+    } catch (Exception | InternalError e) {
+      showFileChooserError(ownerFrame, e);
+      return null;
+    }
   }
 
   public File[] showOpenMultiDialog(FileFilter fileFilter, File initialFile, String defaultExtension,
       IFileChooserAccessory accessory, JFrame ownerFrame) {
-    JFileChooser openFileChooser = new JFileChooser();
-    initializeFileChooser(openFileChooser, fileFilter, initialFile, defaultExtension, accessory, true);
+    try {
+      JFileChooser openFileChooser = new JFileChooser();
+      initializeFileChooser(openFileChooser, fileFilter, initialFile, defaultExtension, accessory,
+          true);
 
-    int result = openFileChooser.showOpenDialog(ownerFrame);
+      int result = openFileChooser.showOpenDialog(ownerFrame);
 
-    return processFileMultiChooserResult(result, openFileChooser, defaultExtension);
+      return processFileMultiChooserResult(result, openFileChooser, defaultExtension);
+    } catch (Exception | InternalError e) {
+      showFileChooserError(ownerFrame, e);
+      return null;
+    }
   }
 
   public File showSaveDialog(Window owner, FileFilter fileFilter, File initialFile, String defaultExtension,
       IFileChooserAccessory accessory) {
-    JFileChooser saveFileChooser = new OverwritePromptFileChooser();
-    initializeFileChooser(saveFileChooser, fileFilter, initialFile, defaultExtension, accessory, false);
+    try {
+      JFileChooser saveFileChooser = new OverwritePromptFileChooser();
+      initializeFileChooser(saveFileChooser, fileFilter, initialFile, defaultExtension, accessory,
+          false);
 
-    int result = saveFileChooser.showSaveDialog(owner);
+      int result = saveFileChooser.showSaveDialog(owner);
 
-    return processFileChooserResult(result, saveFileChooser, defaultExtension);
+      return processFileChooserResult(result, saveFileChooser, defaultExtension);
+    } catch (Exception | InternalError e) {
+      showFileChooserError(owner, e);
+      return null;
+    }
+  }
+
+  private void showFileChooserError(Component owner, Throwable t) {
+    LOG.error("Could not show the file dialog", t);
+    JOptionPane.showMessageDialog(owner,
+        String.format(LangUtil.translate("Could not open the file dialog. %s"), t),
+        LangUtil.translate("Error"), JOptionPane.ERROR_MESSAGE);
   }
 
   private void initializeFileChooser(JFileChooser fileChooser, FileFilter fileFilter, File initialFile,

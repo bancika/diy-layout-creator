@@ -739,3 +739,4 @@ PCB Green
 High Contrast
 Search
 Search (press %s to jump here)
+Could not open the file dialog. %s
