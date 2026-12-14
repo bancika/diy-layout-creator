@@ -82,6 +82,13 @@ public class CurvedLine extends AbstractCurvedComponent<Void> implements IConnec
     return COLOR;
   }
 
+  @Override
+  public void drawIcon(Graphics2D g2d, int width, int height) {
+    g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
+    g2d.setColor(COLOR);
+    g2d.draw(createIconPath(width, height));
+  }
+
   // an arrow head spreads one arrow size to either side of the end point it sits on
   @Override
   protected double getClipMargin() {
