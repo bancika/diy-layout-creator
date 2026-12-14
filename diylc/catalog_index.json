@@ -416,6 +416,10 @@
       "name" : "Current Source (Schematic)",
       "className" : "misc.CurrentSourceSymbol"
     }, {
+      "name" : "Curved Line (Schematic)",
+      "className" : "connectivity.CurvedLine",
+      "notes" : [ "Curved schematic wire: its first and last control points always connect like a wire, in netlists and in Highlight Connected Areas, whatever its 'Style' and arrows. For wiring on a layout use Hookup Wire, and for an annotation arrow or a dashed outline use Line, which connects nothing" ]
+    }, {
       "name" : "Diode (Schematic)",
       "className" : "semiconductors.DiodeSymbol"
     }, {
@@ -466,10 +470,14 @@
     }, {
       "name" : "Right Angle Line (Schematic)",
       "className" : "connectivity.OrthogonalLine",
-      "notes" : [ "Its first and last control points always connect like a wire, in netlists and in Highlight Connected Areas, whatever its 'Style' and arrows, so use it for schematic wiring; for an annotation arrow or a dashed outline use Line, which then connects nothing" ]
+      "notes" : [ "Its first and last control points always connect like a wire, in netlists and in Highlight Connected Areas, whatever its 'Style' and arrows, so use it for schematic wiring; for wiring on a layout use Right Angle Wire, and for an annotation arrow or a dashed outline use Line, which connects nothing" ]
     }, {
       "name" : "Schottky Diode (Schematic)",
       "className" : "semiconductors.SchottkyDiodeSymbol"
+    }, {
+      "name" : "Straight Line (Schematic)",
+      "className" : "connectivity.StraightLine",
+      "notes" : [ "Straight schematic wire: its two ends always connect like a wire, in netlists and in Highlight Connected Areas, whatever its 'Style' and arrows. For wiring on a layout use Jumper or Hookup Wire, and for an annotation arrow or a dashed outline use Line, which connects nothing" ]
     }, {
       "name" : "Switch (Latching) (Schematic)",
       "className" : "electromechanical.SwitchLatchingSymbol"
@@ -533,7 +541,7 @@
     }, {
       "name" : "Line",
       "className" : "connectivity.Line",
-      "notes" : [ "A SOLID Line without arrows is a straight wire in schematics: its two ends connect whatever they touch. With an arrow, or with 'Style' DASHED or DOTTED, it connects nothing and serves annotations, mechanical links between parts and outlines" ]
+      "notes" : [ "Use for drawing only: plain lines in a diagram, or an arrow that points out a part or an area to annotate the layout; it connects nothing, so never use it as a wire. For wires in a schematic use Straight Line, Curved Line or Right Angle Line" ]
     }, {
       "name" : "Polygon",
       "className" : "shapes.Polygon",

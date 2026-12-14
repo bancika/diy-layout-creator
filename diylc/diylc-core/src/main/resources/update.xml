@@ -762,8 +762,8 @@
 			<name></name>
 			<changes>
 				<org.diylc.appframework.update.Change>
-					<changeType>IMPROVEMENT</changeType>
-					<description>A solid 'Line' without arrows now connects its two ends like a wire, so schematics drawn with lines show up in netlists and circuit analysis; a line with an arrow or a dashed or dotted style still connects nothing</description>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Added 'Straight Line' and 'Curved Line' schematic symbols that connect their two ends like a wire, the schematic counterparts of 'Jumper' and 'Hookup Wire' as 'Right Angle Line' is of 'Right Angle Wire'</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>

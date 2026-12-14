@@ -51,8 +51,8 @@ import org.diylc.core.measures.SizeUnit;
 
 @AiNote(value = "Its first and last control points always connect like a wire, in netlists and in "
     + "Highlight Connected Areas, whatever its 'Style' and arrows, so use it for schematic wiring; "
-    + "for an annotation arrow or a dashed outline use Line, which then connects "
-    + "nothing", scope = Scope.SELECTION)
+    + "for wiring on a layout use Right Angle Wire, and for an annotation arrow or a dashed "
+    + "outline use Line, which connects nothing", scope = Scope.SELECTION)
 @AiNote("End it exactly on a terminal or on the end of another wire; an end that lands partway "
     + "along another wire does not connect to it. Never run it from one terminal of a part to "
     + "another terminal of the same part, as that shorts the part")
