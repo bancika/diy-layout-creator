@@ -741,3 +741,4 @@ Search
 Search (press %s to jump here)
 Could not open the file dialog. %s
 %s already exists. Do you want to replace it?
+Aged Paper

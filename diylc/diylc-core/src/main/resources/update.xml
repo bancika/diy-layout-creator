@@ -766,6 +766,10 @@
 					<description>Added 'Straight Line' and 'Curved Line' schematic symbols that connect their two ends like a wire, the schematic counterparts of 'Jumper' and 'Hookup Wire' as 'Right Angle Line' is of 'Right Angle Wire'</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Aged Paper canvas theme, with a warm yellowed background and a faint brown grid</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>The AI Assistant knows how every component is placed and what it connects to, including which pins share a net, which parts never switch in analysis and which parts conduct nothing</description>
 				</org.diylc.appframework.update.Change>

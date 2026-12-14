@@ -748,3 +748,4 @@ Search|Suchen
 Search (press %s to jump here)|Suchen (%s drücken, um hierher zu springen)
 Could not open the file dialog. %s|Der Dateidialog konnte nicht geöffnet werden. %s
 %s already exists. Do you want to replace it?|%s existiert bereits. Möchten Sie die Datei ersetzen?
+Aged Paper|Altes Papier
