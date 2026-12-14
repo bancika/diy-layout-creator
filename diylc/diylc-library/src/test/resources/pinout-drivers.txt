@@ -16,7 +16,6 @@ chassis.EllipticalCutout = none
 chassis.PolygonalCutout = none
 chassis.RectangularCutout = none
 connectivity.CopperTrace = fixed
-connectivity.CurvedLine = Point Count
 connectivity.CurvedTrace = Point Count
 connectivity.CutLine = none
 connectivity.Dot = fixed

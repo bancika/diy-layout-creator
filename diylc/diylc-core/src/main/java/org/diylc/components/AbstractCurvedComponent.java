@@ -87,24 +87,14 @@ public abstract class AbstractCurvedComponent<T> extends AbstractTransparentComp
 
   @Override
   public void drawIcon(Graphics2D g2d, int width, int height) {
-    CubicCurve2D curve = createIconPath(width, height);
     g2d.setColor(getDefaultColor().darker());
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(3));
+    CubicCurve2D curve =
+        new CubicCurve2D.Double(1, height - 1, width / 4, height / 3, 3 * width / 4, 2 * height / 3, width - 1, 1);
     g2d.draw(curve);
     g2d.setColor(getDefaultColor());
     g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke(1));
     g2d.draw(curve);
-  }
-
-  /**
-   * @param width
-   * @param height
-   * @return the curve drawn in the toolbox, so that subclasses that stroke it differently do not
-   *         have to restate the shape.
-   */
-  protected CubicCurve2D createIconPath(int width, int height) {
-    return new CubicCurve2D.Double(1, height - 1, width / 4, height / 3, 3 * width / 4,
-        2 * height / 3, width - 1, 1);
   }
 
   @Override

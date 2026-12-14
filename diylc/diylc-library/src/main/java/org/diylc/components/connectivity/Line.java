@@ -49,7 +49,7 @@ import org.diylc.core.measures.SizeUnit;
 
 @AiNote(value = "Use for drawing only: plain lines in a diagram, or an arrow that points out a "
     + "part or an area to annotate the layout; it connects nothing, so never use it as a wire. "
-    + "For wires in a schematic use Straight Line, Curved Line or Right Angle Line",
+    + "For wires in a schematic use Straight Line or Right Angle Line",
     scope = Scope.SELECTION)
 @AiNote("As an annotation arrow, set 'End Arrow' so the tip lands on the second control point, "
     + "on the thing being pointed out, and make it stand out from the layout: 'Thickness' of 2 "

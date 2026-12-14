@@ -29,8 +29,6 @@ import java.util.Collections;
 import java.util.List;
 
 import org.diylc.TestConfiguration;
-import org.diylc.common.LineStyle;
-import org.diylc.components.AbstractCurvedComponent.PointCount;
 import org.diylc.components.passive.ResistorSymbol;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Project;
@@ -57,37 +55,6 @@ public class SchematicLineContinuityTest {
   }
 
   @Test
-  public void testStraightLineWithArrowsAndDashesStillJoinsSymbols() throws NetlistException {
-    StraightLine line = straightLine();
-    line.setArrowStart(true);
-    line.setArrowEnd(true);
-    line.setStyle(LineStyle.DASHED);
-    assertTrue(areResistorsJoined(line));
-  }
-
-  @Test
-  public void testCurvedLineJoinsSymbols() throws NetlistException {
-    assertTrue(areResistorsJoined(curvedLine()));
-  }
-
-  @Test
-  public void testCurvedLineWithArrowsAndDotsStillJoinsSymbols() throws NetlistException {
-    CurvedLine line = curvedLine();
-    line.setArrowStart(true);
-    line.setArrowEnd(true);
-    line.setStyle(LineStyle.DOTTED);
-    assertTrue(areResistorsJoined(line));
-  }
-
-  @Test
-  public void testCurveHandlesDoNotConnect() {
-    CurvedLine line = curvedLine();
-    assertTrue(line.arePointsConnected(0, 3));
-    assertFalse(line.arePointsConnected(0, 1));
-    assertFalse(line.arePointsConnected(1, 2));
-  }
-
-  @Test
   public void testLineConnectsNothing() throws NetlistException {
     Line line = new Line();
     line.setControlPoint(GAP_START, 0);
@@ -99,16 +66,6 @@ public class SchematicLineContinuityTest {
     StraightLine line = new StraightLine();
     line.setControlPoint(GAP_START, 0);
     line.setControlPoint(GAP_END, 1);
-    return line;
-  }
-
-  private static CurvedLine curvedLine() {
-    CurvedLine line = new CurvedLine();
-    line.setPointCount(PointCount.FOUR);
-    line.setControlPoint(GAP_START, 0);
-    line.setControlPoint(new Point2D.Double(130, 40), 1);
-    line.setControlPoint(new Point2D.Double(170, 40), 2);
-    line.setControlPoint(GAP_END, 3);
     return line;
   }
 

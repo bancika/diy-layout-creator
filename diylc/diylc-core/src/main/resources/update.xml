@@ -763,7 +763,7 @@
 			<changes>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Added 'Straight Line' and 'Curved Line' schematic symbols that connect their two ends like a wire, the schematic counterparts of 'Jumper' and 'Hookup Wire' as 'Right Angle Line' is of 'Right Angle Wire'</description>
+					<description>Added 'Straight Line' schematic symbol that connects its two ends like a wire, the schematic counterpart of 'Jumper' as 'Right Angle Line' is of 'Right Angle Wire'</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
@@ -776,6 +776,10 @@
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>When the file dialog cannot open, as happens on some Windows machines where Open, Save As and Import did nothing, DIYLC falls back to the native Windows file dialog</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>'Right Angle Line' is always drawn solid and without arrows, since it connects its ends like a wire and a dashed line or an arrow reads as an annotation; dashed lines and arrows in existing projects are still drawn, and 'Line' remains the component for annotations</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>

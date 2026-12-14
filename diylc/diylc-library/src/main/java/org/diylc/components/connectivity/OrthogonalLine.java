@@ -31,6 +31,7 @@ import java.awt.geom.Path2D;
 import java.awt.geom.Point2D;
 import java.util.List;
 
+import org.diylc.common.LineStyle;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.AbstractOrthogonalComponent;
 import org.diylc.components.transform.OrthogonalComponentTransformer;
@@ -50,7 +51,7 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
 @AiNote(value = "Its first and last control points always connect like a wire, in netlists and in "
-    + "Highlight Connected Areas, whatever its 'Style' and arrows, so use it for schematic wiring; "
+    + "Highlight Connected Areas, so use it for schematic wiring; "
     + "for wiring on a layout use Right Angle Wire, and for an annotation arrow or a dashed "
     + "outline use Line, which connects nothing", scope = Scope.SELECTION)
 @AiNote("End it exactly on a terminal or on the end of another wire; an end that lands partway "
@@ -61,7 +62,7 @@ import org.diylc.core.measures.SizeUnit;
     + "one in line with its neighbour removes a segment. 'Point Count' THREE, FOUR or FIVE sets "
     + "how many points there are")
 @ComponentDescriptor(name = "Right Angle Line", author = "Branislav Stojkovic", category = "Schematic Symbols",
-    instanceNamePrefix = "LN", description = "Line with rounded right angle turns and optional arrows",
+    instanceNamePrefix = "LN", description = "Line with rounded right angle turns that connects its two ends",
     zOrder = IDIYComponent.WIRING, flexibleZOrder = true, bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false,
     keywordPolicy = KeywordPolicy.SHOW_TAG, keywordTag = "Schematic",
     transformer = OrthogonalComponentTransformer.class, enableCache = false, creationMethod = CreationMethod.POINT_BY_POINT)
@@ -170,7 +171,16 @@ public class OrthogonalLine extends AbstractOrthogonalComponent<Void> implements
     this.thickness = thickness;
   }
 
-  @EditableProperty(name = "Arrow Size")
+  // connecting lines are always solid and have no arrows, since a dashed line or an arrow reads as
+  // an annotation; style and arrows are kept off the editor but still drawn so that those saved by
+  // versions before 6.13 do not disappear from existing projects
+  @Deprecated
+  @Override
+  public LineStyle getStyle() {
+    return super.getStyle();
+  }
+
+  @Deprecated
   public Size getArrowSize() {
     if (arrowSize == null) {
       arrowSize = ARROW_SIZE;
@@ -183,7 +193,7 @@ public class OrthogonalLine extends AbstractOrthogonalComponent<Void> implements
     arrow = null;
   }
 
-  @EditableProperty(name = "Start Arrow")
+  @Deprecated
   public boolean getArrowStart() {
     return arrowStart;
   }
@@ -192,7 +202,7 @@ public class OrthogonalLine extends AbstractOrthogonalComponent<Void> implements
     this.arrowStart = arrowStart;
   }
 
-  @EditableProperty(name = "End Arrow")
+  @Deprecated
   public boolean getArrowEnd() {
     return arrowEnd;
   }

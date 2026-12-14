@@ -21,18 +21,12 @@
 */
 package org.diylc.components.connectivity;
 
-import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Graphics2D;
-import java.awt.Polygon;
 import java.awt.Shape;
-import java.awt.Stroke;
-import java.awt.geom.AffineTransform;
 import java.awt.geom.Line2D;
-import java.awt.geom.Point2D;
 
 import org.diylc.common.Display;
-import org.diylc.common.LineStyle;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.AbstractLeadedComponent;
 import org.diylc.components.transform.SimpleComponentTransformer;
@@ -52,7 +46,7 @@ import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
 @AiNote(value = "Straight schematic wire: its two ends always connect like a wire, in netlists and "
-    + "in Highlight Connected Areas, whatever its 'Style' and arrows. For wiring on a layout use "
+    + "in Highlight Connected Areas. For wiring on a layout use "
     + "Jumper or Hookup Wire, and for an annotation arrow or a dashed outline use Line, which "
     + "connects nothing", scope = Scope.SELECTION)
 @AiNote("End it exactly on a terminal or on the end of another wire; an end that lands partway "
@@ -60,7 +54,7 @@ import org.diylc.core.measures.SizeUnit;
     + "another terminal of the same part, as that shorts the part")
 @ComponentDescriptor(name = "Straight Line", author = "Branislav Stojkovic", category = "Schematic Symbols",
     creationMethod = CreationMethod.POINT_BY_POINT, instanceNamePrefix = "LN",
-    description = "Straight line that connects its two ends, with optional arrows",
+    description = "Straight line that connects its two ends",
     zOrder = IDIYComponent.WIRING, flexibleZOrder = true, bomPolicy = BomPolicy.NEVER_SHOW, autoEdit = false,
     keywordPolicy = KeywordPolicy.SHOW_TAG, keywordTag = "Schematic",
     transformer = SimpleComponentTransformer.class)
@@ -70,16 +64,9 @@ public class StraightLine extends AbstractLeadedComponent<Void> implements IConn
 
   public static Color COLOR = Color.black;
   public static Size THICKNESS = new Size(1d, SizeUnit.px);
-  public static Size ARROW_SIZE = new Size(5d, SizeUnit.px);
 
   private Color color = COLOR;
-  private LineStyle style = LineStyle.SOLID;
   private Size thickness = THICKNESS;
-  private Size arrowSize = ARROW_SIZE;
-  private boolean arrowStart = false;
-  private boolean arrowEnd = false;
-
-  private transient Polygon arrow;
 
   @Override
   public void drawIcon(Graphics2D g2d, int width, int height) {
@@ -90,61 +77,11 @@ public class StraightLine extends AbstractLeadedComponent<Void> implements IConn
 
   @Override
   public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
-    float thickness = (float) getThickness().convertToPixels();
-    Stroke stroke = null;
-    switch (getStyle()) {
-      case SOLID:
-        stroke = ObjectCache.getInstance().fetchBasicStroke(thickness);
-        break;
-      case DASHED:
-        stroke = ObjectCache.getInstance().fetchStroke(thickness, new float[] {thickness * 2, thickness * 4},
-            thickness * 4, BasicStroke.CAP_SQUARE);
-        break;
-      case DOTTED:
-        stroke = ObjectCache.getInstance().fetchStroke(thickness, new float[] {thickness, thickness * 5}, 0,
-            BasicStroke.CAP_ROUND);
-        break;
-    }
-    g2d.setStroke(stroke);
+    g2d.setStroke(ObjectCache.getInstance().fetchBasicStroke((float) getThickness().convertToPixels()));
     g2d.setColor(componentState == ComponentState.SELECTED || componentState == ComponentState.DRAGGING
         ? SELECTION_COLOR : getColor());
 
-    Point2D start = getControlPoint(0);
-    Point2D end = getControlPoint(1);
-    g2d.draw(new Line2D.Double(start, end));
-
-    // two coinciding ends give no direction to point an arrow along
-    if (!start.equals(end)) {
-      if (getArrowStart()) {
-        drawArrow(g2d, start, end);
-      }
-      if (getArrowEnd()) {
-        drawArrow(g2d, end, start);
-      }
-    }
-  }
-
-  /**
-   * The arrow head is filled in the line color with its tip on the end point, so the line running
-   * underneath it does not have to be trimmed.
-   */
-  private void drawArrow(Graphics2D g2d, Point2D tip, Point2D towards) {
-    AffineTransform oldTx = g2d.getTransform();
-    g2d.translate(tip.getX(), tip.getY());
-    g2d.rotate(Math.atan2(towards.getY() - tip.getY(), towards.getX() - tip.getX()) + Math.PI / 2);
-    g2d.fill(getArrow());
-    g2d.setTransform(oldTx);
-  }
-
-  public Polygon getArrow() {
-    if (arrow == null) {
-      arrow = new Polygon();
-      int t = (int) getArrowSize().convertToPixels();
-      arrow.addPoint(0, 0);
-      arrow.addPoint(-t, -t * 2);
-      arrow.addPoint(t, -t * 2);
-    }
-    return arrow;
+    g2d.draw(new Line2D.Double(getControlPoint(0), getControlPoint(1)));
   }
 
   @EditableProperty
@@ -159,18 +96,6 @@ public class StraightLine extends AbstractLeadedComponent<Void> implements IConn
     this.color = color;
   }
 
-  @EditableProperty(name = "Style")
-  public LineStyle getStyle() {
-    if (style == null) {
-      style = LineStyle.SOLID;
-    }
-    return style;
-  }
-
-  public void setStyle(LineStyle style) {
-    this.style = style;
-  }
-
   @EditableProperty
   public Size getThickness() {
     if (thickness == null) {
@@ -181,37 +106,6 @@ public class StraightLine extends AbstractLeadedComponent<Void> implements IConn
 
   public void setThickness(Size thickness) {
     this.thickness = thickness;
-  }
-
-  @EditableProperty(name = "Arrow Size")
-  public Size getArrowSize() {
-    if (arrowSize == null) {
-      arrowSize = ARROW_SIZE;
-    }
-    return arrowSize;
-  }
-
-  public void setArrowSize(Size arrowSize) {
-    this.arrowSize = arrowSize;
-    arrow = null;
-  }
-
-  @EditableProperty(name = "Start Arrow")
-  public boolean getArrowStart() {
-    return arrowStart;
-  }
-
-  public void setArrowStart(boolean arrowStart) {
-    this.arrowStart = arrowStart;
-  }
-
-  @EditableProperty(name = "End Arrow")
-  public boolean getArrowEnd() {
-    return arrowEnd;
-  }
-
-  public void setArrowEnd(boolean arrowEnd) {
-    this.arrowEnd = arrowEnd;
   }
 
   @Override
