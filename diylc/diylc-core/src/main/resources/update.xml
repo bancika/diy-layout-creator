@@ -783,7 +783,7 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>Corrected the descriptions of several components shown in the toolbox tooltips, such as 'Terminal Strip', 'Pin Header', 'Resistor' and the LED and transformer schematic symbols</description>
+					<description>Corrected the descriptions of several components shown in the toolbox tooltips, such as 'Terminal Strip', 'Pin Header', 'Resistor', '9V Battery Snap' and the LED and transformer schematic symbols</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>

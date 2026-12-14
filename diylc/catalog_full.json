@@ -7236,7 +7236,7 @@
     "className" : "electromechanical.BatterySnap9V",
     "category" : "Electro-Mechanical",
     "namePrefix" : "BTR",
-    "description" : "",
+    "description" : "9V battery snap typically found in guitar pedals",
     "creationMethod" : "SINGLE_CLICK",
     "notes" : [ "The first control point is the + terminal, at the middle of the snap's flat end where the leads come out; the - terminal is 0.1in below it in DEFAULT 'Orientation', the body extends to the right and the other orientations rotate this around the + terminal" ],
     "properties" : [ {

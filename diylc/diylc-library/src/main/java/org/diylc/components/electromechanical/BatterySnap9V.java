@@ -54,8 +54,8 @@ import org.diylc.utils.Constants;
 
 @AiNote("The first control point is the + terminal, at the middle of the snap's flat end where the leads come out; the - terminal is 0.1in below it in DEFAULT 'Orientation', the body extends to the right and the other orientations rotate this around the + terminal")
 @ComponentDescriptor(name = "9V Battery Snap", category = "Electro-Mechanical", author = "Branislav Stojkovic",
-    description = "", zOrder = IDIYComponent.COMPONENT, instanceNamePrefix = "BTR",
-    transformer = BatterySnapTransformer.class)
+    description = "9V battery snap typically found in guitar pedals", zOrder = IDIYComponent.COMPONENT,
+    instanceNamePrefix = "BTR", transformer = BatterySnapTransformer.class)
 public class BatterySnap9V extends AbstractTransparentComponent<String> {
 
   private static final long serialVersionUID = 1L;
