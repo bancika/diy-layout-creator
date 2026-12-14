@@ -41,6 +41,7 @@ import org.diylc.components.MakerBoardPainter;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.ITopMountedPinComponent;
 import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
@@ -56,7 +57,9 @@ import org.diylc.utils.Constants;
     + "channel. Some versions rename RST2, 5V or AREF (REC, BOOT, B1, VUSB, B0)")
 @AiNote("All 'Version' values share the 2x15 rows; only CLASSIC adds the 2x3 ICSP block (control "
     + "points 30-35) and NANO_R4 adds one QWIIC point at the centre of its socket. RST1 and RST2 "
-    + "are separate nodes, while the ICSP block's 5V_1 and GND_3 join 5V and GND")
+    + "are separate nodes. The ICSP and QWIIC points sit on top of the board: they connect to "
+    + "wires that end on them, but never to the breadboard holes or pads underneath, and the "
+    + "ICSP block's 5V_1 and GND_3 are not joined to 5V and GND")
 @ComponentDescriptor(name = "Arduino Nano", category = "Controllers",
     author = "Branislav Stojkovic",
     description = "Arduino Nano Breadboard-Friendly Microcontroller Board (classic, Every, 33 IoT, "
@@ -64,7 +67,7 @@ import org.diylc.utils.Constants;
     instanceNamePrefix = "MCU", zOrder = IDIYComponent.COMPONENT,
     bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME, keywordPolicy = KeywordPolicy.SHOW_TYPE_NAME,
     enableCache = true)
-public class ArduinoNano extends AbstractMakerBoard {
+public class ArduinoNano extends AbstractMakerBoard implements ITopMountedPinComponent {
 
   private static final long serialVersionUID = 1L;
 
@@ -321,6 +324,13 @@ public class ArduinoNano extends AbstractMakerBoard {
       return pinNames[index];
     }
     return "Pin " + (index + 1);
+  }
+
+  @Override
+  public boolean isControlPointTopMounted(int index) {
+    // the classic Nano's ICSP header and the R4's Qwiic socket sit on top of the board, so they
+    // never reach the breadboard or carrier board under it
+    return index >= 30;
   }
 
   private double[][] getRelativeOffsets() {

@@ -31,6 +31,7 @@ import org.diylc.common.ComponentType;
 import org.diylc.core.ICommonNode;
 import org.diylc.core.IContinuity;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.ITopMountedPinComponent;
 import org.diylc.core.ISwitch;
 import org.diylc.core.Project;
 import org.diylc.lang.LangUtil;
@@ -436,6 +437,11 @@ public class NetlistBuilder {
     return builder.build();
   }
 
+  private static boolean isTopMounted(IDIYComponent<?> component, int index) {
+    return component instanceof ITopMountedPinComponent topMounted
+        && topMounted.isControlPointTopMounted(index);
+  }
+
   private static void buildAndConnectAreaNodes(Collection<ContinuityArea> continuityAreas,
       Map<Point2D, List<ProjectGraphNode>> nodeMapByPoint, RTree<ProjectGraphNode> areaTree,
       Builder<ProjectGraphNode> builder) {
@@ -471,6 +477,12 @@ public class NetlistBuilder {
         continue;
       
       for (ProjectGraphNode pointNode : entry.getValue()) {
+        // a top-mounted pin stands clear of the contacts underneath it; anything else that ends on
+        // it still reaches them
+        Node node = pointNode.getNode();
+        if (node != null && isTopMounted(node.getComponent(), node.getPointIndex())) {
+          continue;
+        }
         for (ProjectGraphNode areaNode : candidateAreaNodes) {
           builder.putEdge(pointNode, areaNode);
         }
@@ -575,7 +587,10 @@ public class NetlistBuilder {
             continue;
           }
           for (int j = i + 1; j < c.getControlPointCount(); j++) {
-            if (rail.equals(Node.railName(c.getControlPointNodeName(j)))) {
+            // a top-mounted pin stays out of the rail: as a connection between coordinates the join
+            // would also reach whatever lies under the pin
+            if (rail.equals(Node.railName(c.getControlPointNodeName(j)))
+                && !isTopMounted(c, i) && !isTopMounted(c, j)) {
               connections.add(new Connection(c.getControlPoint(i), c.getControlPoint(j), z));
             }
           }

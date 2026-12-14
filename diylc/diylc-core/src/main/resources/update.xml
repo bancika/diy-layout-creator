@@ -795,7 +795,11 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>Pins that are one net on the real board are now joined in netlists: the ICSP power pins of Arduino Uno, Mega and Nano, the extra GND and 5V pins of Arduino Mega, the USB host GND pins of Teensy 4.1, the commons of '7-Segment Display' and the pass-through pins of 'LED Matrix'</description>
+					<description>Pins that are one net on the real board are now joined in netlists: the ICSP power pins of Arduino Uno and Mega, the extra GND and 5V pins of Arduino Mega, the USB host GND pins of Teensy 4.1, the commons of '7-Segment Display' and the pass-through pins of 'LED Matrix'</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>The ICSP header of a classic 'Arduino Nano' and the Qwiic socket of the Nano R4 no longer connect to the breadboard holes or pads under them, which joined VIN to 5V in the netlist of a Nano placed on a breadboard</description>
 				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>

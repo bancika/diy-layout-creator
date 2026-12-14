@@ -1,0 +1,102 @@
+OK,Failed,Total Time,Avg Time
+97,0,152141,1568
+
+
+File,Status,Message,Time
+12v_supply.diy,OK,,2943
+211.diy,OK,,1236
+255.diy,OK,,3831
+2555X BOARD LAYOUT RESaddTSRELAYnew.diy,OK,,7634
+259.diy,OK,,1906
+291.diy,OK,,977
+315.diy,OK,,3593
+331.diy,OK,,1026
+360.diy,OK,,625
+367.diy,OK,,1100
+374.diy,OK,,1293
+414.diy,OK,,482
+419.diy,OK,,1176
+448.diy,OK,,1246
+451.diy,OK,,2089
+480.diy,OK,,1032
+523.diy,OK,,1175
+537.diy,OK,,1247
+543.diy,OK,,828
+546.diy,OK,,306
+548.diy,OK,,1121
+560.diy,OK,,1151
+562.diy,OK,,1854
+565.diy,OK,,966
+578.diy,OK,,2705
+580.diy,OK,,1770
+581.diy,OK,,3530
+606.diy,OK,,1537
+610.diy,OK,,1715
+614.diy,OK,,1286
+6Y6 Express 2.diy,OK,,2997
+801.diy,OK,,665
+9V_supply_regulated.diy,OK,<html>File was opened, but there were some issues with it:<br><br>Could not recognize component type Transformer<br></html,1615
+ALU board with interface.diy,OK,,1186
+AllTube Schem.diy,OK,,2893
+Blue 7.diy,OK,,216
+BrownfaceReverb Schematic 2.diy,OK,,1401
+Bus decoder board (RL,Z2,Z1,Z0).diy,OK,,1339
+DR18Tagstrip.diy,OK,,2636
+Deluxe_Micro_EF80_Layout.diy,OK,,1444
+Fender_Bassman_5F6_5F6A.diy,OK,,548
+IIc+.diy,OK,,1862
+Ibanez Balance-Master Mod.diy,OK,,1224
+LM386 Voltage Converter.diy,OK,,971
+LargeBandMaster.diy,OK,,16496
+Lectrolab schematic.diy,OK,,1351
+PCF DI Cable Diagram.diy,OK,,978
+ProTremoVerb Schematic.diy,OK,,1669
+RAM board 2.diy,OK,,3007
+RR2104_Master_Volume_6V6_Schematic.diy,OK,,994
+Radio Amp Noval.diy,OK,,1894
+Register board (LSB).diy,OK,,1115
+Rix 18 watt.diy,OK,,251
+Rix AC15 Xlite.diy,OK,,278
+Rix Baby Blue.diy,OK,,314
+Rix Bassman.diy,OK,,659
+Rix JD stout.diy,OK,,240
+Rix Junior AB763.diy,OK,,267
+Rix Junior.diy,OK,,303
+Rix Plexi 6V6.diy,OK,,462
+Rix Pro Jr.diy,OK,,264
+Silvertone 1484 v6f.diy,OK,,4974
+Stack Pointer board.diy,OK,,1407
+Synth Oscllator_v1.diy,OK,,2314
+Thunderbolt Mk3.diy,OK,,252
+antiquity_fuzz.diy,OK,,1223
+b_blender.diy,OK,<html>File was opened, but there were some issues with it:<br><br>Could not recognize component type Jack<br></html,1252
+bixonix_expandora.diy,OK,,1193
+dallas_rangemaster_pcb.diy,OK,,1420
+deacy.diy,OK,,499
+dist_layout.diy,OK,<html>File was opened, but there were some issues with it:<br><br>The project references unknown component properties, most likely because it was created with a newer version of DIYLC.<br></html,1295
+dyna_comp_perf.diy,OK,,1149
+eh_octave_multiplexer.diy,OK,,1496
+fetzer_ruby.diy,OK,,1269
+fetzer_valve.diy,OK,,1298
+fetzer_valve_deluxe_2.diy,OK,,1161
+fetzer_valve_deluxe_perf.diy,OK,,1307
+flexi_clip.diy,OK,<html>File was opened, but there were some issues with it:<br><br>Unsupported toggle switch dimensions<br></html,1185
+ga5t_preamp.diy,OK,,1094
+jfet boost.diy,OK,,52
+lp switch + pots.diy,OK,,1321
+lxh2_marshall_amp_sim.diy,OK,,1346
+orange_treble_bass_booster_2.diy,OK,<html>File was opened, but there were some issues with it:<br><br>Could not recognize component type Jack<br></html,1740
+puzzle87_comp.diy,OK,<html>File was opened, but there were some issues with it:<br><br>Could not recognize component type Jack<br></html,1246
+rangemaster.diy,OK,,139
+roger_mayer_octavia_vero.diy,OK,,1253
+ruby.diy,OK,,272
+shaka_hv.diy,OK,,1297
+signal_gen.diy,OK,<html>File was opened, but there were some issues with it:<br><br>Could not recognize component type Jack<br></html,1210
+slo2.diy,OK,,3391
+soapdodger2.diy,OK,<html>File was opened, but there were some issues with it:<br><br>Could not recognize component type Jack<br></html,1762
+splitter2.diy,OK,,1128
+standard strat.diy,OK,,1667
+tda1521a-2.diy,OK,,600
+timmy7.diy,OK,,1243
+travelcaster3 (new format).diy,OK,,406
+wah2.diy,OK,,1361

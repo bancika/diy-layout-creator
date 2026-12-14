@@ -102,6 +102,18 @@ public class ArduinoNanoTest {
   }
 
   @Test
+  public void testOnlyTheTopSideConnectorsAreTopMounted() {
+    // the classic's ICSP header and the R4's Qwiic socket stand on top of the board, while both
+    // pin rows go into the breadboard or carrier board below
+    for (NanoVersion version : NanoVersion.values()) {
+      ArduinoNano nano = version(version);
+      for (int i = 0; i < nano.getControlPointCount(); i++) {
+        Assert.assertEquals(version + " pin " + i, i >= 30, nano.isControlPointTopMounted(i));
+      }
+    }
+  }
+
+  @Test
   public void testEveryVersionDraws() {
     for (NanoVersion version : NanoVersion.values()) {
       ArduinoNano nano = version(version);
