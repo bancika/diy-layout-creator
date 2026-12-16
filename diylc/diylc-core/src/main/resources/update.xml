@@ -782,6 +782,10 @@
 					<description>'Right Angle Line' is always drawn solid and without arrows, since it connects its ends like a wire and a dashed line or an arrow reads as an annotation; dashed lines and arrows in existing projects are still drawn, and 'Line' remains the component for annotations</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>The AI Assistant draws schematic connections with 'Straight Line' and 'Right Angle Line' instead of 'Hookup Wire', no longer adds solder pads to perfboards that already have them, and routes PCB traces around the pads of other nets instead of across them</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
 					<description>Corrected the descriptions of several components shown in the toolbox tooltips, such as 'Terminal Strip', 'Pin Header', 'Resistor', '9V Battery Snap' and the LED and transformer schematic symbols</description>
 				</org.diylc.appframework.update.Change>
