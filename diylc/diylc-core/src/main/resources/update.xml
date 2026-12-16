@@ -755,7 +755,7 @@
 		<org.diylc.appframework.update.Version>
 			<versionNumber>
 				<major>6</major>
-				<minor>13</minor>
+				<minor>16</minor>
 				<build>0</build>
 			</versionNumber>
 			<releaseDate>2026-12-08 00:00:00.000 CET</releaseDate>
