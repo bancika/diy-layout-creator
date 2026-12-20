@@ -25,6 +25,7 @@ import org.apache.log4j.Logger;
 import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.common.IPlugInPort;
 import org.diylc.common.ITask;
+import org.diylc.core.IDIYComponent;
 import org.diylc.lang.LangUtil;
 import org.diylc.plugins.chatbot.model.ChatMessageEntity;
 import org.diylc.plugins.chatbot.model.ChatbotResponse;
@@ -34,6 +35,7 @@ import org.diylc.plugins.chatbot.service.AiEditScriptEditor;
 import org.diylc.plugins.chatbot.model.SubscriptionEntity;
 import org.diylc.plugins.chatbot.service.ChatbotService;
 import org.diylc.plugins.chatbot.service.JsonToHtmlConverter;
+import org.diylc.plugins.chatbot.service.TerminalLinker;
 import org.diylc.plugins.cloud.service.NotLoggedInException;
 import org.diylc.swing.ISwingUI;
 import org.diylc.swing.gui.DialogFactory;
@@ -76,6 +78,8 @@ public class ChatbotPane extends JPanel {
   public static final String GET_PREMIUM_URL = "www.diy-fever.com/get-premium";
   private static final String APPLY_PROPOSAL_LINK = "diy://applyEditScript/";
   private static final String ASK_AGAIN_LINK = "diy://askAgain/";
+  private static final String NET_LINK = "diy://net/";
+  private static final String COMPONENT_LINK = "diy://component/";
   
   private static final String[] WAITING_MESSAGES = {
       "Consulting the digital oracle...",
@@ -113,6 +117,8 @@ public class ChatbotPane extends JPanel {
   public static Font DEFAULT_FONT = new Font("Square721 BT", Font.PLAIN, 12);
   private static final Font MONOSPACED_FONT = new Font("Monospaced", Font.PLAIN, 12);
   private static final Color PLACEHOLDER_FG = getPlaceholderColor();
+  private static final String PLACEHOLDER_COLOR =
+      String.format("#%06x", PLACEHOLDER_FG.getRGB() & 0xffffff);
   // the look and feel has no colors for these roles, so each is a light/dark pair keeping at
   // least 4.5:1 contrast on the editor background of every look and feel, from white in the
   // light ones to #282828 and #46494b in the dark ones
@@ -130,7 +136,7 @@ public class ChatbotPane extends JPanel {
       LookAndFeelUtils.themeHtmlColor("#3b7d3a", "#98c379"),
       LookAndFeelUtils.themeHtmlColor("#2a62c9", "#85c3f5"),
       LookAndFeelUtils.themeHtmlColor("#8a6100", "#e5c07b"),
-      String.format("#%06x", PLACEHOLDER_FG.getRGB() & 0xffffff),
+      PLACEHOLDER_COLOR,
       LookAndFeelUtils.themeHtmlColor("#9330a0", "#e2a8f0"),
       LookAndFeelUtils.themeHtmlColor("#c0303c", "#ff9aa2"));
 
@@ -406,9 +412,12 @@ public class ChatbotPane extends JPanel {
   private void fetchChatHistory() {
     try {
       List<ChatMessageEntity> chatHistory = plugInPort.getChatbotService().getChatHistory();
+      // earlier answers link the terminals of the project as it is now, which is what a click on
+      // them shows
+      TerminalLinker.Terminals terminals = plugInPort.getChatbotService().getTerminals();
       chatHistory.forEach(message -> {
         appendSection(ChatbotService.USER, ME + escapeHtml(message.getPrompt()));
-        appendSection(ChatbotService.ASSISTANT, AI_ASSISTANT + message.getResponse());
+        appendAnswer(AI_ASSISTANT + message.getResponse(), terminals);
       });
     } catch (NotLoggedInException e) {
       appendSection(ChatbotService.SYSTEM, LangUtil.translate("Failed to retrieve chat history."));
@@ -439,6 +448,14 @@ public class ChatbotPane extends JPanel {
               }
               if (urlStr != null && urlStr.startsWith(ASK_AGAIN_LINK)) {
                 askAgain(urlStr.substring(ASK_AGAIN_LINK.length()));
+                return;
+              }
+              if (urlStr != null && urlStr.startsWith(NET_LINK)) {
+                selectNet(TerminalLinker.getTerminal(urlStr, NET_LINK));
+                return;
+              }
+              if (urlStr != null && urlStr.startsWith(COMPONENT_LINK)) {
+                selectComponent(TerminalLinker.getTerminal(urlStr, COMPONENT_LINK));
                 return;
               }
               
@@ -516,11 +533,12 @@ public class ChatbotPane extends JPanel {
 
     getAskButton().setEnabled(false);
     getClearButton().setEnabled(false);
-    swingUI.executeBackgroundTask(new ITask<ChatbotResponse>() {
+    swingUI.executeBackgroundTask(new ITask<Answer>() {
 
       @Override
-      public ChatbotResponse doInBackground() throws Exception {
-        return chatbotService.promptChatbot(requestPrompt);
+      public Answer doInBackground() throws Exception {
+        ChatbotResponse response = chatbotService.promptChatbot(requestPrompt);
+        return new Answer(response, chatbotService.getTerminals());
       }
 
       @Override
@@ -532,21 +550,22 @@ public class ChatbotPane extends JPanel {
       }
 
       @Override
-      public void complete(ChatbotResponse result) {
+      public void complete(Answer answer) {
+        ChatbotResponse result = answer.response();
         AiEditScript editScript = result.getEditScript();
         if (editScript != null && editScript.getOperations() != null
             && !editScript.getOperations().isEmpty()) {
           String id = Integer.toString(++proposalCount);
           proposals.put(id, new Proposal(editScript, result.getProjectFingerprint(), prompt));
-          appendSection(ChatbotService.ASSISTANT,
-              renderProposal(id, result.getString(), editScript));
+          appendAnswer(renderProposal(id, result.getString(), editScript),
+              answer.terminals());
         } else if (result.getString() != null) {
-          appendSection(ChatbotService.ASSISTANT, AI_ASSISTANT + result.getString());
+          appendAnswer(AI_ASSISTANT + result.getString(), answer.terminals());
         } else if (editScript != null && editScript.getExplanation() != null) {
           // an edit script with nothing to do is the model declining, and its explanation is
           // the only account of why
-          appendSection(ChatbotService.ASSISTANT,
-              AI_ASSISTANT + escapeHtml(editScript.getExplanation()));
+          appendAnswer(AI_ASSISTANT + escapeHtml(editScript.getExplanation()),
+              answer.terminals());
         } else {
           appendSection(ChatbotService.SYSTEM,
               LangUtil.translate("Failed to retrieve the response from the server."));
@@ -710,6 +729,74 @@ public class ChatbotPane extends JPanel {
     ask(proposal.prompt());
   }
 
+  /**
+   * Selects what is on the net of a terminal an answer mentions. Answers are linked against the
+   * project as it was when they were shown, so the terminal may since have been removed or
+   * disconnected, and then its links to the net are greyed out.
+   */
+  private void selectNet(String terminal) {
+    swingUI.executeBackgroundTask(new ITask<List<IDIYComponent<?>>>() {
+
+      @Override
+      public List<IDIYComponent<?>> doInBackground() throws Exception {
+        return chatbotService.findNetComponents(terminal);
+      }
+
+      @Override
+      public void failed(Exception e) {
+        LOG.error("Could not find the net of " + terminal, e);
+      }
+
+      @Override
+      public void complete(List<IDIYComponent<?>> components) {
+        if (components.isEmpty()) {
+          greyOutLink(TerminalLinker.getHref(terminal, NET_LINK));
+          return;
+        }
+        plugInPort.setSelection(components, true);
+      }
+    }, false);
+  }
+
+  private void selectComponent(String terminal) {
+    swingUI.executeBackgroundTask(new ITask<IDIYComponent<?>>() {
+
+      @Override
+      public IDIYComponent<?> doInBackground() throws Exception {
+        return chatbotService.findComponent(terminal);
+      }
+
+      @Override
+      public void failed(Exception e) {
+        LOG.error("Could not find the component of " + terminal, e);
+      }
+
+      @Override
+      public void complete(IDIYComponent<?> component) {
+        if (component == null) {
+          greyOutLink(TerminalLinker.getHref(terminal, COMPONENT_LINK));
+          return;
+        }
+        plugInPort.setSelection(List.of(component), true);
+      }
+    }, false);
+  }
+
+  private void greyOutLink(String href) {
+    // matched loosely because JEditorPane rewrites the markup it is given, quotes included
+    String chatText = getChatEditorPane().getText();
+    chatText = chatText.replaceAll(
+        "(?is)<a\\s+href=['\"]" + Pattern.quote(href) + "['\"][^>]*>(.*?)</a>",
+        "<font color='" + PLACEHOLDER_COLOR + "'>$1</font>");
+    getChatEditorPane().setText(chatText);
+  }
+
+  private void appendAnswer(String html, TerminalLinker.Terminals terminals) {
+    appendSection(ChatbotService.ASSISTANT,
+        TerminalLinker.link(html, terminals, NET_LINK, COMPONENT_LINK,
+            LangUtil.translate("%s net"), LangUtil.translate("%s pin %s")));
+  }
+
   private void replaceLink(String href, String replacement) {
     // matched loosely because JEditorPane rewrites the markup it is given, quotes included
     String chatText = getChatEditorPane().getText();
@@ -806,5 +893,9 @@ public class ChatbotPane extends JPanel {
 
   /** An edit script waiting to be applied, with the prompt that produced it, to ask again. */
   private record Proposal(AiEditScript editScript, String projectFingerprint, String prompt) {
+  }
+
+  /** A response together with the terminals of the project that its text can link. */
+  private record Answer(ChatbotResponse response, TerminalLinker.Terminals terminals) {
   }
 }

@@ -849,6 +849,10 @@
 					<changeType>IMPROVEMENT</changeType>
 					<description>'Drill Hole' is now 'PCB Drill Hole' in the Boards category and is meant for PCBs; holes drawn on an enclosure with it can be replaced with 'Chassis Hole' to appear on the drill plan</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>The AI Assistant and the AI Analyzer show the pins they mention by part and pin name, such as Q1 B or R1 pin 1, instead of generated net names like N003; in the AI Assistant each pin links to its part, and a net the answer refers to as a whole links to all the parts and wires on it</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>

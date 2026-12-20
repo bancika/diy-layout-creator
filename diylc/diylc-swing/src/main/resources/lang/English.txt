@@ -747,3 +747,5 @@ Could not save building block: %s
 Drill Plan
 From Inside
 From Outside
+%s net
+%s pin %s

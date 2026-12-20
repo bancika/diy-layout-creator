@@ -754,3 +754,5 @@ Could not save building block: %s|Baustein konnte nicht gespeichert werden: %s
 Drill Plan|Bohrplan
 From Inside|Von innen
 From Outside|Von außen
+%s net|Netz %s
+%s pin %s|%s Pin %s

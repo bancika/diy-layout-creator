@@ -751,3 +751,5 @@ Could not save building block: %s|Impossibile salvare il blocco di costruzione: 
 Drill Plan|Piano di foratura
 From Inside|Dall'interno
 From Outside|Dall'esterno
+%s net|rete %s
+%s pin %s|%s pin %s

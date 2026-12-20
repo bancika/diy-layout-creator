@@ -243,8 +243,11 @@ public class AiProjectBuilder {
   }
 
   /**
-   * Nets of component terminals, named N001, N002... Wire ends are traced along so that each one
-   * can be told its net, but are not listed in the nets themselves.
+   * Nets of component terminals, each named after the first of its terminals, e.g. R1.0. The name
+   * stays the same from one request to the next, which a running number would not, because the
+   * netlist lists its groups in no particular order; and a user reading it in an answer can tell
+   * where the net is. Wire ends are traced along so that each one can be told its net, but are not
+   * listed in the nets themselves.
    *
    * @param wireEndNets filled with the net of each wire end that reaches one
    */
@@ -257,12 +260,12 @@ public class AiProjectBuilder {
     } catch (NetlistException e) {
       throw new RuntimeException(e);
     }
-    Map<String, Set<String>> nets = new LinkedHashMap<>();
+    Map<String, Set<String>> nets = new TreeMap<>();
     if (netlists == null || netlists.isEmpty()) {
       return nets;
     }
     for (Group group : netlists.get(0).getGroups()) {
-      Set<String> terminals = group.getNodes().stream()
+      TreeSet<String> terminals = group.getNodes().stream()
           .filter(node -> !wireEnds.contains(node))
           .map(node -> mapTerminal(node, ids))
           .collect(Collectors.toCollection(TreeSet::new));
@@ -270,7 +273,8 @@ public class AiProjectBuilder {
       if (terminals.size() < 2) {
         continue;
       }
-      String name = "N" + String.format("%03d", nets.size() + 1);
+      // a terminal belongs to one net only, so no two nets get the same name
+      String name = terminals.first();
       nets.put(name, terminals);
       group.getNodes().stream().filter(wireEnds::contains)
           .forEach(node -> wireEndNets.put(node, name));

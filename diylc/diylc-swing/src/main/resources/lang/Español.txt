@@ -750,3 +750,5 @@ Could not save building block: %s|No se pudo guardar el bloque: %s
 Drill Plan|Plan de taladrado
 From Inside|Desde dentro
 From Outside|Desde fuera
+%s net|red %s
+%s pin %s|%s pin %s

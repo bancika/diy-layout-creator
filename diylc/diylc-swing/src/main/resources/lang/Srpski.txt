@@ -746,3 +746,5 @@ Could not save building block: %s|Neuspelo čuvanje bloka za gradnju: %s
 Drill Plan|Plan bušenja
 From Inside|Iznutra
 From Outside|Spolja
+%s net|mreža %s
+%s pin %s|%s pin %s

@@ -35,6 +35,7 @@ import org.diylc.common.IPlugInPort;
 import org.diylc.common.PropertyWrapper;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.ISwitch;
+import org.diylc.lang.LangUtil;
 import org.diylc.netlist.*;
 import org.diylc.plugins.chatbot.model.*;
 import org.diylc.plugins.cloud.model.IServiceAPI;
@@ -202,7 +203,8 @@ public class ChatbotService {
         throw new CloudException(SERVER_ERROR_PLEASE_TRY_AGAIN);
       }
 
-      return JsonToHtmlConverter.convertToHtml(jsonResult);
+      return JsonToHtmlConverter.convertToHtml(jsonResult, getTerminals(aiProject).nodeNames(),
+          LangUtil.translate("%s pin %s"));
     } catch (Exception e) {
       LOG.error("AI Analyzer error", e);
       throw new CloudException(SERVER_ERROR_PLEASE_TRY_AGAIN);
@@ -305,6 +307,86 @@ public class ChatbotService {
     } catch (JsonProcessingException | NoSuchAlgorithmException e) {
       throw new IllegalStateException("Could not fingerprint the project", e);
     }
+  }
+
+  /**
+   * @return the terminals of the current project, as the AI project names them, or none when the
+   *         project cannot be described, in which case answers are shown without links
+   */
+  public TerminalLinker.Terminals getTerminals() {
+    AiProject aiProject;
+    try {
+      aiProject = extractAiProject();
+    } catch (RuntimeException e) {
+      LOG.warn("Could not find the terminals to link in answers", e);
+      aiProject = null;
+    }
+    return getTerminals(aiProject);
+  }
+
+  private static TerminalLinker.Terminals getTerminals(AiProject aiProject) {
+    if (aiProject == null) {
+      return new TerminalLinker.Terminals(Map.of(), Set.of());
+    }
+    Map<String, String> nodeNames = new HashMap<>();
+    for (AiComponent component : aiProject.components()) {
+      if (component.terminals() != null) {
+        // a terminal without a label is numbered from 1, see AiProjectBuilder.mapComponent
+        component.terminals().forEach(t -> nodeNames.put(component.id() + "." + t.id(),
+            t.label() == null ? Integer.toString(t.id() + 1) : t.label()));
+      }
+    }
+    Set<String> onNets = new HashSet<>();
+    aiProject.nets().values().forEach(onNets::addAll);
+    return new TerminalLinker.Terminals(nodeNames, onNets);
+  }
+
+  /**
+   * @param terminal a terminal as the AI project names it, e.g. R1.0
+   * @return the components of the current project with a terminal or a wire end on the same net
+   *         as the given terminal, or an empty list when it is on no net
+   */
+  public List<IDIYComponent<?>> findNetComponents(String terminal) {
+    AiProject aiProject = extractAiProject();
+    if (aiProject == null) {
+      return List.of();
+    }
+    String net = aiProject.nets().entrySet().stream()
+        .filter(entry -> entry.getValue().contains(terminal))
+        .map(Map.Entry::getKey)
+        .findFirst().orElse(null);
+    if (net == null) {
+      return List.of();
+    }
+    Set<String> componentIds = new HashSet<>();
+    for (String member : aiProject.nets().get(net)) {
+      componentIds.add(TerminalLinker.getComponentId(member));
+    }
+    for (AiComponent component : aiProject.components()) {
+      if (component.terminals() != null && component.terminals().stream()
+          .anyMatch(t -> net.equals(t.net()))) {
+        componentIds.add(component.id());
+      }
+    }
+    return AiProjectBuilder.assignIds(plugInPort.getCurrentProject().getComponents()).entrySet()
+        .stream()
+        .filter(entry -> componentIds.contains(entry.getValue()))
+        .map(Map.Entry::getKey)
+        .toList();
+  }
+
+  /**
+   * @param terminal a terminal as the AI project names it, e.g. R1.0
+   * @return the component of the current project the terminal belongs to, or null when there is
+   *         none
+   */
+  public IDIYComponent<?> findComponent(String terminal) {
+    String componentId = TerminalLinker.getComponentId(terminal);
+    return AiProjectBuilder.assignIds(plugInPort.getCurrentProject().getComponents()).entrySet()
+        .stream()
+        .filter(entry -> componentId.equals(entry.getValue()))
+        .map(Map.Entry::getKey)
+        .findFirst().orElse(null);
   }
 
   private AiProject extractAiProject() {

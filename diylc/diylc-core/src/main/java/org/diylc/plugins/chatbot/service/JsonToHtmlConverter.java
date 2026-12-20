@@ -26,6 +26,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import javax.swing.JLabel;
 
 import java.io.IOException;
+import java.util.Map;
 
 public class JsonToHtmlConverter {
 
@@ -39,6 +40,21 @@ public class JsonToHtmlConverter {
    * @throws IOException if JSON parsing fails
    */
   public static String convertToHtml(String json) throws IOException {
+    return convertToHtml(json, Map.of(), "%s pin %s");
+  }
+
+  /**
+   * Convert the given JSON string into HTML, with the terminals the messages mention written the
+   * way users know them, as {@link TerminalLinker#rename} does.
+   *
+   * @param json the input JSON
+   * @param nodeNames the node name of each terminal of the project
+   * @param pinFormat the name of a terminal whose node only has a number
+   * @return an HTML document as a String
+   * @throws IOException if JSON parsing fails
+   */
+  public static String convertToHtml(String json, Map<String, String> nodeNames, String pinFormat)
+      throws IOException {
     JsonNode root = MAPPER.readTree(json);
     StringBuilder html = new StringBuilder();
 
@@ -54,22 +70,24 @@ public class JsonToHtmlConverter {
         .append("</head>\n<body>\n");
 
     // Process each section
-    processSection(root, "analysis", html, "#008000");
-    processSection(root, "critical", html, "#c00");
-    processSection(root, "warnings", html, "#e65c00");
-    processSection(root, "optimizations", html, "#0066c0");
+    processSection(root, "analysis", html, "#008000", nodeNames, pinFormat);
+    processSection(root, "critical", html, "#c00", nodeNames, pinFormat);
+    processSection(root, "warnings", html, "#e65c00", nodeNames, pinFormat);
+    processSection(root, "optimizations", html, "#0066c0", nodeNames, pinFormat);
 
     html.append("</body>\n</html>");
     return html.toString();
   }
 
-  private static void processSection(JsonNode root, String field, StringBuilder html, String color) {
+  private static void processSection(JsonNode root, String field, StringBuilder html, String color,
+      Map<String, String> nodeNames, String pinFormat) {
     JsonNode array = root.path(field);
     if (array.isArray() && array.size() > 0) {
       html.append(String.format("<h2 style=\"color:%s;\">%s</h2>\n", color, capitalize(field)));
       html.append("<ul>\n");
       for (JsonNode item : array) {
-        String message = escapeHtml(item.path("message").asText(""));
+        String message = TerminalLinker.rename(escapeHtml(item.path("message").asText("")),
+            nodeNames, pinFormat);
         if (item.hasNonNull("componentId") && !item.path("componentId").asText().isEmpty()) {
           String id = escapeHtml(item.path("componentId").asText());
           html.append("  <li><strong>")

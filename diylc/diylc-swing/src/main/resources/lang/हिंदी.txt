@@ -748,3 +748,5 @@ Could not save building block: %s|बिल्डिंग ब्लॉक स�
 Drill Plan|ड्रिल योजना
 From Inside|अंदर से
 From Outside|बाहर से
+%s net|%s नेट
+%s pin %s|%s पिन %s

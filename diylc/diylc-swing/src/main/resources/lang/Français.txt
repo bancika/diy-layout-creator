@@ -749,3 +749,5 @@ Could not save building block: %s|Impossible d'enregistrer le bloc de constructi
 Drill Plan|Plan de perçage
 From Inside|Vue de l'intérieur
 From Outside|Vue de l'extérieur
+%s net|réseau %s
+%s pin %s|%s broche %s

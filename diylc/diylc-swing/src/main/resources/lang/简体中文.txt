@@ -748,3 +748,5 @@ Could not save building block: %s|无法保存构建块：%s
 Drill Plan|钻孔图
 From Inside|从内侧
 From Outside|从外侧
+%s net|%s 网络
+%s pin %s|%s 引脚 %s

@@ -750,3 +750,5 @@ Could not save building block: %s|Não foi possível salvar o bloco: %s
 Drill Plan|Plano de furação
 From Inside|Por dentro
 From Outside|Por fora
+%s net|rede %s
+%s pin %s|%s pino %s

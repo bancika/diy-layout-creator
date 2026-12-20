@@ -150,6 +150,7 @@ public class AiProjectBuilderTest {
     String net = export.nets().entrySet().stream()
         .filter(e -> e.getValue().equals(Set.of("R1.1", "R2.1"))).findFirst().orElseThrow()
         .getKey();
+    assertEquals("R1.1", net);
     List<AiTerminal> ends = component(export, "W1").terminals();
     AiTerminal atJunction = ends.get(ends.size() - 1);
     assertEquals(List.of(), atJunction.connectedTo());

@@ -755,3 +755,5 @@ Could not save building block: %s|Kon bouwsteen niet opslaan: %s
 Drill Plan|Boorplan
 From Inside|Van binnen
 From Outside|Van buiten
+%s net|net %s
+%s pin %s|%s pin %s
