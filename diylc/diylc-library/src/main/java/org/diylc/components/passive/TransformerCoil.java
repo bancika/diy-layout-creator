@@ -66,7 +66,7 @@ public class TransformerCoil extends AbstractComponent<org.diylc.core.measures.V
   private Color color = COLOR;
   private Size tapSpacing = TAP_SPACING;
 
-  private Shape[] body = null;
+  private transient Shape[] body = null;
 
   public TransformerCoil() {
     super();
