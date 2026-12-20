@@ -1,0 +1,5 @@
+Switch setup: [ ALL ]
+
+	B+3 <-> V1.2
+	GND <-> R1.2
+	R1.1 <-> V1.3
