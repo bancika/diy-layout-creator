@@ -34,6 +34,7 @@ public class BuildingBlock {
   // factory block carries nothing but its name and deletedOn
   private LocalDateTime createdOn;
   private LocalDateTime deletedOn;
+  private BlockInstantiationMode blockMode;
 
   public BuildingBlock(String name, Collection<IDIYComponent<?>> components) {
     super();
@@ -71,6 +72,14 @@ public class BuildingBlock {
 
   public void setDeletedOn(LocalDateTime deletedOn) {
     this.deletedOn = deletedOn;
+  }
+
+  public BlockInstantiationMode getBlockMode() {
+    return blockMode == null ? BlockInstantiationMode.COMPOSITE : blockMode;
+  }
+
+  public void setBlockMode(BlockInstantiationMode blockMode) {
+    this.blockMode = blockMode;
   }
 
   @Override

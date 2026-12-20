@@ -30,6 +30,9 @@ import static org.junit.Assert.assertTrue;
 import java.awt.geom.Point2D;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.EnumSet;
@@ -276,6 +279,66 @@ public class BuildingBlockManagerTest {
   }
 
   @Test
+  public void blockSavedAsSeparateComponentsIsPlacedThatWay() throws Exception {
+    List<IDIYComponent<?>> list = Arrays.<IDIYComponent<?>>asList(
+        new TwoPointTestComponent("R1", new Point2D.Double(0, 0), new Point2D.Double(10, 0)));
+    manager.saveSelectionAsBlock("Separate", BlockInstantiationMode.GROUP, list, list);
+
+    assertEquals(BlockInstantiationMode.GROUP, manager.getBlockMode("Separate"));
+    assertEquals(BlockInstantiationMode.COMPOSITE, manager.getBlockMode(BLOCK_NAME));
+  }
+
+  @Test
+  public void blockPlacedAsASingleComponentIsWrittenAsBefore() throws Exception {
+    String xml = new String(Files.readAllBytes(manager.getBlockFile(BLOCK_NAME).toPath()),
+        StandardCharsets.UTF_8);
+
+    assertFalse(xml.contains("blockMode"));
+  }
+
+  @Test
+  public void changingTheModeKeepsTheRestOfTheBlock() throws Exception {
+    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.GROUP);
+
+    Project project = projectFileManager.readProjectFromFile(
+        manager.getBlockFile(BLOCK_NAME).getAbsolutePath(), new ArrayList<String>());
+    assertEquals(BlockInstantiationMode.GROUP, project.getBlockMode());
+    assertEquals(BLOCK_NAME, project.getTitle());
+    assertEquals(2, project.getComponents().size());
+
+    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.COMPOSITE);
+
+    assertEquals(BlockInstantiationMode.COMPOSITE, manager.getBlockMode(BLOCK_NAME));
+  }
+
+  @Test
+  public void exportedPackageCarriesTheMode() throws Exception {
+    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.GROUP);
+    String packageFile = new File(folder.getRoot(), "package.xml").getAbsolutePath();
+    manager.exportBlocks(Arrays.asList(BLOCK_NAME), "jane", packageFile);
+
+    manager.importBlocks(packageFile);
+
+    assertEquals(BlockInstantiationMode.GROUP, manager.getBlockMode(BLOCK_NAME + " [jane]"));
+  }
+
+  @Test
+  public void blockFileOpensInAVersionThatDoesNotKnowTheMode() throws Exception {
+    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.GROUP);
+    Path file = manager.getBlockFile(BLOCK_NAME).toPath();
+    // an older version knows no such field, which is what renaming it here reproduces
+    String xml = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
+    assertTrue(xml.contains("<blockMode>GROUP</blockMode>"));
+    Files.write(file, xml.replace("blockMode>", "unknownField>").getBytes(StandardCharsets.UTF_8));
+
+    List<String> warnings = new ArrayList<String>();
+    Project project = projectFileManager.readProjectFromFile(file.toString(), warnings);
+
+    assertEquals(2, project.getComponents().size());
+    assertEquals(1, warnings.size());
+  }
+
+  @Test
   public void onlyDiyFilesDirectlyInTheBlocksFolderAreBlockFiles() {
     assertTrue(manager.isBlockFile(manager.getBlockFile("Anything").getAbsolutePath()));
     assertFalse(manager.isBlockFile(new File(folder.getRoot(), "Project.diy").getAbsolutePath()));
@@ -285,6 +348,6 @@ public class BuildingBlockManagerTest {
 
   private void saveBlock(String name, IDIYComponent<?>... components) throws Exception {
     List<IDIYComponent<?>> list = Arrays.<IDIYComponent<?>>asList(components);
-    manager.saveSelectionAsBlock(name, list, list);
+    manager.saveSelectionAsBlock(name, BlockInstantiationMode.COMPOSITE, list, list);
   }
 }

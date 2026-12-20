@@ -748,3 +748,9 @@ From Inside|Iznutra
 From Outside|Spolja
 %s net|mreža %s
 %s pin %s|%s pin %s
+Single component|Jedna komponenta
+Separate components|Odvojene komponente
+Place as:|Postavi kao:
+Insert as Separate Components|Ubaci kao odvojene komponente
+Insert as Single Component|Ubaci kao jednu komponentu
+Place as Separate Components by Default|Podrazumevano postavljaj kao odvojene komponente

@@ -1,18 +1,24 @@
 package org.diylc.swing.actions.edit;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.AbstractAction;
+import javax.swing.ButtonGroup;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JRadioButton;
 
 import org.diylc.appframework.miscutils.ConfigurationManager;
+import org.diylc.common.BlockInstantiationMode;
 import org.diylc.common.IBlockProcessor;
+import org.diylc.common.IBlockProcessor.InvalidBlockException;
 import org.diylc.common.IPlugInPort;
 import org.diylc.lang.LangUtil;
 import org.diylc.swing.ActionFactory;
@@ -50,6 +56,42 @@ public class SaveAsBlockAction extends AbstractAction {
     panel.add(new JLabel(LangUtil.translate("Block name:")), BorderLayout.NORTH);
     panel.add(nameBox, BorderLayout.CENTER);
 
+    final JRadioButton singleButton =
+        new JRadioButton(LangUtil.translate("Single component"), true);
+    final JRadioButton separateButton =
+        new JRadioButton(LangUtil.translate("Separate components"));
+    ButtonGroup modeGroup = new ButtonGroup();
+    modeGroup.add(singleButton);
+    modeGroup.add(separateButton);
+    JPanel modePanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 5, 0));
+    modePanel.add(new JLabel(LangUtil.translate("Place as:")));
+    modePanel.add(singleButton);
+    modePanel.add(separateButton);
+    panel.add(modePanel, BorderLayout.SOUTH);
+
+    // picking an existing block to overwrite starts from the way that block is placed now
+    nameBox.addActionListener(new ActionListener() {
+
+      @Override
+      public void actionPerformed(ActionEvent e) {
+        Object selected = nameBox.getSelectedItem();
+        String existing =
+            selected == null ? null : plugInPort.findBlockName(selected.toString().trim());
+        if (existing == null) {
+          return;
+        }
+        try {
+          if (plugInPort.getBlockMode(existing) == BlockInstantiationMode.GROUP) {
+            separateButton.setSelected(true);
+          } else {
+            singleButton.setSelected(true);
+          }
+        } catch (InvalidBlockException ex) {
+          // an unreadable block is replaced with whatever is chosen
+        }
+      }
+    });
+
     // Loop so that declining the overwrite prompt returns to the name dialog (with whatever was
     // typed still in it) rather than cancelling the whole action.
     while (true) {
@@ -80,7 +122,8 @@ public class SaveAsBlockAction extends AbstractAction {
       }
 
       try {
-        plugInPort.saveSelectionAsBlock(blockName);
+        plugInPort.saveSelectionAsBlock(blockName, separateButton.isSelected()
+            ? BlockInstantiationMode.GROUP : BlockInstantiationMode.COMPOSITE);
       } catch (IOException ex) {
         ActionFactory.LOG.error("Could not save building block " + blockName, ex);
         JOptionPane.showMessageDialog(null,

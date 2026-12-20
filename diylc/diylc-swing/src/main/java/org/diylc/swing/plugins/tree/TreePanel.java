@@ -37,6 +37,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -44,6 +45,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
 import javax.swing.AbstractAction;
+import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JMenu;
@@ -470,7 +472,7 @@ public class TreePanel extends JPanel {
 
             addVariantItems(popup, componentType, true);
           } else if (getTreeModel().isLeaf(selectedNode)) {
-            popup.add(new InsertBlockAsGroupAction(plugInPort, payload.toString()));
+            addBlockModeItems(popup, plugInPort, payload.toString());
             popup.add(new EditBlockAction(plugInPort, swingUI, payload.toString()));
             popup.add(shortcutSubmenu);
             popup.add(new DeleteBlockAction(plugInPort, swingUI, payload.toString()));
@@ -602,6 +604,25 @@ public class TreePanel extends JPanel {
     if (bounds != null) {
       tree.repaint(bounds);
     }
+  }
+
+  /**
+   * Adds the item that inserts the block the other way than a click does, and the check item
+   * that changes what a click does.
+   */
+  public static void addBlockModeItems(JPopupMenu menu, IPlugInPort plugInPort,
+      String blockName) {
+    BlockInstantiationMode mode;
+    try {
+      mode = plugInPort.getBlockMode(blockName);
+    } catch (InvalidBlockException e) {
+      mode = BlockInstantiationMode.COMPOSITE;
+    }
+    menu.add(new InsertBlockAction(plugInPort, blockName,
+        mode == BlockInstantiationMode.GROUP ? BlockInstantiationMode.COMPOSITE
+            : BlockInstantiationMode.GROUP));
+    menu.add(new JCheckBoxMenuItem(new PlaceAsSeparateComponentsAction(plugInPort, blockName,
+        mode == BlockInstantiationMode.GROUP)));
   }
 
   /**
@@ -799,33 +820,64 @@ public class TreePanel extends JPanel {
     }
   }
 
-  /**
-   * Left click on a building block node inserts it in composite mode (a single rigid component)
-   * by default - see design decision D10 in {@code docs/plans/composite-building-blocks.md}.
-   * This action offers the one extra click needed to fall back to the original behavior:
-   * every component of the block instantiated separately and auto-grouped.
-   */
-  public static class InsertBlockAsGroupAction extends AbstractAction {
+  public static class InsertBlockAction extends AbstractAction {
 
     private static final long serialVersionUID = 1L;
 
     private IPlugInPort plugInPort;
     private String blockName;
+    private BlockInstantiationMode mode;
 
-    public InsertBlockAsGroupAction(IPlugInPort plugInPort, String blockName) {
+    public InsertBlockAction(IPlugInPort plugInPort, String blockName,
+        BlockInstantiationMode mode) {
       super();
       this.plugInPort = plugInPort;
       this.blockName = blockName;
-      putValue(AbstractAction.NAME, "Insert as Grouped Components");
+      this.mode = mode;
+      putValue(AbstractAction.NAME,
+          LangUtil.translate(mode == BlockInstantiationMode.GROUP
+              ? "Insert as Separate Components" : "Insert as Single Component"));
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
       LOG.info(getValue(AbstractAction.NAME) + " triggered");
       try {
-        plugInPort.loadBlock(blockName, BlockInstantiationMode.GROUP);
+        plugInPort.loadBlock(blockName, mode);
       } catch (InvalidBlockException e1) {
         LOG.error("Could not find building block: " + blockName, e1);
+      }
+    }
+  }
+
+  public static class PlaceAsSeparateComponentsAction extends AbstractAction {
+
+    private static final long serialVersionUID = 1L;
+
+    private IPlugInPort plugInPort;
+    private String blockName;
+
+    public PlaceAsSeparateComponentsAction(IPlugInPort plugInPort, String blockName,
+        boolean separate) {
+      super();
+      this.plugInPort = plugInPort;
+      this.blockName = blockName;
+      putValue(AbstractAction.NAME,
+          LangUtil.translate("Place as Separate Components by Default"));
+      putValue(AbstractAction.SELECTED_KEY, separate);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+      LOG.info(getValue(AbstractAction.NAME) + " triggered");
+      // the check item has already flipped the selection by the time this runs
+      BlockInstantiationMode mode =
+          Boolean.TRUE.equals(getValue(AbstractAction.SELECTED_KEY))
+              ? BlockInstantiationMode.GROUP : BlockInstantiationMode.COMPOSITE;
+      try {
+        plugInPort.setBlockMode(blockName, mode);
+      } catch (IOException e1) {
+        LOG.error("Could not change building block: " + blockName, e1);
       }
     }
   }

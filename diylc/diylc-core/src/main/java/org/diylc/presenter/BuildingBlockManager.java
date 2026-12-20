@@ -157,7 +157,7 @@ public class BuildingBlockManager {
     for (Map.Entry<String, List<IDIYComponent<?>>> entry : sortedBlocks.entrySet()) {
       String name = uniqueName(toFileName(entry.getKey()));
       try {
-        writeBlock(name, entry.getValue());
+        writeBlock(name, entry.getValue(), BlockInstantiationMode.COMPOSITE);
       } catch (IOException e) {
         LOG.error("Could not move building blocks out of the configuration", e);
         // the retry would otherwise find these names taken and number them
@@ -226,7 +226,7 @@ public class BuildingBlockManager {
       // not, and one who deleted it gets it back once
       if (findExisting(name) == null) {
         try {
-          writeBlock(name, block.getComponents());
+          writeBlock(name, block.getComponents(), block.getBlockMode());
           addBlockName(name);
           importCount++;
         } catch (IOException e) {
@@ -267,7 +267,7 @@ public class BuildingBlockManager {
     for (Map.Entry<String, List<IDIYComponent<?>>> entry : pkg.getBlocks().entrySet()) {
       String name = toFileName(entry.getKey() + " [" + pkg.getOwner() + "]");
       removeDifferentlyCased(name);
-      writeBlock(name, entry.getValue());
+      writeBlock(name, entry.getValue(), pkg.getBlockMode(entry.getKey()));
       addBlockName(name);
     }
     fireBlocksChanged();
@@ -295,15 +295,18 @@ public class BuildingBlockManager {
   public void exportBlocks(List<String> names, String owner, String fileName)
       throws IOException {
     Map<String, List<IDIYComponent<?>>> blocks = new HashMap<String, List<IDIYComponent<?>>>();
+    BuildingBlockPackage pkg = new BuildingBlockPackage(blocks, owner);
     for (String name : names) {
       try {
-        blocks.put(name, readBlock(name));
+        Project project = readBlockProject(name);
+        blocks.put(name, project.getComponents());
+        pkg.setBlockMode(name, project.getBlockMode());
       } catch (InvalidBlockException e) {
         throw new IOException("Could not read building block " + name, e);
       }
     }
     BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream(fileName));
-    ProjectFileManager.xStreamSerializer.toXML(new BuildingBlockPackage(blocks, owner), out);
+    ProjectFileManager.xStreamSerializer.toXML(pkg, out);
     out.close();
   }
 
@@ -319,7 +322,7 @@ public class BuildingBlockManager {
       List<IDIYComponent<?>> existingComponents, BlockInstantiationMode mode)
       throws InvalidBlockException {
     LOG.debug(String.format("loadBlock(%s, %s)", blockName, mode));
-    Collection<IDIYComponent<?>> components = readBlock(blockName);
+    Collection<IDIYComponent<?>> components = readBlockProject(blockName).getComponents();
     // clear potential control point every time!
     instantiationManager.setPotentialControlPoint(null);
 
@@ -378,7 +381,7 @@ public class BuildingBlockManager {
     return Collections.singletonList((IDIYComponent<?>) composite);
   }
 
-  public void saveSelectionAsBlock(String blockName,
+  public void saveSelectionAsBlock(String blockName, BlockInstantiationMode mode,
       Collection<IDIYComponent<?>> selectedComponents, List<IDIYComponent<?>> allComponents)
       throws IOException {
     LOG.debug(String.format("saveSelectionAsBlock(%s)", blockName));
@@ -394,6 +397,7 @@ public class BuildingBlockManager {
     if (System.getProperty("org.diylc.WriteStaticBlocks", "false").equalsIgnoreCase("true")) {
       BuildingBlock defaultBlock = new BuildingBlock(blockName, blockComponents);
       defaultBlock.setCreatedOn(LocalDateTime.now().withNano(0));
+      defaultBlock.setBlockMode(mode);
       List<BuildingBlock> defaultBlocks = new ArrayList<BuildingBlock>();
       defaultBlocks.add(defaultBlock);
       try {
@@ -409,10 +413,29 @@ public class BuildingBlockManager {
     } else {
       String name = toFileName(blockName);
       removeDifferentlyCased(name);
-      writeBlock(name, blockComponents);
+      writeBlock(name, blockComponents, mode);
       addBlockName(name);
       fireBlocksChanged();
     }
+  }
+
+  public BlockInstantiationMode getBlockMode(String blockName) throws InvalidBlockException {
+    return readBlockProject(blockName).getBlockMode();
+  }
+
+  /**
+   * Rewrites only the mode, so that a block edited in the editor keeps everything else it was
+   * saved with.
+   */
+  public void setBlockMode(String blockName, BlockInstantiationMode mode) throws IOException {
+    Project project;
+    try {
+      project = readBlockProject(blockName);
+    } catch (InvalidBlockException e) {
+      throw new IOException("Could not read building block " + blockName, e);
+    }
+    project.setBlockMode(mode);
+    projectFileManager.writeProjectToFile(project, getBlockFile(blockName).getAbsolutePath());
   }
 
   public void deleteBlock(String blockName) {
@@ -458,21 +481,21 @@ public class BuildingBlockManager {
     return name.isEmpty() ? "Block" : name;
   }
 
-  private List<IDIYComponent<?>> readBlock(String blockName) throws InvalidBlockException {
+  private Project readBlockProject(String blockName) throws InvalidBlockException {
     try {
       return projectFileManager
-          .readProjectFromFile(getBlockFile(blockName).getAbsolutePath(), new ArrayList<String>())
-          .getComponents();
+          .readProjectFromFile(getBlockFile(blockName).getAbsolutePath(), new ArrayList<String>());
     } catch (Exception e) {
       LOG.error("Could not read building block " + blockName, e);
       throw new InvalidBlockException();
     }
   }
 
-  private void writeBlock(String name, Collection<IDIYComponent<?>> components)
-      throws IOException {
+  private void writeBlock(String name, Collection<IDIYComponent<?>> components,
+      BlockInstantiationMode mode) throws IOException {
     Project project = new Project();
     project.setTitle(name);
+    project.setBlockMode(mode);
     if (components != null) {
       project.getComponents().addAll(components);
     }

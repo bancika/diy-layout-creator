@@ -28,6 +28,7 @@ import java.util.stream.Collectors;
 
 import org.diylc.appframework.update.VersionNumber;
 
+import org.diylc.common.BlockInstantiationMode;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.MultiLineText;
 import org.diylc.core.annotations.PositiveMeasureValidator;
@@ -68,6 +69,9 @@ public class Project implements Serializable, Cloneable {
   private Set<IDIYComponent<?>> lockedComponents;
   private Set<Integer> hiddenLayers;
   private Font font = DEFAULT_FONT;
+  // set only on building block files, and only when a click places the block as separate
+  // components, so that other projects and other blocks are written exactly as before
+  private BlockInstantiationMode blockMode;
 
   public Project() {
     components = new ArrayList<IDIYComponent<?>>();
@@ -237,6 +241,17 @@ public class Project implements Serializable, Cloneable {
     font = font.deriveFont((float) size);
   }
 
+  /**
+   * How a click places this project when it is a building block.
+   */
+  public BlockInstantiationMode getBlockMode() {
+    return blockMode == null ? BlockInstantiationMode.COMPOSITE : blockMode;
+  }
+
+  public void setBlockMode(BlockInstantiationMode blockMode) {
+    this.blockMode = blockMode == BlockInstantiationMode.COMPOSITE ? null : blockMode;
+  }
+
   @Override
   public int hashCode() {
     final int prime = 31;
@@ -334,6 +349,9 @@ public class Project implements Serializable, Cloneable {
         return false;
     } else if (!hiddenLayers.equals(other.hiddenLayers))
       return false;
+    if (getBlockMode() != other.getBlockMode()) {
+      return false;
+    }
     return true;
   }
 
@@ -369,7 +387,8 @@ public class Project implements Serializable, Cloneable {
     project.setWidth(this.getWidth());
     project.getLockedLayers().addAll(this.getLockedLayers());
     project.getHiddenLayers().addAll(this.getHiddenLayers());    
-    project.setFont(this.getFont());    
+    project.setFont(this.getFont());
+    project.setBlockMode(this.getBlockMode());
 
     Map<IDIYComponent<?>, IDIYComponent<?>> cloneMap = new HashMap<IDIYComponent<?>, IDIYComponent<?>>();
 

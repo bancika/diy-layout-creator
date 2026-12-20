@@ -3361,8 +3361,25 @@ public class Presenter implements IPlugInPort {
   }
 
   @Override
-  public void saveSelectionAsBlock(String blockName) throws IOException {
-    buildingBlockManager.saveSelectionAsBlock(blockName, this.getSelectedComponents(), this.currentProject.getComponents());
+  public void saveSelectionAsBlock(String blockName, BlockInstantiationMode mode)
+      throws IOException {
+    buildingBlockManager.saveSelectionAsBlock(blockName, mode, this.getSelectedComponents(),
+        this.currentProject.getComponents());
+  }
+
+  @Override
+  public BlockInstantiationMode getBlockMode(String blockName) throws InvalidBlockException {
+    return buildingBlockManager.getBlockMode(blockName);
+  }
+
+  @Override
+  public void setBlockMode(String blockName, BlockInstantiationMode mode) throws IOException {
+    buildingBlockManager.setBlockMode(blockName, mode);
+  }
+
+  @Override
+  public void loadBlock(String blockName) throws InvalidBlockException {
+    loadBlock(blockName, buildingBlockManager.getBlockMode(blockName));
   }
 
   @Override

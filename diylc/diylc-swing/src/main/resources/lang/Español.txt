@@ -752,3 +752,9 @@ From Inside|Desde dentro
 From Outside|Desde fuera
 %s net|red %s
 %s pin %s|%s pin %s
+Single component|Componente único
+Separate components|Componentes separados
+Place as:|Colocar como:
+Insert as Separate Components|Insertar como componentes separados
+Insert as Single Component|Insertar como componente único
+Place as Separate Components by Default|Colocar como componentes separados por defecto

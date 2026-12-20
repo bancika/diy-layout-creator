@@ -756,3 +756,9 @@ From Inside|Von innen
 From Outside|Von außen
 %s net|Netz %s
 %s pin %s|%s Pin %s
+Single component|Einzelne Komponente
+Separate components|Separate Komponenten
+Place as:|Einfügen als:
+Insert as Separate Components|Als separate Komponenten einfügen
+Insert as Single Component|Als einzelne Komponente einfügen
+Place as Separate Components by Default|Standardmäßig als separate Komponenten einfügen

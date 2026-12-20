@@ -751,3 +751,9 @@ From Inside|Vue de l'intérieur
 From Outside|Vue de l'extérieur
 %s net|réseau %s
 %s pin %s|%s broche %s
+Single component|Composant unique
+Separate components|Composants séparés
+Place as:|Placer comme :
+Insert as Separate Components|Insérer comme composants séparés
+Insert as Single Component|Insérer comme composant unique
+Place as Separate Components by Default|Placer comme composants séparés par défaut

@@ -757,3 +757,9 @@ From Inside|Van binnen
 From Outside|Van buiten
 %s net|net %s
 %s pin %s|%s pin %s
+Single component|Eén component
+Separate components|Afzonderlijke componenten
+Place as:|Plaatsen als:
+Insert as Separate Components|Invoegen als afzonderlijke componenten
+Insert as Single Component|Invoegen als één component
+Place as Separate Components by Default|Standaard als afzonderlijke componenten plaatsen

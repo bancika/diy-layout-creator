@@ -61,15 +61,31 @@ public interface IBlockProcessor {
    */
   String findBlockName(String blockName);
 
-  void saveSelectionAsBlock(String blockName) throws IOException;
+  /**
+   * @param mode how a click places the block from now on
+   */
+  void saveSelectionAsBlock(String blockName, BlockInstantiationMode mode) throws IOException;
 
   /**
-   * Loads the block in the given {@link BlockInstantiationMode}. {@link BlockInstantiationMode#COMPOSITE}
-   * (a single rigid component) is the default mode used by most call sites (see design decision D10 in
-   * {@code docs/plans/composite-building-blocks.md}); {@link BlockInstantiationMode#GROUP} instantiates
-   * the block as a group of loose components.
+   * Loads the block the way a click places it, as stored in the block file. Blocks that store
+   * nothing are placed as a single component.
+   */
+  void loadBlock(String blockName) throws InvalidBlockException;
+
+  /**
+   * Loads the block in the given {@link BlockInstantiationMode}, whatever the block stores.
    */
   void loadBlock(String blockName, BlockInstantiationMode mode) throws InvalidBlockException;
+
+  /**
+   * @return how a click places the block
+   */
+  BlockInstantiationMode getBlockMode(String blockName) throws InvalidBlockException;
+
+  /**
+   * Changes how a click places the block, rewriting the block file.
+   */
+  void setBlockMode(String blockName, BlockInstantiationMode mode) throws IOException;
 
   void deleteBlock(String blockName);
   

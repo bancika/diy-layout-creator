@@ -37,7 +37,6 @@ import org.apache.log4j.Logger;
 import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.appframework.miscutils.IConfigListener;
 
-import org.diylc.common.BlockInstantiationMode;
 import org.diylc.common.ComponentType;
 import org.diylc.common.Favorite;
 import org.diylc.common.IBlockProcessor;
@@ -152,7 +151,7 @@ public class CustomTreeModel implements TreeModel {
                     && System.currentTimeMillis() - previousActionTime > 100) {
                   previousActionTime = System.currentTimeMillis();
                   try {
-                    plugInPort.loadBlock(fav.getName(), BlockInstantiationMode.COMPOSITE);
+                    plugInPort.loadBlock(fav.getName());
                   } catch (InvalidBlockException e1) {
                     e1.printStackTrace();
                   }
@@ -183,7 +182,7 @@ public class CustomTreeModel implements TreeModel {
                   && System.currentTimeMillis() - previousActionTime > 100) {
                 previousActionTime = System.currentTimeMillis();
                 try {
-                  plugInPort.loadBlock(blockName, BlockInstantiationMode.COMPOSITE);
+                  plugInPort.loadBlock(blockName);
                 } catch (InvalidBlockException e1) {
                   e1.printStackTrace();
                 }
@@ -215,7 +214,7 @@ public class CustomTreeModel implements TreeModel {
                   && System.currentTimeMillis() - previousActionTime > 100) {
                 previousActionTime = System.currentTimeMillis();
                 try {
-                  plugInPort.loadBlock(block, BlockInstantiationMode.COMPOSITE);
+                  plugInPort.loadBlock(block);
                 } catch (InvalidBlockException e1) {
                   e1.printStackTrace();
                 }

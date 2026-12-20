@@ -750,3 +750,9 @@ From Inside|अंदर से
 From Outside|बाहर से
 %s net|%s नेट
 %s pin %s|%s पिन %s
+Single component|एकल घटक
+Separate components|अलग-अलग घटक
+Place as:|इस रूप में रखें:
+Insert as Separate Components|अलग-अलग घटकों के रूप में डालें
+Insert as Single Component|एकल घटक के रूप में डालें
+Place as Separate Components by Default|डिफ़ॉल्ट रूप से अलग-अलग घटकों के रूप में रखें

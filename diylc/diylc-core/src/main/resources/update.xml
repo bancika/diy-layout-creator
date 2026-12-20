@@ -853,6 +853,10 @@
 					<changeType>IMPROVEMENT</changeType>
 					<description>The AI Assistant and the AI Analyzer show the pins they mention by part and pin name, such as Q1 B or R1 pin 1, instead of generated net names like N003; in the AI Assistant each pin links to its part, and a net the answer refers to as a whole links to all the parts and wires on it</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>Each building block remembers whether a click places it as a single component or as separate components, chosen with 'Place as' when saving it or later with 'Place as Separate Components by Default' in its right-click menu; the menu offers the other way as 'Insert as Separate Components' or 'Insert as Single Component'</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>

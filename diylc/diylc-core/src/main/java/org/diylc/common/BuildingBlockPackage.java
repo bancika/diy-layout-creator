@@ -21,6 +21,7 @@
 */
 package org.diylc.common;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -30,8 +31,11 @@ public class BuildingBlockPackage {
 
   private Map<String, List<IDIYComponent<?>>> block;
   private String owner;
-  
-  public BuildingBlockPackage() {   
+  // only blocks that a click places as separate components are listed, and packages written
+  // before this existed have none
+  private Map<String, BlockInstantiationMode> blockModes;
+
+  public BuildingBlockPackage() {
   }
 
   public BuildingBlockPackage(Map<String, List<IDIYComponent<?>>> blocks, String owner) {
@@ -46,5 +50,21 @@ public class BuildingBlockPackage {
 
   public String getOwner() {
     return owner;
+  }
+
+  public BlockInstantiationMode getBlockMode(String blockName) {
+    BlockInstantiationMode mode = blockModes == null ? null : blockModes.get(blockName);
+    return mode == null ? BlockInstantiationMode.COMPOSITE : mode;
+  }
+
+  public void setBlockMode(String blockName, BlockInstantiationMode mode) {
+    if (blockModes == null) {
+      blockModes = new HashMap<String, BlockInstantiationMode>();
+    }
+    if (mode == BlockInstantiationMode.COMPOSITE) {
+      blockModes.remove(blockName);
+    } else {
+      blockModes.put(blockName, mode);
+    }
   }
 }

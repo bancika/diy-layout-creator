@@ -32,6 +32,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.diylc.appframework.simplemq.MessageDispatcher;
+import org.diylc.common.BlockInstantiationMode;
 import org.diylc.common.BuildingBlock;
 import org.diylc.common.EventType;
 import org.diylc.common.IPlugInPort;
@@ -122,12 +123,23 @@ public class DefaultBlockImportTest {
   @Test
   public void userBlockOfTheSameNameIsKeptWhateverItsCase() throws Exception {
     List<IDIYComponent<?>> own = components("MINE");
-    manager.saveSelectionAsBlock("new", own, own);
+    manager.saveSelectionAsBlock("new", BlockInstantiationMode.COMPOSITE, own, own);
 
     manager.importDefaultBlocks(Arrays.asList(block("New", OLDER_RELEASE)));
 
     assertEquals(Arrays.asList("new"), manager.getBlockNames());
     assertEquals("MINE", readComponents("new").get(0).getName());
+  }
+
+  @Test
+  public void factoryBlockKeepsTheWayItIsPlaced() throws Exception {
+    BuildingBlock separate = block("Separate", OLDER_RELEASE);
+    separate.setBlockMode(BlockInstantiationMode.GROUP);
+
+    manager.importDefaultBlocks(Arrays.asList(separate, block("Single", OLDER_RELEASE)));
+
+    assertEquals(BlockInstantiationMode.GROUP, manager.getBlockMode("Separate"));
+    assertEquals(BlockInstantiationMode.COMPOSITE, manager.getBlockMode("Single"));
   }
 
   @Test
