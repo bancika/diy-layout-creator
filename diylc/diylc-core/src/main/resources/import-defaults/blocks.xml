@@ -6366,4 +6366,1654 @@
       <createdOn>2026-12-20T00:00:00</createdOn>
       <blockMode>GROUP</blockMode>
     </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Strat Harness</name>
+      <components class="list">
+        <diylc.guitar.LeverSwitch>
+          <id>9034ca76-2336-44aa-970c-8fa68eed2fdc</id>
+          <name>SW1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <angle>0</angle>
+          <controlPoints>
+            <point x="4.4" y="2.6"/>
+            <point x="4.5" y="2.7"/>
+            <point x="4.4" y="2.8"/>
+            <point x="4.5" y="2.9"/>
+            <point x="4.4" y="3.0"/>
+            <point x="4.5" y="3.1"/>
+            <point x="4.4" y="3.2"/>
+            <point x="4.5" y="3.3"/>
+          </controlPoints>
+          <type>DP3T_5pos</type>
+        </diylc.guitar.LeverSwitch>
+        <diylc.passive.PotentiometerPanel>
+          <id>43f4f56c-433c-4a28-bdd5-78eca5320657</id>
+          <name>Volume</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="2.6" y="4.4"/>
+            <point x="2.3" y="4.4"/>
+            <point x="2.0" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>ec6ad08d-b530-4c90-9726-4ad5aaec5eee</id>
+          <name>Tone Neck</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="4.0" y="4.4"/>
+            <point x="3.7" y="4.4"/>
+            <point x="3.4" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>b0ffe145-e8b9-4d5d-829b-af191d22e6e8</id>
+          <name>Tone Middle</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="5.4" y="4.4"/>
+            <point x="5.1" y="4.4"/>
+            <point x="4.8" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.electromechanical.OpenJack1__4>
+          <id>a0ebc1c2-ca90-4718-9b77-70990ce64e49</id>
+          <name>J1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="0.8" y="4.2"/>
+            <point x="1.19931776" y="4.39909249"/>
+            <point x="1.10021011" y="5.09984233"/>
+          </controlPoints>
+          <orientation>DEFAULT</orientation>
+          <angle>0</angle>
+          <type>MONO</type>
+          <showLabels>true</showLabels>
+        </diylc.electromechanical.OpenJack1__4>
+        <diylc.connectivity.HookupWire>
+          <id>2192b7c4-5b1e-4a92-bb90-2ab289b13026</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="4.4" y="3.2"/>
+            <point x="3.62" y="3.33"/>
+            <point x="3.02" y="3.73"/>
+            <point x="2.6" y="4.4"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>47116f69-c3bd-402f-b48f-d98d693b1881</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="4.5" y="2.7"/>
+            <point x="4.61666667" y="2.89666667"/>
+            <point x="4.58333333" y="3.06333333"/>
+            <point x="4.4" y="3.2"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>85f9ac0b-66d5-4a9a-9844-3327d1ae2153</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.3" y="4.4"/>
+            <point x="1.83" y="4.10833333"/>
+            <point x="1.33" y="4.04166667"/>
+            <point x="0.8" y="4.2"/>
+          </controlPoints2>
+          <color hex="e8c000"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>8a30397e-55a3-4d95-9f57-a11e2366e4cb</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="4.5" y="3.3"/>
+            <point x="4.06833333" y="3.54666667"/>
+            <point x="3.80166667" y="3.91333333"/>
+            <point x="3.7" y="4.4"/>
+          </controlPoints2>
+          <color hex="00c040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>8a34aaa1-2869-4d7d-ad16-e30a40b3622a</id>
+          <name>W5</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="4.5" y="3.1"/>
+            <point x="4.505" y="3.62333333"/>
+            <point x="4.705" y="4.05666667"/>
+            <point x="5.1" y="4.4"/>
+          </controlPoints2>
+          <color hex="00c040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>fad0628a-ced2-4729-a026-5de57134fc34</id>
+          <name>W6</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="3.4" y="4.4"/>
+            <point x="3.86666667" y="4.26"/>
+            <point x="4.33333333" y="4.26"/>
+            <point x="4.8" y="4.4"/>
+          </controlPoints2>
+          <color hex="00c040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>447cb8ac-8a2c-4641-aedb-198455b2bd1d</id>
+          <name>W7</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.0" y="4.4"/>
+            <point x="2.0" y="4.73333333"/>
+            <point x="2.0" y="5.06666667"/>
+            <point x="2.0" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>a952e2cf-b6ad-4b81-84da-9c9f665314b0</id>
+          <name>W8</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="1.19931776" y="4.39909249"/>
+            <point x="1.31607571" y="4.85283066"/>
+            <point x="1.58296979" y="5.1864665"/>
+            <point x="2.0" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>b9b4ce5d-986b-4ca4-a341-09852a8c3098</id>
+          <name>W9</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.0" y="5.4"/>
+            <point x="2.46666667" y="5.47"/>
+            <point x="2.93333333" y="5.47"/>
+            <point x="3.4" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>44040ebf-0e02-4358-a0f5-51770494b7d4</id>
+          <name>W10</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="3.4" y="5.4"/>
+            <point x="3.86666667" y="5.47"/>
+            <point x="4.33333333" y="5.47"/>
+            <point x="4.8" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.passive.RadialFilmCapacitor>
+          <id>6c94f2e4-65a4-4d54-bbb9-cbc94dd6deee</id>
+          <name>C1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <length value="8.9" unit="mm"/>
+          <width value="3.8" unit="mm"/>
+          <points>
+            <point x="3.4" y="4.4"/>
+            <point x="3.4" y="5.4"/>
+            <point x="0.0" y="0.0"/>
+          </points>
+          <bodyColor hex="ff8000"/>
+          <borderColor hex="b25900"/>
+          <labelColor hex="000000"/>
+          <leadColor hex="cccccc"/>
+          <display>NAME</display>
+          <flipStanding>false</flipStanding>
+          <labelOrientation>Directional</labelOrientation>
+          <moveLabel>false</moveLabel>
+          <hideShortLeads>false</hideShortLeads>
+          <value value="0.047" unit="uF"/>
+          <voltage>_63V</voltage>
+          <voltageNew value="100.0" unit="V"/>
+          <showOuterFoil>false</showOuterFoil>
+          <outerFoilColor hex="ffffff"/>
+          <type>Orange Drop 225P</type>
+          <pinSpacing value="7.15" unit="mm"/>
+          <shape>DROP</shape>
+        </diylc.passive.RadialFilmCapacitor>
+      </components>
+      <createdOn>2026-12-20T00:00:00</createdOn>
+      <blockMode>GROUP</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Tele Harness</name>
+      <components class="list">
+        <diylc.guitar.LeverSwitch>
+          <id>0dba8c60-ded6-46fc-afb6-96d39bee76fe</id>
+          <name>SW1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <angle>0</angle>
+          <controlPoints>
+            <point x="2.4" y="2.6"/>
+            <point x="2.5" y="2.7"/>
+            <point x="2.4" y="2.8"/>
+            <point x="2.5" y="2.9"/>
+            <point x="2.4" y="3.0"/>
+            <point x="2.5" y="3.1"/>
+            <point x="2.4" y="3.2"/>
+            <point x="2.5" y="3.3"/>
+          </controlPoints>
+          <type>DP3T</type>
+        </diylc.guitar.LeverSwitch>
+        <diylc.passive.PotentiometerPanel>
+          <id>f067db9b-707e-43a7-aeaa-201d8b14d274</id>
+          <name>Volume</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="2.6" y="4.4"/>
+            <point x="2.3" y="4.4"/>
+            <point x="2.0" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>43020166-41de-46e5-a77c-4bf3eb2cadf1</id>
+          <name>Tone</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="4.0" y="4.4"/>
+            <point x="3.7" y="4.4"/>
+            <point x="3.4" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.electromechanical.OpenJack1__4>
+          <id>0a30e593-8e97-4e64-8f88-f84280b3e24e</id>
+          <name>J1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="0.8" y="4.2"/>
+            <point x="1.19931776" y="4.39909249"/>
+            <point x="1.10021011" y="5.09984233"/>
+          </controlPoints>
+          <orientation>DEFAULT</orientation>
+          <angle>0</angle>
+          <type>MONO</type>
+          <showLabels>true</showLabels>
+        </diylc.electromechanical.OpenJack1__4>
+        <diylc.connectivity.HookupWire>
+          <id>4d10a66a-672d-4b8a-9cdd-3f31159fbd10</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.4" y="2.6"/>
+            <point x="2.34" y="2.66666667"/>
+            <point x="2.34" y="2.73333333"/>
+            <point x="2.4" y="2.8"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>0671c1e5-9985-4ed5-b02d-6c2f3d6b80b4</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.5" y="3.1"/>
+            <point x="2.56" y="3.16666667"/>
+            <point x="2.56" y="3.23333333"/>
+            <point x="2.5" y="3.3"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>186b70b2-13e8-4e04-acae-78a4eb5fa76c</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.4" y="3.2"/>
+            <point x="2.28666667" y="3.63"/>
+            <point x="2.35333333" y="4.03"/>
+            <point x="2.6" y="4.4"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>448c6e24-f2df-4a18-ad7e-29c5c534a38b</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.5" y="2.7"/>
+            <point x="2.78833333" y="3.25166667"/>
+            <point x="2.82166667" y="3.81833333"/>
+            <point x="2.6" y="4.4"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>4e4850aa-b4a9-4c56-a87f-4f32273cace1</id>
+          <name>W5</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.3" y="4.4"/>
+            <point x="1.83" y="4.10833333"/>
+            <point x="1.33" y="4.04166667"/>
+            <point x="0.8" y="4.2"/>
+          </controlPoints2>
+          <color hex="e8c000"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>0542d733-e835-4aee-975b-8cc63c502ce9</id>
+          <name>W6</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.6" y="4.4"/>
+            <point x="2.96666667" y="4.235"/>
+            <point x="3.33333333" y="4.235"/>
+            <point x="3.7" y="4.4"/>
+          </controlPoints2>
+          <color hex="00c040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>364b1871-084f-451d-84bc-f8980fddef1d</id>
+          <name>W7</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.0" y="4.4"/>
+            <point x="2.0" y="4.73333333"/>
+            <point x="2.0" y="5.06666667"/>
+            <point x="2.0" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>97740846-c0b8-45ed-8f5a-db3808001f99</id>
+          <name>W8</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="1.19931776" y="4.39909249"/>
+            <point x="1.31607571" y="4.85283066"/>
+            <point x="1.58296979" y="5.1864665"/>
+            <point x="2.0" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>01b3cd24-e688-4275-ba40-7269f2dfde61</id>
+          <name>W9</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.0" y="5.4"/>
+            <point x="2.46666667" y="5.47"/>
+            <point x="2.93333333" y="5.47"/>
+            <point x="3.4" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.passive.RadialFilmCapacitor>
+          <id>d1ca48cc-fbdd-4751-a10a-0cea82447514</id>
+          <name>C1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <length value="8.9" unit="mm"/>
+          <width value="3.8" unit="mm"/>
+          <points>
+            <point x="3.4" y="4.4"/>
+            <point x="3.4" y="5.4"/>
+            <point x="0.0" y="0.0"/>
+          </points>
+          <bodyColor hex="ff8000"/>
+          <borderColor hex="b25900"/>
+          <labelColor hex="000000"/>
+          <leadColor hex="cccccc"/>
+          <display>NAME</display>
+          <flipStanding>false</flipStanding>
+          <labelOrientation>Directional</labelOrientation>
+          <moveLabel>false</moveLabel>
+          <hideShortLeads>false</hideShortLeads>
+          <value value="0.047" unit="uF"/>
+          <voltage>_63V</voltage>
+          <voltageNew value="100.0" unit="V"/>
+          <showOuterFoil>false</showOuterFoil>
+          <outerFoilColor hex="ffffff"/>
+          <type>Orange Drop 225P</type>
+          <pinSpacing value="7.15" unit="mm"/>
+          <shape>DROP</shape>
+        </diylc.passive.RadialFilmCapacitor>
+      </components>
+      <createdOn>2026-12-20T00:00:00</createdOn>
+      <blockMode>GROUP</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Les Paul Harness</name>
+      <components class="list">
+        <diylc.guitar.LPSwitch>
+          <id>be4fdc1b-3223-4ca8-a5d3-453e37ac6af1</id>
+          <name>SW1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <controlPoints>
+            <point x="3.1" y="0.9"/>
+            <point x="2.9" y="2.195"/>
+            <point x="3.1" y="2.195"/>
+            <point x="3.3" y="2.195"/>
+          </controlPoints>
+          <orientation>DEFAULT</orientation>
+          <middleTerminalConfiguration>Connected</middleTerminalConfiguration>
+        </diylc.guitar.LPSwitch>
+        <diylc.passive.PotentiometerPanel>
+          <id>53aa2cc9-2f86-45f6-b920-922d173f0187</id>
+          <name>Bridge Volume</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="2.0" y="3.8"/>
+            <point x="2.3" y="3.8"/>
+            <point x="2.6" y="3.8"/>
+          </controlPoints>
+          <resistance value="500.0" unit="K"/>
+          <orientation>DEFAULT</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>70c7920b-3555-4290-9d78-062a907e0374</id>
+          <name>Neck Volume</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="3.6" y="3.8"/>
+            <point x="3.9" y="3.8"/>
+            <point x="4.2" y="3.8"/>
+          </controlPoints>
+          <resistance value="500.0" unit="K"/>
+          <orientation>DEFAULT</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>9d44c639-2646-45ff-948f-155cd98ddb57</id>
+          <name>Bridge Tone</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="2.3" y="4.4"/>
+            <point x="2.0" y="4.4"/>
+            <point x="1.7" y="4.4"/>
+          </controlPoints>
+          <resistance value="500.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>1b0f2b90-e767-4afd-8f09-5019a45b58d8</id>
+          <name>Neck Tone</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="3.9" y="4.4"/>
+            <point x="3.6" y="4.4"/>
+            <point x="3.3" y="4.4"/>
+          </controlPoints>
+          <resistance value="500.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.electromechanical.OpenJack1__4>
+          <id>6980118d-4adb-4d5c-8866-1fadfb48a479</id>
+          <name>J1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="4.8" y="1.5"/>
+            <point x="5.19931776" y="1.69909249"/>
+            <point x="5.10021011" y="2.39984233"/>
+          </controlPoints>
+          <orientation>DEFAULT</orientation>
+          <angle>0</angle>
+          <type>MONO</type>
+          <showLabels>true</showLabels>
+        </diylc.electromechanical.OpenJack1__4>
+        <diylc.connectivity.HookupWire>
+          <id>9ea72540-e967-4a7f-a9d3-93fbbd2037c1</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.3" y="3.8"/>
+            <point x="1.8" y="4.6"/>
+            <point x="0.9" y="2.3"/>
+            <point x="2.9" y="2.195"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>8f375e99-5c90-41a3-96cb-449b5266b290</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="3.9" y="3.8"/>
+            <point x="4.4" y="4.6"/>
+            <point x="5.3" y="2.7"/>
+            <point x="3.3" y="2.195"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>deadad22-e003-4b98-ab8d-ac330cfa93eb</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="3.1" y="2.195"/>
+            <point x="3.1" y="2.8"/>
+            <point x="4.3" y="2.7"/>
+            <point x="4.8" y="1.5"/>
+          </controlPoints2>
+          <color hex="e8c000"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>eb8fbce6-f02f-4fa0-986b-4e65cf89956e</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="1.7" y="4.4"/>
+            <point x="1.7" y="4.53333333"/>
+            <point x="1.7" y="4.66666667"/>
+            <point x="1.7" y="4.8"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>eb761b03-be32-4fa9-b395-8cca32c96090</id>
+          <name>W5</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="3.3" y="4.4"/>
+            <point x="3.3" y="4.53333333"/>
+            <point x="3.3" y="4.66666667"/>
+            <point x="3.3" y="4.8"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>505f100f-930f-4507-9bc3-ef7ff0a5d1df</id>
+          <name>W6</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.6" y="3.8"/>
+            <point x="2.6" y="3.66666667"/>
+            <point x="2.6" y="3.53333333"/>
+            <point x="2.6" y="3.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>6aebae6a-b287-4867-9743-ae62b8e8ef84</id>
+          <name>W7</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="4.2" y="3.8"/>
+            <point x="4.2" y="3.66666667"/>
+            <point x="4.2" y="3.53333333"/>
+            <point x="4.2" y="3.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>fde5fbdc-d040-429f-bce0-dbd95743ff22</id>
+          <name>W8</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.6" y="3.4"/>
+            <point x="3.13333333" y="3.48"/>
+            <point x="3.66666667" y="3.48"/>
+            <point x="4.2" y="3.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>dc6ed7c1-b0d4-49b3-b653-368904bfe188</id>
+          <name>W9</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="1.7" y="4.8"/>
+            <point x="2.23333333" y="4.88"/>
+            <point x="2.76666667" y="4.88"/>
+            <point x="3.3" y="4.8"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>dba6c1d4-33a2-402f-9c1c-b8cbcbafb20e</id>
+          <name>W10</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.6" y="3.4"/>
+            <point x="2.76333333" y="3.90166667"/>
+            <point x="2.99666667" y="4.36833333"/>
+            <point x="3.3" y="4.8"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>be48619a-e795-43b2-974d-e6524d899c10</id>
+          <name>W11</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.19931776" y="1.69909249"/>
+            <point x="4.61107571" y="2.116164"/>
+            <point x="4.27796979" y="2.68313317"/>
+            <point x="4.2" y="3.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.passive.RadialFilmCapacitor>
+          <id>bee20694-9266-4a67-b46e-d96cc2d3ce2c</id>
+          <name>C1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <length value="8.9" unit="mm"/>
+          <width value="3.2" unit="mm"/>
+          <points>
+            <point x="2.0" y="3.8"/>
+            <point x="2.0" y="4.4"/>
+            <point x="0.0" y="0.0"/>
+          </points>
+          <bodyColor hex="ff8000"/>
+          <borderColor hex="b25900"/>
+          <labelColor hex="000000"/>
+          <leadColor hex="cccccc"/>
+          <display>NAME</display>
+          <flipStanding>false</flipStanding>
+          <labelOrientation>Directional</labelOrientation>
+          <moveLabel>false</moveLabel>
+          <hideShortLeads>false</hideShortLeads>
+          <value value="0.022" unit="uF"/>
+          <voltage>_63V</voltage>
+          <voltageNew value="100.0" unit="V"/>
+          <showOuterFoil>false</showOuterFoil>
+          <outerFoilColor hex="ffffff"/>
+          <type>Orange Drop 225P</type>
+          <pinSpacing value="7.15" unit="mm"/>
+          <shape>DROP</shape>
+        </diylc.passive.RadialFilmCapacitor>
+        <diylc.passive.RadialFilmCapacitor>
+          <id>d8f52805-7cd5-4060-b7eb-f34be8e6a7c2</id>
+          <name>C2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <length value="8.9" unit="mm"/>
+          <width value="3.2" unit="mm"/>
+          <points>
+            <point x="3.6" y="3.8"/>
+            <point x="3.6" y="4.4"/>
+            <point x="0.0" y="0.0"/>
+          </points>
+          <bodyColor hex="ff8000"/>
+          <borderColor hex="b25900"/>
+          <labelColor hex="000000"/>
+          <leadColor hex="cccccc"/>
+          <display>NAME</display>
+          <flipStanding>false</flipStanding>
+          <labelOrientation>Directional</labelOrientation>
+          <moveLabel>false</moveLabel>
+          <hideShortLeads>false</hideShortLeads>
+          <value value="0.022" unit="uF"/>
+          <voltage>_63V</voltage>
+          <voltageNew value="100.0" unit="V"/>
+          <showOuterFoil>false</showOuterFoil>
+          <outerFoilColor hex="ffffff"/>
+          <type>Orange Drop 225P</type>
+          <pinSpacing value="7.15" unit="mm"/>
+          <shape>DROP</shape>
+        </diylc.passive.RadialFilmCapacitor>
+      </components>
+      <createdOn>2026-12-20T00:00:00</createdOn>
+      <blockMode>GROUP</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Jazz Bass Harness</name>
+      <components class="list">
+        <diylc.passive.PotentiometerPanel>
+          <id>f645a9da-9ed9-4e39-a3a3-44efc8151f45</id>
+          <name>Neck Volume</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="2.6" y="4.4"/>
+            <point x="2.3" y="4.4"/>
+            <point x="2.0" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>32def347-932f-4905-9167-c0c2d6ae7a2a</id>
+          <name>Bridge Volume</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="4.0" y="4.4"/>
+            <point x="3.7" y="4.4"/>
+            <point x="3.4" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>c6d23610-db73-4e3a-82ed-e28eb0a30221</id>
+          <name>Tone</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="5.4" y="4.4"/>
+            <point x="5.1" y="4.4"/>
+            <point x="4.8" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.electromechanical.OpenJack1__4>
+          <id>fca68f59-31a4-440a-9054-4b040bd35368</id>
+          <name>J1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="0.8" y="4.2"/>
+            <point x="1.19931776" y="4.39909249"/>
+            <point x="1.10021011" y="5.09984233"/>
+          </controlPoints>
+          <orientation>DEFAULT</orientation>
+          <angle>0</angle>
+          <type>MONO</type>
+          <showLabels>true</showLabels>
+        </diylc.electromechanical.OpenJack1__4>
+        <diylc.connectivity.HookupWire>
+          <id>a83dafb8-9b85-41b8-886f-fa27f8f54fe7</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.3" y="4.4"/>
+            <point x="1.83" y="4.10833333"/>
+            <point x="1.33" y="4.04166667"/>
+            <point x="0.8" y="4.2"/>
+          </controlPoints2>
+          <color hex="e8c000"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>c5e9b17e-a0a0-4f6d-b056-d5d5fe92dbf9</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.3" y="4.4"/>
+            <point x="2.76666667" y="4.19"/>
+            <point x="3.23333333" y="4.19"/>
+            <point x="3.7" y="4.4"/>
+          </controlPoints2>
+          <color hex="3333ff"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>1dbe2304-d3e7-476a-b098-f71a7d7f405f</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="3.7" y="4.4"/>
+            <point x="4.16666667" y="4.19"/>
+            <point x="4.63333333" y="4.19"/>
+            <point x="5.1" y="4.4"/>
+          </controlPoints2>
+          <color hex="00c040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>581c7d22-0622-4b46-8f05-021d8220aecc</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.0" y="4.4"/>
+            <point x="2.0" y="4.73333333"/>
+            <point x="2.0" y="5.06666667"/>
+            <point x="2.0" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>6e737f12-c478-4632-a616-6ed0a43d7b6a</id>
+          <name>W5</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="3.4" y="4.4"/>
+            <point x="3.4" y="4.73333333"/>
+            <point x="3.4" y="5.06666667"/>
+            <point x="3.4" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>b1da4354-2e5f-4cc3-961b-0534a94bebce</id>
+          <name>W6</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="1.19931776" y="4.39909249"/>
+            <point x="1.31607571" y="4.85283066"/>
+            <point x="1.58296979" y="5.1864665"/>
+            <point x="2.0" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>f6d85692-b4d6-4930-9209-4b56d328d8b1</id>
+          <name>W7</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.0" y="5.4"/>
+            <point x="2.46666667" y="5.47"/>
+            <point x="2.93333333" y="5.47"/>
+            <point x="3.4" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>0651d337-23f2-401e-89fa-bda5f0541dde</id>
+          <name>W8</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="3.4" y="5.4"/>
+            <point x="3.86666667" y="5.47"/>
+            <point x="4.33333333" y="5.47"/>
+            <point x="4.8" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.passive.RadialFilmCapacitor>
+          <id>f3d99a40-55a5-4e33-bdb9-c95df1e9e99e</id>
+          <name>C1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <length value="8.9" unit="mm"/>
+          <width value="3.8" unit="mm"/>
+          <points>
+            <point x="4.8" y="4.4"/>
+            <point x="4.8" y="5.4"/>
+            <point x="0.0" y="0.0"/>
+          </points>
+          <bodyColor hex="ff8000"/>
+          <borderColor hex="b25900"/>
+          <labelColor hex="000000"/>
+          <leadColor hex="cccccc"/>
+          <display>NAME</display>
+          <flipStanding>false</flipStanding>
+          <labelOrientation>Directional</labelOrientation>
+          <moveLabel>false</moveLabel>
+          <hideShortLeads>false</hideShortLeads>
+          <value value="0.047" unit="uF"/>
+          <voltage>_63V</voltage>
+          <voltageNew value="100.0" unit="V"/>
+          <showOuterFoil>false</showOuterFoil>
+          <outerFoilColor hex="ffffff"/>
+          <type>Orange Drop 225P</type>
+          <pinSpacing value="7.15" unit="mm"/>
+          <shape>DROP</shape>
+        </diylc.passive.RadialFilmCapacitor>
+      </components>
+      <createdOn>2026-12-20T00:00:00</createdOn>
+      <blockMode>GROUP</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>P Bass Harness</name>
+      <components class="list">
+        <diylc.passive.PotentiometerPanel>
+          <id>f9b3b1a3-34f5-4547-9abb-c7fad4420d17</id>
+          <name>Volume</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="2.6" y="4.4"/>
+            <point x="2.3" y="4.4"/>
+            <point x="2.0" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.passive.PotentiometerPanel>
+          <id>3b6134cb-a9a9-44b1-b160-397763361498</id>
+          <name>Tone</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="4.0" y="4.4"/>
+            <point x="3.7" y="4.4"/>
+            <point x="3.4" y="4.4"/>
+          </controlPoints>
+          <resistance value="250.0" unit="K"/>
+          <orientation>_180</orientation>
+          <taper>LOG</taper>
+          <bodyDiameter value="1.0" unit="in"/>
+          <spacing value="0.3" unit="in"/>
+          <lugDiameter value="0.15" unit="in"/>
+          <bodyColor hex="c0c0c0"/>
+          <borderColor hex="808080"/>
+          <nutColor hex="cbd5db"/>
+          <waferColor hex="cd8500"/>
+          <lugColor hex="b0b0b0"/>
+          <type>ThroughHole</type>
+          <showShaft>false</showShaft>
+          <shaftLength value="0.5" unit="in"/>
+          <threadLength value="0.25" unit="in"/>
+          <bodyDepth value="0.4" unit="in"/>
+        </diylc.passive.PotentiometerPanel>
+        <diylc.electromechanical.OpenJack1__4>
+          <id>d44992e5-661c-4839-b025-48946f6b35c3</id>
+          <name>J1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints>
+            <point x="0.8" y="4.2"/>
+            <point x="1.19931776" y="4.39909249"/>
+            <point x="1.10021011" y="5.09984233"/>
+          </controlPoints>
+          <orientation>DEFAULT</orientation>
+          <angle>0</angle>
+          <type>MONO</type>
+          <showLabels>true</showLabels>
+        </diylc.electromechanical.OpenJack1__4>
+        <diylc.connectivity.HookupWire>
+          <id>6572e8bc-6255-4518-a524-eaa057306911</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.3" y="4.4"/>
+            <point x="1.83" y="4.10833333"/>
+            <point x="1.33" y="4.04166667"/>
+            <point x="0.8" y="4.2"/>
+          </controlPoints2>
+          <color hex="e8c000"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>c5c4f7f8-a4b3-4df0-a144-67d64eb5f566</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.6" y="4.4"/>
+            <point x="2.96666667" y="4.235"/>
+            <point x="3.33333333" y="4.235"/>
+            <point x="3.7" y="4.4"/>
+          </controlPoints2>
+          <color hex="00c040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>ec7eee66-9abe-4c39-ab13-9d580be28e1b</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.0" y="4.4"/>
+            <point x="2.0" y="4.73333333"/>
+            <point x="2.0" y="5.06666667"/>
+            <point x="2.0" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>fd4792bb-433c-4500-9f72-41b8c578bfa7</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="1.19931776" y="4.39909249"/>
+            <point x="1.31607571" y="4.85283066"/>
+            <point x="1.58296979" y="5.1864665"/>
+            <point x="2.0" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>735f4d91-b953-4e38-9653-dca9405fff20</id>
+          <name>W5</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="2.0" y="5.4"/>
+            <point x="2.46666667" y="5.47"/>
+            <point x="2.93333333" y="5.47"/>
+            <point x="3.4" y="5.4"/>
+          </controlPoints2>
+          <color hex="333333"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_22</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.passive.RadialFilmCapacitor>
+          <id>641676b6-958b-4130-ba15-15b16e14c30a</id>
+          <name>C1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <length value="8.9" unit="mm"/>
+          <width value="3.8" unit="mm"/>
+          <points>
+            <point x="3.4" y="4.4"/>
+            <point x="3.4" y="5.4"/>
+            <point x="0.0" y="0.0"/>
+          </points>
+          <bodyColor hex="ff8000"/>
+          <borderColor hex="b25900"/>
+          <labelColor hex="000000"/>
+          <leadColor hex="cccccc"/>
+          <display>NAME</display>
+          <flipStanding>false</flipStanding>
+          <labelOrientation>Directional</labelOrientation>
+          <moveLabel>false</moveLabel>
+          <hideShortLeads>false</hideShortLeads>
+          <value value="0.047" unit="uF"/>
+          <voltage>_63V</voltage>
+          <voltageNew value="100.0" unit="V"/>
+          <showOuterFoil>false</showOuterFoil>
+          <outerFoilColor hex="ffffff"/>
+          <type>Orange Drop 225P</type>
+          <pinSpacing value="7.15" unit="mm"/>
+          <shape>DROP</shape>
+        </diylc.passive.RadialFilmCapacitor>
+      </components>
+      <createdOn>2026-12-20T00:00:00</createdOn>
+      <blockMode>GROUP</blockMode>
+    </org.diylc.common.BuildingBlock>
   </list>

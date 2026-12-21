@@ -136,21 +136,37 @@ do without it, and the user adds it where wanted.
 Tube amp layouts (turret and eyelet boards) are out of scope. Their placement depends on the
 board and chassis, so a fixed block would rarely fit.
 
-### 4.2 Guitar wiring (layout, without pickups)
+### 4.2 Guitar wiring (layout, without pickups) (done)
 
-Each harness is a switch, pots, tone cap(s) and an output jack, prewired with `HookupWire`, with the
-switch lugs for pickup leads left open.
+Five blocks shipped in 6.14.0, generated and reviewed the same way as the tube blocks.
 
-| Block | Contents |
+| Block | Contents and wiring |
 | --- | --- |
-| Strat Harness | 5-way lever switch, volume, two tones, 22nF cap, jack |
-| Tele Harness | 3-way lever switch, volume, tone, 22nF cap, jack |
-| Les Paul Harness | 3-way toggle (`LPSwitch`), two volumes, two tones, two 22nF caps, jack (modern wiring) |
-| Jazz Bass Harness | Two volumes, tone, 47nF cap, jack |
-| P Bass / Single Pickup Harness | Volume, tone, cap, jack |
+| Strat Harness | Fender 5-way (`DP3T_5pos`): deck A takes the pickups (bridge, middle, neck) and feeds the volume; deck B feeds the two tone wipers, its common jumpered to deck A's. Tone lug 1s tied, one cap to ground. 250K log pots, 0.047uF |
+| Tele Harness | Modern Fender 3-way (`DP3T`): bridge lead on deck A's first two lugs, neck lead on deck B's last two, both commons to the volume input. Tone fed from the volume input. 250K, 0.047uF |
+| Les Paul Harness | Modern Gibson, seen from the back with the bridge pots on the left: each cap from the volume input lug to the tone wiper, tone lug 1 to ground. 500K, two 0.022uF |
+| Jazz Bass Harness | Two volumes in parallel, tone after them. 250K, 0.047uF |
+| P Bass Harness | Volume, tone fed from the volume input. 250K, 0.047uF. Suits any single-pickup instrument |
 
-Lug assignments come from the manufacturers' published wiring diagrams, not from memory. Each
-harness's netlist is checked in every switch position.
+Conventions for the harnesses:
+
+- **Grounds on the pot backs.** A ground point on a pot back is where wire ends meet: volume lug 1,
+  tone cap or tone lug 1, jack sleeve, and the ground wire bonding the pots. Ends at the same point
+  connect, so the grounds form one net with no change to the pot component.
+- **Pickup lugs left open.** Pickup hot leads go on the switch lugs (or volume lug 3 where there is
+  no switch); pickup ground leads go on a ground point.
+- **Named pots** (`Volume`, `Tone Neck`), which placement keeps while the project leaves the name
+  free.
+- **Wire colours:** blue for the hot path, yellow for the output to the jack tip, green for tone,
+  black for ground. Wires are routed around lugs and pot captions.
+- **Tone caps** are Orange Drop 225P from the film capacitor datasheet, drawn at half size (body
+  and lead spacing) so that they fit beside the pot captions, and placed last in the block so that
+  they draw over the wires.
+
+The wiring follows the standard Fender and Gibson schemes; the Strat tone wiring matches the
+sample strat in `diylc-regression-data`. No manufacturer diagram was consulted. Each switch position
+was checked once with temporary net labels on the pickup lugs. The stored netlists cannot catch a
+mistake on the pickup side of a switch, because nothing is attached to those lugs in the block.
 
 ### 4.3 Pedals
 
@@ -182,15 +198,16 @@ Found while scoping. Each needs a decision before the block that depends on it:
   `TransformerCore`, which is fine inside a block.
 - **Op-amp symbol.** Check that `ICSymbol` draws the triangle form with correct pin roles before
   building the op-amp stage.
-- **Pot casing ground.** Guitar harnesses solder grounds to the pot backs. Check whether
-  `PotentiometerPanel` exposes a casing point. If it does not, the ground bus runs to a lug.
+- **Pot casing.** `PotentiometerPanel` has no casing terminal and its back does not conduct, so a
+  wire end on the back of a pot connects only to other ends at the same point. The harnesses rely
+  on that. A conductive back was rejected because a push-pull switch drawn over a pot would short
+  its lugs to ground; a casing terminal was rejected as a compatibility risk for little gain.
 
 ## 6. Order of work
 
 1. Run the regression suite once for P1, because it touches project serialization.
-2. Guitar harnesses (4.2), after the pot casing check.
-3. Pedal blocks (4.3), after the op-amp symbol check.
-4. A `NEW_FEATURE` entry in `update.xml` for each batch that ships.
+2. Pedal blocks (4.3), after the op-amp symbol check.
+3. A `NEW_FEATURE` entry in `update.xml` for each batch that ships.
 
 Each batch can ship on its own. Its `createdOn` date makes existing users pick it up on the next
 start.

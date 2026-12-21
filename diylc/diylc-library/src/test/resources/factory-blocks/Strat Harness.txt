@@ -1,0 +1,26 @@
+Switch setup: [ SW1.1 ]
+
+	C1.1 <-> Tone Middle.1 <-> Tone Neck.1
+	C1.2 <-> J1.Sleeve <-> Volume.1
+	J1.Tip <-> Volume.2
+
+Switch setup: [ SW1.2, SW1.3 ]
+
+	C1.1 <-> Tone Middle.1 <-> Tone Neck.1
+	C1.2 <-> J1.Sleeve <-> Volume.1
+	J1.Tip <-> Volume.2
+	Tone Middle.2 <-> Volume.3
+
+Switch setup: [ SW1.4 ]
+
+	C1.1 <-> Tone Middle.1 <-> Tone Neck.1
+	C1.2 <-> J1.Sleeve <-> Volume.1
+	J1.Tip <-> Volume.2
+	Tone Middle.2 <-> Tone Neck.2 <-> Volume.3
+
+Switch setup: [ SW1.5 ]
+
+	C1.1 <-> Tone Middle.1 <-> Tone Neck.1
+	C1.2 <-> J1.Sleeve <-> Volume.1
+	J1.Tip <-> Volume.2
+	Tone Neck.2 <-> Volume.3

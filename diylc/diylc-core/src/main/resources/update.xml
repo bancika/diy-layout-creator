@@ -830,6 +830,10 @@
 					<description>Factory building blocks for tube amp schematics, placed as separate components with typical values: triode gain stage, cathode follower, long-tail pair and cathodyne phase inverters, single-ended output, push-pull output with fixed or cathode bias, FMV tone stack, power supply filter chain with a tube or solid-state rectifier, and fixed bias supply; B+1, B+2, B+3 and -Vbias labels connect the blocks to each other as placed</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Factory building blocks for guitar and bass wiring harnesses without pickups, placed as separate components: Strat, Tele, Les Paul, Jazz Bass and P Bass, each with its switch, named pots, Orange Drop tone caps and output jack prewired, and its grounds joined on the backs of the pots</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Building blocks are kept as .diy files in the 'blocks' folder of the DIYLC user folder, where they can be opened, edited, copied and shared like any other project; blocks saved by earlier versions are moved there on the first start</description>
 				</org.diylc.appframework.update.Change>

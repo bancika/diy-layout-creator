@@ -1,0 +1,26 @@
+Switch setup: [ SW1.Middle ]
+
+	Bridge Tone.1 <-> Bridge Volume.1 <-> J1.Sleeve <-> Neck Tone.1 <-> Neck Volume.1
+	Bridge Tone.2 <-> C1.2
+	Bridge Volume.2 <-> J1.Tip <-> Neck Volume.2
+	Bridge Volume.3 <-> C1.1
+	C2.1 <-> Neck Volume.3
+	C2.2 <-> Neck Tone.2
+
+Switch setup: [ SW1.Rhythm ]
+
+	Bridge Tone.1 <-> Bridge Volume.1 <-> J1.Sleeve <-> Neck Tone.1 <-> Neck Volume.1
+	Bridge Tone.2 <-> C1.2
+	Bridge Volume.3 <-> C1.1
+	C2.1 <-> Neck Volume.3
+	C2.2 <-> Neck Tone.2
+	J1.Tip <-> Neck Volume.2
+
+Switch setup: [ SW1.Treble ]
+
+	Bridge Tone.1 <-> Bridge Volume.1 <-> J1.Sleeve <-> Neck Tone.1 <-> Neck Volume.1
+	Bridge Tone.2 <-> C1.2
+	Bridge Volume.2 <-> J1.Tip
+	Bridge Volume.3 <-> C1.1
+	C2.1 <-> Neck Volume.3
+	C2.2 <-> Neck Tone.2
