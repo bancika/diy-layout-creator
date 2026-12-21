@@ -32,8 +32,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.UUID;
 import java.util.regex.Pattern;
@@ -311,9 +313,9 @@ public class BuildingBlockManager {
   }
 
   /**
-   * @param mode {@link BlockInstantiationMode#GROUP} reproduces the original behavior: every
-   *        component is cloned individually, with a fresh project-unique name, ready to be
-   *        pasted as an auto-grouped set of independent components.
+   * @param mode {@link BlockInstantiationMode#GROUP} clones every component individually, ready
+   *        to be pasted as an auto-grouped set of independent components. Each keeps the name it
+   *        was saved with unless the project already uses it, and then gets the next free one.
    *        {@link BlockInstantiationMode#COMPOSITE} clones the components and wraps them in a
    *        single {@link CompositeComponent}, returned as the only element of the result list.
    */
@@ -327,15 +329,23 @@ public class BuildingBlockManager {
     instantiationManager.setPotentialControlPoint(null);
 
     if (mode == BlockInstantiationMode.GROUP) {
-      // clone components, each getting its own fresh, project-unique name and id
+      // a name such as "Volume" given in the block means something, so it survives placement
+      // whenever the project leaves it free
       List<IDIYComponent<?>> clones = new ArrayList<IDIYComponent<?>>();
       List<IDIYComponent<?>> testComponents = new ArrayList<IDIYComponent<?>>(existingComponents);
+      Set<String> takenNames = new HashSet<String>();
+      for (IDIYComponent<?> existing : existingComponents) {
+        takenNames.add(existing.getName());
+      }
       for (IDIYComponent<?> c : components)
         try {
           IDIYComponent<?> clone = c.clone();
-          clone.setName(instantiationManager.createUniqueName(ComponentProcessor.getInstance()
-              .extractComponentTypeFrom((Class<? extends IDIYComponent<?>>) clone.getClass()),
-              testComponents));
+          if (clone.getName() == null || takenNames.contains(clone.getName())) {
+            clone.setName(instantiationManager.createUniqueName(ComponentProcessor.getInstance()
+                .extractComponentTypeFrom((Class<? extends IDIYComponent<?>>) clone.getClass()),
+                testComponents));
+          }
+          takenNames.add(clone.getName());
           clone.setId(UUID.randomUUID());
           testComponents.add(clone);
           clones.add(clone);

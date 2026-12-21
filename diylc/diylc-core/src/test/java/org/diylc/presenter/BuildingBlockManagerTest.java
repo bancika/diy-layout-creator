@@ -102,15 +102,27 @@ public class BuildingBlockManagerTest {
   }
 
   @Test
-  public void groupModeClonesEachComponentWithAFreshNameAndId() throws InvalidBlockException {
+  public void groupModeKeepsNamesTheProjectLeavesFree() throws InvalidBlockException {
     List<IDIYComponent<?>> result =
         manager.loadBlock(BLOCK_NAME, new ArrayList<IDIYComponent<?>>(), BlockInstantiationMode.GROUP);
 
     assertEquals(2, result.size());
-    // group mode always assigns fresh, project-unique names (pre-existing behavior, unchanged)
-    assertEquals("TP1", result.get(0).getName());
-    assertEquals("TP2", result.get(1).getName());
+    assertEquals("R1", result.get(0).getName());
+    assertEquals("R2", result.get(1).getName());
     assertNotEquals(result.get(0).getId(), result.get(1).getId());
+  }
+
+  @Test
+  public void groupModeRenamesOnlyWhatTheProjectAlreadyUses() throws InvalidBlockException {
+    List<IDIYComponent<?>> existing = new ArrayList<IDIYComponent<?>>();
+    existing.add(
+        new TwoPointTestComponent("R1", new Point2D.Double(0, 0), new Point2D.Double(10, 0)));
+
+    List<IDIYComponent<?>> result =
+        manager.loadBlock(BLOCK_NAME, existing, BlockInstantiationMode.GROUP);
+
+    assertEquals("TP1", result.get(0).getName());
+    assertEquals("R2", result.get(1).getName());
   }
 
   @Test

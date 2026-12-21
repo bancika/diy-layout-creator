@@ -862,6 +862,10 @@
 					<description>Each building block remembers whether a click places it as a single component or as separate components, chosen with 'Place as' when saving it or later with 'Place as Separate Components by Default' in its right-click menu; the menu offers the other way as 'Insert as Separate Components' or 'Insert as Single Component'</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>Placing a building block as separate components keeps each part's name, such as 'Volume', unless the project already uses it</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
 					<description>'Transformer Coil' no longer saves its drawn outline into the project file, which made files larger and could draw an outdated coil right after opening a project</description>
 				</org.diylc.appframework.update.Change>
