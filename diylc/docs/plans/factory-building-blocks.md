@@ -203,12 +203,13 @@ Not in v1, listed in rough order of value:
 
 ## 5. Gaps in the component library
 
-Found while scoping. Each needs a decision before the block that depends on it:
+Found while scoping. Parts that are missing outright, such as the regulator and DC jack symbols,
+are tracked in `missing-components.md`. The decisions that shape the blocks:
 
 - **Output transformer.** It has no single schematic symbol. It is built from `TransformerCoil` and
   `TransformerCore`, which is fine inside a block.
-- **DC jack symbol.** There is no schematic symbol for a DC jack, so the power input block starts
-  at an open wire.
+- **DC jack and regulator symbols.** Neither exists, so the pedal power input block starts at an
+  open wire and the 78xx block waits.
 - **Pot casing.** `PotentiometerPanel` has no casing terminal and its back does not conduct, so a
   wire end on the back of a pot connects only to other ends at the same point. The harnesses rely
   on that. A conductive back was rejected because a push-pull switch drawn over a pot would short
