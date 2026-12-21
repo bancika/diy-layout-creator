@@ -111,10 +111,15 @@ public class RadialElectrolytic extends AbstractRadialComponent<Capacitance> imp
       setMarkerColor(d.getMarkerColor());
     if (d.getTickColor() != null)
       setTickColor(d.getTickColor());
-    if (d.getLength() != null)
-      setLength(d.getLength());
-    if (d.getWidth() != null)
+    // the datasheet gives the can's height first and its diameter second, and 'Length' is the
+    // diameter here
+    if (d.getLength() != null) {
+      setHeight(d.getLength());
+    }
+    if (d.getWidth() != null) {
+      setLength(d.getWidth());
       setWidth(d.getWidth());
+    }
     if (d.getLeadSpacing() != null)
       setPinSpacing(d.getLeadSpacing());
   }

@@ -881,6 +881,10 @@
 					<changeType>BUG_FIX</changeType>
 					<description>'Transformer Coil' no longer saves its drawn outline into the project file, which made files larger and could draw an outdated coil right after opening a project</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Applying a datasheet model to a radial electrolytic capacitor draws it at its real diameter instead of its height, which drew a 12.5 x 25 mm can twice as wide as it is</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>
