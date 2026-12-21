@@ -1,0 +1,14 @@
+Switch setup: [ SW1.ON1 ]
+
+	9V <-> J3.Sleeve <-> R1.1
+	D1.A <-> R1.2
+	D1.K <-> GND <-> J1.Sleeve <-> J2.Sleeve <-> J3.Center
+	IN <-> J2.Tip
+	J1.Tip <-> OUT
+
+Switch setup: [ SW1.ON2 ]
+
+	9V <-> J3.Sleeve <-> R1.1
+	D1.A <-> R1.2
+	GND <-> J1.Sleeve <-> J2.Sleeve <-> J3.Center
+	J1.Tip <-> J2.Tip

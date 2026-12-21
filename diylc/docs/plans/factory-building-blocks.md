@@ -168,16 +168,21 @@ sample strat in `diylc-regression-data`. No manufacturer diagram was consulted. 
 was checked once with temporary net labels on the pickup lugs. The stored netlists cannot catch a
 mistake on the pickup side of a switch, because nothing is attached to those lugs in the block.
 
-### 4.3 Pedals
+### 4.3 Pedals (done)
+
+Six blocks shipped in 6.14.0. Values are typical textbook values, not taken from a named pedal.
 
 | Block | Kind | Contents |
 | --- | --- | --- |
-| 3PDT True Bypass Wiring | Layout | 3PDT footswitch (`MiniToggleSwitch`), input and output jacks, DC jack, LED and resistor, wired off-board |
-| Power Input and Vref | Schematic | DC jack, reverse-polarity diode, filter cap, 9V/2 reference divider with cap |
-| BJT Common-Emitter Stage | Schematic | Transistor, collector, emitter and bias resistors, coupling caps |
-| JFET Source Follower | Schematic | JFET, source and gate resistors, coupling caps |
-| Op-Amp Non-Inverting Stage | Schematic | Op-amp, feedback resistor, gain resistor and cap, Vref input bias |
-| Diode Clipper | Schematic | Clipping diode pair to ground |
+| 3PDT True Bypass Wiring | Layout | 3PDT seen from the lugs, up is the effect: left pole switches the output, middle pole grounds the LED cathode, right pole switches the input, a jumper across the bottom lugs bypasses. 4.7K LED resistor. Board wires land on `IN`, `OUT`, `9V` and `GND` tags. Every ground ends on the input jack's sleeve |
+| Power Input and Vref | Schematic | 1N5817 Schottky in series, 100uF, 10K/10K divider with 47uF to `Vref`. No DC jack: there is no schematic symbol for one |
+| BJT Common-Emitter Stage | Schematic | 2N5088, 100K/22K bias, 4.7K collector, 1K emitter (collector near 4.4V), 100nF in, 1uF out |
+| JFET Source Follower | Schematic | J201, 1M gate resistor to `Vref`, 10K source, 100nF in, 1uF out |
+| Op-Amp Non-Inverting Stage | Schematic | TL072 with the symbol flipped so + is on top, 1M bias to `Vref`, 100K feedback, 10K and 1uF to ground (gain 11), 100nF in, 1uF out |
+| Diode Clipper | Schematic | Two 1N4148 back to back to ground, no series resistor |
+
+A wire that has to go around more than one part uses the seven-point `HookupWire`, two curves
+joined in the middle.
 
 ### 4.4 Later
 
@@ -196,8 +201,8 @@ Found while scoping. Each needs a decision before the block that depends on it:
 
 - **Output transformer.** It has no single schematic symbol. It is built from `TransformerCoil` and
   `TransformerCore`, which is fine inside a block.
-- **Op-amp symbol.** Check that `ICSymbol` draws the triangle form with correct pin roles before
-  building the op-amp stage.
+- **DC jack symbol.** There is no schematic symbol for a DC jack, so the power input block starts
+  at an open wire.
 - **Pot casing.** `PotentiometerPanel` has no casing terminal and its back does not conduct, so a
   wire end on the back of a pot connects only to other ends at the same point. The harnesses rely
   on that. A conductive back was rejected because a push-pull switch drawn over a pot would short
@@ -206,8 +211,7 @@ Found while scoping. Each needs a decision before the block that depends on it:
 ## 6. Order of work
 
 1. Run the regression suite once for P1, because it touches project serialization.
-2. Pedal blocks (4.3), after the op-amp symbol check.
-3. A `NEW_FEATURE` entry in `update.xml` for each batch that ships.
+2. Section 4.4, if wanted, with a `NEW_FEATURE` entry in `update.xml` for each batch that ships.
 
 Each batch can ship on its own. Its `createdOn` date makes existing users pick it up on the next
 start.

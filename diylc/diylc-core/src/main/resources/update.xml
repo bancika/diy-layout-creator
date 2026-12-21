@@ -834,6 +834,10 @@
 					<description>Factory building blocks for guitar and bass wiring harnesses without pickups, placed as separate components: Strat, Tele, Les Paul, Jazz Bass and P Bass, each with its switch, named pots, Orange Drop tone caps and output jack prewired, and its grounds joined on the backs of the pots</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Factory building blocks for effect pedals, placed as separate components: 3PDT true bypass wiring with LED, jacks and DC jack, and schematic blocks for power input with a half-supply reference, BJT common-emitter stage, JFET source follower, op-amp non-inverting stage and diode clipper, joined by 9V and Vref labels</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Building blocks are kept as .diy files in the 'blocks' folder of the DIYLC user folder, where they can be opened, edited, copied and shared like any other project; blocks saved by earlier versions are moved there on the first start</description>
 				</org.diylc.appframework.update.Change>
