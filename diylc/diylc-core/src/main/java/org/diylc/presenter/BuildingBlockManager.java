@@ -313,8 +313,8 @@ public class BuildingBlockManager {
   }
 
   /**
-   * @param mode {@link BlockInstantiationMode#GROUP} clones every component individually, ready
-   *        to be pasted as an auto-grouped set of independent components. Each keeps the name it
+   * @param mode {@link BlockInstantiationMode#SEPARATE} clones every component individually, ready
+   *        to be pasted as ungrouped, independent components. Each keeps the name it
    *        was saved with unless the project already uses it, and then gets the next free one.
    *        {@link BlockInstantiationMode#COMPOSITE} clones the components and wraps them in a
    *        single {@link CompositeComponent}, returned as the only element of the result list.
@@ -328,7 +328,7 @@ public class BuildingBlockManager {
     // clear potential control point every time!
     instantiationManager.setPotentialControlPoint(null);
 
-    if (mode == BlockInstantiationMode.GROUP) {
+    if (mode == BlockInstantiationMode.SEPARATE) {
       // a name such as "Volume" given in the block means something, so it survives placement
       // whenever the project leaves it free
       List<IDIYComponent<?>> clones = new ArrayList<IDIYComponent<?>>();

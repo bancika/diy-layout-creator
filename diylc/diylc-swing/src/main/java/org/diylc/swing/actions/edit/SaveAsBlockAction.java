@@ -81,7 +81,7 @@ public class SaveAsBlockAction extends AbstractAction {
           return;
         }
         try {
-          if (plugInPort.getBlockMode(existing) == BlockInstantiationMode.GROUP) {
+          if (plugInPort.getBlockMode(existing) == BlockInstantiationMode.SEPARATE) {
             separateButton.setSelected(true);
           } else {
             singleButton.setSelected(true);
@@ -123,7 +123,7 @@ public class SaveAsBlockAction extends AbstractAction {
 
       try {
         plugInPort.saveSelectionAsBlock(blockName, separateButton.isSelected()
-            ? BlockInstantiationMode.GROUP : BlockInstantiationMode.COMPOSITE);
+            ? BlockInstantiationMode.SEPARATE : BlockInstantiationMode.COMPOSITE);
       } catch (IOException ex) {
         ActionFactory.LOG.error("Could not save building block " + blockName, ex);
         JOptionPane.showMessageDialog(null,

@@ -871,7 +871,7 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
-					<description>Placing a building block as separate components keeps each part's name, such as 'Volume', unless the project already uses it</description>
+					<description>Placing a building block as separate components leaves them ungrouped, ready to be wired in, and keeps each part's name, such as 'Volume', unless the project already uses it</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>

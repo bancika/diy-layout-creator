@@ -30,9 +30,9 @@ public enum BlockInstantiationMode {
 
   /**
    * The block's components are cloned as individual, independently selectable components and
-   * grouped together (the original, and only, behavior before composite mode was introduced).
+   * left ungrouped, ready to be taken apart and wired into the rest of the project.
    */
-  GROUP,
+  SEPARATE,
 
   /**
    * The block's components are cloned and wrapped in a single

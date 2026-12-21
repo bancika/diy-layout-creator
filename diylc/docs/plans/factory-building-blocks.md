@@ -14,8 +14,8 @@ parts.
 - Three blocks ship today: *TO-92 w/ 3 Leads*, *TO-92 w/ 2 Leads* and *Title Block*.
 - The blocks folder is flat. The toolbox tab and the tree list blocks alphabetically by name.
 - A plain click places a block in **composite mode**: one rigid component whose children are frozen
-  (D8 in `composite-building-blocks.md`) and whose switches are inert (D6). Group mode is one popup
-  item away.
+  (D8 in `composite-building-blocks.md`) and whose switches are inert (D6). Placing it as separate
+  components is one popup item away.
 
 The sample corpus in `diylc-regression-data/input` (97 projects) supports the three areas chosen
 below. `PotentiometerPanel` appears in 37 projects, `MiniToggleSwitch` in 22, turret boards in 18,
@@ -31,10 +31,12 @@ Assistant analyse the wrong circuit. These three items come before any content.
 ### P1. Default instantiation mode per block (done)
 
 Each block records how a plain click places it: as a single component (composite) or as separate
-components (group). Every block in this plan is set to separate components.
+components. Separate components are placed ungrouped, because the user almost always takes a block
+apart to wire it in; anyone who wants it kept together groups it while it is still selected. Every
+block in this plan is set to separate components.
 
 - **Storage.** `Project.blockMode` is written on the root element of the block file
-  (`<blockMode>GROUP</blockMode>`). The setter stores `null` for `COMPOSITE` and the getter returns
+  (`<blockMode>SEPARATE</blockMode>`). The setter stores `null` for `COMPOSITE` and the getter returns
   `COMPOSITE` for `null`, so ordinary projects and single-component blocks are written exactly as
   before. `BuildingBlock.blockMode` carries the setting in `blocks.xml`, and
   `BuildingBlockPackage.blockModes` carries it in exported packages.
@@ -71,7 +73,7 @@ block name.
 ### P3. Authoring and verification
 
 Blocks are drawn in DIYLC, saved as blocks, exported with *Export Building Blocks*, and pasted into
-`blocks.xml` with `createdOn` set to the release date and `blockMode` set to `GROUP`.
+`blocks.xml` with `createdOn` set to the release date and `blockMode` set to `SEPARATE`.
 
 `DefaultBlocksTest` (done) checks that:
 

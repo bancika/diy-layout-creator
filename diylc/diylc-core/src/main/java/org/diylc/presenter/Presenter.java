@@ -3386,9 +3386,9 @@ public class Presenter implements IPlugInPort {
   public void loadBlock(String blockName, BlockInstantiationMode mode) throws InvalidBlockException {
     List<IDIYComponent<?>> components =
         buildingBlockManager.loadBlock(blockName, currentProject.getComponents(), mode);
-    // a composite is a single, already-assembled component - nothing to auto-group
-    boolean autoGroup = mode == BlockInstantiationMode.GROUP;
-    pasteComponents(new ComponentTransferable(components, blockName), autoGroup, true);
+    // separate components are left ungrouped, as the user almost always takes them apart, and a
+    // composite is a single, already-assembled component
+    pasteComponents(new ComponentTransferable(components, blockName), false, true);
     // record the block in the recently used list, alongside component classes
     InstantiationManager.addToRecentComponents(IBlockProcessor.BLOCK_PREFIX + blockName);
   }

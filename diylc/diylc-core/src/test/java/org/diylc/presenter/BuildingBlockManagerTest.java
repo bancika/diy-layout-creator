@@ -102,9 +102,9 @@ public class BuildingBlockManagerTest {
   }
 
   @Test
-  public void groupModeKeepsNamesTheProjectLeavesFree() throws InvalidBlockException {
+  public void separateModeKeepsNamesTheProjectLeavesFree() throws InvalidBlockException {
     List<IDIYComponent<?>> result =
-        manager.loadBlock(BLOCK_NAME, new ArrayList<IDIYComponent<?>>(), BlockInstantiationMode.GROUP);
+        manager.loadBlock(BLOCK_NAME, new ArrayList<IDIYComponent<?>>(), BlockInstantiationMode.SEPARATE);
 
     assertEquals(2, result.size());
     assertEquals("R1", result.get(0).getName());
@@ -113,13 +113,13 @@ public class BuildingBlockManagerTest {
   }
 
   @Test
-  public void groupModeRenamesOnlyWhatTheProjectAlreadyUses() throws InvalidBlockException {
+  public void separateModeRenamesOnlyWhatTheProjectAlreadyUses() throws InvalidBlockException {
     List<IDIYComponent<?>> existing = new ArrayList<IDIYComponent<?>>();
     existing.add(
         new TwoPointTestComponent("R1", new Point2D.Double(0, 0), new Point2D.Double(10, 0)));
 
     List<IDIYComponent<?>> result =
-        manager.loadBlock(BLOCK_NAME, existing, BlockInstantiationMode.GROUP);
+        manager.loadBlock(BLOCK_NAME, existing, BlockInstantiationMode.SEPARATE);
 
     assertEquals("TP1", result.get(0).getName());
     assertEquals("R2", result.get(1).getName());
@@ -140,7 +140,7 @@ public class BuildingBlockManagerTest {
   }
 
   @Test
-  public void compositeModePreservesChildNamesUnlikeGroupMode() throws InvalidBlockException {
+  public void compositeModePreservesChildNamesUnlikeSeparateMode() throws InvalidBlockException {
     List<IDIYComponent<?>> result =
         manager.loadBlock(BLOCK_NAME, new ArrayList<IDIYComponent<?>>(), BlockInstantiationMode.COMPOSITE);
     CompositeComponent composite = (CompositeComponent) result.get(0);
@@ -169,8 +169,8 @@ public class BuildingBlockManagerTest {
   }
 
   @Test(expected = InvalidBlockException.class)
-  public void groupModeThrowsOnUnknownBlock() throws InvalidBlockException {
-    manager.loadBlock("NoSuchBlock", new ArrayList<IDIYComponent<?>>(), BlockInstantiationMode.GROUP);
+  public void separateModeThrowsOnUnknownBlock() throws InvalidBlockException {
+    manager.loadBlock("NoSuchBlock", new ArrayList<IDIYComponent<?>>(), BlockInstantiationMode.SEPARATE);
   }
 
   @Test(expected = InvalidBlockException.class)
@@ -294,9 +294,9 @@ public class BuildingBlockManagerTest {
   public void blockSavedAsSeparateComponentsIsPlacedThatWay() throws Exception {
     List<IDIYComponent<?>> list = Arrays.<IDIYComponent<?>>asList(
         new TwoPointTestComponent("R1", new Point2D.Double(0, 0), new Point2D.Double(10, 0)));
-    manager.saveSelectionAsBlock("Separate", BlockInstantiationMode.GROUP, list, list);
+    manager.saveSelectionAsBlock("Separate", BlockInstantiationMode.SEPARATE, list, list);
 
-    assertEquals(BlockInstantiationMode.GROUP, manager.getBlockMode("Separate"));
+    assertEquals(BlockInstantiationMode.SEPARATE, manager.getBlockMode("Separate"));
     assertEquals(BlockInstantiationMode.COMPOSITE, manager.getBlockMode(BLOCK_NAME));
   }
 
@@ -310,11 +310,11 @@ public class BuildingBlockManagerTest {
 
   @Test
   public void changingTheModeKeepsTheRestOfTheBlock() throws Exception {
-    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.GROUP);
+    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.SEPARATE);
 
     Project project = projectFileManager.readProjectFromFile(
         manager.getBlockFile(BLOCK_NAME).getAbsolutePath(), new ArrayList<String>());
-    assertEquals(BlockInstantiationMode.GROUP, project.getBlockMode());
+    assertEquals(BlockInstantiationMode.SEPARATE, project.getBlockMode());
     assertEquals(BLOCK_NAME, project.getTitle());
     assertEquals(2, project.getComponents().size());
 
@@ -325,22 +325,22 @@ public class BuildingBlockManagerTest {
 
   @Test
   public void exportedPackageCarriesTheMode() throws Exception {
-    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.GROUP);
+    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.SEPARATE);
     String packageFile = new File(folder.getRoot(), "package.xml").getAbsolutePath();
     manager.exportBlocks(Arrays.asList(BLOCK_NAME), "jane", packageFile);
 
     manager.importBlocks(packageFile);
 
-    assertEquals(BlockInstantiationMode.GROUP, manager.getBlockMode(BLOCK_NAME + " [jane]"));
+    assertEquals(BlockInstantiationMode.SEPARATE, manager.getBlockMode(BLOCK_NAME + " [jane]"));
   }
 
   @Test
   public void blockFileOpensInAVersionThatDoesNotKnowTheMode() throws Exception {
-    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.GROUP);
+    manager.setBlockMode(BLOCK_NAME, BlockInstantiationMode.SEPARATE);
     Path file = manager.getBlockFile(BLOCK_NAME).toPath();
     // an older version knows no such field, which is what renaming it here reproduces
     String xml = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
-    assertTrue(xml.contains("<blockMode>GROUP</blockMode>"));
+    assertTrue(xml.contains("<blockMode>SEPARATE</blockMode>"));
     Files.write(file, xml.replace("blockMode>", "unknownField>").getBytes(StandardCharsets.UTF_8));
 
     List<String> warnings = new ArrayList<String>();

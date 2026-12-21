@@ -1189,7 +1189,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Cathode Follower</name>
@@ -1361,7 +1361,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Long-Tail Pair Phase Inverter</name>
@@ -2119,7 +2119,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Cathodyne Phase Inverter</name>
@@ -2609,7 +2609,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Single-Ended Output</name>
@@ -3080,7 +3080,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Push-Pull Output (Fixed Bias)</name>
@@ -3707,7 +3707,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Push-Pull Output (Cathode Bias)</name>
@@ -4582,7 +4582,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>FMV Tone Stack</name>
@@ -5181,7 +5181,7 @@
         </diylc.connectivity.StraightLine>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Power Supply Filter Chain (Tube Rectifier)</name>
@@ -5582,7 +5582,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Power Supply Filter Chain (Solid-State Rectifier)</name>
@@ -6064,7 +6064,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Fixed Bias Supply</name>
@@ -6364,7 +6364,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Strat Harness</name>
@@ -6731,7 +6731,7 @@
         </diylc.passive.RadialFilmCapacitor>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Tele Harness</name>
@@ -7049,7 +7049,7 @@
         </diylc.passive.RadialFilmCapacitor>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Les Paul Harness</name>
@@ -7493,7 +7493,7 @@
         </diylc.passive.RadialFilmCapacitor>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Jazz Bass Harness</name>
@@ -7799,7 +7799,7 @@
         </diylc.passive.RadialFilmCapacitor>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>P Bass Harness</name>
@@ -8014,7 +8014,7 @@
         </diylc.passive.RadialFilmCapacitor>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>3PDT True Bypass Wiring</name>
@@ -8419,7 +8419,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Power Input and Vref</name>
@@ -8831,7 +8831,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>BJT Common-Emitter Stage</name>
@@ -9319,7 +9319,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>JFET Source Follower</name>
@@ -9700,7 +9700,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Op-Amp Non-Inverting Stage</name>
@@ -10315,7 +10315,7 @@
         </diylc.misc.CommonNode>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
     <org.diylc.common.BuildingBlock>
       <name>Diode Clipper</name>
@@ -10516,6 +10516,6 @@
         </diylc.connectivity.StraightLine>
       </components>
       <createdOn>2026-12-20T00:00:00</createdOn>
-      <blockMode>GROUP</blockMode>
+      <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
   </list>

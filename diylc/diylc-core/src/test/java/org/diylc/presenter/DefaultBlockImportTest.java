@@ -134,11 +134,11 @@ public class DefaultBlockImportTest {
   @Test
   public void factoryBlockKeepsTheWayItIsPlaced() throws Exception {
     BuildingBlock separate = block("Separate", OLDER_RELEASE);
-    separate.setBlockMode(BlockInstantiationMode.GROUP);
+    separate.setBlockMode(BlockInstantiationMode.SEPARATE);
 
     manager.importDefaultBlocks(Arrays.asList(separate, block("Single", OLDER_RELEASE)));
 
-    assertEquals(BlockInstantiationMode.GROUP, manager.getBlockMode("Separate"));
+    assertEquals(BlockInstantiationMode.SEPARATE, manager.getBlockMode("Separate"));
     assertEquals(BlockInstantiationMode.COMPOSITE, manager.getBlockMode("Single"));
   }
 

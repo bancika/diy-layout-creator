@@ -619,10 +619,10 @@ public class TreePanel extends JPanel {
       mode = BlockInstantiationMode.COMPOSITE;
     }
     menu.add(new InsertBlockAction(plugInPort, blockName,
-        mode == BlockInstantiationMode.GROUP ? BlockInstantiationMode.COMPOSITE
-            : BlockInstantiationMode.GROUP));
+        mode == BlockInstantiationMode.SEPARATE ? BlockInstantiationMode.COMPOSITE
+            : BlockInstantiationMode.SEPARATE));
     menu.add(new JCheckBoxMenuItem(new PlaceAsSeparateComponentsAction(plugInPort, blockName,
-        mode == BlockInstantiationMode.GROUP)));
+        mode == BlockInstantiationMode.SEPARATE)));
   }
 
   /**
@@ -835,7 +835,7 @@ public class TreePanel extends JPanel {
       this.blockName = blockName;
       this.mode = mode;
       putValue(AbstractAction.NAME,
-          LangUtil.translate(mode == BlockInstantiationMode.GROUP
+          LangUtil.translate(mode == BlockInstantiationMode.SEPARATE
               ? "Insert as Separate Components" : "Insert as Single Component"));
     }
 
@@ -873,7 +873,7 @@ public class TreePanel extends JPanel {
       // the check item has already flipped the selection by the time this runs
       BlockInstantiationMode mode =
           Boolean.TRUE.equals(getValue(AbstractAction.SELECTED_KEY))
-              ? BlockInstantiationMode.GROUP : BlockInstantiationMode.COMPOSITE;
+              ? BlockInstantiationMode.SEPARATE : BlockInstantiationMode.COMPOSITE;
       try {
         plugInPort.setBlockMode(blockName, mode);
       } catch (IOException e1) {

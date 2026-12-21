@@ -97,7 +97,7 @@ public class DefaultBlocksTest {
   public void everyFactoryCircuitHasItsReviewedNetlist() throws Exception {
     for (BuildingBlock block : loadBlocks()) {
       if (block.getDeletedOn() != null
-          || block.getBlockMode() != BlockInstantiationMode.GROUP) {
+          || block.getBlockMode() != BlockInstantiationMode.SEPARATE) {
         continue;
       }
       Assert.assertFalse(block.getName(),
