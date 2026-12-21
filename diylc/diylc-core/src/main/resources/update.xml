@@ -838,6 +838,10 @@
 					<description>Factory building blocks for effect pedals, placed as separate components: 3PDT true bypass wiring with LED, jacks and DC jack, and schematic blocks for power input with a half-supply reference, BJT common-emitter stage, JFET source follower, op-amp non-inverting stage and diode clipper, joined by 9V and Vref labels</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Factory building block for a bridge rectifier with its reservoir cap, drawn as a schematic and placed as separate components</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Building blocks are kept as .diy files in the 'blocks' folder of the DIYLC user folder, where they can be opened, edited, copied and shared like any other project; blocks saved by earlier versions are moved there on the first start</description>
 				</org.diylc.appframework.update.Change>

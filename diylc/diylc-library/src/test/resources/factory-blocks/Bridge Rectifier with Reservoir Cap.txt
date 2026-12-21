@@ -1,0 +1,6 @@
+Switch setup: [ ALL ]
+
+	C1.+ <-> D1.K <-> D2.K
+	C1.- <-> D3.A <-> D4.A <-> GND
+	D1.A <-> D3.K
+	D2.A <-> D4.K

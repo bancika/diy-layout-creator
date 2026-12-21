@@ -190,8 +190,12 @@ joined in the middle.
 
 Not in v1, listed in rough order of value:
 
-- Linear regulator (78xx) with input and output caps, layout and schematic.
-- Bridge rectifier with reservoir cap.
+- Bridge rectifier with reservoir cap (done): a schematic, four 1N4007 in the usual diamond with the
+  AC inputs on the top and bottom corners, - grounded and + to a 1000uF reservoir cap.
+- Linear regulator (78xx) with input and output caps. Dropped for now: there is no schematic symbol
+  for a regulator, and a TO-220 on stripboard was drafted and not wanted. A stripboard block would
+  also need `DefaultBlocksTest` to draw each block first, since connections through strips come
+  from the areas recorded while drawing.
 - LM386 power amp.
 - Eurorack power entry: 10-pin header, protection diodes, decoupling caps.
 - Tube socket helpers in the style of the TO-92 blocks: 9-pin socket with a twisted heater pair.
