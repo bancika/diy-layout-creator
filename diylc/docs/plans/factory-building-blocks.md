@@ -140,13 +140,15 @@ board and chassis, so a fixed block would rarely fit.
 
 ### 4.2 Guitar wiring (layout, without pickups) (done)
 
-Five blocks shipped in 6.14.0, generated and reviewed the same way as the tube blocks.
+Seven blocks shipped in 6.14.0, generated and reviewed the same way as the tube blocks.
 
 | Block | Contents and wiring |
 | --- | --- |
 | Strat Harness | Fender 5-way (`DP3T_5pos`): deck A takes the pickups (bridge, middle, neck) and feeds the volume; deck B feeds the two tone wipers, its common jumpered to deck A's. Tone lug 1s tied, one cap to ground. 250K log pots, 0.047uF |
+| HSS Strat Harness | The Strat harness with deck B's bridge lug jumpered to its middle lug, so the second tone (`Tone Middle/Bridge`) also covers the bridge humbucker. 250K, 0.047uF |
 | Tele Harness | Modern Fender 3-way (`DP3T`): bridge lead on deck A's first two lugs, neck lead on deck B's last two, both commons to the volume input. Tone fed from the volume input. 250K, 0.047uF |
 | Les Paul Harness | Modern Gibson, seen from the back with the bridge pots on the left: each cap from the volume input lug to the tone wiper, tone lug 1 to ground. 500K, two 0.022uF |
+| Les Paul '50s Harness | As the modern one, but each cap from the volume wiper to the tone wiper; the tone pots sit 3 grid units right so the caps stay vertical. 500K, two 0.022uF |
 | Jazz Bass Harness | Two volumes in parallel, tone after them. 250K, 0.047uF |
 | P Bass Harness | Volume, tone fed from the volume input. 250K, 0.047uF. Suits any single-pickup instrument |
 
@@ -196,10 +198,12 @@ Not in v1, listed in rough order of value:
   for a regulator, and a TO-220 on stripboard was drafted and not wanted. A stripboard block would
   also need `DefaultBlocksTest` to draw each block first, since connections through strips come
   from the areas recorded while drawing.
-- LM386 power amp.
+- LM386 power amp (done): the datasheet's gain-20 circuit, 10K volume into + with - grounded, 9V
+  with a 100uF bypass cap, 10R and 47nF Zobel, 220uF to a bare speaker wire. The 5-pin `IC` symbol
+  has no pins 1, 7 and 8, which stay open.
 - Eurorack power entry: 10-pin header, protection diodes, decoupling caps.
 - Tube socket helpers in the style of the TO-92 blocks: 9-pin socket with a twisted heater pair.
-- Les Paul '50s wiring variant, HSS Strat, push-pull coil split.
+- Push-pull coil split (Les Paul '50s and HSS Strat are done, see 4.2).
 
 ## 5. Gaps in the component library
 
