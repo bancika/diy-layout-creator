@@ -21,12 +21,15 @@
 */
 package org.diylc.components;
 
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
@@ -37,11 +40,17 @@ import java.util.stream.Collectors;
 import org.diylc.TestConfiguration;
 import org.diylc.common.BlockInstantiationMode;
 import org.diylc.common.BuildingBlock;
+import org.diylc.common.DrawOption;
 import org.diylc.components.composite.CompositeComponent;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Project;
 import org.diylc.netlist.Netlist;
 import org.diylc.netlist.NetlistBuilder;
+import org.diylc.presenter.ComponentAreaIndex;
+import org.diylc.presenter.ContinuityArea;
+import org.diylc.presenter.ContinuityModel;
+import org.diylc.presenter.ProjectRenderer;
+import org.diylc.presenter.RenderSettings;
 import org.diylc.serialization.ProjectFileManager;
 import org.junit.Assert;
 import org.junit.BeforeClass;
@@ -55,6 +64,7 @@ import org.junit.Test;
 public class DefaultBlocksTest {
 
   private static final String EXPECTED_NETLIST_FOLDER = "factory-blocks/";
+  private static final int DRAWING_SIZE = 3000;
   // characters that at least one supported platform does not allow in a file name
   private static final Pattern UNSAFE_FILE_NAME_CHARS = Pattern.compile("[\\\\/:*?\"<>|]");
 
@@ -123,9 +133,30 @@ public class DefaultBlocksTest {
     Project project = new Project();
     project.getComponents().addAll(block.getComponents());
     List<Netlist> netlists = new ArrayList<Netlist>(
-        NetlistBuilder.extractNetlists(true, project, Collections.emptyList()));
+        NetlistBuilder.extractNetlists(true, project, drawContinuityAreas(project)));
     netlists.sort(Comparator.comparing(Netlist::getSwitchSetupString));
     return netlists.stream().map(Netlist::toString).collect(Collectors.joining("\n"));
+  }
+
+  /**
+   * Strips, traces and other copper connect only through the areas recorded while they are drawn,
+   * so the block is drawn first, as the app does before it builds a netlist.
+   */
+  private static List<ContinuityArea> drawContinuityAreas(Project project) {
+    ComponentAreaIndex areaIndex = new ComponentAreaIndex();
+    ContinuityModel continuityModel = new ContinuityModel(areaIndex);
+    ProjectRenderer renderer = new ProjectRenderer(areaIndex, continuityModel);
+    // large enough that no part of a block is clipped and skipped
+    BufferedImage image = new BufferedImage(DRAWING_SIZE, DRAWING_SIZE, BufferedImage.TYPE_INT_RGB);
+    Graphics2D g2d = image.createGraphics();
+    try {
+      renderer.drawProject(g2d, project, EnumSet.noneOf(DrawOption.class),
+          RenderSettings.defaults(), null, null, Collections.emptyList(), Collections.emptySet(),
+          Collections.emptySet(), null, null, false, Collections.emptySet(), 1.0, 1.0, null);
+    } finally {
+      g2d.dispose();
+    }
+    return continuityModel.getContinuityAreas(project);
   }
 
   private static String readExpectedNetlist(String blockName) throws IOException {

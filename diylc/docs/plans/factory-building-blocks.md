@@ -140,7 +140,7 @@ board and chassis, so a fixed block would rarely fit.
 
 ### 4.2 Guitar wiring (layout, without pickups) (done)
 
-Seven blocks shipped in 6.14.0, generated and reviewed the same way as the tube blocks.
+Eight blocks shipped in 6.14.0, generated and reviewed the same way as the tube blocks.
 
 | Block | Contents and wiring |
 | --- | --- |
@@ -149,6 +149,7 @@ Seven blocks shipped in 6.14.0, generated and reviewed the same way as the tube 
 | Tele Harness | Modern Fender 3-way (`DP3T`): bridge lead on deck A's first two lugs, neck lead on deck B's last two, both commons to the volume input. Tone fed from the volume input. 250K, 0.047uF |
 | Les Paul Harness | Modern Gibson, seen from the back with the bridge pots on the left: each cap from the volume input lug to the tone wiper, tone lug 1 to ground. 500K, two 0.022uF |
 | Les Paul '50s Harness | As the modern one, but each cap from the volume wiper to the tone wiper; the tone pots sit 3 grid units right so the caps stay vertical. 500K, two 0.022uF |
+| Les Paul Coil Split Harness | The modern one with a push-pull DPDT on the back of each tone pot, lying sideways below the caption. One pole splits: coil tap on the middle lug, an outer lug wired to the pot-back ground point; the other pole is free |
 | Jazz Bass Harness | Two volumes in parallel, tone after them. 250K, 0.047uF |
 | P Bass Harness | Volume, tone fed from the volume input. 250K, 0.047uF. Suits any single-pickup instrument |
 
@@ -201,9 +202,13 @@ Not in v1, listed in rough order of value:
 - LM386 power amp (done): the datasheet's gain-20 circuit, 10K volume into + with - grounded, 9V
   with a 100uF bypass cap, 10R and 47nF Zobel, 220uF to a bare speaker wire. The 5-pin `IC` symbol
   has no pins 1, 7 and 8, which stay open.
-- Eurorack power entry: 10-pin header, protection diodes, decoupling caps.
-- Tube socket helpers in the style of the TO-92 blocks: 9-pin socket with a twisted heater pair.
-- Push-pull coil split (Les Paul '50s and HSS Strat are done, see 4.2).
+- Eurorack power entry (done): a shrouded 2x5 header on five strips (-12V, three ground, +12V), a
+  1N5817 bridging a trace cut in each supply strip, a 10uF Nichicon FW after each, rails labelled
+  at the board edge. `DefaultBlocksTest` draws each block before building its netlist, so
+  connections through strips are checked.
+- Tube socket with a twisted heater pair: not doable as it stands. `Twisted Leads` is one
+  conductor drawn as a pair, so a two-wire heater pair cannot be drawn honestly.
+- Nothing else queued; Les Paul '50s, HSS Strat and the coil split harness are done (4.2).
 
 ## 5. Gaps in the component library
 

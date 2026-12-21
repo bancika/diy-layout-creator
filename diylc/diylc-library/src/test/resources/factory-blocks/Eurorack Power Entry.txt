@@ -1,0 +1,7 @@
+Switch setup: [ ALL ]
+
+	C1.+ <-> D1.K
+	C1.- <-> C2.+ <-> PH1.GND <-> PH1.GND <-> PH1.GND <-> PH1.GND <-> PH1.GND <-> PH1.GND
+	C2.- <-> D2.A
+	D1.A <-> PH1.+12V <-> PH1.+12V
+	D2.K <-> PH1.-12V <-> PH1.-12V

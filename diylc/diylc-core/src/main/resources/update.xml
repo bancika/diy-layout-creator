@@ -831,7 +831,7 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Factory building blocks for guitar and bass wiring harnesses without pickups, placed as separate components: Strat, HSS Strat, Tele, Les Paul with modern or '50s wiring, Jazz Bass and P Bass, each with its switch, named pots, Orange Drop tone caps and output jack prewired, and its grounds joined on the backs of the pots</description>
+					<description>Factory building blocks for guitar and bass wiring harnesses without pickups, placed as separate components: Strat, HSS Strat, Tele, Les Paul with modern or '50s wiring or push-pull coil splits, Jazz Bass and P Bass, each with its switch, named pots, Orange Drop tone caps and output jack prewired, and its grounds joined on the backs of the pots</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
@@ -839,7 +839,7 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Factory building blocks for a bridge rectifier with its reservoir cap and an LM386 power amp, drawn as schematics and placed as separate components</description>
+					<description>Factory building blocks for a bridge rectifier with its reservoir cap and an LM386 power amp, drawn as schematics, and a Eurorack power entry on stripboard with reverse polarity protection, all placed as separate components</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
