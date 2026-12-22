@@ -3365,6 +3365,12 @@ public class Presenter implements IPlugInPort {
       throws IOException {
     buildingBlockManager.saveSelectionAsBlock(blockName, mode, this.getSelectedComponents(),
         this.currentProject.getComponents());
+    // a block just saved counts as used, so the save dialog offers it next time; the file name
+    // can differ from what was typed, as in Fuzz-Drive for Fuzz/Drive
+    String savedName = buildingBlockManager.findBlockName(blockName);
+    if (savedName != null) {
+      InstantiationManager.addToRecentComponents(IBlockProcessor.BLOCK_PREFIX + savedName);
+    }
   }
 
   @Override
