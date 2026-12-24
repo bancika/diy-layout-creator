@@ -15864,8 +15864,15 @@
       "possibleValues" : [ "DEFAULT", "_90", "_180", "_270" ],
       "defaultValue" : "DEFAULT"
     }, {
+      "name" : "Taper",
+      "type" : "Taper",
+      "possibleValues" : [ "LIN", "LOG", "REV_LOG", "W", "S", "M", "N" ],
+      "defaultValue" : "LIN"
+    }, {
       "name" : "Value",
-      "type" : "String"
+      "type" : "Resistance",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "R", "K", "M" ]
     } ],
     "pinout" : {
       "pinCount" : 3,

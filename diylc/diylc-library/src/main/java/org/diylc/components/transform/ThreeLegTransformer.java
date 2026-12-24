@@ -56,7 +56,7 @@ public class ThreeLegTransformer implements IComponentTransformer {
       component.setControlPoint(p, index);
     }
 
-    Abstract3LegSymbol a3l = (Abstract3LegSymbol) component;
+    Abstract3LegSymbol<?> a3l = (Abstract3LegSymbol<?>) component;
     Orientation o = a3l.getOrientation();
     int oValue = o.ordinal();
     oValue += direction;
@@ -70,7 +70,7 @@ public class ThreeLegTransformer implements IComponentTransformer {
 
   @Override
   public void mirror(IDIYComponent<?> component, Point2D center, int direction) {
-    Abstract3LegSymbol a3l = (Abstract3LegSymbol) component;
+    Abstract3LegSymbol<?> a3l = (Abstract3LegSymbol<?>) component;
 
     Orientation o = a3l.getOrientation();
     SymbolFlipping flip = a3l.getFlip();

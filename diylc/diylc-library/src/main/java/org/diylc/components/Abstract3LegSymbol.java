@@ -52,14 +52,13 @@ import org.diylc.core.measures.SizeUnit;
     + "across it. One more control point places the label and connects nothing")
 @AiNote("The terminals are not joined inside the symbol; each connects only to a wire end or "
     + "terminal that lands on it")
-public abstract class Abstract3LegSymbol extends AbstractComponent<String> {
+public abstract class Abstract3LegSymbol<T> extends AbstractComponent<T> {
 
   private static final long serialVersionUID = 1L;
 
   public static Size PIN_SPACING = new Size(0.1d, SizeUnit.in);
   public static Color COLOR = Color.black;
   
-  protected String value = "";
   protected Point2D[] controlPoints = new Point2D[] { new Point2D.Double(0, 0), new Point2D.Double(0, 0), new Point2D.Double(0, 0), new Point2D.Double(0, 0) };
   protected Color color = COLOR;
   protected SymbolFlipping flip = SymbolFlipping.NONE;
@@ -150,12 +149,12 @@ public abstract class Abstract3LegSymbol extends AbstractComponent<String> {
     }
     g2d.setColor(finalLabelColor);
     String label = "";
-    label = display == Display.NAME ? getName() : (getValue() == null ? "" : getValue().toString());
+    label = display == Display.NAME ? getName() : getValueForDisplay();
     if (display == Display.NONE) {
       label = "";
     }
     if (display == Display.BOTH) {
-      label = getName() + "  " + (getValue() == null ? "" : getValue().toString());
+      label = getName() + "  " + getValueForDisplay();
     }
 
     FontMetrics fontMetrics = g2d.getFontMetrics();
@@ -244,17 +243,6 @@ public abstract class Abstract3LegSymbol extends AbstractComponent<String> {
   @Override
   public VisibilityPolicy getControlPointVisibilityPolicy(int index) {
     return index < 3 || getMoveLabel() ? VisibilityPolicy.WHEN_SELECTED : VisibilityPolicy.NEVER;
-  }
-
-  @EditableProperty
-  @Override
-  public String getValue() {
-    return this.value;
-  }
-
-  @Override
-  public void setValue(String value) {
-    this.value = value;
   }
 
   @Override

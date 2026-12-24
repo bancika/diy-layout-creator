@@ -29,6 +29,7 @@ import java.awt.Shape;
 import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
+import java.util.Objects;
 
 import org.diylc.components.Abstract3LegSymbol;
 import org.diylc.components.semiconductors.SymbolFlipping;
@@ -38,6 +39,8 @@ import org.diylc.core.annotations.AiNote;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
+import org.diylc.core.annotations.PositiveMeasureValidator;
+import org.diylc.core.measures.Resistance;
 
 @AiNote("In 'Orientation' DEFAULT point 0 is the wiper, on the left, and points 1 and 2, the ends "
     + "of the track, are 0.2in to the right and 0.2in above and below it. Netlists name them 1 "
@@ -47,13 +50,76 @@ import org.diylc.core.annotations.KeywordPolicy;
     instanceNamePrefix = "VR", description = "Potentiometer symbol",
     zOrder = IDIYComponent.COMPONENT, transformer = ThreeLegTransformer.class, keywordPolicy = KeywordPolicy.SHOW_TAG, 
     keywordTag = "Schematic")
-public class PotentiometerSymbol extends Abstract3LegSymbol {
+public class PotentiometerSymbol extends Abstract3LegSymbol<Resistance> {
 
   private static final long serialVersionUID = 1L;
   private DrawStyle drawStyle = DrawStyle.ANSI;
 
+  // The value used to be free text, often with the taper in it. The text is kept as the label until
+  // the value or the taper is edited, so old drawings look the same and text that is not a
+  // resistance is not lost.
+  private String value;
+  private Resistance resistance;
+  private Taper taper;
+
   public PotentiometerSymbol() {
     this.color = Color.blue;
+  }
+
+  @EditableProperty(validatorClass = PositiveMeasureValidator.class)
+  @Override
+  public Resistance getValue() {
+    convertLegacyValue();
+    return resistance;
+  }
+
+  @Override
+  public void setValue(Resistance value) {
+    if (!Objects.equals(value, getValue())) {
+      this.value = null;
+    }
+    this.resistance = value;
+  }
+
+  @EditableProperty
+  public Taper getTaper() {
+    convertLegacyValue();
+    return taper == null ? Taper.LIN : taper;
+  }
+
+  public void setTaper(Taper taper) {
+    if (taper != getTaper() && resistance != null) {
+      this.value = null;
+    }
+    this.taper = taper;
+  }
+
+  /**
+   * Sets the value from a file that stores it as text.
+   */
+  public void setLegacyValue(String value) {
+    this.value = value;
+    this.resistance = null;
+    this.taper = null;
+  }
+
+  private void convertLegacyValue() {
+    if (resistance != null || value == null) {
+      return;
+    }
+    PotentiometerValue parsed = PotentiometerValue.parse(value);
+    if (parsed != null) {
+      resistance = parsed.getResistance();
+      taper = parsed.getTaper();
+    }
+  }
+
+  @Override
+  public String getValueForDisplay() {
+    if (value != null) {
+      return value;
+    }
+    return resistance == null ? "" : resistance + " " + getTaper();
   }
 
   @EditableProperty(name = "Draw Standard")

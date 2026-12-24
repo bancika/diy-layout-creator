@@ -27,7 +27,7 @@ import java.awt.geom.Rectangle2D;
 
 import org.diylc.common.ObjectCache;
 import org.diylc.common.Orientation;
-import org.diylc.components.Abstract3LegSymbol;
+import org.diylc.components.Abstract3LegTextSymbol;
 import org.diylc.components.semiconductors.SymbolFlipping;
 import org.diylc.components.transform.ThreeLegTransformer;
 import org.diylc.core.IDIYComponent;
@@ -45,7 +45,7 @@ import org.diylc.core.annotations.KeywordPolicy;
     description = "Connectors typically used for analog audio signals", zOrder = IDIYComponent.COMPONENT,
     transformer = ThreeLegTransformer.class, keywordPolicy = KeywordPolicy.SHOW_TAG_AND_VALUE,
     keywordTag = "Schematic")
-public class PhonoJackSymbol extends Abstract3LegSymbol {
+public class PhonoJackSymbol extends Abstract3LegTextSymbol {
 
   private static final long serialVersionUID = 1L;
 

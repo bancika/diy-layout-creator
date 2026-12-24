@@ -878,6 +878,10 @@
 					<description>Placing a building block as separate components leaves them ungrouped, ready to be wired in, and keeps each part's name, such as 'Volume', unless the project already uses it</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
+					<description>The 'Potentiometer' schematic symbol has a resistance value and a 'Taper', like the physical potentiometers, instead of free text; values such as A500K or 25K Lin in existing projects are converted and keep their label until edited</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
 					<description>'Transformer Coil' no longer saves its drawn outline into the project file, which made files larger and could draw an outdated coil right after opening a project</description>
 				</org.diylc.appframework.update.Change>

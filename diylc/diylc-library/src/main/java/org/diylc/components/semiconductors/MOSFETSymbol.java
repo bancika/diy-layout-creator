@@ -28,7 +28,7 @@ import java.awt.geom.GeneralPath;
 import java.awt.geom.Point2D;
 
 import org.diylc.common.ObjectCache;
-import org.diylc.components.Abstract3LegSymbol;
+import org.diylc.components.Abstract3LegTextSymbol;
 import org.diylc.components.transform.ThreeLegTransformer;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.annotations.AiNote;
@@ -42,7 +42,7 @@ import org.diylc.core.annotations.KeywordPolicy;
 @ComponentDescriptor(name = "MOSFET", author = "Branislav Stojkovic", category = "Schematic Symbols",
     instanceNamePrefix = "Q", description = "MOSFET transistor schematic symbol",
     zOrder = IDIYComponent.COMPONENT, transformer = ThreeLegTransformer.class, keywordPolicy = KeywordPolicy.SHOW_TAG_AND_VALUE, keywordTag = "Schematic")
-public class MOSFETSymbol extends Abstract3LegSymbol {
+public class MOSFETSymbol extends Abstract3LegTextSymbol {
 
   private static final long serialVersionUID = 1L;
 

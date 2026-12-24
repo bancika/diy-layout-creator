@@ -714,7 +714,7 @@ public class V2FileParser implements IOldFileParser {
               ps.setName("ps");
             ps.setOrientation(Orientation._270);
             if (!value_s.isEmpty())
-              ps.setValue(value_s);
+              ps.setLegacyValue(value_s);
             ps.setColor(cl);
             Point point;
             int x = (int) (tacke.get(0).getX() + 40);
