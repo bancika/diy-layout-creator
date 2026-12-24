@@ -3,6 +3,7 @@ package org.diylc.netlist;
 import org.diylc.common.ComponentType;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.measures.AbstractMeasure;
+import org.diylc.core.measures.Unit;
 import org.diylc.presenter.ComponentProcessor;
 
 import java.text.DecimalFormat;
@@ -141,7 +142,8 @@ public class SpiceSumarizer {
   private static String formatValue(Object value) {
     if (value instanceof AbstractMeasure) {
       AbstractMeasure<?> measure = (AbstractMeasure<?>) value;
-      return VALUE_FORMAT.format(measure.getValue()) + measure.getUnit();
+      Unit unit = (Unit) measure.getUnit();
+      return VALUE_FORMAT.format(measure.getValue()) + (unit == null ? "" : unit.getSpiceSuffix());
     }
     return value.toString();
   }

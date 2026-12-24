@@ -44,6 +44,12 @@ public enum CapacitanceUnit implements Unit {
     return rkmSymbol;
   }
 
+  // a bare "F" would be read as femto, so whole farads get no suffix
+  @Override
+  public String getSpiceSuffix() {
+    return this == F ? "" : display;
+  }
+
   @Override
   public String toString() {
     return display;

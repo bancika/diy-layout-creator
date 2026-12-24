@@ -889,6 +889,10 @@
 					<changeType>BUG_FIX</changeType>
 					<description>The name drop-down of 'Save as Building Block' offers a block saved a moment ago, not only blocks placed recently; a saved block also goes to the top of Recently Used</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>'Generate Spice Netlist' writes megohms as MEG, because SPICE reads M as milli and took a 1M resistor for 1 milliohm; megahertz and whole farads had the same problem</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>

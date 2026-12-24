@@ -24,4 +24,13 @@ package org.diylc.core.measures;
 public interface Unit {
 
   double getFactor();
+
+  /**
+   * The text that follows a value in a SPICE netlist. SPICE ignores case and reads the first letters
+   * as a scale factor, so a unit whose display text would be read as a different scale overrides
+   * this. For example, "M" means milli and mega is written "MEG".
+   */
+  default String getSpiceSuffix() {
+    return toString();
+  }
 }

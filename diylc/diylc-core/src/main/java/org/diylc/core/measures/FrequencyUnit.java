@@ -39,6 +39,11 @@ public enum FrequencyUnit implements Unit {
   }
 
   @Override
+  public String getSpiceSuffix() {
+    return this == MHZ ? "MEGHZ" : display;
+  }
+
+  @Override
   public String toString() {
     return display;
   }

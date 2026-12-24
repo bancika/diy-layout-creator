@@ -46,6 +46,11 @@ public enum ResistanceUnit implements Unit {
   }
 
   @Override
+  public String getSpiceSuffix() {
+    return this == M ? "MEG" : display;
+  }
+
+  @Override
   public String toString() {
     return display;
   }

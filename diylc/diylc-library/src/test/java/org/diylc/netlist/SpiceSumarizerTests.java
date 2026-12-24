@@ -31,6 +31,8 @@ import org.junit.Test;
 
 import org.diylc.components.passive.Resistor;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.measures.CapacitanceUnit;
+import org.diylc.core.measures.FrequencyUnit;
 import org.diylc.core.measures.Resistance;
 import org.diylc.core.measures.ResistanceUnit;
 
@@ -52,14 +54,32 @@ public class SpiceSumarizerTests {
   public void testDecimalValueIgnoresLocale() throws TreeException {
     Locale.setDefault(Locale.GERMANY);
 
+    String spice = summarizeResistor(new Resistance(4.7d, ResistanceUnit.K));
+    Assert.assertTrue(spice, spice.contains(" 4.7K "));
+  }
+
+  @Test
+  public void testMegohmsAreNotReadAsMilliohms() throws TreeException {
+    String spice = summarizeResistor(new Resistance(2.2d, ResistanceUnit.M));
+    Assert.assertTrue(spice, spice.contains(" 2.2MEG "));
+  }
+
+  @Test
+  public void testUnitsThatSpiceWouldMisread() {
+    Assert.assertEquals("MEG", ResistanceUnit.M.getSpiceSuffix());
+    Assert.assertEquals("MEGHZ", FrequencyUnit.MHZ.getSpiceSuffix());
+    Assert.assertEquals("", CapacitanceUnit.F.getSpiceSuffix());
+    Assert.assertEquals("uF", CapacitanceUnit.uF.getSpiceSuffix());
+  }
+
+  private static String summarizeResistor(Resistance value) throws TreeException {
     Resistor resistor = new Resistor();
     resistor.setName("R1");
-    resistor.setValue(new Resistance(4.7d, ResistanceUnit.K));
+    resistor.setValue(value);
 
     Netlist netlist = new Netlist(Arrays.<IDIYComponent<?>>asList(resistor));
     netlist.add(new Group(new Node(resistor, 0), new Node(resistor, 1)));
 
-    String spice = SpiceSumarizer.summarize(netlist, false);
-    Assert.assertTrue(spice, spice.contains(" 4.7K "));
+    return SpiceSumarizer.summarize(netlist, false);
   }
 }
