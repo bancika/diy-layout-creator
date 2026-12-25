@@ -21,10 +21,37 @@ A prototype outside the repository (§3) covers the path from `.diy` file to `.n
 | S4 | Knob position | A new nullable field on the potentiometer, set from the simulation panel; `null` reads as 50% | Switches already keep their position on the component. A map keyed by name would break, because names repeat within a project (31 of 94 sample projects). |
 | S5 | Project settings | One nullable `SimulationSettings` object on `Project`: input, output, supply voltages, source and load resistance | Typed, and absent from projects that never use it. |
 | S6 | Input, output and supply | The user picks them in the panel. Jacks, `IN`, `OUT` and supply labels, batteries and voltage source symbols are offered as defaults | Most drawings do not mark them: 75 of 94 sample projects have no ground symbol. |
-| S7 | Device models | A data file per device family in `diylc-library`, looked up by part value, each row with its source | The value (`J201`, `12AX7`) is what users already enter. |
+| S7 | Device models | One class per device type holds the equations. The parameters of each part are text in SPICE `.model` format, looked up by part value (see *Device models*) | A new part is a line of text, not code. The value (`J201`, `12AX7`) is what users already enter, and published models already use this format. |
 | S8 | Missing data | List every gap and do not run | A guessed model or value gives a plausible but wrong sound, and training hides the error. |
 | S9 | NAM training | Not in DIYLC. Export the WAV pair and link to the instructions for TONE3000 and the local trainer | The trainer needs Python and PyTorch. TONE3000 trains a pair for free on its web page, but no API for it is documented. |
 | S10 | Model scope | One `.nam` per knob setting | Knob-aware NAM models exist only in forks; upstream has not adopted them (issue 694). |
+
+### Device models
+
+| Layer | Module | Holds |
+|---|---|---|
+| Component | `diylc-library` | Its terminals, its value and the device type, through `ISimulatedComponent` |
+| Device class | `diylc-core` | The equations. About ten: resistor, capacitor, inductor, diode, BJT, JFET, MOSFET, triode, pentode, op-amp |
+| Model file | `diylc-library` | The parameters of each part, one file per device type |
+
+A JFET symbol and a TO-92 part both add a JFET between their own terminals and pass on their value.
+The value finds the model, and the JFET class runs with its parameters:
+
+```
+* source: <where the numbers came from>
+.model J201 NJF(VTO=-0.8 BETA=1.3m LAMBDA=2.25m IS=34f)
+```
+
+- SPICE has no `.model` type for tubes or op-amps, so we define our own, such as `TRIODE(MU=100 ...)`.
+- Aliases let one model serve several names: `12AX7`, `ECC83` and `7025`.
+- The model states the polarity. A PNP model on an NPN symbol is reported, not simulated.
+- Users can add models in a file of their own in the DIYLC user folder. Theirs win over the built-in
+  ones.
+- Numbers follow SPICE rules, where `M` is milli and `MEG` is mega, unlike values typed in DIYLC.
+- We support the common parameters of each type and report the ones we ignore.
+- The parameters stay out of the `.datasheet` files. Those belong to one component class each, and a
+  model serves both the symbol and the physical part.
+- Chips such as the LM386 need a small circuit of these devices (a SPICE subcircuit). Not planned yet.
 
 ### Explicitly out of scope
 
@@ -88,8 +115,8 @@ it repeats part names. `Unit.getSpiceSuffix()` gives the right suffix for values
 
 ### diylc-core
 
-- `org.diylc.simulation`: circuit description, solver, resampling, `ISimulatedComponent`, and the
-  check that lists missing data.
+- `org.diylc.simulation`: circuit description, device classes, solver, resampling, the `.model`
+  parser, `ISimulatedComponent`, and the check that lists missing data.
 - `Project`: `SimulationSettings` (S5).
 
 ### diylc-library
@@ -122,7 +149,9 @@ it repeats part names. `Unit.getSpiceSuffix()` gives the right suffix for values
 - Solver unit tests against circuits with exact answers (RC filter, divider, diode bias) and against
   stored ngspice output for the three prototype circuits.
 - A netlist-to-circuit test for each implementing component, so that a wrong pin order fails.
-- A test that every device model row parses and has a source.
+- A test that every built-in model parses, has a source and does not share a name or alias with
+  another.
+- Parser tests with published models: unit suffixes, continuation lines, unsupported parameters.
 - The regression suite after S4 and S5, because they change serialized classes.
 
 ## 8. Open questions
