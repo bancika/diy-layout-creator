@@ -842,6 +842,10 @@
 					<description>Factory building blocks for a bridge rectifier with its reservoir cap and an LM386 power amp, drawn as schematics, and a Eurorack power entry on stripboard with reverse polarity protection, all placed as separate components</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Factory building blocks for 4-conductor humbuckers with their leads attached in the maker's color code, placed as separate components: Seymour Duncan, DiMarzio (also Tonerider and EMG HZ), Gibson, Fender, Bare Knuckle and Fralin humbuckers, and Seymour Duncan and DiMarzio single-size humbuckers, each with a 2-inch AWG 24 lead on every coil end</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Building blocks are kept as .diy files in the 'blocks' folder of the DIYLC user folder, where they can be opened, edited, copied and shared like any other project; blocks saved by earlier versions are moved there on the first start</description>
 				</org.diylc.appframework.update.Change>

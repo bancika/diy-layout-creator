@@ -13010,4 +13010,922 @@
       <createdOn>2026-12-23T00:00:00</createdOn>
       <blockMode>SEPARATE</blockMode>
     </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Humbucker Leads (Seymour Duncan)</name>
+      <components class="list">
+        <diylc.guitar.HumbuckerPickup>
+          <id>00564c1b-114c-4f58-a257-38f340a75640</id>
+          <name>PKP1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <orientation>DEFAULT</orientation>
+          <controlPoint x="0.0" y="0.0"/>
+          <controlPoints>
+            <point x="5.6" y="3.4"/>
+            <point x="5.6" y="3.5"/>
+            <point x="5.6" y="3.6"/>
+            <point x="5.6" y="3.7"/>
+          </controlPoints>
+          <polarity>North</polarity>
+          <color hex="c0c0c0"/>
+          <poleColor hex="759daf"/>
+          <type>PAF</type>
+          <cover>false</cover>
+          <legs>true</legs>
+          <bobinColor1 hex="eae3c6"/>
+          <bobinColor2 hex="000000"/>
+        </diylc.guitar.HumbuckerPickup>
+        <diylc.connectivity.HookupWire>
+          <id>d7e3ad9e-9dfb-4321-acb0-c69c5a1bfed4</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.4"/>
+            <point x="6.26666667" y="3.4"/>
+            <point x="6.93333333" y="3.4"/>
+            <point x="7.6" y="3.4"/>
+          </controlPoints2>
+          <color hex="202020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>79d2fd3d-ac22-4836-85ad-fc2228576106</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.5"/>
+            <point x="6.26666667" y="3.5"/>
+            <point x="6.93333333" y="3.5"/>
+            <point x="7.6" y="3.5"/>
+          </controlPoints2>
+          <color hex="f4f4f4"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>b14f8281-ee3f-4d33-a2a5-43431acf7682</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.6"/>
+            <point x="6.26666667" y="3.6"/>
+            <point x="6.93333333" y="3.6"/>
+            <point x="7.6" y="3.6"/>
+          </controlPoints2>
+          <color hex="e02020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>fd3f1b45-e7ad-48ab-a99a-78cb4c657ca9</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.7"/>
+            <point x="6.26666667" y="3.7"/>
+            <point x="6.93333333" y="3.7"/>
+            <point x="7.6" y="3.7"/>
+          </controlPoints2>
+          <color hex="00a040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+      </components>
+      <createdOn>2026-12-25T00:00:00</createdOn>
+      <blockMode>SEPARATE</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Humbucker Leads (DiMarzio, Tonerider, EMG HZ)</name>
+      <components class="list">
+        <diylc.guitar.HumbuckerPickup>
+          <id>990f76ea-7e1f-4a38-98ff-98add95db393</id>
+          <name>PKP1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <orientation>DEFAULT</orientation>
+          <controlPoint x="0.0" y="0.0"/>
+          <controlPoints>
+            <point x="5.6" y="3.4"/>
+            <point x="5.6" y="3.5"/>
+            <point x="5.6" y="3.6"/>
+            <point x="5.6" y="3.7"/>
+          </controlPoints>
+          <polarity>North</polarity>
+          <color hex="c0c0c0"/>
+          <poleColor hex="759daf"/>
+          <type>PAF</type>
+          <cover>false</cover>
+          <legs>true</legs>
+          <bobinColor1 hex="eae3c6"/>
+          <bobinColor2 hex="000000"/>
+        </diylc.guitar.HumbuckerPickup>
+        <diylc.connectivity.HookupWire>
+          <id>3ac756ed-4440-4313-8084-f33d94ded614</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.4"/>
+            <point x="6.26666667" y="3.4"/>
+            <point x="6.93333333" y="3.4"/>
+            <point x="7.6" y="3.4"/>
+          </controlPoints2>
+          <color hex="e02020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>107c47f5-3de4-4401-b8b4-d121a71cb435</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.5"/>
+            <point x="6.26666667" y="3.5"/>
+            <point x="6.93333333" y="3.5"/>
+            <point x="7.6" y="3.5"/>
+          </controlPoints2>
+          <color hex="202020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>99f4c4c9-e140-40a4-afed-7909319e3dfe</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.6"/>
+            <point x="6.26666667" y="3.6"/>
+            <point x="6.93333333" y="3.6"/>
+            <point x="7.6" y="3.6"/>
+          </controlPoints2>
+          <color hex="f4f4f4"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>7e33b33c-6914-4d53-a0a8-6d4832049888</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.7"/>
+            <point x="6.26666667" y="3.7"/>
+            <point x="6.93333333" y="3.7"/>
+            <point x="7.6" y="3.7"/>
+          </controlPoints2>
+          <color hex="00a040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+      </components>
+      <createdOn>2026-12-25T00:00:00</createdOn>
+      <blockMode>SEPARATE</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Humbucker Leads (Gibson)</name>
+      <components class="list">
+        <diylc.guitar.HumbuckerPickup>
+          <id>81dab651-b78e-4805-8c29-f5775f5f3355</id>
+          <name>PKP1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <orientation>DEFAULT</orientation>
+          <controlPoint x="0.0" y="0.0"/>
+          <controlPoints>
+            <point x="5.6" y="3.4"/>
+            <point x="5.6" y="3.5"/>
+            <point x="5.6" y="3.6"/>
+            <point x="5.6" y="3.7"/>
+          </controlPoints>
+          <polarity>North</polarity>
+          <color hex="c0c0c0"/>
+          <poleColor hex="759daf"/>
+          <type>PAF</type>
+          <cover>false</cover>
+          <legs>true</legs>
+          <bobinColor1 hex="eae3c6"/>
+          <bobinColor2 hex="000000"/>
+        </diylc.guitar.HumbuckerPickup>
+        <diylc.connectivity.HookupWire>
+          <id>a018bd2c-dc1b-460f-801e-f8da4badb761</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.4"/>
+            <point x="6.26666667" y="3.4"/>
+            <point x="6.93333333" y="3.4"/>
+            <point x="7.6" y="3.4"/>
+          </controlPoints2>
+          <color hex="e02020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>0c2814a3-0c43-4912-887b-dda2a69cdbf2</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.5"/>
+            <point x="6.26666667" y="3.5"/>
+            <point x="6.93333333" y="3.5"/>
+            <point x="7.6" y="3.5"/>
+          </controlPoints2>
+          <color hex="f4f4f4"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>d7d29e60-bd38-4b95-be76-f9a2cea2680d</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.6"/>
+            <point x="6.26666667" y="3.6"/>
+            <point x="6.93333333" y="3.6"/>
+            <point x="7.6" y="3.6"/>
+          </controlPoints2>
+          <color hex="00a040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>d6e8b19d-8176-45a4-9572-87a8883bb242</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.7"/>
+            <point x="6.26666667" y="3.7"/>
+            <point x="6.93333333" y="3.7"/>
+            <point x="7.6" y="3.7"/>
+          </controlPoints2>
+          <color hex="202020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+      </components>
+      <createdOn>2026-12-25T00:00:00</createdOn>
+      <blockMode>SEPARATE</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Humbucker Leads (Fender)</name>
+      <components class="list">
+        <diylc.guitar.HumbuckerPickup>
+          <id>cd44c24c-9804-433d-99e5-7a3cfc0c2258</id>
+          <name>PKP1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <orientation>DEFAULT</orientation>
+          <controlPoint x="0.0" y="0.0"/>
+          <controlPoints>
+            <point x="5.6" y="3.4"/>
+            <point x="5.6" y="3.5"/>
+            <point x="5.6" y="3.6"/>
+            <point x="5.6" y="3.7"/>
+          </controlPoints>
+          <polarity>North</polarity>
+          <color hex="c0c0c0"/>
+          <poleColor hex="759daf"/>
+          <type>PAF</type>
+          <cover>false</cover>
+          <legs>true</legs>
+          <bobinColor1 hex="eae3c6"/>
+          <bobinColor2 hex="000000"/>
+        </diylc.guitar.HumbuckerPickup>
+        <diylc.connectivity.HookupWire>
+          <id>6fde0185-9f81-4fdf-b2f5-83cce3d49ed9</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.4"/>
+            <point x="6.26666667" y="3.4"/>
+            <point x="6.93333333" y="3.4"/>
+            <point x="7.6" y="3.4"/>
+          </controlPoints2>
+          <color hex="00a040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>05536a45-219e-4208-bff5-412810ce5650</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.5"/>
+            <point x="6.26666667" y="3.5"/>
+            <point x="6.93333333" y="3.5"/>
+            <point x="7.6" y="3.5"/>
+          </controlPoints2>
+          <color hex="f4f4f4"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>c8f6b718-7202-460e-9c4b-cd2478bf06d5</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.6"/>
+            <point x="6.26666667" y="3.6"/>
+            <point x="6.93333333" y="3.6"/>
+            <point x="7.6" y="3.6"/>
+          </controlPoints2>
+          <color hex="202020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>5eb373ab-ff4b-4d3b-a8d6-eec5d009e783</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.7"/>
+            <point x="6.26666667" y="3.7"/>
+            <point x="6.93333333" y="3.7"/>
+            <point x="7.6" y="3.7"/>
+          </controlPoints2>
+          <color hex="e02020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+      </components>
+      <createdOn>2026-12-25T00:00:00</createdOn>
+      <blockMode>SEPARATE</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Humbucker Leads (Bare Knuckle)</name>
+      <components class="list">
+        <diylc.guitar.HumbuckerPickup>
+          <id>432a6ec7-85d1-44cf-a7cb-b253e5021796</id>
+          <name>PKP1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <orientation>DEFAULT</orientation>
+          <controlPoint x="0.0" y="0.0"/>
+          <controlPoints>
+            <point x="5.6" y="3.4"/>
+            <point x="5.6" y="3.5"/>
+            <point x="5.6" y="3.6"/>
+            <point x="5.6" y="3.7"/>
+          </controlPoints>
+          <polarity>North</polarity>
+          <color hex="c0c0c0"/>
+          <poleColor hex="759daf"/>
+          <type>PAF</type>
+          <cover>false</cover>
+          <legs>true</legs>
+          <bobinColor1 hex="eae3c6"/>
+          <bobinColor2 hex="000000"/>
+        </diylc.guitar.HumbuckerPickup>
+        <diylc.connectivity.HookupWire>
+          <id>d0766348-0244-4c08-9b45-8e22d731d937</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.4"/>
+            <point x="6.26666667" y="3.4"/>
+            <point x="6.93333333" y="3.4"/>
+            <point x="7.6" y="3.4"/>
+          </controlPoints2>
+          <color hex="e02020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>74abccb2-d006-45fb-bd23-d0e6bacb332a</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.5"/>
+            <point x="6.26666667" y="3.5"/>
+            <point x="6.93333333" y="3.5"/>
+            <point x="7.6" y="3.5"/>
+          </controlPoints2>
+          <color hex="00a040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>19676e9f-541e-4665-9233-2a4021c8cd68</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.6"/>
+            <point x="6.26666667" y="3.6"/>
+            <point x="6.93333333" y="3.6"/>
+            <point x="7.6" y="3.6"/>
+          </controlPoints2>
+          <color hex="f4f4f4"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>28a56ccc-72f7-4778-8ff9-33e32103d16a</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.7"/>
+            <point x="6.26666667" y="3.7"/>
+            <point x="6.93333333" y="3.7"/>
+            <point x="7.6" y="3.7"/>
+          </controlPoints2>
+          <color hex="202020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+      </components>
+      <createdOn>2026-12-25T00:00:00</createdOn>
+      <blockMode>SEPARATE</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Humbucker Leads (Fralin)</name>
+      <components class="list">
+        <diylc.guitar.HumbuckerPickup>
+          <id>d540a1b2-dc67-407b-9033-c45d117bb061</id>
+          <name>PKP1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <orientation>DEFAULT</orientation>
+          <controlPoint x="0.0" y="0.0"/>
+          <controlPoints>
+            <point x="5.6" y="3.4"/>
+            <point x="5.6" y="3.5"/>
+            <point x="5.6" y="3.6"/>
+            <point x="5.6" y="3.7"/>
+          </controlPoints>
+          <polarity>North</polarity>
+          <color hex="c0c0c0"/>
+          <poleColor hex="759daf"/>
+          <type>PAF</type>
+          <cover>false</cover>
+          <legs>true</legs>
+          <bobinColor1 hex="eae3c6"/>
+          <bobinColor2 hex="000000"/>
+        </diylc.guitar.HumbuckerPickup>
+        <diylc.connectivity.HookupWire>
+          <id>502e5e4f-6579-4cf7-a790-00114ebe8db2</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.4"/>
+            <point x="6.26666667" y="3.4"/>
+            <point x="6.93333333" y="3.4"/>
+            <point x="7.6" y="3.4"/>
+          </controlPoints2>
+          <color hex="f4f4f4"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>7150d5f0-1353-4f77-b612-4cd1cb63a5e1</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.5"/>
+            <point x="6.26666667" y="3.5"/>
+            <point x="6.93333333" y="3.5"/>
+            <point x="7.6" y="3.5"/>
+          </controlPoints2>
+          <color hex="e02020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>7e4f9084-320b-4263-a3be-095ccff26f87</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.6"/>
+            <point x="6.26666667" y="3.6"/>
+            <point x="6.93333333" y="3.6"/>
+            <point x="7.6" y="3.6"/>
+          </controlPoints2>
+          <color hex="00a040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>4b5d8376-1544-44ea-a7ed-9854e8f70222</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.7"/>
+            <point x="6.26666667" y="3.7"/>
+            <point x="6.93333333" y="3.7"/>
+            <point x="7.6" y="3.7"/>
+          </controlPoints2>
+          <color hex="202020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+      </components>
+      <createdOn>2026-12-25T00:00:00</createdOn>
+      <blockMode>SEPARATE</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Single-Size Humbucker Leads (Seymour Duncan)</name>
+      <components class="list">
+        <diylc.guitar.SingleCoilPickup>
+          <id>5425edc4-1660-4ad3-990d-791b59148377</id>
+          <name>PKP1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <orientation>DEFAULT</orientation>
+          <controlPoint x="0.0" y="0.0"/>
+          <controlPoints>
+            <point x="5.6" y="3.4"/>
+            <point x="5.7" y="3.4"/>
+            <point x="5.8" y="3.4"/>
+            <point x="5.9" y="3.4"/>
+          </controlPoints>
+          <polarity>Humbucking</polarity>
+          <color hex="ffffff"/>
+          <poleColor hex="759daf"/>
+          <baseColor hex="808080"/>
+          <type>Stratocaster</type>
+          <polePieceType>RailHumbucker</polePieceType>
+          <lugColor hex="e0c04c"/>
+        </diylc.guitar.SingleCoilPickup>
+        <diylc.connectivity.HookupWire>
+          <id>75cbf133-8d83-44d8-ae49-f5a5747b1555</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.4"/>
+            <point x="5.6" y="4.06666667"/>
+            <point x="5.6" y="4.73333333"/>
+            <point x="5.6" y="5.4"/>
+          </controlPoints2>
+          <color hex="202020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>9a12a852-a274-4c5a-a323-e6b0bb82bd53</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.7" y="3.4"/>
+            <point x="5.7" y="4.06666667"/>
+            <point x="5.7" y="4.73333333"/>
+            <point x="5.7" y="5.4"/>
+          </controlPoints2>
+          <color hex="f4f4f4"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>aacacda4-1a54-4232-b1a3-ca9c80164958</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.8" y="3.4"/>
+            <point x="5.8" y="4.06666667"/>
+            <point x="5.8" y="4.73333333"/>
+            <point x="5.8" y="5.4"/>
+          </controlPoints2>
+          <color hex="e02020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>1ed4c24e-16f1-438d-bd30-a2d6b0211fe7</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.9" y="3.4"/>
+            <point x="5.9" y="4.06666667"/>
+            <point x="5.9" y="4.73333333"/>
+            <point x="5.9" y="5.4"/>
+          </controlPoints2>
+          <color hex="00a040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+      </components>
+      <createdOn>2026-12-25T00:00:00</createdOn>
+      <blockMode>SEPARATE</blockMode>
+    </org.diylc.common.BuildingBlock>
+    <org.diylc.common.BuildingBlock>
+      <name>Single-Size Humbucker Leads (DiMarzio)</name>
+      <components class="list">
+        <diylc.guitar.SingleCoilPickup>
+          <id>99f0d675-7591-4aa6-a1a9-253a2ee853cf</id>
+          <name>PKP1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <value></value>
+          <orientation>DEFAULT</orientation>
+          <controlPoint x="0.0" y="0.0"/>
+          <controlPoints>
+            <point x="5.6" y="3.4"/>
+            <point x="5.7" y="3.4"/>
+            <point x="5.8" y="3.4"/>
+            <point x="5.9" y="3.4"/>
+          </controlPoints>
+          <polarity>Humbucking</polarity>
+          <color hex="ffffff"/>
+          <poleColor hex="759daf"/>
+          <baseColor hex="808080"/>
+          <type>Stratocaster</type>
+          <polePieceType>RailHumbucker</polePieceType>
+          <lugColor hex="e0c04c"/>
+        </diylc.guitar.SingleCoilPickup>
+        <diylc.connectivity.HookupWire>
+          <id>2ceddbad-8e84-41da-86fb-59df38b5fe90</id>
+          <name>W1</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.6" y="3.4"/>
+            <point x="5.6" y="4.06666667"/>
+            <point x="5.6" y="4.73333333"/>
+            <point x="5.6" y="5.4"/>
+          </controlPoints2>
+          <color hex="e02020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>999b0e43-f77e-4250-9656-a1f27f20100c</id>
+          <name>W2</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.7" y="3.4"/>
+            <point x="5.7" y="4.06666667"/>
+            <point x="5.7" y="4.73333333"/>
+            <point x="5.7" y="5.4"/>
+          </controlPoints2>
+          <color hex="202020"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>4da9a510-1af9-413d-a862-21d56940872f</id>
+          <name>W3</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.8" y="3.4"/>
+            <point x="5.8" y="4.06666667"/>
+            <point x="5.8" y="4.73333333"/>
+            <point x="5.8" y="5.4"/>
+          </controlPoints2>
+          <color hex="f4f4f4"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+        <diylc.connectivity.HookupWire>
+          <id>3bb26efb-8019-4849-ae85-8bfa7b073d18</id>
+          <name>W4</name>
+          <alphaPercent>
+            <value>100</value>
+          </alphaPercent>
+          <controlPoints2>
+            <point x="5.9" y="3.4"/>
+            <point x="5.9" y="4.06666667"/>
+            <point x="5.9" y="4.73333333"/>
+            <point x="5.9" y="5.4"/>
+          </controlPoints2>
+          <color hex="00a040"/>
+          <pointCount>FOUR</pointCount>
+          <style>SOLID</style>
+          <smooth>true</smooth>
+          <lastUpdatePointIndex>3</lastUpdatePointIndex>
+          <gauge>_24</gauge>
+          <striped>false</striped>
+          <stripeColor hex="ffff00"/>
+        </diylc.connectivity.HookupWire>
+      </components>
+      <createdOn>2026-12-25T00:00:00</createdOn>
+      <blockMode>SEPARATE</blockMode>
+    </org.diylc.common.BuildingBlock>
   </list>

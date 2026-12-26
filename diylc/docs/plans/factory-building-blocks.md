@@ -208,6 +208,16 @@ Not in v1, listed in rough order of value:
   connections through strips are checked.
 - Tube socket with a twisted heater pair: not doable as it stands. `Twisted Leads` is one
   conductor drawn as a pair, so a two-wire heater pair cannot be drawn honestly.
+- Pickups with colour-coded leads (done): a 4-conductor humbucker with a 2-inch AWG 24 lead on
+  each coil end in the maker's colour code. The bare ground lead is left out: the pickup has no
+  terminal for it. Full-size: Seymour Duncan, DiMarzio (also
+  Tonerider and EMG HZ), Gibson, Fender, Bare Knuckle, Fralin. Single-size rail humbucker (the
+  single-coil pickup set to 4 leads): Seymour Duncan, DiMarzio. Codes are from Bare Knuckle's
+  conversion chart, which labels every lead by coil end, checked against the Tonerider and
+  guitar-repairs.co.uk charts and DiMarzio's FAQ; Fralin rests on the Bare Knuckle chart alone.
+  Plain single coils and P-90s are left out: two leads whose colours vary by model and year. The
+  stored netlists are empty and catch leads touching each other; the colour on each terminal was
+  checked once with temporary net labels on the free ends.
 - Nothing else queued; Les Paul '50s, HSS Strat and the coil split harness are done (4.2).
 
 ## 5. Gaps in the component library
