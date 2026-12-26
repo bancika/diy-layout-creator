@@ -754,3 +754,6 @@ Place as:|Postavi kao:
 Insert as Separate Components|Ubaci kao odvojene komponente
 Insert as Single Component|Ubaci kao jednu komponentu
 Place as Separate Components by Default|Podrazumevano postavljaj kao odvojene komponente
+Plain|Obična
+Fused|Sa osiguračem
+Fused and Switched|Sa osiguračem i prekidačem

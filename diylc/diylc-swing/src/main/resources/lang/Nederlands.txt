@@ -763,3 +763,6 @@ Place as:|Plaatsen als:
 Insert as Separate Components|Invoegen als afzonderlijke componenten
 Insert as Single Component|Invoegen als één component
 Place as Separate Components by Default|Standaard als afzonderlijke componenten plaatsen
+Plain|Standaard
+Fused|Met zekering
+Fused and Switched|Met zekering en schakelaar

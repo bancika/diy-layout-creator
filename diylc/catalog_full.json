@@ -7872,7 +7872,7 @@
     "namePrefix" : "IEC",
     "description" : "Panel mounted IEC power socket",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The Earth lug is centred on the chamfered side of the outline; with 'Orientation' DEFAULT the Line lug sits 0.3in to its left and the Neutral lug 0.3in to its right, both 0.2in below it, and the mounting holes are 40mm apart on the line halfway between. The other orientations rotate this around the Earth lug" ],
+    "notes" : [ "The Earth lug is centred on the chamfered side of the outline; with 'Orientation' DEFAULT the Line lug sits 0.3in to its left and the Neutral lug 0.3in to its right, both 0.2in below it, and the mounting holes are 40mm apart on the line halfway between. The other orientations rotate this around the Earth lug", "'Type' FUSED adds a fuse drawer on the side away from the Earth lug: the Line lug is the fused one, 0.3in to the right of Earth and 0.7in below it, and the mounting holes are 36mm apart. FUSED_AND_SWITCHED also adds a two-pole rocker below the drawer and snaps into the panel without mounting holes: Line (fused) and Neutral are the switched outputs, 0.2in to the right of Earth and 1.1in and 1.3in below it. The fuse and the switch are wired inside the socket, so no separate fuse holder or power switch is needed" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7896,6 +7896,11 @@
       "type" : "Orientation",
       "possibleValues" : [ "DEFAULT", "_90", "_180", "_270" ],
       "defaultValue" : "DEFAULT"
+    }, {
+      "name" : "Type",
+      "type" : "SocketType",
+      "possibleValues" : [ "PLAIN", "FUSED", "FUSED_AND_SWITCHED" ],
+      "defaultValue" : "PLAIN"
     } ],
     "pinout" : {
       "pins" : [ {

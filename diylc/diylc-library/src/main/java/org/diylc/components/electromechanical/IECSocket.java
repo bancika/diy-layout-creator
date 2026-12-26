@@ -50,6 +50,12 @@ import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
 
 @AiNote("The Earth lug is centred on the chamfered side of the outline; with 'Orientation' DEFAULT the Line lug sits 0.3in to its left and the Neutral lug 0.3in to its right, both 0.2in below it, and the mounting holes are 40mm apart on the line halfway between. The other orientations rotate this around the Earth lug")
+@AiNote("'Type' FUSED adds a fuse drawer on the side away from the Earth lug: the Line lug is the fused one, "
+    + "0.3in to the right of Earth and 0.7in below it, and the mounting holes are 36mm apart. "
+    + "FUSED_AND_SWITCHED also adds a two-pole rocker below the drawer and snaps into the panel without "
+    + "mounting holes: Line (fused) and Neutral are the switched outputs, 0.2in to the right of Earth and "
+    + "1.1in and 1.3in below it. The fuse and the switch are wired inside the socket, so no separate fuse "
+    + "holder or power switch is needed")
 @ComponentDescriptor(name = "IEC Socket", category = "Electro-Mechanical", author = "Branislav Stojkovic",
     description = "Panel mounted IEC power socket", zOrder = IDIYComponent.COMPONENT,
     instanceNamePrefix = "IEC", enableCache = true)
@@ -76,6 +82,36 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   private static Size HOLE_SPACING = new Size(40d, SizeUnit.mm);
   private static Size HOLE_DIAMETER = new Size(3d, SizeUnit.mm);
   
+  // fused, dimensions from the Multicomp Pro JR-101-1F datasheet
+  private static Size FUSED_LINE_SPACING = new Size(0.7d, SizeUnit.in);
+  private static Size FUSED_EARTH_OFFSET = new Size(8.6d, SizeUnit.mm);
+  private static Size FUSED_CUTOUT_LENGTH = new Size(24.3d, SizeUnit.mm);
+  private static Size FUSED_CUTOUT_WIDTH = new Size(16.3d, SizeUnit.mm);
+  private static Size FUSED_CUTOUT_OFFSET = new Size(3d, SizeUnit.mm);
+  private static Size FUSED_BASE_LENGTH = new Size(28d, SizeUnit.mm);
+  private static Size FUSED_BASE_WIDTH = new Size(31d, SizeUnit.mm);
+  private static Size FUSED_LENGTH = new Size(44d, SizeUnit.mm);
+  private static Size FUSED_WIDTH = new Size(33d, SizeUnit.mm);
+  private static Size FUSED_HOLE_SPACING = new Size(36d, SizeUnit.mm);
+  private static Size DRAWER_OFFSET = new Size(21.4d, SizeUnit.mm);
+  private static Size DRAWER_WIDTH = new Size(8.4d, SizeUnit.mm);
+  private static Size DRAWER_TAB_LENGTH = new Size(9.3d, SizeUnit.mm);
+  private static Size DRAWER_TAB_WIDTH = new Size(4.6d, SizeUnit.mm);
+  
+  // fused and switched, dimensions from the Multicomp Pro JR-101-1-FRSG-02 datasheet
+  private static Size SWITCHED_LUG_OFFSET = new Size(0.2d, SizeUnit.in);
+  private static Size SWITCHED_LINE_SPACING = new Size(1.1d, SizeUnit.in);
+  private static Size SWITCHED_NEUTRAL_SPACING = new Size(1.3d, SizeUnit.in);
+  private static Size SWITCHED_EARTH_OFFSET = new Size(15.9d, SizeUnit.mm);
+  private static Size SWITCHED_LENGTH = new Size(30.7d, SizeUnit.mm);
+  private static Size SWITCHED_WIDTH = new Size(50.3d, SizeUnit.mm);
+  private static Size SWITCHED_TAB_LENGTH = new Size(4.8d, SizeUnit.mm);
+  private static Size SWITCH_OFFSET = new Size(32.1d, SizeUnit.mm);
+  private static Size SWITCH_LENGTH = new Size(21.4d, SizeUnit.mm);
+  private static Size SWITCH_WIDTH = new Size(15.3d, SizeUnit.mm);
+  private static Size ROCKER_LENGTH = new Size(15.7d, SizeUnit.mm);
+  private static Size ROCKER_WIDTH = new Size(11.7d, SizeUnit.mm);
+  
   private static Color BODY_COLOR = Color.decode("#555555");
   private static Color BORDER_COLOR = BODY_COLOR.darker();
 
@@ -84,6 +120,7 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   protected String name;
   protected String value;
   private Orientation orientation = Orientation.DEFAULT;
+  private SocketType type = SocketType.PLAIN;
 
   private Color bodyColor = BODY_COLOR;
   private Color borderColor = BORDER_COLOR;
@@ -101,6 +138,21 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
    
     controlPoints[1].setLocation(firstPoint.getX() - hSpacing, firstPoint.getY() + vSpacing);
     controlPoints[2].setLocation(firstPoint.getX() + hSpacing, firstPoint.getY() + vSpacing);
+    
+    if (getType() == SocketType.FUSED) {
+      // the Line pin is bridged to one end of the fuse inside the socket, so the lug to wire is the
+      // other end of the fuse, which is behind the drawer on the Neutral side
+      int lineSpacing = (int) FUSED_LINE_SPACING.convertToPixels();
+      controlPoints[1].setLocation(firstPoint.getX() + hSpacing, firstPoint.getY() + lineSpacing);
+    } else if (getType() == SocketType.FUSED_AND_SWITCHED) {
+      // the fuse and the Neutral pin are wired to the switch inside the socket, so the lugs to wire
+      // are the outputs of its two poles
+      int lugOffset = (int) Math.round(SWITCHED_LUG_OFFSET.convertToPixels());
+      int lineSpacing = (int) Math.round(SWITCHED_LINE_SPACING.convertToPixels());
+      int neutralSpacing = (int) Math.round(SWITCHED_NEUTRAL_SPACING.convertToPixels());
+      controlPoints[1].setLocation(firstPoint.getX() + lugOffset, firstPoint.getY() + lineSpacing);
+      controlPoints[2].setLocation(firstPoint.getX() + lugOffset, firstPoint.getY() + neutralSpacing);
+    }
     
     if (orientation != Orientation.DEFAULT) {
       double theta = 0;
@@ -199,6 +251,21 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
     body = null;
   }
   
+  @EditableProperty
+  public SocketType getType() {
+    if (type == null) {
+      type = SocketType.PLAIN;
+    }
+    return type;
+  }
+
+  public void setType(SocketType type) {
+    this.type = type;
+    updateControlPoints();
+    // Reset body shape.
+    body = null;
+  }
+  
   @Override
   public void draw(Graphics2D g2d, ComponentState componentState, DrawingContext context) {
     if (checkPointsClipped(g2d.getClip())) {
@@ -263,62 +330,102 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
       Point2D firstPoint = controlPoints[0];
       int vSpacing = (int) VERTICAL_SPACING.convertToPixels();
       
-      double cutoutRadius;
+      double x = firstPoint.getX();
+      double centerY;
+      double cutoutTop;
       double cutoutLength;
       double cutoutWidth;
-      double cutoutSlant;
-      double baseLength;
-      double baseWidth = SIMPLE_BASE_WIDTH.convertToPixels();;
-      double baseRadius;
-      double length;
-      double outerRadius;
-      double holeDiameter = HOLE_DIAMETER.convertToPixels();
-      double holeSpacing = HOLE_SPACING.convertToPixels();
+      double cutoutRadius = SIMPLE_CUTOUT_RADIUS.convertToPixels();
+      double cutoutSlant = SIMPLE_CUTOUT_SLANT.convertToPixels();
+      double baseRadius = SIMPLE_BASE_RADIUS.convertToPixels();
       
-      body = new Area[3];
-           
-      cutoutRadius = SIMPLE_CUTOUT_RADIUS.convertToPixels();
-      baseRadius = SIMPLE_BASE_RADIUS.convertToPixels();
-      cutoutLength = SIMPLE_CUTOUT_LENGTH.convertToPixels();
-      cutoutWidth = SIMPLE_CUTOUT_WIDTH.convertToPixels();
-      cutoutSlant = SIMPLE_CUTOUT_SLANT.convertToPixels();
-      baseLength = SIMPLE_BASE_LENGTH.convertToPixels();
-      length = SIMPLE_LENGTH.convertToPixels();
-      outerRadius = SIMPLE_OUTER_RADIUS.convertToPixels();
+      body = new Area[6];
       
-      Point[] outerPoints = new Point[] {
-          new Point((int) Math.round(firstPoint.getX()), (int) Math.round(firstPoint.getY() + vSpacing / 2 - baseWidth / 2)),
-          new Point((int) Math.round(firstPoint.getX() + baseLength / 2), (int) Math.round(firstPoint.getY() + vSpacing / 2 - baseWidth / 2)),
-          new Point((int) Math.round(firstPoint.getX() + length / 2), (int) Math.round(firstPoint.getY() + vSpacing / 2)),
-          new Point((int) Math.round(firstPoint.getX() + baseLength / 2), (int) Math.round(firstPoint.getY() + vSpacing / 2 + baseWidth / 2)),
-          new Point((int) Math.round(firstPoint.getX() - baseLength / 2), (int) Math.round(firstPoint.getY() + vSpacing / 2 + baseWidth / 2)),
-          new Point((int) Math.round(firstPoint.getX() - length / 2), (int) Math.round(firstPoint.getY() + vSpacing / 2)),
-          new Point((int) Math.round(firstPoint.getX() - baseLength / 2), (int) Math.round(firstPoint.getY() + vSpacing / 2 - baseWidth / 2)),
-      };
-      
-      double[] outerRadiuses = new double[] {
-        baseRadius / 2,
-        outerRadius,
-        baseRadius / 2, 
-        baseRadius / 2,
-        outerRadius,
-        baseRadius / 2
-      };
-      
-      body[0] = new Area(new RoundedPolygon(outerPoints, outerRadiuses));
-      body[0].subtract(new Area(new Ellipse2D.Double(firstPoint.getX() - holeSpacing / 2 - holeDiameter / 2, firstPoint.getY() + vSpacing / 2 - holeDiameter / 2, holeDiameter, holeDiameter)));
-      body[0].subtract(new Area(new Ellipse2D.Double(firstPoint.getX() + holeSpacing / 2 - holeDiameter / 2, firstPoint.getY() + vSpacing / 2 - holeDiameter / 2, holeDiameter, holeDiameter)));
-      
-      body[1] = new Area(new RoundRectangle2D.Double(firstPoint.getX() - baseLength / 2, firstPoint.getY() + vSpacing / 2 - baseWidth / 2, baseLength, baseWidth, baseRadius, baseRadius));
+      if (getType() == SocketType.FUSED_AND_SWITCHED) {
+        centerY = firstPoint.getY() + SWITCHED_EARTH_OFFSET.convertToPixels();
+        double length = SWITCHED_LENGTH.convertToPixels();
+        double width = SWITCHED_WIDTH.convertToPixels();
+        double top = centerY - width / 2;
+        cutoutLength = FUSED_CUTOUT_LENGTH.convertToPixels();
+        cutoutWidth = FUSED_CUTOUT_WIDTH.convertToPixels();
+        cutoutTop = top + FUSED_CUTOUT_OFFSET.convertToPixels();
+        
+        body[0] = new Area(new RoundRectangle2D.Double(x - length / 2, top, length, width, 2 * baseRadius, 2 * baseRadius));
+        body[3] = createDrawer(x, top + DRAWER_OFFSET.convertToPixels(), SWITCHED_TAB_LENGTH.convertToPixels());
+        
+        double switchLength = SWITCH_LENGTH.convertToPixels();
+        double switchWidth = SWITCH_WIDTH.convertToPixels();
+        double switchTop = top + SWITCH_OFFSET.convertToPixels();
+        double rockerLength = ROCKER_LENGTH.convertToPixels();
+        double rockerWidth = ROCKER_WIDTH.convertToPixels();
+        body[4] = new Area(new Rectangle2D.Double(x - switchLength / 2, switchTop, switchLength, switchWidth));
+        body[5] = new Area(new Rectangle2D.Double(x - rockerLength / 2, switchTop + (switchWidth - rockerWidth) / 2, rockerLength, rockerWidth));
+      } else {
+        double baseLength;
+        double baseWidth;
+        double flangeWidth;
+        double length;
+        double holeSpacing;
+        double holeDiameter = HOLE_DIAMETER.convertToPixels();
+        double outerRadius = SIMPLE_OUTER_RADIUS.convertToPixels();
+        
+        if (getType() == SocketType.FUSED) {
+          centerY = firstPoint.getY() + FUSED_EARTH_OFFSET.convertToPixels();
+          cutoutLength = FUSED_CUTOUT_LENGTH.convertToPixels();
+          cutoutWidth = FUSED_CUTOUT_WIDTH.convertToPixels();
+          baseLength = FUSED_BASE_LENGTH.convertToPixels();
+          baseWidth = FUSED_BASE_WIDTH.convertToPixels();
+          flangeWidth = FUSED_WIDTH.convertToPixels();
+          length = FUSED_LENGTH.convertToPixels();
+          holeSpacing = FUSED_HOLE_SPACING.convertToPixels();
+          cutoutTop = centerY - flangeWidth / 2 + FUSED_CUTOUT_OFFSET.convertToPixels();
+          body[3] = createDrawer(x, centerY - flangeWidth / 2 + DRAWER_OFFSET.convertToPixels(), DRAWER_TAB_LENGTH.convertToPixels());
+        } else {
+          centerY = firstPoint.getY() + vSpacing / 2;
+          cutoutLength = SIMPLE_CUTOUT_LENGTH.convertToPixels();
+          cutoutWidth = SIMPLE_CUTOUT_WIDTH.convertToPixels();
+          baseLength = SIMPLE_BASE_LENGTH.convertToPixels();
+          baseWidth = SIMPLE_BASE_WIDTH.convertToPixels();
+          flangeWidth = baseWidth;
+          length = SIMPLE_LENGTH.convertToPixels();
+          holeSpacing = HOLE_SPACING.convertToPixels();
+          cutoutTop = centerY - cutoutWidth / 2;
+        }
+        
+        Point[] outerPoints = new Point[] {
+            new Point((int) Math.round(x), (int) Math.round(centerY - flangeWidth / 2)),
+            new Point((int) Math.round(x + baseLength / 2), (int) Math.round(centerY - flangeWidth / 2)),
+            new Point((int) Math.round(x + length / 2), (int) Math.round(centerY)),
+            new Point((int) Math.round(x + baseLength / 2), (int) Math.round(centerY + flangeWidth / 2)),
+            new Point((int) Math.round(x - baseLength / 2), (int) Math.round(centerY + flangeWidth / 2)),
+            new Point((int) Math.round(x - length / 2), (int) Math.round(centerY)),
+            new Point((int) Math.round(x - baseLength / 2), (int) Math.round(centerY - flangeWidth / 2)),
+        };
+        
+        double[] outerRadiuses = new double[] {
+          baseRadius / 2,
+          outerRadius,
+          baseRadius / 2, 
+          baseRadius / 2,
+          outerRadius,
+          baseRadius / 2
+        };
+        
+        body[0] = new Area(new RoundedPolygon(outerPoints, outerRadiuses));
+        body[0].subtract(new Area(new Ellipse2D.Double(x - holeSpacing / 2 - holeDiameter / 2, centerY - holeDiameter / 2, holeDiameter, holeDiameter)));
+        body[0].subtract(new Area(new Ellipse2D.Double(x + holeSpacing / 2 - holeDiameter / 2, centerY - holeDiameter / 2, holeDiameter, holeDiameter)));
+        
+        body[1] = new Area(new RoundRectangle2D.Double(x - baseLength / 2, centerY - baseWidth / 2, baseLength, baseWidth, baseRadius, baseRadius));
+      }
       
       Point2D[] cutoutPoints = new Point2D[] {
-          new Point2D.Double(firstPoint.getX(), firstPoint.getY() + vSpacing / 2 - cutoutWidth / 2),
-          new Point2D.Double(firstPoint.getX() + cutoutLength / 2 - cutoutSlant, (int) Math.round(firstPoint.getY() + vSpacing / 2 - cutoutWidth / 2)),
-          new Point2D.Double(firstPoint.getX() + cutoutLength / 2, firstPoint.getY() + vSpacing / 2 - cutoutWidth / 2 + cutoutSlant),
-          new Point2D.Double(firstPoint.getX() + cutoutLength / 2, firstPoint.getY() + vSpacing / 2 + cutoutWidth / 2),
-          new Point2D.Double(firstPoint.getX() - cutoutLength / 2, firstPoint.getY() + vSpacing / 2 + cutoutWidth / 2),
-          new Point2D.Double(firstPoint.getX() - cutoutLength / 2, firstPoint.getY() + vSpacing / 2 - cutoutWidth / 2 + cutoutSlant),
-          new Point2D.Double(firstPoint.getX() - cutoutLength / 2 + cutoutSlant, firstPoint.getY() + vSpacing / 2 - cutoutWidth / 2),
+          new Point2D.Double(x, cutoutTop),
+          new Point2D.Double(x + cutoutLength / 2 - cutoutSlant, (int) Math.round(cutoutTop)),
+          new Point2D.Double(x + cutoutLength / 2, cutoutTop + cutoutSlant),
+          new Point2D.Double(x + cutoutLength / 2, cutoutTop + cutoutWidth),
+          new Point2D.Double(x - cutoutLength / 2, cutoutTop + cutoutWidth),
+          new Point2D.Double(x - cutoutLength / 2, cutoutTop + cutoutSlant),
+          new Point2D.Double(x - cutoutLength / 2 + cutoutSlant, cutoutTop),
       };
       
       double[] cutoutRadiuses = new double[] {
@@ -326,6 +433,10 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
       };
       
       body[2] = new Area(new RoundedPolygon(cutoutPoints, cutoutRadiuses));
+      
+      if (body[3] != null) {
+        body[2].subtract(body[3]);
+      }
       
       if (orientation != Orientation.DEFAULT) {
         double theta = 0;
@@ -347,6 +458,16 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
       }     
     }
     return body;
+  }
+
+  private Area createDrawer(double x, double top, double tabLength) {
+    double length = FUSED_CUTOUT_LENGTH.convertToPixels();
+    double width = DRAWER_WIDTH.convertToPixels();
+    double tabWidth = DRAWER_TAB_WIDTH.convertToPixels();
+    Area drawer = new Area(new Rectangle2D.Double(x - length / 2, top, length, width));
+    // the tab used to pull the drawer out reaches into the socket
+    drawer.add(new Area(new Rectangle2D.Double(x - tabLength / 2, top - tabWidth, tabLength, tabWidth + 1)));
+    return drawer;
   }
 
   @Override
@@ -414,5 +535,21 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   @Override
   public Integer getFontSizeOverride() {
     return super.getFontSizeOverride();
+  }
+
+  public static enum SocketType {
+
+    PLAIN("Plain"), FUSED("Fused"), FUSED_AND_SWITCHED("Fused and Switched");
+
+    private final String title;
+
+    private SocketType(String title) {
+      this.title = title;
+    }
+
+    @Override
+    public String toString() {
+      return title;
+    }
   }
 }

@@ -756,3 +756,6 @@ Place as:|इस रूप में रखें:
 Insert as Separate Components|अलग-अलग घटकों के रूप में डालें
 Insert as Single Component|एकल घटक के रूप में डालें
 Place as Separate Components by Default|डिफ़ॉल्ट रूप से अलग-अलग घटकों के रूप में रखें
+Plain|साधारण
+Fused|फ्यूज के साथ
+Fused and Switched|फ्यूज और स्विच के साथ

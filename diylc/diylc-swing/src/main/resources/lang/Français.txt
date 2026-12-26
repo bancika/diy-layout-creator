@@ -757,3 +757,6 @@ Place as:|Placer comme :
 Insert as Separate Components|Insérer comme composants séparés
 Insert as Single Component|Insérer comme composant unique
 Place as Separate Components by Default|Placer comme composants séparés par défaut
+Plain|Simple
+Fused|Avec fusible
+Fused and Switched|Avec fusible et interrupteur

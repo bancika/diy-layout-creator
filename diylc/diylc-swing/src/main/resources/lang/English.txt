@@ -755,3 +755,6 @@ Place as:
 Insert as Separate Components
 Insert as Single Component
 Place as Separate Components by Default
+Plain
+Fused
+Fused and Switched

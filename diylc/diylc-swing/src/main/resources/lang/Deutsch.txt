@@ -762,3 +762,6 @@ Place as:|Einfügen als:
 Insert as Separate Components|Als separate Komponenten einfügen
 Insert as Single Component|Als einzelne Komponente einfügen
 Place as Separate Components by Default|Standardmäßig als separate Komponenten einfügen
+Plain|Einfach
+Fused|Mit Sicherung
+Fused and Switched|Mit Sicherung und Schalter

@@ -756,3 +756,6 @@ Place as:|放置为：
 Insert as Separate Components|作为独立元件插入
 Insert as Single Component|作为单个元件插入
 Place as Separate Components by Default|默认作为独立元件放置
+Plain|普通
+Fused|带保险丝
+Fused and Switched|带保险丝和开关
