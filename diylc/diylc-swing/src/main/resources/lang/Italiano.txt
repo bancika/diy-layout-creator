@@ -762,3 +762,4 @@ Place as Separate Components by Default|Inserisci come componenti separati per i
 Plain|Semplice
 Fused|Con fusibile
 Fused and Switched|Con fusibile e interruttore
+Front|Fronte

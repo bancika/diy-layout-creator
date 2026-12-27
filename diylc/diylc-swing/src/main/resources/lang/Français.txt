@@ -760,3 +760,4 @@ Place as Separate Components by Default|Placer comme composants séparés par d�
 Plain|Simple
 Fused|Avec fusible
 Fused and Switched|Avec fusible et interrupteur
+Front|Avant

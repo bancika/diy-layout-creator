@@ -761,3 +761,4 @@ Place as Separate Components by Default|Colocar como componentes separados por p
 Plain|Simples
 Fused|Com fusível
 Fused and Switched|Com fusível e interruptor
+Front|Frente

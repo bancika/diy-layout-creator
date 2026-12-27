@@ -850,6 +850,10 @@
 					<description>'IEC Socket' has a 'Type' property with two new types: with a built-in fuse, where the Line lug is the fused one, and with a fuse and a power switch, where Line and Neutral are the switched lugs</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>'IEC Socket' has a 'View' property; 'Top' shows the installed socket as seen when looking down into the chassis, with its depth and the lugs pointing inside</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Building blocks are kept as .diy files in the 'blocks' folder of the DIYLC user folder, where they can be opened, edited, copied and shared like any other project; blocks saved by earlier versions are moved there on the first start</description>
 				</org.diylc.appframework.update.Change>

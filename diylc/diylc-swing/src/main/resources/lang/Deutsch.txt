@@ -765,3 +765,4 @@ Place as Separate Components by Default|Standardmäßig als separate Komponenten
 Plain|Einfach
 Fused|Mit Sicherung
 Fused and Switched|Mit Sicherung und Schalter
+Front|Vorne

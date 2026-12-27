@@ -7872,7 +7872,7 @@
     "namePrefix" : "IEC",
     "description" : "Panel mounted IEC power socket",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The Earth lug is centred on the chamfered side of the outline; with 'Orientation' DEFAULT the Line lug sits 0.3in to its left and the Neutral lug 0.3in to its right, both 0.2in below it, and the mounting holes are 40mm apart on the line halfway between. The other orientations rotate this around the Earth lug", "'Type' FUSED adds a fuse drawer on the side away from the Earth lug: the Line lug is the fused one, 0.3in to the right of Earth and 0.7in below it, and the mounting holes are 36mm apart. FUSED_AND_SWITCHED also adds a two-pole rocker below the drawer and snaps into the panel without mounting holes: Line (fused) and Neutral are the switched outputs, 0.2in to the right of Earth and 1.1in and 1.3in below it. The fuse and the switch are wired inside the socket, so no separate fuse holder or power switch is needed" ],
+    "notes" : [ "The Earth lug is centred on the chamfered side of the outline; with 'Orientation' DEFAULT the Line lug sits 0.3in to its left and the Neutral lug 0.3in to its right, both 0.2in below it, and the mounting holes are 40mm apart on the line halfway between. The other orientations rotate this around the Earth lug", "'Type' FUSED adds a fuse drawer on the side away from the Earth lug: the Line lug is the fused one, 0.3in to the right of Earth and 0.7in below it, and the mounting holes are 36mm apart. FUSED_AND_SWITCHED also adds a two-pole rocker below the drawer and snaps into the panel without mounting holes: Line (fused) and Neutral are the switched outputs, 0.2in to the right of Earth and 1.1in and 1.3in below it. The fuse and the switch are wired inside the socket, so no separate fuse holder or power switch is needed", "'View' TOP looks down into the chassis with the socket installed, which suits layouts of the inside of a chassis; FRONT, the default and what the notes above describe, suits panel layouts. In TOP the lugs are the same for every 'Type': with 'Orientation' DEFAULT the panel is above the lugs, Neutral is 0.3in to the left of Earth and Line 0.3in to its right, all in one row" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7901,6 +7901,11 @@
       "type" : "SocketType",
       "possibleValues" : [ "PLAIN", "FUSED", "FUSED_AND_SWITCHED" ],
       "defaultValue" : "PLAIN"
+    }, {
+      "name" : "View",
+      "type" : "View",
+      "possibleValues" : [ "FRONT", "TOP" ],
+      "defaultValue" : "FRONT"
     } ],
     "pinout" : {
       "pins" : [ {

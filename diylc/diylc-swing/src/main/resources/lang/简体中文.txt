@@ -759,3 +759,4 @@ Place as Separate Components by Default|默认作为独立元件放置
 Plain|普通
 Fused|带保险丝
 Fused and Switched|带保险丝和开关
+Front|正面

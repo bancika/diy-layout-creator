@@ -757,3 +757,4 @@ Place as Separate Components by Default|Podrazumevano postavljaj kao odvojene ko
 Plain|Obična
 Fused|Sa osiguračem
 Fused and Switched|Sa osiguračem i prekidačem
+Front|Prednja strana

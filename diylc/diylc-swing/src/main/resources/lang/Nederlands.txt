@@ -766,3 +766,4 @@ Place as Separate Components by Default|Standaard als afzonderlijke componenten 
 Plain|Standaard
 Fused|Met zekering
 Fused and Switched|Met zekering en schakelaar
+Front|Voorkant
