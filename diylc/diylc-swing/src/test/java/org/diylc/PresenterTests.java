@@ -34,6 +34,8 @@ import org.diylc.core.BoardUndersideDisplay;
 import org.diylc.core.IBoard;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Template;
+import org.diylc.core.measures.Size;
+import org.diylc.core.measures.SizeUnit;
 import org.diylc.presenter.CanvasGeometry;
 import org.diylc.presenter.Presenter;
 import org.diylc.presenter.UndersideMirror;
@@ -544,6 +546,40 @@ public class PresenterTests extends TestBase {
     IDIYComponent<?> resistor = presenter.getCurrentProject().getComponents().get(0);
     Assert.assertEquals(resistor.getControlPoint(0).getX(), resistor.getControlPoint(1).getX());
     Assert.assertTrue(resistor.getControlPoint(1).getY() > resistor.getControlPoint(0).getY());
+  }
+
+  @Test
+  public void testMovingCommonNodeMovesStuckLead() {
+    assertStuckPointFollows(true);
+  }
+
+  @Test
+  public void testMovingStuckComponentMovesCommonNode() {
+    assertStuckPointFollows(false);
+  }
+
+  private void assertStuckPointFollows(boolean moveCommonNode) {
+    instantiateTwoClick("Passive", "Resistor", new Point(1000, 1000), new Point(1200, 1000));
+    instantiateOneClick("Misc", "Common Node", new Point(1000, 1000));
+    IDIYComponent<?> resistor = null;
+    IDIYComponent<?> commonNode = null;
+    for (IDIYComponent<?> c : presenter.getCurrentProject().getComponents()) {
+      if (c instanceof Resistor) {
+        resistor = c;
+      } else {
+        commonNode = c;
+      }
+    }
+    commonNode.setControlPoint(resistor.getControlPoint(0), 0);
+    IDIYComponent<?> moved = moveCommonNode ? commonNode : resistor;
+    IDIYComponent<?> following = moveCommonNode ? resistor : commonNode;
+    double startY = following.getControlPoint(0).getY();
+
+    presenter.setSelection(List.of(moved), false);
+    presenter.nudgeSelection(new Size(0d, SizeUnit.in), new Size(1d, SizeUnit.in), true);
+
+    Assert.assertTrue(moved.getControlPoint(0).getY() > startY);
+    Assert.assertEquals(moved.getControlPoint(0).getY(), following.getControlPoint(0).getY(), 0.01);
   }
 
 //  @Test

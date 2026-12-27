@@ -188,7 +188,7 @@ public class CommonNode extends AbstractComponent<String> implements ICommonNode
 
   @Override
   public boolean isControlPointSticky(int index) {
-    return false;
+    return true;
   }
 
   @Override
