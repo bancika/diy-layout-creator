@@ -26,7 +26,7 @@ import java.awt.Composite;
 import java.awt.Graphics2D;
 
 import org.diylc.common.ObjectCache;
-import org.diylc.components.transform.SimpleComponentTransformer;
+import org.diylc.components.transform.ShapeWithDimensionsTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
@@ -43,7 +43,7 @@ import org.diylc.core.measures.SizeUnit;
 @ComponentDescriptor(name = "Rectangle", author = "Branislav Stojkovic", category = "Shapes",
     instanceNamePrefix = "RECT", description = "Rectangular area, with or without rounded edges",
     zOrder = IDIYComponent.COMPONENT, flexibleZOrder = true, bomPolicy = BomPolicy.NEVER_SHOW,
-    transformer = SimpleComponentTransformer.class)
+    transformer = ShapeWithDimensionsTransformer.class)
 public class Rectangle extends AbstractShapeWithDimensions {
 
   private static final long serialVersionUID = 1L;

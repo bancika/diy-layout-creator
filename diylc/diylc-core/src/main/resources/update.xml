@@ -917,6 +917,10 @@
 					<changeType>BUG_FIX</changeType>
 					<description>Rotating a board with 'Dimension Mode' set to 'Explicit Dimensions' turns it; it only moved before and kept its length and width</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Rotating a 'Rectangle' or 'Ellipse' with 'Dimension Mode' set to 'Explicit Dimensions' swaps its 'Explicit Length' and 'Explicit Width'; they stayed as they were, so editing one afterwards turned the shape back</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>
