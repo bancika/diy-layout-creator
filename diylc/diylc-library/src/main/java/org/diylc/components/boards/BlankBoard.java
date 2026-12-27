@@ -28,7 +28,7 @@ import java.awt.Shape;
 import java.awt.geom.Point2D;
 
 import org.diylc.common.ObjectCache;
-import org.diylc.components.transform.SimpleComponentTransformer;
+import org.diylc.components.transform.AbstractBoardTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
@@ -49,7 +49,7 @@ import org.diylc.core.annotations.EditableProperty;
     + "out")
 @ComponentDescriptor(name = "Blank Board", category = "Boards", author = "Branislav Stojkovic",
         zOrder = IDIYComponent.BOARD, instanceNamePrefix = "Board", description = "Blank circuit board",
-        bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME, transformer = SimpleComponentTransformer.class)
+        bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME, transformer = AbstractBoardTransformer.class)
 public class BlankBoard extends AbstractBoard {
 
   private static final long serialVersionUID = 1L;

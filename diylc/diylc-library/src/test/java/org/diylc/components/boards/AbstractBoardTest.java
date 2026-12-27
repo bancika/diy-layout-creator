@@ -24,10 +24,13 @@ package org.diylc.components.boards;
 import static org.junit.Assert.assertEquals;
 
 import java.awt.geom.Point2D;
+import java.awt.geom.Rectangle2D;
 
 import org.junit.Test;
 
+import org.diylc.common.IComponentTransformer;
 import org.diylc.components.boards.AbstractBoard.BoardSizingMode;
+import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 
@@ -66,6 +69,33 @@ public class AbstractBoardTest {
     board.setMode(BoardSizingMode.Explicit);
 
     assertSecondPoint(board, before.getX(), before.getY());
+  }
+
+  @Test
+  public void rotationTurnsABoardOfExplicitSize() throws Exception {
+    for (AbstractBoard board : new AbstractBoard[] {new BlankBoard(), new PerfBoard(),
+        new MarshallPerfBoard(), new EyeletBoard(), new VeroBoard(), new TriPadBoard()}) {
+      IComponentTransformer transformer = board.getClass().getAnnotation(ComponentDescriptor.class)
+          .transformer().getDeclaredConstructor().newInstance();
+      for (int direction : new int[] {1, -1}) {
+        board.setMode(BoardSizingMode.Explicit);
+        board.setLength(LENGTH);
+        board.setWidth(WIDTH);
+        Rectangle2D before = board.getBoardRectangle();
+        Point2D center = new Point2D.Double(before.getCenterX(), before.getCenterY());
+
+        transformer.rotate(board, center, direction);
+
+        String name = board.getClass().getSimpleName();
+        Rectangle2D after = board.getBoardRectangle();
+        assertEquals(name, WIDTH, board.getLength());
+        assertEquals(name, LENGTH, board.getWidth());
+        assertEquals(name, before.getHeight(), after.getWidth(), 0.0001);
+        assertEquals(name, before.getWidth(), after.getHeight(), 0.0001);
+        assertEquals(name, center.getX(), after.getCenterX(), 0.0001);
+        assertEquals(name, center.getY(), after.getCenterY(), 0.0001);
+      }
+    }
   }
 
   private static BlankBoard boardAt(double x, double y) {

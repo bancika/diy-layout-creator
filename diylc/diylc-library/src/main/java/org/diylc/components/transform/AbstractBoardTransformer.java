@@ -4,9 +4,11 @@ import java.awt.geom.Point2D;
 
 import org.diylc.common.IComponentTransformer;
 import org.diylc.components.boards.AbstractBoard;
+import org.diylc.components.boards.AbstractBoard.BoardSizingMode;
 import org.diylc.components.boards.AbstractBoard.CoordinateOrigin;
 import org.diylc.components.transform.SimpleComponentTransformer;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.measures.Size;
 
 public class AbstractBoardTransformer extends SimpleComponentTransformer {
   
@@ -15,6 +17,13 @@ public class AbstractBoardTransformer extends SimpleComponentTransformer {
     super.rotate(component, center, direction);
     
     AbstractBoard board = (AbstractBoard)component;
+    // in the other mode the dimensions follow the control points
+    if (board.getMode() == BoardSizingMode.Explicit) {
+      Size length = board.getLength();
+      board.setLength(board.getWidth());
+      board.setWidth(length);
+    }
+    
     CoordinateOrigin origin = board.getCoordinateOrigin();
     
     if (direction == IComponentTransformer.CLOCKWISE) {
