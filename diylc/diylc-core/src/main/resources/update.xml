@@ -921,6 +921,10 @@
 					<changeType>BUG_FIX</changeType>
 					<description>Rotating a 'Rectangle' or 'Ellipse' with 'Dimension Mode' set to 'Explicit Dimensions' swaps its 'Explicit Length' and 'Explicit Width'; they stayed as they were, so editing one afterwards turned the shape back</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Escape drops the component that is about to be placed right after it is picked from the toolbox or the component tree; it only worked once the canvas had been clicked</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>

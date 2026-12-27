@@ -149,7 +149,8 @@ public class CanvasPanel extends JComponent implements Autoscroll {
     getInputMap(JComponent.WHEN_FOCUSED)
         .put(KeyStroke.getKeyStroke(KeyEvent.VK_BACK_QUOTE, 0), "repeatLast");
 
-    getInputMap(JComponent.WHEN_FOCUSED)
+    // picking a component leaves the focus in the toolbox or the tree, not on the canvas
+    getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
         .put(KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), "clearSlot");
 
     getInputMap(JComponent.WHEN_FOCUSED)
