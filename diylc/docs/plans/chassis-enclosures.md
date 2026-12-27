@@ -14,6 +14,9 @@ component that draws either one panel or an exploded view of the whole box.
   With `Height` > 0 the sides are unfolded around it (front above, back below, left and right to
   the sides; never the bottom), per `Sides`: `All`, `Front and Back` or `None`, set `Spacing`
   (default 0, edge to edge) apart from the top.
+- `Dimension Mode` works as on boards: `Opposing Points` (the default, also for old files) sizes the
+  top panel by its corners; `Explicit Dimensions` by `Explicit Length` (X) and `Explicit Width` (Y),
+  with the corners hidden. Rotation swaps the two (`ChassisPanelTransformer`).
 - A new enclosure is an upright 125B with all sides, square corners and no spacing (`DEFAULT_*`
   constants; the size matches its datasheet row).
   Old files are unaffected: XStream runs no constructor or initializer, so their saved size,

@@ -27,9 +27,12 @@ import java.awt.Graphics2D;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
 
+import org.diylc.appframework.miscutils.ConfigurationManager;
+import org.diylc.common.IPlugInPort;
 import org.diylc.common.ObjectCache;
 import org.diylc.components.AbstractTransparentComponent;
-import org.diylc.components.transform.SimpleComponentTransformer;
+import org.diylc.components.boards.AbstractBoard.BoardSizingMode;
+import org.diylc.components.transform.ChassisPanelTransformer;
 import org.diylc.core.ComponentState;
 import org.diylc.core.DrawingContext;
 import org.diylc.core.IDIYComponent;
@@ -40,6 +43,7 @@ import org.diylc.core.annotations.AiNote.Scope;
 import org.diylc.core.annotations.BomPolicy;
 import org.diylc.core.annotations.ComponentDescriptor;
 import org.diylc.core.annotations.EditableProperty;
+import org.diylc.core.annotations.RequiredPositiveNonZeroMeasureValidator;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.utils.Constants;
@@ -53,13 +57,14 @@ import org.diylc.utils.Constants;
     + "drawn. The Drill Plan export mirrors an enclosure drawn From Inside, so that the template "
     + "fits the outside face")
 @AiNote("The two control points are opposite corners of the enclosure's top panel. With 'Height' above zero the sides are unfolded around it as an exploded view, each as tall as 'Height' and set 'Spacing' apart from it: the front against the top panel's upper edge, the back against its lower edge and, when 'Sides' is All, the left and right sides against its left and right edges. The bottom is never drawn. With 'Sides' set to None, or 'Height' at zero, it is a single flat panel of any size, such as one side of a chassis drawn on its own")
+@AiNote("Use 'Explicit' value for 'Dimension Mode' when the size of the top panel is known and no datasheet model has it. The first control point then places its top-left corner, 'Explicit Length' is its horizontal size and 'Explicit Width' the vertical one")
 @AiNote("The enclosure is not conductive in the netlist: jacks, pots and lugs drawn on it are not joined through it, so chassis ground points must be connected explicitly")
 @AiNote("A datasheet model is a Hammond enclosure part number such as 1590BB, 1550B or 1444-32, or a generic size such as 125B, and is stored as 'Value'; it sets the top panel to the enclosure's length and width, upright for pedal-sized die-cast boxes up to 125 mm long and horizontal for bigger boxes and amplifier chassis and 'Height' to its wall height. 125B is a generic size sold by several makers; its Hammond equivalent is 1590N1")
 @ComponentDescriptor(name = "Enclosure", author = "Branislav Stojkovic", category = "Hardware",
     instanceNamePrefix = "ENC",
     description = "Top panel of an enclosure or chassis, optionally with its sides unfolded",
     zOrder = IDIYComponent.CHASSIS, bomPolicy = BomPolicy.SHOW_ONLY_TYPE_NAME, autoEdit = false,
-    transformer = SimpleComponentTransformer.class, enableDatasheet = true,
+    transformer = ChassisPanelTransformer.class, enableDatasheet = true,
     datasheetCreationStepCount = 2, datasheetModelColumn = 1)
 public class ChassisPanel extends AbstractTransparentComponent<String>
     implements IDatasheetSupport {
@@ -93,6 +98,9 @@ public class ChassisPanel extends AbstractTransparentComponent<String>
   private Sides sides = Sides.ALL;
   private Size spacing = DEFAULT_SPACING;
   private View view = View.INSIDE;
+  private Size length;
+  private Size width;
+  private BoardSizingMode mode = BoardSizingMode.TwoPoints;
 
   public ChassisPanel() {
     updateCorners();
@@ -110,6 +118,8 @@ public class ChassisPanel extends AbstractTransparentComponent<String>
   @Override
   public void applyModel(String[] model) {
     setValue(model[1]);
+    setLength(Size.parseSize(model[2]));
+    setWidth(Size.parseSize(model[3]));
     setHeight(Size.parseSize(model[4]));
     // the first control point stays put and the top panel keeps the direction it is drawn in
     Point2D first = controlPoints[0];
@@ -125,6 +135,31 @@ public class ChassisPanel extends AbstractTransparentComponent<String>
         Math.min(controlPoints[0].getY(), controlPoints[1].getY()));
     secondPoint.setLocation(Math.max(controlPoints[0].getX(), controlPoints[1].getX()),
         Math.max(controlPoints[0].getY(), controlPoints[1].getY()));
+    if (getMode() == BoardSizingMode.Explicit) {
+      secondPoint.setLocation(firstPoint.getX() + length.convertToPixels(),
+          firstPoint.getY() + width.convertToPixels());
+    }
+  }
+
+  private void applyExplicitSize() {
+    if (getMode() != BoardSizingMode.Explicit) {
+      return;
+    }
+    // a dimension that was never set is taken from the corners
+    length = getLength();
+    width = getWidth();
+    updateCorners();
+    controlPoints[0].setLocation(firstPoint);
+    controlPoints[1].setLocation(secondPoint);
+  }
+
+  private static boolean isPositive(Size size) {
+    return size != null && size.convertToPixels() > 0;
+  }
+
+  private static SizeUnit getDefaultUnit() {
+    return ConfigurationManager.getInstance().readBoolean(IPlugInPort.METRIC_KEY, true)
+        ? SizeUnit.mm : SizeUnit.in;
   }
 
   public Rectangle2D getTopPanel() {
@@ -219,7 +254,8 @@ public class ChassisPanel extends AbstractTransparentComponent<String>
 
   @Override
   public VisibilityPolicy getControlPointVisibilityPolicy(int index) {
-    return VisibilityPolicy.WHEN_SELECTED;
+    return getMode() == BoardSizingMode.TwoPoints ? VisibilityPolicy.WHEN_SELECTED
+        : VisibilityPolicy.NEVER;
   }
 
   @Override
@@ -266,6 +302,50 @@ public class ChassisPanel extends AbstractTransparentComponent<String>
 
   public void setEdgeRadius(Size edgeRadius) {
     this.edgeRadius = edgeRadius;
+  }
+
+  @EditableProperty(name = "Dimension Mode")
+  public BoardSizingMode getMode() {
+    if (mode == null) {
+      mode = BoardSizingMode.TwoPoints;
+    }
+    return mode;
+  }
+
+  public void setMode(BoardSizingMode mode) {
+    this.mode = mode;
+    // the dimensions may already be set, as they are when an edit script lists them before the mode
+    applyExplicitSize();
+  }
+
+  @EditableProperty(name = "Explicit Length",
+      validatorClass = RequiredPositiveNonZeroMeasureValidator.class)
+  public Size getLength() {
+    if (getMode() == BoardSizingMode.TwoPoints || !isPositive(length)) {
+      length = Size.fromPixels(secondPoint.getX() - firstPoint.getX(),
+          length == null ? getDefaultUnit() : length.getUnit());
+    }
+    return length;
+  }
+
+  public void setLength(Size length) {
+    this.length = length;
+    applyExplicitSize();
+  }
+
+  @EditableProperty(name = "Explicit Width",
+      validatorClass = RequiredPositiveNonZeroMeasureValidator.class)
+  public Size getWidth() {
+    if (getMode() == BoardSizingMode.TwoPoints || !isPositive(width)) {
+      width = Size.fromPixels(secondPoint.getY() - firstPoint.getY(),
+          width == null ? getDefaultUnit() : width.getUnit());
+    }
+    return width;
+  }
+
+  public void setWidth(Size width) {
+    this.width = width;
+    applyExplicitSize();
   }
 
   @EditableProperty

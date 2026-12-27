@@ -854,6 +854,10 @@
 					<description>'IEC Socket' has a 'View' property; 'Top' shows the installed socket as seen when looking down into the chassis, with its depth and the lugs pointing inside</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>'Enclosure' has a 'Dimension Mode' property, like boards; set it to 'Explicit Dimensions' to size the top panel with 'Explicit Length' and 'Explicit Width' instead of dragging its corners</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Building blocks are kept as .diy files in the 'blocks' folder of the DIYLC user folder, where they can be opened, edited, copied and shared like any other project; blocks saved by earlier versions are moved there on the first start</description>
 				</org.diylc.appframework.update.Change>
