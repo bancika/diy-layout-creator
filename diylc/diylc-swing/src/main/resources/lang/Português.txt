@@ -778,3 +778,5 @@ Separate the leads with commas. Those between the first and the last are taps.|S
 Add at least one coil.|Adicione pelo menos um enrolamento.
 Every coil needs a name.|Cada enrolamento precisa de um nome.
 Coil "%s" needs at least two leads.|O enrolamento "%s" precisa de pelo menos dois terminais.
+Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|A corrente é a que o enrolamento deve fornecer, por exemplo 150mA ou 1.67A. Deixe vazia para um primário.
+Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|A corrente do enrolamento "%s" precisa de uma unidade, por exemplo 150mA ou 1.67A, ou deve ficar vazia.

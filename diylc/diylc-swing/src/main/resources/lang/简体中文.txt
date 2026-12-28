@@ -776,3 +776,5 @@ Separate the leads with commas. Those between the first and the last are taps.|�
 Add at least one coil.|请至少添加一个绕组。
 Every coil needs a name.|每个绕组都需要名称。
 Coil "%s" needs at least two leads.|绕组“%s”至少需要两条引线。
+Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|电流是绕组需要提供的电流，例如 150mA 或 1.67A。初级绕组请留空。
+Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|绕组“%s”的电流需要带单位，例如 150mA 或 1.67A，或者留空。

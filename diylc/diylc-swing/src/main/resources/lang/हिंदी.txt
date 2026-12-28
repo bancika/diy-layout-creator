@@ -776,3 +776,5 @@ Separate the leads with commas. Those between the first and the last are taps.|�
 Add at least one coil.|कम से कम एक कुंडली जोड़ें।
 Every coil needs a name.|हर कुंडली का नाम होना चाहिए।
 Coil "%s" needs at least two leads.|कुंडली "%s" में कम से कम दो लीड होनी चाहिए।
+Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|करंट वह है जो कुंडली को देना है, जैसे 150mA या 1.67A। प्राइमरी के लिए खाली छोड़ें।
+Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|कुंडली "%s" का करंट इकाई के साथ दें, जैसे 150mA या 1.67A, या खाली छोड़ें।

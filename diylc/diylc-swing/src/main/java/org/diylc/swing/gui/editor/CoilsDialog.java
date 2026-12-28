@@ -48,6 +48,7 @@ import javax.swing.table.DefaultTableModel;
 import org.diylc.swingframework.ButtonDialog;
 
 import org.diylc.components.passive.Coil;
+import org.diylc.core.measures.Current;
 import org.diylc.lang.LangUtil;
 
 /**
@@ -62,6 +63,7 @@ public class CoilsDialog extends ButtonDialog {
   private static final int NAME_COLUMN = 0;
   private static final int POSITION_COLUMN = 1;
   private static final int LEADS_COLUMN = 2;
+  private static final int CURRENT_COLUMN = 3;
 
   private final DefaultTableModel model;
 
@@ -76,9 +78,11 @@ public class CoilsDialog extends ButtonDialog {
     super(owner, LangUtil.translate("Coils"), new String[] {ButtonDialog.OK, ButtonDialog.CANCEL});
     this.coils = coils;
     this.model = new DefaultTableModel(new String[] {LangUtil.translate("Name"),
-        LangUtil.translate("Position"), LangUtil.translate("Leads")}, 0);
+        LangUtil.translate("Position"), LangUtil.translate("Leads"),
+        LangUtil.translate("Current")}, 0);
     for (Coil coil : coils) {
-      model.addRow(new Object[] {coil.getName(), coil.getPosition(), coil.getLeadsAsText()});
+      model.addRow(new Object[] {coil.getName(), coil.getPosition(), coil.getLeadsAsText(),
+          coil.getCurrentAsText()});
     }
 
     layoutGui();
@@ -96,7 +100,7 @@ public class CoilsDialog extends ButtonDialog {
   protected JComponent getMainComponent() {
     if (mainPanel == null) {
       JScrollPane scrollPane = new JScrollPane(getTable());
-      scrollPane.setPreferredSize(new Dimension(420, 180));
+      scrollPane.setPreferredSize(new Dimension(500, 180));
 
       JPanel tablePanel = new JPanel(new BorderLayout());
       tablePanel.add(scrollPane, BorderLayout.CENTER);
@@ -110,6 +114,10 @@ public class CoilsDialog extends ButtonDialog {
           + "<br>"
           + LangUtil.translate(
               "Separate the leads with commas. Those between the first and the last are taps.")
+          + "<br>"
+          + LangUtil.translate(
+              "Current is what the coil has to supply, such as 150mA or 1.67A. "
+                  + "Leave it empty for a primary.")
           + "</html>"), BorderLayout.SOUTH);
       mainPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
     }
@@ -134,6 +142,7 @@ public class CoilsDialog extends ButtonDialog {
       table.getColumnModel().getColumn(NAME_COLUMN).setPreferredWidth(140);
       table.getColumnModel().getColumn(POSITION_COLUMN).setPreferredWidth(70);
       table.getColumnModel().getColumn(LEADS_COLUMN).setPreferredWidth(210);
+      table.getColumnModel().getColumn(CURRENT_COLUMN).setPreferredWidth(80);
       table.getSelectionModel().addListSelectionListener(e -> updateButtons());
     }
     return table;
@@ -163,7 +172,7 @@ public class CoilsDialog extends ButtonDialog {
 
   private void addCoil() {
     int row = model.getRowCount();
-    model.addRow(new Object[] {"Coil " + (row + 1), Coil.HOURS, "0, 1"});
+    model.addRow(new Object[] {"Coil " + (row + 1), Coil.HOURS, "0, 1", ""});
     selectRow(row);
   }
 
@@ -219,7 +228,16 @@ public class CoilsDialog extends ButtonDialog {
             : String.format(LangUtil.translate("Coil \"%s\" needs at least two leads."), name));
         return false;
       }
-      newCoils.add(new Coil(name, (Integer) model.getValueAt(row, POSITION_COLUMN), leads));
+      try {
+        String current = model.getValueAt(row, CURRENT_COLUMN).toString().trim();
+        newCoils.add(new Coil(name, (Integer) model.getValueAt(row, POSITION_COLUMN),
+            current.isEmpty() ? null : Current.parseCurrent(current), leads));
+      } catch (IllegalArgumentException e) {
+        selectRow(row);
+        showError(String.format(LangUtil.translate("Coil \"%s\" needs its current with a unit, "
+            + "such as 150mA or 1.67A, or left empty."), name));
+        return false;
+      }
     }
     coils = newCoils.toArray(new Coil[0]);
     return true;

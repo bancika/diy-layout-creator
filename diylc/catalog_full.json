@@ -14103,7 +14103,7 @@
     "namePrefix" : "T",
     "description" : "Chassis mounted toroidal transformer with any number of tapped coils",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The first control point is the center of the core, not a terminal. The terminals follow on the edge of the core, one per lead, coil by coil in the order of 'Coils', so 'Coils' decides how many terminals there are and what they are called", "'Coils' lists the windings separated by /, each as 'name @ hour: leads', e.g. 'Primary @ 12: 0, 115, 230 / HT @ 5: 275, CT, 275'. Leads between the first and the last are taps. The hour, 1 to 12, is where the leads leave the core seen from the top, and coils may share one", "'View' BOTTOM, the default, is how the transformer looks from inside the chassis: the top mirrored left to right, so a coil at 3 is drawn on the left. 'Angle' then turns the whole part clockwise in degrees", "'Core VA' is only a rating; the size is set by 'Diameter'. A datasheet model sets both and replaces the coils" ],
+    "notes" : [ "The first control point is the center of the core, not a terminal. The terminals follow on the edge of the core, one per lead, coil by coil in the order of 'Coils', so 'Coils' decides how many terminals there are and what they are called", "'Coils' lists the windings separated by /, each as 'name @ hour, current: leads', e.g. 'Primary @ 12: 0, 115, 230 / HT @ 5, 150mA: 275, CT, 275'. The current is what a secondary has to supply and is left out for a primary. Leads between the first and the last are taps. The hour, 1 to 12, is where the leads leave the core seen from the top, and coils may share one", "'View' BOTTOM, the default, is how the transformer looks from inside the chassis: the top mirrored left to right, so a coil at 3 is drawn on the left. 'Angle' then turns the whole part clockwise in degrees", "'Core VA' is only a rating; the size is set by 'Diameter'. A datasheet model sets both and replaces the coils" ],
     "datasheetModels" : [ "MCTA015/06", "MCTA015/09", "MCTA015/12", "MCTA015/15", "MCTA015/18", "MCTA030/06", "MCTA030/09", "MCTA030/12", "MCTA030/15", "MCTA030/18", "MCTA030/25", "MCTA050/06", "MCTA050/09", "MCTA050/12", "MCTA050/15", "MCTA050/18", "MCTA050/25", "MCTA050/55", "MCTA060/09", "MCTA060/12", "MCTA060/15", "MCTA060/18", "MCTA060/25", "MCTA080/09", "MCTA080/12", "MCTA080/15", "MCTA080/18", "MCTA080/25", "MCTA080/55", "MCTA100/12", "MCTA100/15", "MCTA100/18", "MCTA100/25", "MCTA120/12", "MCTA120/15", "MCTA120/18", "MCTA120/25", "MCTA120/55", "MCTA160/12", "MCTA160/15", "MCTA160/18", "MCTA160/25", "MCTA160/30", "MCTA160/55", "MCTA225/12", "MCTA225/15", "MCTA225/18", "MCTA225/25", "MCTA225/30", "MCTA225/55", "MCTA250/12", "MCTA250/18", "MCTA250/25", "MCTA250/30", "MCTA250/35", "MCTA250/40", "MCTA250/45", "MCTA250/50", "MCTA300/25", "MCTA300/30", "MCTA300/35", "MCTA300/55", "MCTA1000/40", "MCTA1000/50", "MCTA1000/55" ],
     "properties" : [ {
       "name" : "Alpha",
@@ -14121,7 +14121,7 @@
     }, {
       "name" : "Coils",
       "type" : "Coil[]",
-      "defaultValue" : "Pri 1 @ 12: 0, 115 / Pri 2 @ 12: 0, 115 / Sec 1 @ 6: 0, 15 / Sec 2 @ 6: 0, 15"
+      "defaultValue" : "Pri 1 @ 12: 0, 115 / Pri 2 @ 12: 0, 115 / Sec 1 @ 6, 1.67A: 0, 15 / Sec 2 @ 6, 1.67A: 0, 15"
     }, {
       "name" : "Core VA",
       "type" : "Integer",

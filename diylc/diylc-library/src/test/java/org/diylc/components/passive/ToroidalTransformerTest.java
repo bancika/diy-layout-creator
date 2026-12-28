@@ -29,16 +29,21 @@ import static org.junit.Assert.assertTrue;
 
 import java.awt.geom.Point2D;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.diylc.TestConfiguration;
 import org.diylc.components.transform.AngledComponentTransformer;
 import org.diylc.core.Angle;
+import org.diylc.core.measures.Current;
+import org.diylc.core.measures.CurrentUnit;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.netlist.Node;
 import org.diylc.presenter.DatasheetService;
 import org.diylc.serialization.ProjectFileManager;
+import org.diylc.utils.BomEntry;
+import org.diylc.utils.BomMaker;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -177,7 +182,7 @@ public class ToroidalTransformerTest {
 
   @Test
   public void coilsSurviveSaving() {
-    setCoils("Primary @ 12: 0, 115, 230", "HT @ 5: 275, CT, 275");
+    setCoils("Primary @ 12: 0, 115, 230", "HT @ 5, 150mA: 275, CT, 275");
 
     ToroidalTransformer loaded = (ToroidalTransformer) ProjectFileManager.xStreamSerializer
         .fromXML(ProjectFileManager.xStreamSerializer.toXML(transformer));
@@ -202,12 +207,51 @@ public class ToroidalTransformerTest {
   }
 
   @Test
+  public void bomListsIdenticalTransformersTogether() {
+    transformer.setName("T1");
+    setCoils("Primary @ 12: 0, 230", "HT @ 5, 150mA: 275, CT, 275");
+    ToroidalTransformer same = new ToroidalTransformer();
+    same.setName("T2");
+    same.setCoils(transformer.getCoils());
+    ToroidalTransformer other = new ToroidalTransformer();
+    other.setName("T3");
+
+    List<BomEntry> bom = BomMaker.getInstance().createBom(List.of(transformer, same, other));
+
+    assertEquals(2, bom.size());
+    assertEquals("T1, T2", bom.get(0).getName());
+    assertEquals("50 VA; Primary 0-230 @12:00; HT 275-CT-275 150mA @5:00",
+        bom.get(0).getValue());
+  }
+
+  @Test
   public void coilTextRoundTrips() {
     Coil coil = new Coil("Heater 1", 7, "0", "5", "6.3");
 
     assertEquals("Heater 1 @ 7: 0, 5, 6.3", coil.toString());
     assertEquals(coil, Coil.parse(coil.toString()));
     assertNotEquals(coil, Coil.parse("Heater 1 @ 8: 0, 5, 6.3"));
+    assertNotEquals(coil, Coil.parse("Heater 1 @ 7, 3A: 0, 5, 6.3"));
+  }
+
+  @Test
+  public void coilTextCarriesTheCurrent() {
+    Coil coil = new Coil("HT", 5, new Current(150d, CurrentUnit.mA), "275", "CT", "275");
+
+    assertEquals("HT @ 5, 150mA: 275, CT, 275", coil.toString());
+    assertEquals(coil, Coil.parse(coil.toString()));
+    assertEquals("1.67A", Coil.parse("Sec @ 6, 1.67 a: 0, 15").getCurrentAsText());
+    assertEquals("", Coil.parse("Pri @ 12: 0, 115").getCurrentAsText());
+  }
+
+  @Test(expected = IllegalArgumentException.class)
+  public void currentNeedsAUnit() {
+    Coil.parse("HT @ 5, 150: 275, CT, 275");
+  }
+
+  @Test(expected = IllegalArgumentException.class)
+  public void currentMustBePositive() {
+    Coil.parse("HT @ 5, 0A: 275, CT, 275");
   }
 
   @Test(expected = IllegalArgumentException.class)
@@ -236,11 +280,12 @@ public class ToroidalTransformerTest {
     transformer.applyModel(row);
 
     assertEquals(60, transformer.getCoreVA());
-    assertEquals("MCTA060/12 60 VA", transformer.getValueForDisplay());
+    assertEquals("MCTA060/12 60 VA; Pri 1 0-115 @2:00; Pri 2 0-115 @2:00; "
+        + "Sec 1 0-12 2.5A @8:00; Sec 2 0-12 2.5A @8:00", transformer.getValueForDisplay());
     assertEquals(new Size(91.5d, SizeUnit.mm), transformer.getDiameter());
     assertEquals(new Size(70d, SizeUnit.mm), transformer.getPlateDiameter());
     assertEquals("Pri 1 @ 2: 0, 115", transformer.getCoils()[0].toString());
-    assertEquals("Sec 2 @ 8: 0, 12", transformer.getCoils()[3].toString());
+    assertEquals("Sec 2 @ 8, 2.5A: 0, 12", transformer.getCoils()[3].toString());
   }
 
   private void setCoils(String... coils) {

@@ -22,6 +22,7 @@ Status: implemented.
 | D2 | `Core VA` is a whole number, not `Power` | `Power` only knows watts, and VA is not watts |
 | D3 | Control point 0 is the center of the body and never connects; the leads follow it, coil by coil | As on `TubeSocket`. The body stays put when coils are added, retapped or moved |
 | D4 | A coil has a name, a position and an ordered list of lead names. A tap is simply another lead between the first and the last | `0, 115, 230` is a tapped primary and `275, CT, 275` a center-tapped HT winding, with no separate tap settings |
+| D4a | A coil has an optional current, left empty for a primary | A winder needs the current of every secondary, which `Core VA` alone does not give. That of a primary follows from the rating |
 | D5 | Position is a whole hour, 1 to 12, seen from the top with 12 at the top | It is part of the design ordered from the winder, so it describes the transformer and not how it is drawn |
 | D6 | `Angle` turns the whole part by any number of degrees, on top of the positions, and never changes them | The same transformer can be bolted down any way round. As on `TubeSocket` |
 | D7 | `View` is `Bottom` (default) or `Top`. Bottom is the top mirrored left to right: 12 stays at the top and 3 o'clock is drawn on the left | Layouts mostly show the inside of the chassis, which sees the bottom. The positions still read as ordered in either view |
@@ -53,6 +54,7 @@ public final class Coil {             // immutable, with equals/hashCode
   private final String name;          // "Pri 1"
   private final int position;         // 1 to 12
   private final String[] leads;       // "0", "115", "230"
+  private final Current current;      // what it has to supply, null when not specified
 }
 ```
 
@@ -78,6 +80,12 @@ empty slot between coils sharing the position), slot `i` is drawn at
   off the grid; the dot gives a wire snapped to the grid something to land on.
 - `AngledComponentTransformer` rotates it unchanged: it moves the points around the pivot, center
   included, and then sets the angle, which recomputes the leads from the center.
+
+### Bill of materials
+
+`getValueForDisplay` gives the part number, the rating and every coil, enough to order the part:
+`50 VA; Pri 1 0-115 @12:00; Sec 1 0-15 1.67A @6:00`. It has no commas, for the CSV export. As it is
+too long for a keyword, the keyword is the type name.
 
 ## 4. Appearance
 
@@ -105,15 +113,15 @@ the color picker does:
 - `CoilsEditor` in `org.diylc.swing.gui.editor` is what the property editor shows: a summary such as
   `4 coils, 11 leads` that opens the dialog when clicked, following `ColorEditor`. Registered in
   `FieldEditorFactory` by property type.
-- `CoilsDialog`, a modal `ButtonDialog`, holds the table: a row per coil with Name, Position (1 to
-  12) and Leads (`0, 115, 230`), and buttons to add, remove and reorder. OK commits a cell that is
+- `CoilsDialog`, a modal `ButtonDialog`, holds the table: a row per coil with Name, Position (1:00
+  to 12:00), Leads (`0, 115, 230`) and Current (`150mA`), and buttons to add, remove and reorder. OK commits a cell that is
   still being edited; Cancel leaves the property alone.
 - As the dialog is separate, Enter in the table does not reach the property editor's OK.
 - OK rejects an empty list, a coil with fewer than two leads, and blank names.
 - `ComponentProcessor` compares arrays by content, so two selected parts with identical coils do not
   show as having different values.
 - The AI sets properties from text. `AiPropertyApplier` splits arrays on `/` and reads
-  each entry with the static parse method of its type, `Coil.parse("Primary @ 12: 0, 115, 230")`
+  each entry with the static parse method of its type, `Coil.parse("HT @ 5, 150mA: 275, CT, 275")`
   here. The catalog and the project export write the same form. An `@AiNote` documents it and the
   order of the terminals.
 - `PinoutAnalyzer` has no domain for this type and lists the pins of the default part as fixed,
@@ -140,7 +148,8 @@ secondaries. Source: [data sheet V1.0, 20/01/17](https://www.logosfoundation.org
 | 1000 | 167 mm | 70.5 mm | 145 mm | 40, 50, 55 |
 
 - Row: `Group,VA,Model,Diameter,Plate,Primary,Secondary`. A model replaces the coils: the
-  primaries take the position of the first coil on the part and the secondaries that of the last.
+  primaries take the position of the first coil on the part and the secondaries that of the last. The
+  current of each secondary is half the rating divided by its voltage.
 - The sheet asks for 5 mm more than the diameter; the drawing uses the plain diameter.
 - Not sourced: the size of the center hole and of the mounting bolt (6 mm).
 - Hammond 182 and Antek would cover tube amp voltages. Neither could be retrieved yet.

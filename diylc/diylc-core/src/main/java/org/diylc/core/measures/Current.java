@@ -34,4 +34,16 @@ public class Current extends AbstractMeasure<CurrentUnit> {
   public Current clone() throws CloneNotSupportedException {
     return new Current(value, unit);
   }
+
+  public static Current parseCurrent(String value) {
+    String text = value.trim();
+    // amperes come last, as the smaller units end in A too
+    for (CurrentUnit unit : CurrentUnit.values()) {
+      int unitStart = text.length() - unit.toString().length();
+      if (unitStart > 0 && text.substring(unitStart).equalsIgnoreCase(unit.toString())) {
+        return new Current(parse(text.substring(0, unitStart).trim()), unit);
+      }
+    }
+    throw new IllegalArgumentException("Could not parse current: " + value);
+  }
 }

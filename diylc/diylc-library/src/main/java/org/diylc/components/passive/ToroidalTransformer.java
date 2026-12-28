@@ -54,20 +54,22 @@ import org.diylc.core.annotations.EditableProperty;
 import org.diylc.core.annotations.KeywordPolicy;
 import org.diylc.core.annotations.PositiveMeasureValidator;
 import org.diylc.core.annotations.RequiredPositiveNonZeroMeasureValidator;
+import org.diylc.core.measures.Current;
+import org.diylc.core.measures.CurrentUnit;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
 import org.diylc.netlist.Node;
 import org.diylc.utils.Constants;
 
 @AiNote("The first control point is the center of the core, not a terminal. The terminals follow on the edge of the core, one per lead, coil by coil in the order of 'Coils', so 'Coils' decides how many terminals there are and what they are called")
-@AiNote("'Coils' lists the windings separated by /, each as 'name @ hour: leads', e.g. 'Primary @ 12: 0, 115, 230 / HT @ 5: 275, CT, 275'. Leads between the first and the last are taps. The hour, 1 to 12, is where the leads leave the core seen from the top, and coils may share one")
+@AiNote("'Coils' lists the windings separated by /, each as 'name @ hour, current: leads', e.g. 'Primary @ 12: 0, 115, 230 / HT @ 5, 150mA: 275, CT, 275'. The current is what a secondary has to supply and is left out for a primary. Leads between the first and the last are taps. The hour, 1 to 12, is where the leads leave the core seen from the top, and coils may share one")
 @AiNote("'View' BOTTOM, the default, is how the transformer looks from inside the chassis: the top mirrored left to right, so a coil at 3 is drawn on the left. 'Angle' then turns the whole part clockwise in degrees")
 @AiNote("'Core VA' is only a rating; the size is set by 'Diameter'. A datasheet model sets both and replaces the coils")
 @ComponentDescriptor(name = "Toroidal Transformer", author = "Branislav Stojkovic",
     category = "Passive", instanceNamePrefix = "T",
     description = "Chassis mounted toroidal transformer with any number of tapped coils",
-    zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_VALUE, enableCache = true,
-    transformer = AngledComponentTransformer.class, enableDatasheet = true,
+    zOrder = IDIYComponent.COMPONENT, keywordPolicy = KeywordPolicy.SHOW_TYPE_NAME,
+    enableCache = true, transformer = AngledComponentTransformer.class, enableDatasheet = true,
     datasheetCreationStepCount = 3, datasheetModelColumn = 2)
 public class ToroidalTransformer extends AbstractAngledComponent<String>
     implements IDatasheetSupport {
@@ -85,6 +87,7 @@ public class ToroidalTransformer extends AbstractAngledComponent<String>
   public static Size DEFAULT_LEAD_SPACING = new Size(0.1d, SizeUnit.in);
   public static Size TERMINAL_SIZE = new Size(0.06d, SizeUnit.in);
   public static Size BOLT_SIZE = new Size(6d, SizeUnit.mm);
+  public static Current DEFAULT_CURRENT = new Current(1.67d, CurrentUnit.A);
   public static int DEFAULT_VA = 50;
 
   private static final int TURN_COUNT = 72;
@@ -103,8 +106,8 @@ public class ToroidalTransformer extends AbstractAngledComponent<String>
   private Size leadSpacing = DEFAULT_LEAD_SPACING;
   private View view = View.BOTTOM;
   private Coil[] coils = new Coil[] {new Coil("Pri 1", 12, "0", "115"),
-      new Coil("Pri 2", 12, "0", "115"), new Coil("Sec 1", 6, "0", "15"),
-      new Coil("Sec 2", 6, "0", "15")};
+      new Coil("Pri 2", 12, "0", "115"), new Coil("Sec 1", 6, DEFAULT_CURRENT, "0", "15"),
+      new Coil("Sec 2", 6, DEFAULT_CURRENT, "0", "15")};
   private Display display = Display.BOTH;
   private Color bodyColor = BODY_COLOR;
   private Color labelColor = LABEL_COLOR;
@@ -131,12 +134,15 @@ public class ToroidalTransformer extends AbstractAngledComponent<String>
     setValue(model[2]);
     setDiameter(Size.parseSize(model[3]));
     setPlateDiameter(Size.parseSize(model[4]));
+    // the secondaries share the rating equally
+    double amperes = coreVA / 2d / Double.parseDouble(model[6]);
+    Current current = new Current(Math.round(amperes * 100) / 100d, CurrentUnit.A);
     int primary = coils[0].getPosition();
     int secondary = coils[coils.length - 1].getPosition();
     setCoils(new Coil[] {new Coil("Pri 1", primary, "0", model[5]),
         new Coil("Pri 2", primary, "0", model[5]),
-        new Coil("Sec 1", secondary, "0", model[6]),
-        new Coil("Sec 2", secondary, "0", model[6])});
+        new Coil("Sec 1", secondary, current, "0", model[6]),
+        new Coil("Sec 2", secondary, current, "0", model[6])});
   }
 
   @Override
@@ -562,10 +568,16 @@ public class ToroidalTransformer extends AbstractAngledComponent<String>
     return (coils[coil].getName() + "." + coils[coil].getLead(lead)).replace(' ', '_');
   }
 
+  // everything needed to order the part, e.g.
+  // 50 VA; Pri 1 0-115 @12:00; Sec 1 0-15 1.67A @6:00
   @Override
   public String getValueForDisplay() {
     String value = getValue() == null ? "" : getValue();
-    return (value + " " + getRatingForDisplay()).trim();
+    StringBuilder text = new StringBuilder((value + " " + getRatingForDisplay()).trim());
+    for (Coil coil : coils) {
+      text.append("; ").append(coil.getSummary());
+    }
+    return text.toString();
   }
 
   private String getRatingForDisplay() {

@@ -859,7 +859,7 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Added 'Toroidal Transformer', drawn from the top or the bottom, with any size, any number of coils and any taps; each coil leaves the core at the o'clock position you choose, and there is a terminal for every lead to wire to</description>
+					<description>Added 'Toroidal Transformer', drawn from the top or the bottom, with any size and any number of coils, each with its own taps and current; each coil leaves the core at the o'clock position you choose, and there is a terminal for every lead to wire to</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>

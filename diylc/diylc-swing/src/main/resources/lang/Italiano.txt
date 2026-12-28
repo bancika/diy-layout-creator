@@ -779,3 +779,5 @@ Separate the leads with commas. Those between the first and the last are taps.|S
 Add at least one coil.|Aggiungi almeno un avvolgimento.
 Every coil needs a name.|Ogni avvolgimento deve avere un nome.
 Coil "%s" needs at least two leads.|L'avvolgimento "%s" deve avere almeno due terminali.
+Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|La corrente è quella che l'avvolgimento deve fornire, ad esempio 150mA o 1.67A. Lascia vuoto per un primario.
+Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|La corrente dell'avvolgimento "%s" deve avere un'unità, ad esempio 150mA o 1.67A, oppure restare vuota.
