@@ -819,123 +819,95 @@
 			<changes>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>File &gt; Drill Plan exports or prints a 1:1 drilling template of the enclosures, with their cutouts and holes, as black lines on white and laid out as on the canvas; an enclosure drawn from the wiring side is mirrored in place to fit its outside face, set by the new 'View' property of 'Enclosure'</description>
+					<description>File &gt; Drill Plan prints a 1:1 drilling template of your enclosures, with all their holes and cutouts; round holes can be added with the new 'Chassis Hole'</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Added 'Chassis Hole', a round hole in an enclosure or chassis panel, which the drill plan includes</description>
+					<description>Added 'Toroidal Transformer' with any size and any number of tapped coils, shown from the top or the bottom, and with everything needed to order one in the B.O.M.</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Factory building blocks for tube amp schematics, placed as separate components with typical values: triode gain stage, cathode follower, long-tail pair and cathodyne phase inverters, single-ended output, push-pull output with fixed or cathode bias, FMV tone stack, power supply filter chain with a tube or solid-state rectifier, and fixed bias supply; B+1, B+2, B+3 and -Vbias labels connect the blocks to each other as placed</description>
+					<description>Ready-made building blocks for guitar and bass wiring: Strat, HSS Strat, Tele, several Les Paul versions, Jazz Bass and P Bass</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Factory building blocks for guitar and bass wiring harnesses without pickups, placed as separate components: Strat, HSS Strat, Tele, Les Paul with modern or '50s wiring or push-pull coil splits, Jazz Bass and P Bass, each with its switch, named pots, Orange Drop tone caps and output jack prewired, and its grounds joined on the backs of the pots</description>
+					<description>Ready-made building blocks for tube amps: gain stages, phase inverters, output stages, tone stack and power supplies</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Factory building blocks for effect pedals, placed as separate components: 3PDT true bypass wiring with LED, jacks and DC jack, and schematic blocks for power input with a half-supply reference, BJT common-emitter stage, JFET source follower, op-amp non-inverting stage and diode clipper, joined by 9V and Vref labels</description>
+					<description>Ready-made building blocks for effect pedals: true bypass wiring, power input, transistor and op-amp stages and a diode clipper</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Factory building blocks for a bridge rectifier with its reservoir cap and an LM386 power amp, drawn as schematics, and a Eurorack power entry on stripboard with reverse polarity protection, all placed as separate components</description>
+					<description>Ready-made building blocks for 4-conductor humbuckers from Seymour Duncan, DiMarzio, Gibson, Fender, Bare Knuckle and Fralin, with wires in the maker's color code</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>Factory building blocks for 4-conductor humbuckers with their leads attached in the maker's color code, placed as separate components: Seymour Duncan, DiMarzio (also Tonerider and EMG HZ), Gibson, Fender, Bare Knuckle and Fralin humbuckers, and Seymour Duncan and DiMarzio single-size humbuckers, each with a 2-inch AWG 24 lead on every coil end</description>
+					<description>Ready-made building blocks for a bridge rectifier, an LM386 power amp and a Eurorack power entry</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>'IEC Socket' has a 'Type' property with two new types: with a built-in fuse, where the Line lug is the fused one, and with a fuse and a power switch, where Line and Neutral are the switched lugs</description>
+					<description>'IEC Socket' comes with an optional fuse and power switch, and can be shown from inside the chassis</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>NEW_FEATURE</changeType>
-					<description>'IEC Socket' has a 'View' property; 'Top' shows the installed socket as seen when looking down into the chassis, with its depth and the lugs pointing inside</description>
-				</org.diylc.appframework.update.Change>
-				<org.diylc.appframework.update.Change>
-					<changeType>NEW_FEATURE</changeType>
-					<description>'Enclosure' has a 'Dimension Mode' property, like boards; set it to 'Explicit Dimensions' to size the top panel with 'Explicit Length' and 'Explicit Width' instead of dragging its corners</description>
-				</org.diylc.appframework.update.Change>
-				<org.diylc.appframework.update.Change>
-					<changeType>NEW_FEATURE</changeType>
-					<description>Added 'Toroidal Transformer', drawn from the top or the bottom, with any size and any number of coils, each with its own taps and current; each coil leaves the core at the o'clock position you choose, and there is a terminal for every lead to wire to</description>
+					<description>'Enclosure' can be sized by typing in its length and width instead of dragging its corners</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
-					<description>Building blocks are kept as .diy files in the 'blocks' folder of the DIYLC user folder, where they can be opened, edited, copied and shared like any other project; blocks saved by earlier versions are moved there on the first start</description>
+					<description>Building blocks are now regular .diy files that you can open, edit, copy and share</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
-					<description>'Edit Building Block' in the right-click menu of a building block in the component tree or the toolbox opens it as a project, and saving it updates the block</description>
+					<description>Building blocks can be placed as a single component or as separate components, and each block remembers your choice</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
-					<description>'Import Building Blocks' accepts one or more .diy files, each becoming a block named after the file, as well as exported building block packages</description>
+					<description>The AI Assistant and the AI Analyzer refer to pins by name, such as Q1 B, and the AI Assistant links them to the parts in your project</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
-					<description>Opening a project centers the view on its contents instead of on the middle of the page</description>
+					<description>The 'Potentiometer' schematic symbol has a proper resistance value and taper</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
-					<description>Drill holes and the elliptical and rectangular cutouts can show their size, such as the diameter of a hole, through their 'Display' property</description>
+					<description>Holes and cutouts can show their size</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
-					<description>'Drill Hole' is now 'PCB Drill Hole' in the Boards category and is meant for PCBs; holes drawn on an enclosure with it can be replaced with 'Chassis Hole' to appear on the drill plan</description>
+					<description>'Drill Hole' is now called 'PCB Drill Hole'; use 'Chassis Hole' for enclosures</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
-					<description>The AI Assistant and the AI Analyzer show the pins they mention by part and pin name, such as Q1 B or R1 pin 1, instead of generated net names like N003; in the AI Assistant each pin links to its part, and a net the answer refers to as a whole links to all the parts and wires on it</description>
-				</org.diylc.appframework.update.Change>
-				<org.diylc.appframework.update.Change>
-					<changeType>IMPROVEMENT</changeType>
-					<description>Each building block remembers whether a click places it as a single component or as separate components, chosen with 'Place as' when saving it or later with 'Place as Separate Components by Default' in its right-click menu; the menu offers the other way as 'Insert as Separate Components' or 'Insert as Single Component'</description>
-				</org.diylc.appframework.update.Change>
-				<org.diylc.appframework.update.Change>
-					<changeType>IMPROVEMENT</changeType>
-					<description>Placing a building block as separate components leaves them ungrouped, ready to be wired in, and keeps each part's name, such as 'Volume', unless the project already uses it</description>
-				</org.diylc.appframework.update.Change>
-				<org.diylc.appframework.update.Change>
-					<changeType>IMPROVEMENT</changeType>
-					<description>The 'Potentiometer' schematic symbol has a resistance value and a 'Taper', like the physical potentiometers, instead of free text; values such as A500K or 25K Lin in existing projects are converted and keep their label until edited</description>
+					<description>Projects open centered on their contents</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>'Transformer Coil' no longer saves its drawn outline into the project file, which made files larger and could draw an outdated coil right after opening a project</description>
+					<description>'Common Node' and the wires and components attached to it now move together</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>Applying a datasheet model to a radial electrolytic capacitor draws it at its real diameter instead of its height, which drew a 12.5 x 25 mm can twice as wide as it is</description>
+					<description>Radial electrolytic capacitors picked from the datasheet are drawn at the right size</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>The name drop-down of 'Save as Building Block' offers a block saved a moment ago, not only blocks placed recently; a saved block also goes to the top of Recently Used</description>
+					<description>Spice netlists have the right values for megohm resistors</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>'Generate Spice Netlist' writes megohms as MEG, because SPICE reads M as milli and took a 1M resistor for 1 milliohm; megahertz and whole farads had the same problem</description>
+					<description>Boards, rectangles and ellipses with explicit dimensions rotate correctly</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>Rotating a board with 'Dimension Mode' set to 'Explicit Dimensions' turns it; it only moved before and kept its length and width</description>
+					<description>Escape cancels placing a component right after it is picked from the toolbox</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>Rotating a 'Rectangle' or 'Ellipse' with 'Dimension Mode' set to 'Explicit Dimensions' swaps its 'Explicit Length' and 'Explicit Width'; they stayed as they were, so editing one afterwards turned the shape back</description>
+					<description>Control points of selected components line up precisely with the component ends</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
-					<description>Escape drops the component that is about to be placed right after it is picked from the toolbox or the component tree; it only worked once the canvas had been clicked</description>
-				</org.diylc.appframework.update.Change>
-				<org.diylc.appframework.update.Change>
-					<changeType>BUG_FIX</changeType>
-					<description>Moving a 'Common Node' moves the leads and wires stuck to it, and moving a component moves the 'Common Node' stuck to it, as with 'Ground' symbols; the two came apart before</description>
-				</org.diylc.appframework.update.Change>
-				<org.diylc.appframework.update.Change>
-					<changeType>BUG_FIX</changeType>
-					<description>Control points of selected components now line up precisely with the component ends; they were sometimes slightly off</description>
+					<description>Newly saved building blocks show up right away when saving the next one</description>
 				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
