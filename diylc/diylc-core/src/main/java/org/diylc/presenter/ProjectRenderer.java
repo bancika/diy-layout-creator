@@ -30,6 +30,7 @@ import java.awt.RenderingHints;
 import java.awt.Shape;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Area;
+import java.awt.geom.Ellipse2D;
 import java.awt.geom.NoninvertibleTransformException;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -366,11 +367,8 @@ public class ProjectRenderer {
                 || (!groupedComponents.contains(component)
                     && !selectedComponents.contains(component)
                     && component.getControlPointVisibilityPolicy(i) == VisibilityPolicy.ALWAYS))) {
-              g2dWrapper.setColor(CONTROL_POINT_COLOR);
-              Point2D controlPoint = component.getControlPoint(i);
-              int pointSize = CONTROL_POINT_SIZE - 2;
-              g2dWrapper.fillOval((int) Math.round(controlPoint.getX() - pointSize / 2),
-                  (int) Math.round(controlPoint.getY() - pointSize / 2), pointSize, pointSize);
+              fillControlPoint(g2dWrapper, component.getControlPoint(i), CONTROL_POINT_SIZE - 2,
+                  CONTROL_POINT_COLOR);
             }
           }
         }
@@ -430,14 +428,7 @@ public class ProjectRenderer {
         Point2D point =
             slotTx == null || slotPoint == null ? slotPoint : slotTx.transform(slotPoint, null);
         if (point != null) {
-          g2dWrapper.setColor(SELECTED_CONTROL_POINT_COLOR.darker());
-          g2dWrapper.fillOval((int) Math.round(point.getX() - CONTROL_POINT_SIZE / 2),
-              (int) Math.round(point.getY() - CONTROL_POINT_SIZE / 2), CONTROL_POINT_SIZE,
-              CONTROL_POINT_SIZE);
-          g2dWrapper.setColor(SELECTED_CONTROL_POINT_COLOR);
-          g2dWrapper.fillOval((int) Math.round(point.getX() - CONTROL_POINT_SIZE / 2 + 1),
-              (int) Math.round(point.getY() - CONTROL_POINT_SIZE / 2 + 1), CONTROL_POINT_SIZE - 2,
-              CONTROL_POINT_SIZE - 2);
+          drawSelectedControlPoint(g2dWrapper, point);
         }
       }
     }
@@ -524,14 +515,19 @@ public class ProjectRenderer {
   }
 
   private static void drawSelectedControlPoint(G2DWrapper g2dWrapper, Point2D controlPoint) {
-    g2dWrapper.setColor(SELECTED_CONTROL_POINT_COLOR.darker());
-    g2dWrapper.fillOval((int) Math.round(controlPoint.getX() - CONTROL_POINT_SIZE / 2),
-        (int) Math.round(controlPoint.getY() - CONTROL_POINT_SIZE / 2), CONTROL_POINT_SIZE,
-        CONTROL_POINT_SIZE);
-    g2dWrapper.setColor(SELECTED_CONTROL_POINT_COLOR);
-    g2dWrapper.fillOval((int) Math.round(controlPoint.getX() - CONTROL_POINT_SIZE / 2 + 1),
-        (int) Math.round(controlPoint.getY() - CONTROL_POINT_SIZE / 2 + 1), CONTROL_POINT_SIZE - 2,
-        CONTROL_POINT_SIZE - 2);
+    fillControlPoint(g2dWrapper, controlPoint, CONTROL_POINT_SIZE,
+        SELECTED_CONTROL_POINT_COLOR.darker());
+    fillControlPoint(g2dWrapper, controlPoint, CONTROL_POINT_SIZE - 2,
+        SELECTED_CONTROL_POINT_COLOR);
+  }
+
+  // not fillOval, whose whole coordinates cannot center an odd size on a point, nor follow a point
+  // that is off the pixel grid, and zooming in magnifies the error
+  private static void fillControlPoint(G2DWrapper g2dWrapper, Point2D controlPoint, int size,
+      Color color) {
+    g2dWrapper.setColor(color);
+    g2dWrapper.fill(new Ellipse2D.Double(controlPoint.getX() - size / 2d,
+        controlPoint.getY() - size / 2d, size, size));
   }
 
   private static void drawMirroredComponent(DrawingContext context, IBoard board,

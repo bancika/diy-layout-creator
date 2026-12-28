@@ -929,6 +929,10 @@
 					<changeType>BUG_FIX</changeType>
 					<description>Moving a 'Common Node' moves the leads and wires stuck to it, and moving a component moves the 'Common Node' stuck to it, as with 'Ground' symbols; the two came apart before</description>
 				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>Control points of selected components now line up precisely with the component ends; they were sometimes slightly off</description>
+				</org.diylc.appframework.update.Change>
 			</changes>
 			<url>https://github.com/bancika/diy-layout-creator/releases</url>
 		</org.diylc.appframework.update.Version>

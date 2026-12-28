@@ -159,8 +159,9 @@ public class DrawingCache {
         try {
           // draw cached image
           g2d.scale(1 / scaleFactor, 1 / scaleFactor);
-          g2d.getCanvasGraphics().drawImage(value.getImage(), (int) ((firstPoint.getX() - value.getDx()) * zoom * scaleFactor),
-              (int) ((firstPoint.getY() - value.getDy())* zoom * scaleFactor), null);
+          g2d.getCanvasGraphics().drawImage(value.getImage(),
+              (int) Math.round((firstPoint.getX() - value.getDx()) * zoom * scaleFactor),
+              (int) Math.round((firstPoint.getY() - value.getDy()) * zoom * scaleFactor), null);
         } finally {
           g2d.stopDrawingSide();
           if (Math.abs(1.0 - zoom) > 1e-4) {
