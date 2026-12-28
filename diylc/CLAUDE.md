@@ -217,9 +217,14 @@ named `*Test` or `*Tests` and carry the license header like any other file.
 
 User-facing changes are listed in `diylc-core/src/main/resources/update.xml`, one `Version` block
 per release. Within a block, all `NEW_FEATURE` entries come first, then `IMPROVEMENT`, then
-`BUG_FIX`; keep the existing order inside each group and add a new entry at the end of its own
-group, not at the end of the block. After a merge that brings entries in from both sides, sort the
+`BUG_FIX`; inside each group the entries of most value to the user come first, so place a new entry
+by its value rather than at the end. After a merge that brings entries in from both sides, sort the
 unreleased block again. Released blocks stay exactly as they shipped.
+
+Keep entries short and written for users: one plain sentence, usually under 25 words, about what they
+get. Leave out how it works, why it was broken and anything they cannot see; that belongs in the
+commit message. Related changes share one entry, so check whether the unreleased block already has one
+to extend.
 
 The newest block is the application's version. `build-all-profiles.sh` passes it to Maven as
 `-Drevision` (via `current_version.sh`), so packages are always named after it. When adding a new
