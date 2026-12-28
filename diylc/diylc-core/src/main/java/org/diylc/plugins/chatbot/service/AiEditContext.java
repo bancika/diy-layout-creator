@@ -236,37 +236,38 @@ class AiEditContext {
     String pinStr = terminalRef.substring(lastDot + 1);
 
     IDIYComponent<?> comp = findComponentByName(compName);
-    if (comp == null) {
-      warnings.add("Terminal reference points to unknown component: " + compName);
-      return null;
-    }
-
     int resolvedIndex = -1;
 
     // A control point index is what both the project description and the component catalog give
     // the model, so a numeric reference is an index and nothing else. Node names must not be tried
     // first: they are usually the one-based lug numbers, which made "R1.1" land on the resistor's
     // first lead and left the second lead unreachable.
-    try {
-      int pinIndex = Integer.parseInt(pinStr.trim());
-      if (pinIndex >= 0 && pinIndex < comp.getControlPointCount()) {
-        resolvedIndex = pinIndex;
-      }
-    } catch (NumberFormatException e) {
-      // not an index, so it must be a node name
+    int pinIndex = parseIndex(pinStr);
+    if (comp != null && pinIndex >= 0 && pinIndex < comp.getControlPointCount()) {
+      resolvedIndex = pinIndex;
     }
 
-    // Fallback: match by node name, which covers references written as "Tip" or "+"
+    // Fallback: match by node name, which covers references written as "Tip" or "+". The name may
+    // have dots of its own, as in "T1.Pri_1.115", so each dot may be the one that ends the
+    // component name
+    for (int dot = terminalRef.indexOf('.'); resolvedIndex == -1 && dot != -1;
+        dot = terminalRef.indexOf('.', dot + 1)) {
+      IDIYComponent<?> candidate = findExactComponent(terminalRef.substring(0, dot));
+      int index = findByNodeName(candidate, terminalRef.substring(dot + 1));
+      if (index != -1) {
+        comp = candidate;
+        resolvedIndex = index;
+      }
+    }
+
     if (resolvedIndex == -1) {
-      for (int i = 0; i < comp.getControlPointCount(); i++) {
-        String nodeName = comp.getControlPointNodeName(i);
-        if (pinStr.equalsIgnoreCase(nodeName)) {
-          resolvedIndex = i;
-          break;
-        }
-      }
+      resolvedIndex = findByNodeName(comp, pinStr);
     }
 
+    if (comp == null) {
+      warnings.add("Terminal reference points to unknown component: " + compName);
+      return null;
+    }
     if (resolvedIndex == -1) {
       warnings.add("Terminal reference pin not found (name or index): " + terminalRef);
       return null;
@@ -275,6 +276,17 @@ class AiEditContext {
     // Return a copy to avoid accidentally moving the source component's pin
     Point2D p = comp.getControlPoint(resolvedIndex);
     return new Point2D.Double(p.getX(), p.getY());
+  }
+
+  private static int findByNodeName(IDIYComponent<?> comp, String nodeName) {
+    if (comp != null) {
+      for (int i = 0; i < comp.getControlPointCount(); i++) {
+        if (nodeName.equalsIgnoreCase(comp.getControlPointNodeName(i))) {
+          return i;
+        }
+      }
+    }
+    return -1;
   }
 
   static int parseIndex(String value) {

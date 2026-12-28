@@ -762,3 +762,19 @@ Plain|Simples
 Fused|Com fusível
 Fused and Switched|Com fusível e interruptor
 Front|Frente
+Core VA|VA do núcleo
+Plate Diameter|Diâmetro da placa
+Coils|Enrolamentos
+Position|Posição
+Leads|Terminais
+Click to edit|Clique para editar
+%s coil(s), %s lead(s)|%s enrolamento(s), %s terminal(is)
+Add Coil|Adicionar enrolamento
+Remove Coil|Remover enrolamento
+Move Up|Mover para cima
+Move Down|Mover para baixo
+Position is the hour the leads leave the core at, seen from the top.|A posição é a hora em que os terminais saem do núcleo, visto de cima.
+Separate the leads with commas. Those between the first and the last are taps.|Separe os terminais com vírgulas. Os que ficam entre o primeiro e o último são derivações.
+Add at least one coil.|Adicione pelo menos um enrolamento.
+Every coil needs a name.|Cada enrolamento precisa de um nome.
+Coil "%s" needs at least two leads.|O enrolamento "%s" precisa de pelo menos dois terminais.

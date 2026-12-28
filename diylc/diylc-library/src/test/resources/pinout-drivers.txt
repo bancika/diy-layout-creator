@@ -133,6 +133,7 @@ passive.Resistor = fixed
 passive.ResistorSymbol = fixed
 passive.TantalumCapacitor = fixed
 passive.ToroidalInductor = fixed
+passive.ToroidalTransformer = fixed
 passive.TransformerCoil = fixed
 passive.TransformerCore = none
 passive.TrimmerPotentiometer = fixed

@@ -759,3 +759,19 @@ Plain
 Fused
 Fused and Switched
 Front
+Core VA
+Plate Diameter
+Coils
+Position
+Leads
+Click to edit
+%s coil(s), %s lead(s)
+Add Coil
+Remove Coil
+Move Up
+Move Down
+Position is the hour the leads leave the core at, seen from the top.
+Separate the leads with commas. Those between the first and the last are taps.
+Add at least one coil.
+Every coil needs a name.
+Coil "%s" needs at least two leads.

@@ -763,3 +763,19 @@ Plain|Semplice
 Fused|Con fusibile
 Fused and Switched|Con fusibile e interruttore
 Front|Fronte
+Core VA|VA del nucleo
+Plate Diameter|Diametro della piastra
+Coils|Avvolgimenti
+Position|Posizione
+Leads|Terminali
+Click to edit|Clicca per modificare
+%s coil(s), %s lead(s)|%s avvolgimento/i, %s terminale/i
+Add Coil|Aggiungi avvolgimento
+Remove Coil|Rimuovi avvolgimento
+Move Up|Sposta su
+Move Down|Sposta giù
+Position is the hour the leads leave the core at, seen from the top.|La posizione è l'ora in cui i terminali escono dal nucleo, visto dall'alto.
+Separate the leads with commas. Those between the first and the last are taps.|Separa i terminali con virgole. Quelli tra il primo e l'ultimo sono prese.
+Add at least one coil.|Aggiungi almeno un avvolgimento.
+Every coil needs a name.|Ogni avvolgimento deve avere un nome.
+Coil "%s" needs at least two leads.|L'avvolgimento "%s" deve avere almeno due terminali.

@@ -24,6 +24,7 @@ package org.diylc.plugins.chatbot.service;
 import java.awt.Color;
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.List;
@@ -34,7 +35,6 @@ import org.diylc.common.Percentage;
 import org.diylc.common.PropertyWrapper;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.IDatasheetSupport;
-import org.diylc.core.measures.AbstractMeasure;
 import org.diylc.presenter.ComponentProcessor;
 import org.diylc.presenter.DatasheetService;
 
@@ -192,16 +192,31 @@ class AiPropertyApplier {
       return new Percentage(Integer.parseInt(cleanVal));
     }
 
-    if (AbstractMeasure.class.isAssignableFrom(type)) {
-      for (Method m : type.getMethods()) {
-        if (Modifier.isStatic(m.getModifiers())
-            && m.getName().startsWith("parse")
-            && m.getParameterCount() == 1
-            && m.getParameterTypes()[0] == String.class) {
-          return m.invoke(null, value);
-        }
+    Method parser = findParser(type);
+    if (parser != null) {
+      try {
+        return parser.invoke(null, value);
+      } catch (InvocationTargetException e) {
+        // the parser's own message says what is wrong with the value
+        throw e.getCause() instanceof Exception ? (Exception) e.getCause() : e;
       }
     }
     throw new IllegalArgumentException("Unsupported property type: " + type.getName());
+  }
+
+  /**
+   * @return the static method of the type that reads its values from text, as measures have, or null
+   */
+  static Method findParser(Class<?> type) {
+    for (Method m : type.getMethods()) {
+      if (Modifier.isStatic(m.getModifiers())
+          && m.getName().startsWith("parse")
+          && type.isAssignableFrom(m.getReturnType())
+          && m.getParameterCount() == 1
+          && m.getParameterTypes()[0] == String.class) {
+        return m;
+      }
+    }
+    return null;
   }
 }

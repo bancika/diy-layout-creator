@@ -383,6 +383,11 @@ public class ComponentCatalogGenerator {
           .map(m -> m == null ? "" : formatMeasure(m))
           .collect(Collectors.joining("/"));
     }
+    if (value.getClass().isArray()
+        && AiPropertyApplier.findParser(value.getClass().getComponentType()) != null) {
+      return Arrays.stream((Object[]) value).map(String::valueOf)
+          .collect(Collectors.joining(" / "));
+    }
 
     // Enums
     if (value.getClass().isEnum()) {

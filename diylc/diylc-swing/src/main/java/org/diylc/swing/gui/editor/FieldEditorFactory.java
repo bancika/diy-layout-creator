@@ -28,6 +28,7 @@ import javax.swing.JLabel;
 import org.apache.log4j.Logger;
 import org.diylc.common.Percentage;
 import org.diylc.components.misc.LoadlineEntity;
+import org.diylc.components.passive.Coil;
 
 import org.diylc.common.PropertyWrapper;
 import org.diylc.core.Angle;
@@ -79,6 +80,10 @@ public class FieldEditorFactory {
         MeasureArrayEditor editor = new MeasureArrayEditor(property);
         return editor;
       }
+    if (Coil[].class.isAssignableFrom(property.getType())) {
+      CoilsEditor editor = new CoilsEditor(property);
+      return editor;
+    }
     if (byte[].class.isAssignableFrom(property.getType())) {
       ByteArrayProperty annotation = null;
       try {

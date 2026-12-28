@@ -858,6 +858,10 @@
 					<description>'Enclosure' has a 'Dimension Mode' property, like boards; set it to 'Explicit Dimensions' to size the top panel with 'Explicit Length' and 'Explicit Width' instead of dragging its corners</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Added 'Toroidal Transformer', drawn from the top or the bottom, with any size, any number of coils and any taps; each coil leaves the core at the o'clock position you choose, and there is a terminal for every lead to wire to</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Building blocks are kept as .diy files in the 'blocks' folder of the DIYLC user folder, where they can be opened, edited, copied and shared like any other project; blocks saved by earlier versions are moved there on the first start</description>
 				</org.diylc.appframework.update.Change>

@@ -333,13 +333,8 @@ public class ComponentProcessor {
       for (PropertyWrapper oldProperty : properties) {
         if (newProperties.contains(oldProperty)) {
           PropertyWrapper newProperty = newProperties.get(newProperties.indexOf(oldProperty));
-          if (newProperty.getValue() != null && newProperty.getValue() != null) {
-            if (!newProperty.getValue().equals(oldProperty.getValue()))
-              // Values don't match, so the property is not unique
-              // valued.
-              oldProperty.setUnique(false);
-          } else if ((newProperty.getValue() == null && oldProperty.getValue() != null)
-              || (newProperty.getValue() != null && oldProperty.getValue() == null)) {
+          // arrays, such as the coils of a transformer, match when their contents do
+          if (!Objects.deepEquals(newProperty.getValue(), oldProperty.getValue())) {
             oldProperty.setUnique(false);
           }
         }

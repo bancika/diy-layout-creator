@@ -762,3 +762,19 @@ Plain|Simple
 Fused|Con fusible
 Fused and Switched|Con fusible e interruptor
 Front|Frente
+Core VA|VA del núcleo
+Plate Diameter|Diámetro de la placa
+Coils|Bobinados
+Position|Posición
+Leads|Terminales
+Click to edit|Haga clic para editar
+%s coil(s), %s lead(s)|%s bobinado(s), %s terminal(es)
+Add Coil|Añadir bobinado
+Remove Coil|Quitar bobinado
+Move Up|Subir
+Move Down|Bajar
+Position is the hour the leads leave the core at, seen from the top.|La posición es la hora en la que los terminales salen del núcleo, visto desde arriba.
+Separate the leads with commas. Those between the first and the last are taps.|Separe los terminales con comas. Los que están entre el primero y el último son tomas.
+Add at least one coil.|Añada al menos un bobinado.
+Every coil needs a name.|Cada bobinado necesita un nombre.
+Coil "%s" needs at least two leads.|El bobinado "%s" necesita al menos dos terminales.

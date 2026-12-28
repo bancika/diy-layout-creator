@@ -48,8 +48,10 @@ import org.diylc.components.electromechanical.ClosedJack1_4;
 import org.diylc.components.guitar.HumbuckerPickup;
 import org.diylc.components.guitar.SingleCoilPickup;
 import org.diylc.components.passive.AxialFilmCapacitor;
+import org.diylc.components.passive.Coil;
 import org.diylc.components.passive.MultiSectionCapacitor;
 import org.diylc.components.passive.Resistor;
+import org.diylc.components.passive.ToroidalTransformer;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Project;
 import org.diylc.core.measures.Capacitance;
@@ -101,6 +103,22 @@ public class AiEditScriptEditorTest {
     assertEquals("Tip", jack.getControlPointNodeName(0));
     assertEquals(FIRST_LEAD, wireStartFrom(jack, "J1.Tip", "J1.Sleeve"));
     assertEquals(SECOND_LEAD, wireStartFrom(jack, "J1.Sleeve", "J1.Tip"));
+  }
+
+  @Test
+  public void terminalNameMayHaveDotsOfItsOwn() {
+    ToroidalTransformer transformer = new ToroidalTransformer();
+    transformer.setName("T1");
+    transformer.setCoils(new Coil[] {Coil.parse("Pri 1 @ 12: 0, 115"),
+        Coil.parse("Heater @ 6: 0, 6.3")});
+
+    assertEquals(transformer.getControlPoint(1),
+        wireStartFrom(transformer, "T1.Pri_1.0", "T1.Pri_1.115"));
+    assertEquals(transformer.getControlPoint(2),
+        wireStartFrom(transformer, "T1.Pri_1.115", "T1.Pri_1.0"));
+    assertEquals(transformer.getControlPoint(4),
+        wireStartFrom(transformer, "T1.Heater.6.3", "T1.Heater.0"));
+    assertEquals(transformer.getControlPoint(3), wireStartFrom(transformer, "T1.3", "T1.4"));
   }
 
   @Test

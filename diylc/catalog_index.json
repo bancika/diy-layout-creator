@@ -390,6 +390,9 @@
       "name" : "Tantalum Capacitor",
       "className" : "passive.TantalumCapacitor"
     }, {
+      "name" : "Toroidal Transformer",
+      "className" : "passive.ToroidalTransformer"
+    }, {
       "name" : "Trimmer Potentiometer",
       "className" : "passive.TrimmerPotentiometer"
     } ],

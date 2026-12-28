@@ -758,3 +758,19 @@ Plain|Obična
 Fused|Sa osiguračem
 Fused and Switched|Sa osiguračem i prekidačem
 Front|Prednja strana
+Core VA|VA jezgra
+Plate Diameter|Prečnik ploče
+Coils|Namotaji
+Position|Pozicija
+Leads|Izvodi
+Click to edit|Kliknite za izmenu
+%s coil(s), %s lead(s)|Namotaja: %s, izvoda: %s
+Add Coil|Dodaj namotaj
+Remove Coil|Ukloni namotaj
+Move Up|Pomeri gore
+Move Down|Pomeri dole
+Position is the hour the leads leave the core at, seen from the top.|Pozicija je sat na kome izvodi izlaze iz jezgra, gledano odozgo.
+Separate the leads with commas. Those between the first and the last are taps.|Razdvojite izvode zarezima. Oni između prvog i poslednjeg su odvojci.
+Add at least one coil.|Dodajte bar jedan namotaj.
+Every coil needs a name.|Svaki namotaj mora da ima ime.
+Coil "%s" needs at least two leads.|Namotaj "%s" mora da ima bar dva izvoda.

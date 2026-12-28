@@ -767,3 +767,19 @@ Plain|Standaard
 Fused|Met zekering
 Fused and Switched|Met zekering en schakelaar
 Front|Voorkant
+Core VA|Kernvermogen (VA)
+Plate Diameter|Plaatdiameter
+Coils|Wikkelingen
+Position|Positie
+Leads|Aansluitingen
+Click to edit|Klik om te bewerken
+%s coil(s), %s lead(s)|%s wikkeling(en), %s aansluiting(en)
+Add Coil|Wikkeling toevoegen
+Remove Coil|Wikkeling verwijderen
+Move Up|Omhoog
+Move Down|Omlaag
+Position is the hour the leads leave the core at, seen from the top.|De positie is het uur waarop de aansluitingen de kern verlaten, van boven gezien.
+Separate the leads with commas. Those between the first and the last are taps.|Scheid de aansluitingen met komma's. Alles tussen de eerste en de laatste is een aftakking.
+Add at least one coil.|Voeg minstens één wikkeling toe.
+Every coil needs a name.|Elke wikkeling heeft een naam nodig.
+Coil "%s" needs at least two leads.|Wikkeling "%s" heeft minstens twee aansluitingen nodig.

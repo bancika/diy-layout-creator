@@ -760,3 +760,19 @@ Plain|普通
 Fused|带保险丝
 Fused and Switched|带保险丝和开关
 Front|正面
+Core VA|铁芯 VA
+Plate Diameter|安装板直径
+Coils|绕组
+Position|位置
+Leads|引线
+Click to edit|点击编辑
+%s coil(s), %s lead(s)|%s 个绕组，%s 条引线
+Add Coil|添加绕组
+Remove Coil|移除绕组
+Move Up|上移
+Move Down|下移
+Position is the hour the leads leave the core at, seen from the top.|位置是从顶部看引线离开铁芯的钟点方向。
+Separate the leads with commas. Those between the first and the last are taps.|用逗号分隔引线。第一条和最后一条之间的引线为抽头。
+Add at least one coil.|请至少添加一个绕组。
+Every coil needs a name.|每个绕组都需要名称。
+Coil "%s" needs at least two leads.|绕组“%s”至少需要两条引线。

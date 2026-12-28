@@ -766,3 +766,19 @@ Plain|Einfach
 Fused|Mit Sicherung
 Fused and Switched|Mit Sicherung und Schalter
 Front|Vorne
+Core VA|Kernleistung (VA)
+Plate Diameter|Durchmesser der Montageplatte
+Coils|Wicklungen
+Position|Position
+Leads|Anschlüsse
+Click to edit|Zum Bearbeiten klicken
+%s coil(s), %s lead(s)|%s Wicklung(en), %s Anschluss/Anschlüsse
+Add Coil|Wicklung hinzufügen
+Remove Coil|Wicklung entfernen
+Move Up|Nach oben
+Move Down|Nach unten
+Position is the hour the leads leave the core at, seen from the top.|Die Position ist die Uhrzeit, bei der die Anschlüsse den Kern verlassen, von oben gesehen.
+Separate the leads with commas. Those between the first and the last are taps.|Anschlüsse durch Kommas trennen. Alle zwischen dem ersten und dem letzten sind Anzapfungen.
+Add at least one coil.|Mindestens eine Wicklung hinzufügen.
+Every coil needs a name.|Jede Wicklung braucht einen Namen.
+Coil "%s" needs at least two leads.|Die Wicklung "%s" braucht mindestens zwei Anschlüsse.

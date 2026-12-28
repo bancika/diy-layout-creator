@@ -761,3 +761,19 @@ Plain|Simple
 Fused|Avec fusible
 Fused and Switched|Avec fusible et interrupteur
 Front|Avant
+Core VA|VA du noyau
+Plate Diameter|Diamètre de la plaque
+Coils|Enroulements
+Position|Position
+Leads|Fils
+Click to edit|Cliquer pour modifier
+%s coil(s), %s lead(s)|%s enroulement(s), %s fil(s)
+Add Coil|Ajouter un enroulement
+Remove Coil|Supprimer l'enroulement
+Move Up|Monter
+Move Down|Descendre
+Position is the hour the leads leave the core at, seen from the top.|La position est l'heure à laquelle les fils sortent du noyau, vu de dessus.
+Separate the leads with commas. Those between the first and the last are taps.|Séparez les fils par des virgules. Ceux entre le premier et le dernier sont des prises.
+Add at least one coil.|Ajoutez au moins un enroulement.
+Every coil needs a name.|Chaque enroulement doit avoir un nom.
+Coil "%s" needs at least two leads.|L'enroulement "%s" doit avoir au moins deux fils.
