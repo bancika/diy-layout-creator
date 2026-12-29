@@ -328,6 +328,7 @@ public class Presenter implements IPlugInPort {
   @Override
   public void loadProject(Project project, boolean freshStart, String filename) {
     LOG.info(String.format("loadProject(%s, %s)", project.getTitle(), freshStart));
+    Set<IDIYComponent<?>> oldSelection = selectedComponents;
     this.currentProject = project;
     placementMirrorBoard = null;
     groupAndLockIndex.invalidate();
@@ -336,6 +337,10 @@ public class Presenter implements IPlugInPort {
     DrawingCache.Instance.clear();
     updateSelection(EMPTY_SELECTION);
     messageDispatcher.dispatchMessage(EventType.PROJECT_LOADED, project, freshStart, filename);
+    if (!freshStart) {
+      // listeners can only resolve the new components once they have received the project
+      updateSelection(SelectionRestorer.restore(oldSelection, project, groupAndLockIndex));
+    }
     messageDispatcher.dispatchMessage(EventType.REPAINT);
     messageDispatcher.dispatchMessage(EventType.LAYER_STATE_CHANGED, currentProject.getLockedLayers());
     messageDispatcher.dispatchMessage(EventType.LAYER_VISIBILITY_CHANGED, currentProject.getHiddenLayers());

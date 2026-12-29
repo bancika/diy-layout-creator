@@ -9,6 +9,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -31,8 +32,10 @@ import org.diylc.components.connectivity.Jumper;
 import org.diylc.components.passive.Resistor;
 import org.diylc.components.composite.CompositeComponent;
 import org.diylc.core.BoardUndersideDisplay;
+import org.diylc.core.ComponentGroup;
 import org.diylc.core.IBoard;
 import org.diylc.core.IDIYComponent;
+import org.diylc.core.Project;
 import org.diylc.core.Template;
 import org.diylc.core.measures.Size;
 import org.diylc.core.measures.SizeUnit;
@@ -604,6 +607,71 @@ public class PresenterTests extends TestBase {
     IDIYComponent<?> resistor = presenter.getCurrentProject().getComponents().get(0);
     Assert.assertEquals(resistor.getControlPoint(0).getX(), resistor.getControlPoint(1).getX());
     Assert.assertTrue(resistor.getControlPoint(1).getY() > resistor.getControlPoint(0).getY());
+  }
+
+  @Test
+  public void testUndoKeepsSelection() {
+    IDIYComponent<?> selected = addTwoPadsAndSelectFirst();
+    Project undoState = presenter.getCurrentProject().clone();
+
+    presenter.loadProject(undoState, false, null);
+
+    IDIYComponent<?> restored = presenter.getSelectedComponents().iterator().next();
+    Assert.assertEquals(1, presenter.getSelectedComponents().size());
+    Assert.assertEquals(selected.getId(), restored.getId());
+    Assert.assertNotSame(selected, restored);
+    Assert.assertSame(undoState.getComponents().get(0), restored);
+  }
+
+  @Test
+  public void testUndoDropsComponentsThatNoLongerExist() {
+    addTwoPadsAndSelectFirst();
+    Project undoState = presenter.getCurrentProject().clone();
+    undoState.getComponents().remove(0);
+
+    presenter.loadProject(undoState, false, null);
+
+    Assert.assertTrue(presenter.getSelectedComponents().isEmpty());
+  }
+
+  @Test
+  public void testUndoDropsLockedComponents() {
+    addTwoPadsAndSelectFirst();
+    Project undoState = presenter.getCurrentProject().clone();
+    undoState.getLockedComponents().add(undoState.getComponents().get(0));
+
+    presenter.loadProject(undoState, false, null);
+
+    Assert.assertTrue(presenter.getSelectedComponents().isEmpty());
+  }
+
+  @Test
+  public void testUndoSelectsWholeRestoredGroup() {
+    addTwoPadsAndSelectFirst();
+    Project undoState = presenter.getCurrentProject().clone();
+    undoState.getGroupsEx().add(
+        ComponentGroup.from(new HashSet<IDIYComponent<?>>(undoState.getComponents()), null));
+
+    presenter.loadProject(undoState, false, null);
+
+    Assert.assertEquals(2, presenter.getSelectedComponents().size());
+  }
+
+  @Test
+  public void testOpeningProjectClearsSelection() {
+    addTwoPadsAndSelectFirst();
+
+    presenter.loadProject(presenter.getCurrentProject().clone(), true, null);
+
+    Assert.assertTrue(presenter.getSelectedComponents().isEmpty());
+  }
+
+  private IDIYComponent<?> addTwoPadsAndSelectFirst() {
+    instantiateOneClick("Connectivity", "Solder Pad", new Point(1000, 1000));
+    instantiateOneClick("Connectivity", "Solder Pad", new Point(1400, 1000));
+    IDIYComponent<?> first = presenter.getCurrentProject().getComponents().get(0);
+    presenter.setSelection(List.of(first), false);
+    return first;
   }
 
   @Test

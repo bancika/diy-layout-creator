@@ -875,6 +875,10 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
+					<description>Undo and redo keep the current selection</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
 					<description>Holes and cutouts can show their size</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
