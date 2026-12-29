@@ -903,6 +903,10 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
+					<description>Whole number properties, such as the number of terminals, can be typed in instead of only stepped up and down</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
 					<description>Escape cancels placing a component right after it is picked from the toolbox</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>

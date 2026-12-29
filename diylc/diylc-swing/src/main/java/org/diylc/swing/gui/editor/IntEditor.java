@@ -22,6 +22,9 @@
 package org.diylc.swing.gui.editor;
 
 import java.awt.Color;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.text.ParseException;
 
 import javax.swing.AbstractSpinnerModel;
@@ -44,8 +47,7 @@ public class IntEditor extends JSpinner {
   public IntEditor(final PropertyWrapper property) {
     super(new NullableIntModel((Integer) property.getValue()));
 
-    JSpinner.DefaultEditor editor = (JSpinner.DefaultEditor) getEditor();
-    JFormattedTextField textField = editor.getTextField();
+    JFormattedTextField textField = getTextField();
 
     // Install a formatter that maps empty text to null and vice-versa
     DefaultFormatter formatter = new DefaultFormatter() {
@@ -53,8 +55,12 @@ public class IntEditor extends JSpinner {
 
       @Override
       public Object stringToValue(String text) throws ParseException {
-        if (text == null || text.trim().isEmpty())
+        if (text == null || text.trim().isEmpty()) {
+          if (property.getType().isPrimitive()) {
+            throw new ParseException("", 0);
+          }
           return null;
+        }
         try {
           return Integer.valueOf(text.trim());
         } catch (NumberFormatException e) {
@@ -69,6 +75,25 @@ public class IntEditor extends JSpinner {
     };
     formatter.setOverwriteMode(false);
     textField.setFormatterFactory(new DefaultFormatterFactory(formatter));
+    // the default editor for a custom spinner model is not editable
+    textField.setEditable(!property.isReadOnly());
+
+    // must be registered before any outside listener, so that the typed value is committed by the
+    // time the dialog reacts to Enter
+    textField.addKeyListener(new KeyAdapter() {
+
+      @Override
+      public void keyPressed(KeyEvent e) {
+        if (e.getKeyCode() == KeyEvent.VK_ENTER) {
+          try {
+            commitEdit();
+          } catch (ParseException ex) {
+            // keep the last valid value, same as when the field loses focus
+            textField.setValue(getValue());
+          }
+        }
+      }
+    });
 
     oldBg = textField.getBackground();
 
@@ -87,6 +112,25 @@ public class IntEditor extends JSpinner {
     if (!property.isUnique()) {
       textField.setBackground(Constants.MULTI_VALUE_COLOR);
     }
+  }
+
+  private JFormattedTextField getTextField() {
+    return ((JSpinner.DefaultEditor) getEditor()).getTextField();
+  }
+
+  @Override
+  public void requestFocus() {
+    getTextField().requestFocus();
+  }
+
+  @Override
+  public boolean requestFocusInWindow() {
+    return getTextField().requestFocusInWindow();
+  }
+
+  @Override
+  public synchronized void addKeyListener(KeyListener l) {
+    getTextField().addKeyListener(l);
   }
 
   /**
