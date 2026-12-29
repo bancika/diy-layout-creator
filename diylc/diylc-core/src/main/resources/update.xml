@@ -875,6 +875,10 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
+					<description>The 'Transistor (TO-220)' datasheet has 69 more common transistors, MOSFETs and regulators, such as IRF820, IRF740 and TIP50</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
 					<description>Undo and redo keep the current selection</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>

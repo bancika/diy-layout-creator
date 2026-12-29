@@ -123,17 +123,18 @@ TO-92 sourcing notes:
 BD237/238, MJE340/350, MJE170/180, 2SC3423/2SA1360, KSC3503/KSA1381, 2SD669A/2SB649A, BF469/470,
 and the BD681/682 darlingtons.
 
-`TransistorTO220.datasheet` holds 67 parts:
+`TransistorTO220.datasheet` holds 143 parts:
 
 | Group | Parts | Pinout |
 |---|---|---|
-| BJT (NPN) / (PNP) | TIP29C-TIP42C, MJE3055T/2955T, MJE15028-15033, BD243C/244C, BD911/912 | `BJT_BCE` |
-| Darlington (NPN) / (PNP) | TIP120-122, TIP125-127 | `BJT_BCE` |
-| MOSFET (N) / (P) | IRF510, IRF520, IRF530, IRF540N, IRF610, IRF640, IRF840, IRFZ44N, IRLZ44N, IRF3205, FQP30N06L; IRF9530, IRF9540N, IRF9610, IRF9640 | `MOSFET_GDS` |
-| Regulator (+) | 7805-7824 and LM2940CT-5.0/-12 | `REGULATOR_IGO` |
-| Regulator (+) | LM317T, LM338T, LM350T, LM1084/1085/1086-ADJ, LM1117T-ADJ, LD1117V | `REGULATOR_AOI` |
-| Regulator (+) | LM1086-3.3/-5.0, LM1117T-3.3/-5.0, LD1117V33/V50 | `REGULATOR_GOI` |
-| Regulator (-) | 7905, 7912, 7915 / LM337T | `REGULATOR_GIO` / `REGULATOR_AIO` |
+| BJT (NPN) / (PNP) | TIP29C-TIP42C, MJE3055T/2955T, MJE15028-15033, BD239C-BD244C, BD911/912, TIP47/48/50, 2N6292/6107, 2N6488/6491, D44H11/D45H11, MJE13005/13007, 2SC1969, 2SC2078 | `BJT_BCE` |
+| Darlington (NPN) / (PNP) | TIP120-122, TIP125-127, TIP102/107, TIP110/115, TIP112/117, BDX33C/34C, BDX53C/54C, BDW93C/94C | `BJT_BCE` |
+| MOSFET (N) | IRF510-540N, IRF610-640, IRF710-740, IRF820-840, IRFBC40, IRF1404, IRF3205, IRF3710, IRFZ24N/34N/44N/48N, IRL540N, IRLZ34N/44N, IRLB8721, IRFB4110, FQP30N06L, BUZ11 | `MOSFET_GDS` |
+| MOSFET (P) | IRF9510-9540N, IRF9610-9640, IRF9Z24N/34N, IRF4905, IRF5305, FQP27P06 | `MOSFET_GDS` |
+| Regulator (+) | 7805-7824, LM2940CT-5.0/-12, LM2937ET-3.3/-5.0 | `REGULATOR_IGO` |
+| Regulator (+) | LM317T, LM338T, LM350T, LM1084/1085/1086-ADJ, LM1117T-ADJ, LD1117V, LT1084CT/1085CT/1086CT, TL783 | `REGULATOR_AOI` |
+| Regulator (+) | LM1084/1085/1086-3.3/-5.0, LM1117T-3.3/-5.0, LD1117V33/V50 | `REGULATOR_GOI` |
+| Regulator (-) | 7905-7924, LM2990T-5.0/-12/-15 / LM337T | `REGULATOR_GIO` / `REGULATOR_AIO` |
 
 `TransistorTO3.datasheet` holds 27 parts; the pinout's third letter is the case:
 
@@ -152,6 +153,10 @@ Power package sourcing notes:
   and TI regulator pin tables. Rows taken from a family rule rather than the part's own sheet:
   BD136/138/140, MJE170/180, BD682, BD238, 2SA1360, BF469, TIP29C/30C, BD911/912, the IRF parts
   other than IRF510/IRF540N, MJ15015/16, 2N6609, LM350K. IRF150 is from two search snippets.
+- Later TO-220 additions: TIP47/48/50, D44H11/D45H11 and BDX53C/54C from onsemi (CASE 221A style 1),
+  LM1084/1085, LM2937, LM2990 and TL783 from TI pin tables, LT1084-1086 from Linear Technology.
+  The other bipolars and the MOSFETs follow the family rule. 2SC1969 is the weakest of these rows,
+  with a single secondary source.
 - TO-3 geometry from onsemi CASE 1-07 (with ST and Central agreeing): pins 10.92 mm apart on a line
   square to the hole axis, about 1.8 mm off centre towards the nearer hole. Seen from above with the
   holes left and right and the pins left of centre, pin 1 is the upper pin - control point 0 in the
