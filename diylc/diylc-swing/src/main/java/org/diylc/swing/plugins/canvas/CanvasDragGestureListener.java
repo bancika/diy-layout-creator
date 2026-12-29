@@ -21,52 +21,164 @@
 */
 package org.diylc.swing.plugins.canvas;
 
-import java.awt.Cursor;
+import java.awt.KeyEventDispatcher;
+import java.awt.KeyboardFocusManager;
+import java.awt.Point;
+import java.awt.Rectangle;
+import java.awt.dnd.DnDConstants;
 import java.awt.dnd.DragGestureEvent;
 import java.awt.dnd.DragGestureListener;
 import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
 
 import org.diylc.common.IPlugInPort;
 
 /**
- * {@link DragGestureListener} implementation for {@link CanvasPanel}.
+ * Runs the drags that start on the {@link CanvasPanel}. They are driven by mouse events instead of
+ * the native drag and drop, because the native one does not deliver any key events until the mouse
+ * is released.
  * 
  * @author Branislav Stojkovic
  */
-class CanvasDragGestureListener implements DragGestureListener {
+class CanvasDragGestureListener extends MouseAdapter
+    implements DragGestureListener, KeyEventDispatcher {
+
+  private static final int AUTOSCROLL_DELAY = 100;
+  // moving the mouse further than this between two ticks holds the autoscroll off
+  private static final int AUTOSCROLL_HYSTERESIS = 10;
 
   private IPlugInPort presenter;
   private CanvasPanel canvasPanel;
+
+  private boolean dragInProgress = false;
+  private int dragButton;
+  private int dragAction;
+  // kept in screen coordinates because the canvas can scroll under a mouse that does not move
+  private Point mouseLocation;
+  private Point previousTickLocation;
+  private Point previousDragPoint;
+  private Timer autoscrollTimer;
 
   public CanvasDragGestureListener(IPlugInPort presenter, CanvasPanel canvasPanel) {
     super();
     this.presenter = presenter;
     this.canvasPanel = canvasPanel;
+    this.autoscrollTimer = new Timer(AUTOSCROLL_DELAY, e -> autoscroll());
+  }
+
+  public boolean isDragInProgress() {
+    return dragInProgress;
   }
 
   @Override
   public void dragGestureRecognized(DragGestureEvent dge) {
-    boolean forceReSelection = false;
-    InputEvent e = dge.getTriggerEvent();
-    if (e instanceof MouseEvent) {
-      MouseEvent me = (MouseEvent) e;
-      forceReSelection = me.getButton() != MouseEvent.BUTTON1;
+    if (!(dge.getTriggerEvent() instanceof MouseEvent e)) {
+      return;
     }
     canvasPanel.setClickInProgress(false);
-    presenter.dragStarted(dge.getDragOrigin(), dge.getDragAction(), forceReSelection,
+    dragInProgress = true;
+    dragButton = e.getButton();
+    dragAction = dge.getDragAction();
+    mouseLocation = e.getLocationOnScreen();
+    previousTickLocation = null;
+    previousDragPoint = null;
+    KeyboardFocusManager.getCurrentKeyboardFocusManager().addKeyEventDispatcher(this);
+    autoscrollTimer.start();
+    presenter.dragStarted(dge.getDragOrigin(), dragAction, dragButton != MouseEvent.BUTTON1,
         e.isShiftDown());
-    // Get the appropriate cursor from the presenter (e.g., HAND_CURSOR over components)
-    // Preserve the cursor context (HAND_CURSOR, CROSSHAIR_CURSOR, etc.) for drag operations
-    // On Linux, DEFAULT_CURSOR during drag can show "No" cursor, so use MOVE_CURSOR as fallback
-    Cursor requestedCursor = presenter.getCursorAt(dge.getDragOrigin(), false, false, false);
-    Cursor dragCursor = requestedCursor;
-    // Only replace DEFAULT_CURSOR with MOVE_CURSOR on Linux to prevent "No" cursor issue
-    // Preserve HAND_CURSOR, CROSSHAIR_CURSOR, etc. as they are appropriate for drag operations
-    if (requestedCursor.getType() == Cursor.DEFAULT_CURSOR) {
-      dragCursor = Cursor.getPredefinedCursor(Cursor.MOVE_CURSOR);
+  }
+
+  @Override
+  public void mouseDragged(MouseEvent e) {
+    if (dragInProgress) {
+      mouseLocation = e.getLocationOnScreen();
+      dragToMouse();
     }
-    dge.startDrag(dragCursor, new EmptyTransferable(), new CanvasSourceListener(
-        presenter));
+  }
+
+  @Override
+  public void mouseReleased(MouseEvent e) {
+    if (dragInProgress && e.getButton() == dragButton) {
+      endDrag(e.getPoint());
+    }
+  }
+
+  @Override
+  public void mouseMoved(MouseEvent e) {
+    // the mouse only moves without dragging when no button is down, so the release got lost
+    if (dragInProgress) {
+      endDrag(e.getPoint());
+    }
+  }
+
+  /**
+   * Takes over the keyboard for the duration of the drag, so that no shortcut can change the
+   * project while its components are being dragged.
+   */
+  @Override
+  public boolean dispatchKeyEvent(KeyEvent e) {
+    int newDragAction = getDragAction(e);
+    if (newDragAction != dragAction) {
+      dragAction = newDragAction;
+      presenter.dragActionChanged(dragAction);
+    }
+    if (e.getID() == KeyEvent.KEY_PRESSED) {
+      Point point = getMousePoint();
+      if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
+        endDrag(point);
+      } else if (e.getKeyCode() == KeyEvent.VK_S && !e.isControlDown() && !e.isMetaDown()
+          && !e.isAltDown() && presenter.snapToNearestPoint(point)) {
+        endDrag(point);
+      }
+    }
+    return true;
+  }
+
+  private void endDrag(Point point) {
+    dragInProgress = false;
+    autoscrollTimer.stop();
+    KeyboardFocusManager.getCurrentKeyboardFocusManager().removeKeyEventDispatcher(this);
+    presenter.dragEnded(point);
+    canvasPanel.setCursor(presenter.getCursorAt(point, false, false, false));
+  }
+
+  private void autoscroll() {
+    if (previousTickLocation != null
+        && previousTickLocation.distance(mouseLocation) <= AUTOSCROLL_HYSTERESIS) {
+      Rectangle visibleRect = canvasPanel.getVisibleRect();
+      Point point = getMousePoint();
+      point.x = Math.max(visibleRect.x, Math.min(point.x, visibleRect.x + visibleRect.width));
+      point.y = Math.max(visibleRect.y, Math.min(point.y, visibleRect.y + visibleRect.height));
+      canvasPanel.autoscroll(point);
+    }
+    previousTickLocation = mouseLocation;
+    dragToMouse();
+  }
+
+  private void dragToMouse() {
+    Point point = getMousePoint();
+    if (!point.equals(previousDragPoint)) {
+      previousDragPoint = point;
+      presenter.dragOver(point);
+    }
+  }
+
+  private Point getMousePoint() {
+    Point point = new Point(mouseLocation);
+    SwingUtilities.convertPointFromScreen(point, canvasPanel);
+    return point;
+  }
+
+  // the same modifiers that the drag gesture recognizer uses to pick the initial action
+  private static int getDragAction(InputEvent e) {
+    if (!e.isControlDown()) {
+      return DnDConstants.ACTION_MOVE;
+    }
+    return e.isShiftDown() ? DnDConstants.ACTION_LINK : DnDConstants.ACTION_COPY;
   }
 }

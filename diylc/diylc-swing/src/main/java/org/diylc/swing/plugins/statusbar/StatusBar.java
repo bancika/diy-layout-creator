@@ -83,6 +83,8 @@ public class StatusBar extends JPanel implements IPlugIn {
   private static final String CLICK_TO_SET_POINT =
       LangUtil.translate("Click on the canvas to set the %s control point of a new %s or press %s to cancel");
   private static final String HOLD_TO_UNSTUCK = LangUtil.translate("hold %s and drag to unstick from");
+  private static final String PRESS_TO_SNAP =
+      LangUtil.translate("press %s while dragging to snap to the nearest component");
   private static final String SELECTION = LangUtil.translate("Selection");
   private static final String DRAG_POINTS_OF = LangUtil.translate("Drag control point(s) of");
   private static final String DRAG_TO_PLACE_A_NEW =
@@ -537,7 +539,8 @@ public class StatusBar extends JPanel implements IPlugIn {
     if (componentSlot == null) {
       if (componentNamesUnderCursor != null && !componentNamesUnderCursor.isEmpty()) {
         String formattedNames = Utils.toCommaString(componentNamesUnderCursor);
-        statusText = "<html>" + DRAG_POINTS_OF + " " + formattedNames + "</html>";
+        statusText = "<html>" + DRAG_POINTS_OF + " " + formattedNames + " ("
+            + String.format(PRESS_TO_SNAP, "<b>S</b>") + ")</html>";
       } else if (selectedComponentNames != null && !selectedComponentNames.isEmpty()) {
         StringBuilder builder = new StringBuilder();
         builder.append(Utils.toCommaString(selectedComponentNames.subList(0,

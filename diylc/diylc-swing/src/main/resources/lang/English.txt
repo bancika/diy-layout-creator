@@ -777,3 +777,4 @@ Every coil needs a name.
 Coil "%s" needs at least two leads.
 Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.
+press %s while dragging to snap to the nearest component

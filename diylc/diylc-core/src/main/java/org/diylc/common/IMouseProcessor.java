@@ -83,6 +83,18 @@ public interface IMouseProcessor {
   void dragActionChanged(int dragAction);
 
   /**
+   * Snaps the control point that is being dragged to the nearest sticky point, regardless of the
+   * snapping settings.
+   * 
+   * Note: point coordinates are scaled for zoom factor.
+   * 
+   * @param point current mouse location
+   * @return true if the control point is now at a sticky point, false if no control point is being
+   *         dragged or there is no sticky point close enough
+   */
+  boolean snapToNearestPoint(Point point);
+
+  /**
    * Notification that drag has been ended in the specified point.
    * 
    * Note: point coordinates are scaled for zoom factor.

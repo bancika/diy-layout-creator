@@ -129,6 +129,9 @@ public class Presenter implements IPlugInPort {
   // screen pixels the cursor has to travel with shift held before the dominant direction is
   // picked, so that hand jitter right after pressing shift does not choose the axis
   private static final int AXIS_LOCK_THRESHOLD = 4;
+  // how far a dragged control point can snap to a sticky point, in screen pixels; about 1cm of the
+  // project at 100% zoom
+  private static final int SNAP_THRESHOLD = 80;
 
   private Project currentProject;
 
@@ -179,6 +182,8 @@ public class Presenter implements IPlugInPort {
   private Point2D dragStartPoint = null;
   private boolean dragShiftDown = false;
   private AxisLock lockedAxis = null;
+  // false when whole components are dragged by their body
+  private boolean draggingControlPoint = false;
   // The board whose Underside Display mirror a drag started in. Every point of that drag is
   // reflected through it, so the drag acts on the components themselves; null for a drag in the
   // main view.
@@ -1518,7 +1523,8 @@ public class Presenter implements IPlugInPort {
     this.dragStartPoint = new Point2D.Double(scaledPoint.getX(), scaledPoint.getY());
     this.dragShiftDown = shiftDown;
     this.lockedAxis = null;
-    if (controlPointMap != null && !this.controlPointMap.isEmpty()) {
+    this.draggingControlPoint = controlPointMap != null && !controlPointMap.isEmpty();
+    if (draggingControlPoint) {
       // If we're dragging control points reset selection.
       updateSelection(new ArrayList<IDIYComponent<?>>(this.controlPointMap.keySet()));
       // messageDispatcher.dispatchMessage(EventType.SELECTION_CHANGED,
@@ -1574,6 +1580,31 @@ public class Presenter implements IPlugInPort {
   public void dragActionChanged(int dragAction) {
     LOG.debug("dragActionChanged(" + dragAction + ")");
     this.dragAction = dragAction;
+  }
+
+  @Override
+  public boolean snapToNearestPoint(Point point) {
+    if (!dragInProgress || !draggingControlPoint || point == null) {
+      return false;
+    }
+    Map.Entry<IDIYComponent<?>, Set<Integer>> dragged =
+        controlPointMap.entrySet().iterator().next();
+    Point2D controlPoint = dragged.getKey().getControlPoint(dragged.getValue().iterator().next());
+    // snapping leaves the control point behind the cursor, so look around the cursor instead
+    Point2D scaledPoint = UndersideMirror.reflect(dragMirrorBoard, scalePoint(point));
+    Point2D location = new Point2D.Double(
+        controlPoint.getX() + scaledPoint.getX() - previousDragPoint.getX(),
+        controlPoint.getY() + scaledPoint.getY() - previousDragPoint.getY());
+    Point2D stickyPoint = StickyPointFinder.findNearest(location,
+        SNAP_THRESHOLD / viewState.getZoomLevel(), controlPointMap,
+        currentProject.getComponents().stream().filter(this::isComponentVisible).toList());
+    if (stickyPoint == null) {
+      return false;
+    }
+    double dx = stickyPoint.getX() - controlPoint.getX();
+    double dy = stickyPoint.getY() - controlPoint.getY();
+    return dx == 0 && dy == 0
+        || moveComponents(controlPointMap, dx, dy, false, false, null) != null;
   }
 
   /**
@@ -1847,8 +1878,8 @@ public class Presenter implements IPlugInPort {
     return moveComponents(controlPointMap, dx, dy, snapToGrid, snapToObjects, null);
   }
 
-  private Point2D moveComponents(Map<IDIYComponent<?>, Set<Integer>> controlPointMap, int dx, int dy,
-      boolean snapToGrid, boolean snapToObjects, AxisLock lockedAxis) {
+  private Point2D moveComponents(Map<IDIYComponent<?>, Set<Integer>> controlPointMap, double dx,
+      double dy, boolean snapToGrid, boolean snapToObjects, AxisLock lockedAxis) {
     // After we make the transfer and snap to grid, calculate actual dx
     // and dy. We'll use them to translate the previous drag point.
     double actualDx = 0;

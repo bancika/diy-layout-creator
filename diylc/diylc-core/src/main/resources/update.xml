@@ -867,6 +867,10 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
+					<description>Press S while dragging a control point to snap it to the nearest component and finish the drag</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
 					<description>The 'Potentiometer' schematic symbol has a proper resistance value and taper</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>

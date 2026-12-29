@@ -86,6 +86,8 @@ public class CanvasPanel extends JComponent implements Autoscroll {
   
   private boolean clickInProgress = false;
 
+  private CanvasDragGestureListener dragListener;
+
   public CanvasPanel(IPlugInPort plugInPort, IConfigurationManager<?> configManager) {
     this.plugInPort = plugInPort;
     this.configManager = configManager;
@@ -135,11 +137,18 @@ public class CanvasPanel extends JComponent implements Autoscroll {
     return clickInProgress;
   }
 
+  public boolean isDragInProgress() {
+    return dragListener.isDragInProgress();
+  }
+
   private void initializeDnD() {
+    dragListener = new CanvasDragGestureListener(plugInPort, this);
+    addMouseListener(dragListener);
+    addMouseMotionListener(dragListener);
     // Initialize drag source recognizer.
     DragSource.getDefaultDragSource().createDefaultDragGestureRecognizer(this,
         DnDConstants.ACTION_COPY_OR_MOVE | DnDConstants.ACTION_LINK,
-        new CanvasDragGestureListener(plugInPort, this));
+        dragListener);
     // Initialize drop target.
     new DropTarget(this, DnDConstants.ACTION_COPY_OR_MOVE, new CanvasTargetListener(plugInPort),
         true);

@@ -206,6 +206,10 @@ public class CanvasPlugin implements IPlugIn{
 
         @Override
         public void mouseClicked(MouseEvent e) {
+          // another button clicked during a drag
+          if (canvasPanel.isDragInProgress()) {
+            return;
+          }
           canvasPanel.setClickInProgress(false);
           
           if (scrollPane.isMouseScrollMode() || e.getButton() == MouseEvent.BUTTON2)
@@ -220,6 +224,9 @@ public class CanvasPlugin implements IPlugIn{
 
         @Override
         public void mousePressed(MouseEvent e) {
+          if (canvasPanel.isDragInProgress()) {
+            return;
+          }
           canvasPanel.requestFocus();
           canvasPanel.setClickInProgress(true);
           pressedEvent = e;
@@ -230,6 +237,10 @@ public class CanvasPlugin implements IPlugIn{
 
         @Override
         public void mouseReleased(final MouseEvent e) {
+          // starting a drag cancels the click, and its release must not open the popup menu
+          if (!canvasPanel.isClickInProgress()) {
+            return;
+          }
           // Invoke the rest of the code later so we get the chance to
           // process selection messages.
           SwingUtilities.invokeLater(new Runnable() {

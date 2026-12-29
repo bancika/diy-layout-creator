@@ -785,3 +785,4 @@ Every coil needs a name.|Elke wikkeling heeft een naam nodig.
 Coil "%s" needs at least two leads.|Wikkeling "%s" heeft minstens twee aansluitingen nodig.
 Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|Stroom is wat de wikkeling moet leveren, zoals 150mA of 1.67A. Laat leeg voor een primaire wikkeling.
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|Geef de stroom van wikkeling "%s" met een eenheid op, zoals 150mA of 1.67A, of laat die leeg.
+press %s while dragging to snap to the nearest component|druk tijdens het slepen op %s om aan het dichtstbijzijnde component vast te klikken

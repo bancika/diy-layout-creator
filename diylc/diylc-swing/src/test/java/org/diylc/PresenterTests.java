@@ -296,6 +296,47 @@ public class PresenterTests extends TestBase {
   }
 
   @Test
+  public void testSnapToNearestPoint() {
+    placeSolderPad(new Point(1300, 1100));
+    placeSolderPad(new Point(1340, 1100));
+    instantiateTwoClick("Passive", "Resistor", new Point(1000, 1000), new Point(1200, 1000));
+    List<IDIYComponent<?>> components = presenter.getCurrentProject().getComponents();
+    IDIYComponent<?> nearPad = components.get(1);
+    IDIYComponent<?> resistor = components.get(2);
+
+    // both pads are within the threshold, the one that was added later is closer
+    Assert.assertTrue(dragAndSnap(new Point(1200, 1000), new Point(1324, 1112)));
+    Assert.assertEquals(0, nearPad.getControlPoint(0).distance(resistor.getControlPoint(1)), 0.01);
+  }
+
+  @Test
+  public void testSnapOnlyWithinThreshold() {
+    placeSolderPad(new Point(1300, 1100));
+    instantiateTwoClick("Passive", "Resistor", new Point(1000, 1000), new Point(1200, 1000));
+    List<IDIYComponent<?>> components = presenter.getCurrentProject().getComponents();
+    IDIYComponent<?> pad = components.get(0);
+    IDIYComponent<?> resistor = components.get(1);
+
+    Assert.assertFalse(dragAndSnap(new Point(1200, 1000), new Point(1300, 1200)));
+    Assert.assertEquals(100, pad.getControlPoint(0).distance(resistor.getControlPoint(1)), 0.01);
+    Assert.assertFalse(presenter.snapToNearestPoint(new Point(1300, 1100)));
+  }
+
+  @Test
+  public void testSnapSkipsPointTakenByOtherEnd() {
+    placeSolderPad(new Point(1000, 1000));
+    instantiateTwoClick("Passive", "Resistor", new Point(1000, 1000), new Point(1200, 1000));
+    List<IDIYComponent<?>> components = presenter.getCurrentProject().getComponents();
+    IDIYComponent<?> pad = components.get(0);
+    IDIYComponent<?> resistor = components.get(1);
+    Assert.assertEquals(0, pad.getControlPoint(0).distance(resistor.getControlPoint(0)), 0.01);
+
+    Assert.assertFalse(dragAndSnap(new Point(1200, 1000), new Point(1022, 1000)));
+    Assert.assertEquals(20, resistor.getControlPoint(0).distance(resistor.getControlPoint(1)),
+        0.01);
+  }
+
+  @Test
   public void testStretchThroughUndersideMirror() {
     instantiateTwoClick("Passive", "Resistor", new Point(1000, 1000), new Point(1200, 1000));
     IDIYComponent<?> resistor = presenter.getCurrentProject().getComponents().get(0);
@@ -519,6 +560,23 @@ public class PresenterTests extends TestBase {
     board.setUndersideDisplay(BoardUndersideDisplay.BELOW);
     presenter.getCurrentProject().getComponents().add(0, board);
     return board;
+  }
+
+  private void placeSolderPad(Point point) {
+    presenter.setNewComponentTypeSlot(presenter.getComponentTypes().get("Connectivity").stream()
+        .filter(x -> x.getName().equals("Solder Pad")).findFirst().get(), null, null, false);
+    // a component placed with a single click follows the cursor
+    presenter.mouseMoved(point, false, false, false);
+    presenter.mouseClicked(point, MouseEvent.BUTTON1, false, false, false, 1);
+  }
+
+  private boolean dragAndSnap(Point from, Point to) {
+    presenter.mouseMoved(from, false, false, false);
+    presenter.dragStarted(from, java.awt.dnd.DnDConstants.ACTION_MOVE, false, false);
+    presenter.dragOver(to);
+    boolean snapped = presenter.snapToNearestPoint(to);
+    presenter.dragEnded(to);
+    return snapped;
   }
 
   // the inverse of the zoom and extra-space scaling the presenter applies to mouse points

@@ -784,3 +784,4 @@ Every coil needs a name.|Jede Wicklung braucht einen Namen.
 Coil "%s" needs at least two leads.|Die Wicklung "%s" braucht mindestens zwei Anschlüsse.
 Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|Strom ist, was die Wicklung liefern muss, z. B. 150mA oder 1.67A. Bei einer Primärwicklung leer lassen.
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|Die Wicklung "%s" braucht den Strom mit Einheit, z. B. 150mA oder 1.67A, oder ein leeres Feld.
+press %s while dragging to snap to the nearest component|beim Ziehen %s drücken, um am nächstgelegenen Bauteil einzurasten
