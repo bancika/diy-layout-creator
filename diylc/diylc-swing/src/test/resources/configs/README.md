@@ -8,7 +8,8 @@ up every `.xml` file in this directory, so adding a snapshot is enough to have i
 
 1. Copy `config.xml` out of the DIYLC user directory (`<user.home>/diylc` on all platforms; dated
    `config.xml.<timestamp>` files next to it are backups the application makes when it fails to
-   read the configuration).
+   read the configuration, and `config.xml.<version>` ones are made on upgrade, named after the
+   version that wrote them, or `pre-<new version>` when that is not known).
 2. Name it `config-<version>.xml` after the DIYLC version that wrote it.
 3. Delete the entries that carry personal data or machine-specific noise before committing:
    `cloud.token`, `cloud.Username`, `userId`, `lastPath`, `recentFiles`, `announcement.lastReadDate`

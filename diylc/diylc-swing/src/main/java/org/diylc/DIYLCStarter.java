@@ -18,6 +18,7 @@
 package org.diylc;
 
 import java.awt.Desktop;
+import java.io.File;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.util.Arrays;
@@ -34,6 +35,7 @@ import com.thoughtworks.xstream.XStream;
 import org.diylc.common.IPlugInPort;
 import org.diylc.core.IView;
 import org.diylc.lang.LangUtil;
+import org.diylc.presenter.ConfigUpgradeService;
 import org.diylc.presenter.Presenter;
 import org.diylc.serialization.ProjectFileManager;
 import org.diylc.swing.gui.MainFrame;
@@ -250,5 +252,9 @@ public class DIYLCStarter {
 		XStream xStream = configurationManager.getSerializer();
 		ProjectFileManager.configure(xStream);
 		configurationManager.initialize("diylc");
+
+		File configFile = new File(Utils.getUserDataDirectory("diylc"), "config.xml");
+		new ConfigUpgradeService(configurationManager, configFile, Presenter.getCurrentVersion())
+				.processVersionChange();
 	}
 }
