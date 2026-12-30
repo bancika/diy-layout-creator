@@ -84,7 +84,8 @@ public interface ISelectionProcessor extends IGroupProcessor {
   void selectAll(int layer);
 
   /**
-   * Rotates selection for 90 degrees.
+   * Rotates selection for 90 degrees. If there are components being placed, they are rotated
+   * instead.
    * 
    * @param direction 1 for clockwise, -1 for counter-clockwise
    */

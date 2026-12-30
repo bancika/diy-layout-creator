@@ -29,6 +29,7 @@ import org.diylc.common.PCBLayer;
 import org.diylc.components.boards.BlankBoard;
 import org.diylc.components.chassis.ChassisPanel;
 import org.diylc.components.connectivity.Jumper;
+import org.diylc.components.connectivity.SolderPad;
 import org.diylc.components.passive.Resistor;
 import org.diylc.components.composite.CompositeComponent;
 import org.diylc.core.BoardUndersideDisplay;
@@ -607,6 +608,70 @@ public class PresenterTests extends TestBase {
     IDIYComponent<?> resistor = presenter.getCurrentProject().getComponents().get(0);
     Assert.assertEquals(resistor.getControlPoint(0).getX(), resistor.getControlPoint(1).getX());
     Assert.assertTrue(resistor.getControlPoint(1).getY() > resistor.getControlPoint(0).getY());
+  }
+
+  @Test
+  public void testRotatingWhilePastingLeavesOriginalsAlone() {
+    IDIYComponent<?> original = addTwoPadsAndSelectFirst();
+    Point2D originalPoint = original.getControlPoint(0);
+    pasteTwoPads();
+
+    Assert.assertTrue(presenter.keyPressed(IPlugInPort.VK_RIGHT, false, false, true));
+    presenter.mouseClicked(new Point(500, 500), MouseEvent.BUTTON1, false, false, false, 1);
+
+    Assert.assertEquals(originalPoint, original.getControlPoint(0));
+    assertPastedOffset(0, 200);
+  }
+
+  @Test
+  public void testRotatingWhilePastingGoesBothWays() {
+    pasteTwoPads();
+
+    presenter.keyPressed(IPlugInPort.VK_LEFT, false, false, true);
+    presenter.mouseClicked(new Point(500, 500), MouseEvent.BUTTON1, false, false, false, 1);
+
+    assertPastedOffset(0, -200);
+  }
+
+  @Test
+  public void testRotatedPasteFollowsTheMouse() {
+    pasteTwoPads();
+
+    presenter.rotateSelection(1);
+    presenter.mouseMoved(new Point(800, 800), false, false, false);
+    presenter.rotateSelection(1);
+    presenter.mouseClicked(new Point(800, 800), MouseEvent.BUTTON1, false, false, false, 1);
+
+    assertPastedOffset(-200, 0);
+  }
+
+  @Test
+  public void testRightClickRotatesPaste() {
+    pasteTwoPads();
+
+    presenter.mouseClicked(new Point(500, 500), MouseEvent.BUTTON3, false, false, false, 1);
+    presenter.mouseClicked(new Point(500, 500), MouseEvent.BUTTON1, false, false, false, 1);
+
+    assertPastedOffset(0, 200);
+  }
+
+  private void pasteTwoPads() {
+    presenter.mouseMoved(new Point(500, 500), false, false, false);
+    List<IDIYComponent<?>> clipboard = new ArrayList<IDIYComponent<?>>();
+    for (int i = 0; i < 2; i++) {
+      SolderPad pad = new SolderPad();
+      pad.setControlPoint(new Point2D.Double(1000 + 200 * i, 1000), 0);
+      clipboard.add(pad);
+    }
+    presenter.pasteComponents(new ComponentTransferable(clipboard, "Pads"), false, true);
+  }
+
+  private void assertPastedOffset(double dx, double dy) {
+    List<IDIYComponent<?>> components = presenter.getCurrentProject().getComponents();
+    Point2D first = components.get(components.size() - 2).getControlPoint(0);
+    Point2D second = components.get(components.size() - 1).getControlPoint(0);
+    Assert.assertEquals(dx, second.getX() - first.getX(), 0.01);
+    Assert.assertEquals(dy, second.getY() - first.getY(), 0.01);
   }
 
   @Test

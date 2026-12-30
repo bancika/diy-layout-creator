@@ -386,7 +386,8 @@ public class EditMenuPlugin implements IPlugIn, ClipboardOwner {
 
   @Override
   public EnumSet<EventType> getSubscribedEventTypes() {
-    return EnumSet.of(EventType.SELECTION_CHANGED, EventType.PROJECT_MODIFIED, EventType.PROJECT_LOADED);
+    return EnumSet.of(EventType.SELECTION_CHANGED, EventType.SLOT_CHANGED, EventType.PROJECT_MODIFIED,
+        EventType.PROJECT_LOADED);
   }
 
   @SuppressWarnings("incomplete-switch")
@@ -394,6 +395,7 @@ public class EditMenuPlugin implements IPlugIn, ClipboardOwner {
   public void processMessage(EventType eventType, Object... params) {
     switch (eventType) {
       case SELECTION_CHANGED:
+      case SLOT_CHANGED:
         refreshActions();
         break;
       case PROJECT_MODIFIED:
@@ -426,8 +428,9 @@ public class EditMenuPlugin implements IPlugIn, ClipboardOwner {
     getUngroupAction().setEnabled(enabled);
     getSendToBackAction().setEnabled(enabled);
     getBringToFrontAction().setEnabled(enabled);
-    getRotateClockwiseAction().setEnabled(enabled);
-    getRotateCounterclockwiseAction().setEnabled(enabled);
+    boolean canRotate = enabled || plugInPort.getNewComponentTypeSlot() != null;
+    getRotateClockwiseAction().setEnabled(canRotate);
+    getRotateCounterclockwiseAction().setEnabled(canRotate);
     getMirrorHorizontallyAction().setEnabled(enabled);
     getMirrorVerticallyAction().setEnabled(enabled);
     getSaveAsTemplateAction().setEnabled(enabled);

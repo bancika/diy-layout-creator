@@ -694,8 +694,13 @@ public class Presenter implements IPlugInPort {
       if (instantiationManager.getComponentTypeSlot() != null) {
         // Try to rotate the component on right click while creating.
         if (button != IPlugInPort.BUTTON1) {
-          instantiationManager.tryToRotateComponentSlot();
-          messageDispatcher.dispatchMessage(EventType.REPAINT);
+          if (instantiationManager.getComponentTypeSlot().getInstanceClass() == null) {
+            // clipboard contents and building blocks have no single type to read the angle from
+            rotateComponentSlot(1);
+          } else {
+            instantiationManager.tryToRotateComponentSlot();
+            messageDispatcher.dispatchMessage(EventType.REPAINT);
+          }
           return;
         }
         updatePlacementMirror(scaledPoint);
@@ -914,6 +919,12 @@ public class Presenter implements IPlugInPort {
       return false;
     }
     LOG.debug(String.format("keyPressed(%s, %s, %s, %s)", key, ctrlDown, shiftDown, altDown));
+    // pasting leaves the original components selected, so the slot goes before the selection
+    if (altDown && (key == VK_LEFT || key == VK_RIGHT)
+        && instantiationManager.getComponentSlot() != null) {
+      rotateComponentSlot(key == VK_RIGHT ? 1 : -1);
+      return true;
+    }
     Map<IDIYComponent<?>, Set<Integer>> controlPointMap = new HashMap<IDIYComponent<?>, Set<Integer>>();
     // If there aren't any control points, try to add all the selected
     // components with all their control points. That will allow the
@@ -947,10 +958,12 @@ public class Presenter implements IPlugInPort {
       Project oldProject = null;
       if (key == IKeyProcessor.VK_RIGHT) {
         oldProject = currentProject.clone();
-        rotateComponents(this.selectedComponents, 1, snapToGrid, sticky);
+        rotateComponents(this.selectedComponents, 1,
+            getCenterOf(this.selectedComponents, snapToGrid), sticky);
       } else if (key == IKeyProcessor.VK_LEFT) {
         oldProject = currentProject.clone();
-        rotateComponents(this.selectedComponents, -1, snapToGrid, sticky);
+        rotateComponents(this.selectedComponents, -1,
+            getCenterOf(this.selectedComponents, snapToGrid), sticky);
       } else if (key == IKeyProcessor.VK_H) {
         oldProject = currentProject.clone();
         mirrorComponents(this.selectedComponents, IComponentTransformer.HORIZONTAL, snapToGrid,
@@ -2018,14 +2031,38 @@ public class Presenter implements IPlugInPort {
 
   @Override
   public void rotateSelection(int direction) {
-    if (!selectedComponents.isEmpty()) {
+    if (instantiationManager.getComponentSlot() != null) {
+      rotateComponentSlot(direction);
+    } else if (!selectedComponents.isEmpty()) {
       LOG.trace("Rotating selected components");
       Project oldProject = currentProject.clone();
-      rotateComponents(this.selectedComponents, direction, isSnapToGrid(),
+      rotateComponents(this.selectedComponents, direction,
+          getCenterOf(this.selectedComponents, isSnapToGrid()),
           configManager.readBoolean(IPlugInPort.STICKY_POINTS_KEY, true));
       
       notifyProjectModifiedIfNeeded(oldProject,  "Rotate Selection", true, true);
     }
+  }
+
+  /**
+   * Rotates the components that are being placed around the mouse cursor.
+   * 
+   * @param direction 1 for clockwise, -1 for counter-clockwise
+   */
+  private void rotateComponentSlot(int direction) {
+    Point2D cursor = instantiationManager.getPotentialControlPoint();
+    boolean stretching = instantiationManager.getFirstControlPoint() != null
+        && instantiationManager.getComponentTypeSlot()
+            .getCreationMethod() == CreationMethod.POINT_BY_POINT;
+    // the mouse sets the direction of a component that is stretched between two points
+    if (stretching) {
+      return;
+    }
+    // an underside mirror shows the components reflected, which reverses the rotation
+    rotateComponents(instantiationManager.getComponentSlot(),
+        placementMirrorBoard == null ? direction : -direction,
+        cursor == null ? new Point2D.Double(0, 0) : cursor, false);
+    messageDispatcher.dispatchMessage(EventType.REPAINT);
   }
 
   /**
@@ -2034,8 +2071,7 @@ public class Presenter implements IPlugInPort {
    */
   @SuppressWarnings("unchecked")
   private void rotateComponents(Collection<IDIYComponent<?>> components, int direction,
-      boolean snapToGrid, boolean sticky) {
-    Point2D center = getCenterOf(components, snapToGrid);
+      Point2D center, boolean sticky) {
     StuckPointFollower follower = createStuckPointFollower(components, sticky);
 
     boolean canRotate = true;
