@@ -21,6 +21,7 @@
 */
 package org.diylc.plugins.chatbot.service;
 
+import java.awt.geom.Point2D;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -29,6 +30,8 @@ import java.util.Map;
 import java.util.Set;
 
 import org.diylc.common.ComponentType;
+import org.diylc.core.CreationMethod;
+import org.diylc.core.IConnective;
 import org.diylc.core.IDIYComponent;
 import org.diylc.netlist.Node;
 import org.diylc.plugins.chatbot.model.AiEditOperation;
@@ -36,12 +39,17 @@ import org.diylc.plugins.chatbot.model.AiEditOperation;
 /**
  * Swaps a component for one of another type and carries the wire ends that sit on its terminals
  * over to the new ones, so the wiring keeps its routing and colours. A wire with an end on a
- * terminal the pin map leaves out has nowhere to go and is removed.
+ * terminal the pin map leaves out has nowhere to go and is removed. A wire or a part with two leads
+ * takes the place of another one end for end, so nothing attached to it has to move.
  */
 class ReplaceHandler implements IAiEditHandler {
 
-  // the one property a replace carries over unasked, so the new part faces the way the old one did
+  // carried over unasked, so the new part faces the way the old one did
   private static final String ORIENTATION = "Orientation";
+  private static final String GAUGE = "AWG";
+  // carried over between wires; the model is not told the colors, so it cannot ask for them
+  private static final List<String> CONNECTION_LOOK =
+      List.of("Color", GAUGE, "Style", "Stripe", "Stripe Color", "Alpha");
 
   @Override
   public void apply(AiEditOperation op, AiEditContext context) throws Exception {
@@ -57,40 +65,35 @@ class ReplaceHandler implements IAiEditHandler {
       return;
     }
 
-    // collected before anything moves, while the wire ends still sit on the old terminals
-    Set<Node> wireEnds = AiProjectBuilder.getWireEnds(context.getProject());
-    List<AttachedEnd> attachedEnds = new ArrayList<>();
-    for (IDIYComponent<?> c : context.getProject().getComponents()) {
-      if (c == old) {
-        continue;
-      }
-      for (int i = 0; i < c.getControlPointCount(); i++) {
-        int pin = WireGeometry.findStuckPin(c, i, old);
-        if (pin < 0) {
-          continue;
-        }
-        if (wireEnds.contains(new Node(c, i))) {
-          attachedEnds.add(new AttachedEnd(c, i, pin));
-        } else {
-          context.warn("'" + c.getName() + "' touches " + op.getComponentName() + "." + pin
-              + " directly and was left where it is.");
-        }
-      }
-    }
-
     AiPropertyApplier propertyApplier = context.getPropertyApplier();
     IDIYComponent<?> replacement = context.instantiate(ct, old.getName());
     if (op.getProperties() == null || op.getProperties().keySet().stream()
         .noneMatch(ORIENTATION::equalsIgnoreCase)) {
       propertyApplier.copy(ORIENTATION, old, replacement);
     }
+    if (isSameKindOfConnection(old, replacement, propertyApplier)) {
+      for (String property : CONNECTION_LOOK) {
+        propertyApplier.copy(property, old, replacement);
+      }
+    }
     propertyApplier.apply(replacement, op.getProperties());
     propertyApplier.applyDatasheetModel(replacement, op.getDatasheetModel());
-    WireGeometry.moveTo(replacement, old.getControlPoint(0));
-    context.substitute(old, replacement);
-
     Map<Integer, Integer> pinMap = op.getPinMap() == null || op.getPinMap().isEmpty()
         ? matchPinsByLabel(old, replacement) : parsePinMap(op, replacement, context);
+
+    List<Integer> oldEnds = WireGeometry.getTerminals(old);
+    List<Integer> newEnds = WireGeometry.getTerminals(replacement);
+    if (ct.getCreationMethod() == CreationMethod.POINT_BY_POINT && oldEnds.size() == 2
+        && newEnds.size() == 2) {
+      // both ends stay where they were, so whatever is attached to them stays attached
+      placeOnEnds(old, oldEnds, replacement, newEnds, pinMap);
+      context.substitute(old, replacement);
+      return;
+    }
+
+    List<AttachedEnd> attachedEnds = findAttachedEnds(op, old, context);
+    WireGeometry.moveTo(replacement, old.getControlPoint(0));
+    context.substitute(old, replacement);
 
     // a wire goes as soon as one of its ends is unmapped, even if the other one could be moved
     Map<IDIYComponent<?>, Integer> unmappedWires = new LinkedHashMap<>();
@@ -111,6 +114,62 @@ class ReplaceHandler implements IAiEditHandler {
             replacement.getControlPoint(pinMap.get(end.oldPin())));
       }
     }
+  }
+
+  /**
+   * Must run before anything moves, while the wire ends still sit on the old terminals.
+   */
+  private static List<AttachedEnd> findAttachedEnds(AiEditOperation op, IDIYComponent<?> old,
+      AiEditContext context) {
+    Set<Node> wireEnds = AiProjectBuilder.getWireEnds(context.getProject());
+    List<AttachedEnd> attachedEnds = new ArrayList<>();
+    for (IDIYComponent<?> c : context.getProject().getComponents()) {
+      if (c == old) {
+        continue;
+      }
+      for (int i = 0; i < c.getControlPointCount(); i++) {
+        int pin = WireGeometry.findStuckPin(c, i, old);
+        if (pin < 0) {
+          continue;
+        }
+        if (wireEnds.contains(new Node(c, i))) {
+          attachedEnds.add(new AttachedEnd(c, i, pin));
+        } else {
+          context.warn("'" + c.getName() + "' touches " + op.getComponentName() + "." + pin
+              + " directly and was left where it is.");
+        }
+      }
+    }
+    return attachedEnds;
+  }
+
+  /**
+   * Puts the replacement between the two ends of the old component. It is turned around when the
+   * pin map pairs the first end of one with the second end of the other.
+   */
+  private static void placeOnEnds(IDIYComponent<?> old, List<Integer> oldEnds,
+      IDIYComponent<?> replacement, List<Integer> newEnds, Map<Integer, Integer> pinMap) {
+    Point2D first = old.getControlPoint(oldEnds.get(0));
+    Point2D second = old.getControlPoint(oldEnds.get(1));
+    Integer firstPin = pinMap.get(oldEnds.get(0));
+    Integer secondPin = pinMap.get(oldEnds.get(1));
+    boolean straight = newEnds.get(0).equals(firstPin) || newEnds.get(1).equals(secondPin);
+    boolean reversed = newEnds.get(1).equals(firstPin) || newEnds.get(0).equals(secondPin);
+    if (reversed && !straight) {
+      WireGeometry.placeBetween(replacement, newEnds, second, first);
+    } else {
+      WireGeometry.placeBetween(replacement, newEnds, first, second);
+    }
+  }
+
+  /**
+   * A wire has a gauge, while a trace or a line does not. The color of one means nothing on the
+   * other, e.g. a trace turned into a wire should not be copper colored.
+   */
+  private static boolean isSameKindOfConnection(IDIYComponent<?> old,
+      IDIYComponent<?> replacement, AiPropertyApplier propertyApplier) {
+    return old instanceof IConnective && replacement instanceof IConnective
+        && propertyApplier.has(GAUGE, old) == propertyApplier.has(GAUGE, replacement);
   }
 
   private static Map<Integer, Integer> parsePinMap(AiEditOperation op,

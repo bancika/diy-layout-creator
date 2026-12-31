@@ -963,6 +963,10 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
+					<description>Wires and two-lead parts replaced by the AI Assistant stay connected at both ends, and replaced wires keep their color</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
 					<description>Duplicated components keep their stacking order</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>

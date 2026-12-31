@@ -22,6 +22,8 @@
 package org.diylc.plugins.chatbot.service;
 
 import java.awt.geom.Point2D;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.diylc.components.AbstractCurvedComponent;
 import org.diylc.core.IDIYComponent;
@@ -67,6 +69,33 @@ class WireGeometry {
     // the end is set last: a smooth curve realigns its other handles around the point that was
     // set last, unless that point is an end
     wire.setControlPoint(new Point2D.Double(target.getX(), target.getY()), index);
+  }
+
+  /**
+   * @return the control points that connect to other components, in order
+   */
+  static List<Integer> getTerminals(IDIYComponent<?> comp) {
+    List<Integer> terminals = new ArrayList<>();
+    for (int i = 0; i < comp.getControlPointCount(); i++) {
+      if (comp.isControlPointSticky(i)) {
+        terminals.add(i);
+      }
+    }
+    return terminals;
+  }
+
+  /**
+   * Places a component that has two terminals so that they land on the given points.
+   */
+  static void placeBetween(IDIYComponent<?> comp, List<Integer> terminals, Point2D first,
+      Point2D second) {
+    if (terminals.get(1) == comp.getControlPointCount() - 1) {
+      comp.stretchBetween(first, second);
+      return;
+    }
+    // the last point is a movable label, which stretchBetween would take for the second terminal
+    comp.setControlPoint(new Point2D.Double(first.getX(), first.getY()), terminals.get(0));
+    comp.setControlPoint(new Point2D.Double(second.getX(), second.getY()), terminals.get(1));
   }
 
   /**

@@ -124,6 +124,10 @@ class AiPropertyApplier {
     ((IDatasheetSupport) comp).applyModel(model);
   }
 
+  boolean has(String name, IDIYComponent<?> comp) {
+    return find(name, comp) != null;
+  }
+
   private PropertyWrapper find(String name, IDIYComponent<?> comp) {
     for (PropertyWrapper pw : processor.extractProperties(comp.getClass())) {
       if (pw.getName().equalsIgnoreCase(name)) {

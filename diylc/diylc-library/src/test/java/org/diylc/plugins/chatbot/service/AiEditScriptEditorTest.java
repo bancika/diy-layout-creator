@@ -43,7 +43,10 @@ import org.junit.Test;
 
 import org.diylc.TestConfiguration;
 import org.diylc.common.Orientation;
+import org.diylc.components.connectivity.AWG;
+import org.diylc.components.connectivity.CopperTrace;
 import org.diylc.components.connectivity.HookupWire;
+import org.diylc.components.connectivity.OrthogonalWire;
 import org.diylc.components.electromechanical.ClosedJack1_4;
 import org.diylc.components.guitar.HumbuckerPickup;
 import org.diylc.components.guitar.SingleCoilPickup;
@@ -419,6 +422,109 @@ public class AiEditScriptEditorTest {
   }
 
   @Test
+  public void replacedWireKeepsBothEndsAndItsLook() {
+    HookupWire wire = wire("W1", FIRST_LEAD, FAR_END);
+    wire.setLeadColor(Color.cyan);
+    wire.setValue(AWG._18);
+    wire.setStriped(true);
+    wire.setStripeColor(Color.red);
+    HookupWire neighbor = wire("W2", FAR_END, OTHER_FAR_END);
+    Resistor resistor = resistor();
+    Point2D[] neighborBefore = points(neighbor);
+    Point2D[] resistorBefore = points(resistor);
+    Project project = projectWith(wire, neighbor, resistor);
+    AiEditOperation replace = replaceWith("W1", "connectivity.OrthogonalWire");
+    replace.setProperties(Map.of("Point Count", "FOUR"));
+
+    AiEditScriptEditor editor = run(project, replace);
+
+    assertTrue(editor.getWarnings().toString(), editor.getWarnings().isEmpty());
+    OrthogonalWire replacement = (OrthogonalWire) project.getComponents().get(0);
+    assertEquals(4, replacement.getControlPointCount());
+    assertEquals(FIRST_LEAD, replacement.getControlPoint(0));
+    assertEquals(FAR_END, replacement.getControlPoint(3));
+    assertEquals(Color.cyan, replacement.getLeadColor());
+    assertEquals(AWG._18, replacement.getValue());
+    assertTrue(replacement.getStriped());
+    assertEquals(Color.red, replacement.getStripeColor());
+    assertArrayEquals(neighborBefore, points(neighbor));
+    assertArrayEquals(resistorBefore, points(resistor));
+  }
+
+  @Test
+  public void replacedWireTakesTheColorItIsGiven() {
+    HookupWire wire = wire("W1", FIRST_LEAD, FAR_END);
+    wire.setLeadColor(Color.cyan);
+    Project project = projectWith(wire);
+    AiEditOperation replace = replaceWith("W1", "connectivity.OrthogonalWire");
+    replace.setProperties(Map.of("Color", "#ff0000"));
+
+    run(project, replace);
+
+    assertEquals(Color.red, ((OrthogonalWire) project.getComponents().get(0)).getLeadColor());
+  }
+
+  @Test
+  public void traceThatReplacesAWireKeepsItsOwnColor() {
+    HookupWire wire = wire("W1", FIRST_LEAD, FAR_END);
+    wire.setLeadColor(Color.cyan);
+    Project project = projectWith(wire);
+
+    run(project, replaceWith("W1", "connectivity.CopperTrace"));
+
+    CopperTrace trace = (CopperTrace) project.getComponents().get(0);
+    assertEquals(FIRST_LEAD, trace.getControlPoint(0));
+    assertEquals(FAR_END, trace.getControlPoint(1));
+    assertNotEquals(Color.cyan, trace.getLeadColor());
+  }
+
+  @Test
+  public void replacedPartWithTwoLeadsKeepsBothInPlace() {
+    HookupWire wire = wire("W1", SECOND_LEAD, FAR_END);
+    Point2D[] wireBefore = points(wire);
+    Project project = projectWith(resistor(), wire);
+
+    AiEditScriptEditor editor = run(project, replaceWith("R1", "passive.AxialFilmCapacitor"));
+
+    assertTrue(editor.getWarnings().toString(), editor.getWarnings().isEmpty());
+    IDIYComponent<?> capacitor = project.getComponents().get(0);
+    assertTrue(capacitor instanceof AxialFilmCapacitor);
+    assertEquals(FIRST_LEAD, capacitor.getControlPoint(0));
+    assertEquals(SECOND_LEAD, capacitor.getControlPoint(1));
+    assertArrayEquals(wireBefore, points(wire));
+  }
+
+  @Test
+  public void pinMapTurnsAPartWithTwoLeadsAround() {
+    HookupWire wire = wire("W1", SECOND_LEAD, FAR_END);
+    Point2D[] wireBefore = points(wire);
+    Project project = projectWith(resistor(), wire);
+    AiEditOperation replace = replaceWith("R1", "passive.AxialElectrolyticCapacitor");
+    replace.setPinMap(Map.of("0", "1", "1", "0"));
+
+    run(project, replace);
+
+    IDIYComponent<?> capacitor = project.getComponents().get(0);
+    assertEquals(SECOND_LEAD, capacitor.getControlPoint(0));
+    assertEquals(FIRST_LEAD, capacitor.getControlPoint(1));
+    assertArrayEquals(wireBefore, points(wire));
+  }
+
+  @Test
+  public void movableLabelIsNotTakenForALead() {
+    Project project = projectWith(resistor());
+    AiEditOperation replace = replaceWith("R1", "passive.AxialFilmCapacitor");
+    replace.setProperties(Map.of("Moveable Label", "true"));
+
+    run(project, replace);
+
+    IDIYComponent<?> capacitor = project.getComponents().get(0);
+    assertEquals(3, capacitor.getControlPointCount());
+    assertEquals(FIRST_LEAD, capacitor.getControlPoint(0));
+    assertEquals(SECOND_LEAD, capacitor.getControlPoint(1));
+  }
+
+  @Test
   public void replaceWithoutAPinMapPairsTerminalsByName() {
     SingleCoilPickup pickup = singleCoil();
     String name = pickup.getControlPointNodeName(1);
@@ -610,6 +716,12 @@ public class AiEditScriptEditorTest {
     AiEditOperation operation = operation("replace", "PU1");
     operation.setComponentType("guitar.HumbuckerPickup");
     operation.setPinMap(pinMap);
+    return operation;
+  }
+
+  private static AiEditOperation replaceWith(String componentName, String componentType) {
+    AiEditOperation operation = operation("replace", componentName);
+    operation.setComponentType(componentType);
     return operation;
   }
 
