@@ -218,6 +218,9 @@ Not in v1, listed in rough order of value:
   Plain single coils and P-90s are left out: two leads whose colours vary by model and year. The
   stored netlists are empty and catch leads touching each other; the colour on each terminal was
   checked once with temporary net labels on the free ends.
+- Tube-Town LND150 FX-Loop (done, 6.15.0): the finished PCB with its send and return jacks and
+  wiring pads, drawn by the maintainer. Placed as a single component, unlike the other blocks here,
+  because it is a bought module. It has no reviewed netlist: the circuit on the board is not drawn.
 - Nothing else queued; Les Paul '50s, HSS Strat and the coil split harness are done (4.2).
 
 ## 5. Gaps in the component library
