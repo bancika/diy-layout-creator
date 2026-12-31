@@ -950,6 +950,10 @@
 					<description>Ready-made building block for the Tube-Town LND150 FX loop board</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>Every type of 'IEC Socket' comes in a bolt-on and a push-fit version</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Hold Ctrl+Shift, or Cmd+Shift on a Mac, while dragging to move components and control points freely, without snapping</description>
 				</org.diylc.appframework.update.Change>

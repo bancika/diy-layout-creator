@@ -780,3 +780,5 @@ Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty f
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|कुंडली "%s" का करंट इकाई के साथ दें, जैसे 150mA या 1.67A, या खाली छोड़ें।
 press %s while dragging to snap to the nearest component|निकटतम घटक पर स्नैप करने के लिए खींचते समय %s दबाएं
 hold %s while dragging to move without snapping|बिना स्नैप किए ले जाने के लिए खींचते समय %s दबाए रखें
+Bolt-On|स्क्रू वाला
+Push-Fit|दबाकर लगने वाला

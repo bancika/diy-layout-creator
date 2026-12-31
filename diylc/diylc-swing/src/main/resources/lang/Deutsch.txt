@@ -786,3 +786,5 @@ Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty f
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|Die Wicklung "%s" braucht den Strom mit Einheit, z. B. 150mA oder 1.67A, oder ein leeres Feld.
 press %s while dragging to snap to the nearest component|beim Ziehen %s drücken, um am nächstgelegenen Bauteil einzurasten
 hold %s while dragging to move without snapping|beim Ziehen %s gedrückt halten, um ohne Einrasten zu verschieben
+Bolt-On|Schraubmontage
+Push-Fit|Einrastmontage

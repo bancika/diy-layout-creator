@@ -52,10 +52,11 @@ import org.diylc.utils.Constants;
 @AiNote("The Earth lug is centred on the chamfered side of the outline; with 'Orientation' DEFAULT the Line lug sits 0.3in to its left and the Neutral lug 0.3in to its right, both 0.2in below it, and the mounting holes are 40mm apart on the line halfway between. The other orientations rotate this around the Earth lug")
 @AiNote("'Type' FUSED adds a fuse drawer on the side away from the Earth lug: the Line lug is the fused one, "
     + "0.3in to the right of Earth and 0.7in below it, and the mounting holes are 36mm apart. "
-    + "FUSED_AND_SWITCHED also adds a two-pole rocker below the drawer and snaps into the panel without "
-    + "mounting holes: Line (fused) and Neutral are the switched outputs, 0.2in to the right of Earth and "
+    + "FUSED_AND_SWITCHED also adds a two-pole rocker below the drawer, with the mounting holes 37mm apart: Line (fused) and Neutral are the switched outputs, 0.2in to the right of Earth and "
     + "1.1in and 1.3in below it. The fuse and the switch are wired inside the socket, so no separate fuse "
     + "holder or power switch is needed")
+@AiNote("'Mount' BOLT_ON has two mounting holes, PUSH_FIT snaps into the panel and has a plain rectangular "
+    + "flange without holes. Both come in every 'Type' and have the lugs in the same places")
 @AiNote("'View' TOP looks down into the chassis with the socket installed, which suits layouts of the inside "
     + "of a chassis; FRONT, the default and what the notes above describe, suits panel layouts. In TOP the "
     + "lugs are the same for every 'Type': with 'Orientation' DEFAULT the panel is above the lugs, "
@@ -94,6 +95,10 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   private static Size HOLE_DIAMETER = new Size(3d, SizeUnit.mm);
   private static Size SIMPLE_HOUSING_LENGTH = new Size(26.6d, SizeUnit.mm);
   
+  // plain push-fit, dimensions from the Schurter 6100-4 datasheet
+  private static Size SIMPLE_PUSH_FIT_LENGTH = new Size(30d, SizeUnit.mm);
+  private static Size SIMPLE_PUSH_FIT_WIDTH = new Size(23d, SizeUnit.mm);
+  
   // fused, dimensions from the Multicomp Pro JR-101-1F datasheet
   private static Size FUSED_LINE_SPACING = new Size(0.7d, SizeUnit.in);
   private static Size FUSED_EARTH_OFFSET = new Size(8.6d, SizeUnit.mm);
@@ -111,6 +116,10 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   private static Size DRAWER_TAB_LENGTH = new Size(9.3d, SizeUnit.mm);
   private static Size DRAWER_TAB_WIDTH = new Size(4.6d, SizeUnit.mm);
   
+  // fused push-fit, dimensions from the Schurter 6200 datasheet
+  private static Size FUSED_PUSH_FIT_LENGTH = new Size(30d, SizeUnit.mm);
+  private static Size FUSED_PUSH_FIT_WIDTH = new Size(34d, SizeUnit.mm);
+  
   // fused and switched, dimensions from the Multicomp Pro JR-101-1-FRSG-02 datasheet
   private static Size SWITCHED_LUG_OFFSET = new Size(0.2d, SizeUnit.in);
   private static Size SWITCHED_LINE_SPACING = new Size(1.1d, SizeUnit.in);
@@ -126,6 +135,12 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   private static Size ROCKER_WIDTH = new Size(11.7d, SizeUnit.mm);
   private static Size SWITCHED_HOUSING_LENGTH = new Size(27.7d, SizeUnit.mm);
   
+  // fused and switched bolt-on, dimensions from the Schurter DD11 datasheet, screw version B
+  private static Size SWITCHED_BOLT_ON_LENGTH = new Size(46d, SizeUnit.mm);
+  private static Size SWITCHED_BASE_LENGTH = new Size(27.7d, SizeUnit.mm);
+  private static Size SWITCHED_BASE_WIDTH = new Size(46.7d, SizeUnit.mm);
+  private static Size SWITCHED_HOLE_SPACING = new Size(37d, SizeUnit.mm);
+  
   private static final int TOP_LUG_INDEX = 3;
   
   private static Color BODY_COLOR = Color.decode("#555555");
@@ -137,6 +152,7 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   protected String value;
   private Orientation orientation = Orientation.DEFAULT;
   private SocketType type = SocketType.PLAIN;
+  private Mount mount = Mount.BOLT_ON;
   private View view = View.FRONT;
 
   private Color bodyColor = BODY_COLOR;
@@ -281,8 +297,25 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   }
 
   public void setType(SocketType type) {
+    // in files without a mount it depends on the old type
+    getMount();
     this.type = type;
     updateControlPoints();
+    // Reset body shape.
+    body = null;
+  }
+  
+  @EditableProperty
+  public Mount getMount() {
+    if (mount == null) {
+      // before the mount could be chosen, only the switched type was push-fit
+      mount = getType() == SocketType.FUSED_AND_SWITCHED ? Mount.PUSH_FIT : Mount.BOLT_ON;
+    }
+    return mount;
+  }
+
+  public void setMount(Mount mount) {
+    this.mount = mount;
     // Reset body shape.
     body = null;
   }
@@ -413,22 +446,28 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   private Area[] createTopBody() {
     Point2D firstPoint = controlPoints[0];
     double x = firstPoint.getX();
+    boolean pushFit = getMount() == Mount.PUSH_FIT;
     double length;
     double housingLength;
-    double outsideLength;
+    // the push-fit flange is flat, only the rocker sticks out of it
+    double outsideLength = 0;
     
     if (getType() == SocketType.FUSED_AND_SWITCHED) {
-      length = SWITCHED_LENGTH.convertToPixels();
+      length = (pushFit ? SWITCHED_LENGTH : SWITCHED_BOLT_ON_LENGTH).convertToPixels();
       housingLength = SWITCHED_HOUSING_LENGTH.convertToPixels();
-      outsideLength = ROCKER_LENGTH.convertToPixels();
+      outsideLength = (pushFit ? ROCKER_LENGTH : SWITCHED_BASE_LENGTH).convertToPixels();
     } else if (getType() == SocketType.FUSED) {
-      length = FUSED_LENGTH.convertToPixels();
+      length = (pushFit ? FUSED_PUSH_FIT_LENGTH : FUSED_LENGTH).convertToPixels();
       housingLength = FUSED_HOUSING_LENGTH.convertToPixels();
-      outsideLength = FUSED_BASE_LENGTH.convertToPixels();
+      if (!pushFit) {
+        outsideLength = FUSED_BASE_LENGTH.convertToPixels();
+      }
     } else {
-      length = SIMPLE_LENGTH.convertToPixels();
+      length = (pushFit ? SIMPLE_PUSH_FIT_LENGTH : SIMPLE_LENGTH).convertToPixels();
       housingLength = SIMPLE_HOUSING_LENGTH.convertToPixels();
-      outsideLength = SIMPLE_BASE_LENGTH.convertToPixels();
+      if (!pushFit) {
+        outsideLength = SIMPLE_BASE_LENGTH.convertToPixels();
+      }
     }
     
     double flangeThickness = FLANGE_THICKNESS.convertToPixels();
@@ -443,10 +482,12 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
     
     Area[] body = new Area[TOP_LUG_INDEX + controlPoints.length];
     body[1] = new Area(new Rectangle2D.Double(x - length / 2, flangeTop, length, flangeThickness));
-    body[2] = new Area(new Rectangle2D.Double(x - outsideLength / 2, flangeTop - outsideThickness, outsideLength, outsideThickness));
     body[0] = new Area(new Rectangle2D.Double(x - housingLength / 2, flangeBottom, housingLength, housingDepth));
     body[0].add(body[1]);
-    body[0].add(body[2]);
+    if (outsideLength > 0) {
+      body[2] = new Area(new Rectangle2D.Double(x - outsideLength / 2, flangeTop - outsideThickness, outsideLength, outsideThickness));
+      body[0].add(body[2]);
+    }
     
     double spacing = HORIZONTAL_SPACING.convertToPixels();
     for (int i = 0; i < controlPoints.length; i++) {
@@ -462,6 +503,7 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
     Point2D firstPoint = controlPoints[0];
     int vSpacing = (int) VERTICAL_SPACING.convertToPixels();
     
+    boolean pushFit = getMount() == Mount.PUSH_FIT;
     double x = firstPoint.getX();
     double centerY;
     double cutoutTop;
@@ -470,19 +512,29 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
     double cutoutRadius = SIMPLE_CUTOUT_RADIUS.convertToPixels();
     double cutoutSlant = SIMPLE_CUTOUT_SLANT.convertToPixels();
     double baseRadius = SIMPLE_BASE_RADIUS.convertToPixels();
+    double baseLength;
+    double baseWidth;
+    double flangeWidth;
+    // length of the straight edges of the bolt-on flange, it is the widest between the holes
+    double edgeLength;
+    double length;
+    double holeSpacing;
     
     Area[] body = new Area[6];
     
     if (getType() == SocketType.FUSED_AND_SWITCHED) {
       centerY = firstPoint.getY() + SWITCHED_EARTH_OFFSET.convertToPixels();
-      double length = SWITCHED_LENGTH.convertToPixels();
-      double width = SWITCHED_WIDTH.convertToPixels();
-      double top = centerY - width / 2;
+      flangeWidth = SWITCHED_WIDTH.convertToPixels();
+      edgeLength = SWITCHED_LENGTH.convertToPixels();
+      length = (pushFit ? SWITCHED_LENGTH : SWITCHED_BOLT_ON_LENGTH).convertToPixels();
+      baseLength = SWITCHED_BASE_LENGTH.convertToPixels();
+      baseWidth = SWITCHED_BASE_WIDTH.convertToPixels();
+      holeSpacing = SWITCHED_HOLE_SPACING.convertToPixels();
+      double top = centerY - flangeWidth / 2;
       cutoutLength = FUSED_CUTOUT_LENGTH.convertToPixels();
       cutoutWidth = FUSED_CUTOUT_WIDTH.convertToPixels();
       cutoutTop = top + FUSED_CUTOUT_OFFSET.convertToPixels();
       
-      body[0] = new Area(new RoundRectangle2D.Double(x - length / 2, top, length, width, 2 * baseRadius, 2 * baseRadius));
       body[3] = createDrawer(x, top + DRAWER_OFFSET.convertToPixels(), SWITCHED_TAB_LENGTH.convertToPixels());
       
       double switchLength = SWITCH_LENGTH.convertToPixels();
@@ -492,46 +544,47 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
       double rockerWidth = ROCKER_WIDTH.convertToPixels();
       body[4] = new Area(new Rectangle2D.Double(x - switchLength / 2, switchTop, switchLength, switchWidth));
       body[5] = new Area(new Rectangle2D.Double(x - rockerLength / 2, switchTop + (switchWidth - rockerWidth) / 2, rockerLength, rockerWidth));
+    } else if (getType() == SocketType.FUSED) {
+      centerY = firstPoint.getY() + FUSED_EARTH_OFFSET.convertToPixels();
+      cutoutLength = FUSED_CUTOUT_LENGTH.convertToPixels();
+      cutoutWidth = FUSED_CUTOUT_WIDTH.convertToPixels();
+      baseLength = FUSED_BASE_LENGTH.convertToPixels();
+      baseWidth = FUSED_BASE_WIDTH.convertToPixels();
+      flangeWidth = (pushFit ? FUSED_PUSH_FIT_WIDTH : FUSED_WIDTH).convertToPixels();
+      edgeLength = baseLength;
+      length = (pushFit ? FUSED_PUSH_FIT_LENGTH : FUSED_LENGTH).convertToPixels();
+      holeSpacing = FUSED_HOLE_SPACING.convertToPixels();
+      // both mounts have the socket and the drawer in the same place
+      double top = centerY - FUSED_WIDTH.convertToPixels() / 2;
+      cutoutTop = top + FUSED_CUTOUT_OFFSET.convertToPixels();
+      body[3] = createDrawer(x, top + DRAWER_OFFSET.convertToPixels(), DRAWER_TAB_LENGTH.convertToPixels());
     } else {
-      double baseLength;
-      double baseWidth;
-      double flangeWidth;
-      double length;
-      double holeSpacing;
+      centerY = firstPoint.getY() + vSpacing / 2;
+      cutoutLength = SIMPLE_CUTOUT_LENGTH.convertToPixels();
+      cutoutWidth = SIMPLE_CUTOUT_WIDTH.convertToPixels();
+      baseLength = SIMPLE_BASE_LENGTH.convertToPixels();
+      baseWidth = SIMPLE_BASE_WIDTH.convertToPixels();
+      flangeWidth = pushFit ? SIMPLE_PUSH_FIT_WIDTH.convertToPixels() : baseWidth;
+      edgeLength = baseLength;
+      length = (pushFit ? SIMPLE_PUSH_FIT_LENGTH : SIMPLE_LENGTH).convertToPixels();
+      holeSpacing = HOLE_SPACING.convertToPixels();
+      cutoutTop = centerY - cutoutWidth / 2;
+    }
+    
+    if (pushFit) {
+      body[0] = new Area(new RoundRectangle2D.Double(x - length / 2, centerY - flangeWidth / 2, length, flangeWidth, 2 * baseRadius, 2 * baseRadius));
+    } else {
       double holeDiameter = HOLE_DIAMETER.convertToPixels();
       double outerRadius = SIMPLE_OUTER_RADIUS.convertToPixels();
       
-      if (getType() == SocketType.FUSED) {
-        centerY = firstPoint.getY() + FUSED_EARTH_OFFSET.convertToPixels();
-        cutoutLength = FUSED_CUTOUT_LENGTH.convertToPixels();
-        cutoutWidth = FUSED_CUTOUT_WIDTH.convertToPixels();
-        baseLength = FUSED_BASE_LENGTH.convertToPixels();
-        baseWidth = FUSED_BASE_WIDTH.convertToPixels();
-        flangeWidth = FUSED_WIDTH.convertToPixels();
-        length = FUSED_LENGTH.convertToPixels();
-        holeSpacing = FUSED_HOLE_SPACING.convertToPixels();
-        cutoutTop = centerY - flangeWidth / 2 + FUSED_CUTOUT_OFFSET.convertToPixels();
-        body[3] = createDrawer(x, centerY - flangeWidth / 2 + DRAWER_OFFSET.convertToPixels(), DRAWER_TAB_LENGTH.convertToPixels());
-      } else {
-        centerY = firstPoint.getY() + vSpacing / 2;
-        cutoutLength = SIMPLE_CUTOUT_LENGTH.convertToPixels();
-        cutoutWidth = SIMPLE_CUTOUT_WIDTH.convertToPixels();
-        baseLength = SIMPLE_BASE_LENGTH.convertToPixels();
-        baseWidth = SIMPLE_BASE_WIDTH.convertToPixels();
-        flangeWidth = baseWidth;
-        length = SIMPLE_LENGTH.convertToPixels();
-        holeSpacing = HOLE_SPACING.convertToPixels();
-        cutoutTop = centerY - cutoutWidth / 2;
-      }
-      
       Point[] outerPoints = new Point[] {
           new Point((int) Math.round(x), (int) Math.round(centerY - flangeWidth / 2)),
-          new Point((int) Math.round(x + baseLength / 2), (int) Math.round(centerY - flangeWidth / 2)),
+          new Point((int) Math.round(x + edgeLength / 2), (int) Math.round(centerY - flangeWidth / 2)),
           new Point((int) Math.round(x + length / 2), (int) Math.round(centerY)),
-          new Point((int) Math.round(x + baseLength / 2), (int) Math.round(centerY + flangeWidth / 2)),
-          new Point((int) Math.round(x - baseLength / 2), (int) Math.round(centerY + flangeWidth / 2)),
+          new Point((int) Math.round(x + edgeLength / 2), (int) Math.round(centerY + flangeWidth / 2)),
+          new Point((int) Math.round(x - edgeLength / 2), (int) Math.round(centerY + flangeWidth / 2)),
           new Point((int) Math.round(x - length / 2), (int) Math.round(centerY)),
-          new Point((int) Math.round(x - baseLength / 2), (int) Math.round(centerY - flangeWidth / 2)),
+          new Point((int) Math.round(x - edgeLength / 2), (int) Math.round(centerY - flangeWidth / 2)),
       };
       
       double[] outerRadiuses = new double[] {
@@ -546,7 +599,9 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
       body[0] = new Area(new RoundedPolygon(outerPoints, outerRadiuses));
       body[0].subtract(new Area(new Ellipse2D.Double(x - holeSpacing / 2 - holeDiameter / 2, centerY - holeDiameter / 2, holeDiameter, holeDiameter)));
       body[0].subtract(new Area(new Ellipse2D.Double(x + holeSpacing / 2 - holeDiameter / 2, centerY - holeDiameter / 2, holeDiameter, holeDiameter)));
-      
+    }
+    
+    if (!pushFit || getType() == SocketType.FUSED) {
       body[1] = new Area(new RoundRectangle2D.Double(x - baseLength / 2, centerY - baseWidth / 2, baseLength, baseWidth, baseRadius, baseRadius));
     }
     
@@ -655,6 +710,22 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
     private final String title;
 
     private SocketType(String title) {
+      this.title = title;
+    }
+
+    @Override
+    public String toString() {
+      return title;
+    }
+  }
+
+  public static enum Mount {
+
+    BOLT_ON("Bolt-On"), PUSH_FIT("Push-Fit");
+
+    private final String title;
+
+    private Mount(String title) {
       this.title = title;
     }
 

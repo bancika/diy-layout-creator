@@ -781,3 +781,5 @@ Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty f
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|Le courant de l'enroulement "%s" doit avoir une unité, par exemple 150mA ou 1.67A, ou rester vide.
 press %s while dragging to snap to the nearest component|appuyez sur %s pendant le glissement pour accrocher au composant le plus proche
 hold %s while dragging to move without snapping|maintenez %s pendant le glissement pour déplacer sans accrochage
+Bolt-On|À visser
+Push-Fit|À encliqueter
