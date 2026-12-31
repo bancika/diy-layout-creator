@@ -2,6 +2,7 @@ package org.diylc;
 
 import java.awt.Graphics2D;
 import java.awt.Point;
+import java.awt.dnd.DnDConstants;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
@@ -298,6 +299,38 @@ public class PresenterTests extends TestBase {
     Assert.assertTrue(resistor.getControlPoint(1).getX() > start.getX());
     Assert.assertTrue(resistor.getControlPoint(1).getY() > start.getY());
     presenter.dragEnded(new Point(1300, 1100));
+  }
+
+  @Test
+  public void testDragWithoutSnappingFromTheStart() {
+    assertFreeDrag(IPlugInPort.DND_TOGGLE_SNAP, true);
+  }
+
+  @Test
+  public void testDisablingSnapDuringDrag() {
+    assertFreeDrag(DnDConstants.ACTION_MOVE, false);
+  }
+
+  @Test
+  public void testDisablingSnapReleasesLockedAxis() {
+    assertFreeDrag(DnDConstants.ACTION_MOVE, true);
+  }
+
+  private void assertFreeDrag(int startAction, boolean shiftDown) {
+    IDIYComponent<?> pad = addThreePads().get(0);
+    Point2D before = (Point2D) pad.getControlPoint(0).clone();
+    Point start = positionOf(pad);
+    Point end = new Point(start.x + 7, start.y + 5);
+
+    presenter.mouseMoved(start, false, shiftDown, false);
+    presenter.dragStarted(start, startAction, false, shiftDown);
+    presenter.dragActionChanged(IPlugInPort.DND_TOGGLE_SNAP);
+    presenter.dragOver(end);
+    presenter.dragEnded(end);
+
+    double zoom = presenter.getZoomLevel();
+    Assert.assertEquals(7 / zoom, pad.getControlPoint(0).getX() - before.getX(), 1);
+    Assert.assertEquals(5 / zoom, pad.getControlPoint(0).getY() - before.getY(), 1);
   }
 
   @Test

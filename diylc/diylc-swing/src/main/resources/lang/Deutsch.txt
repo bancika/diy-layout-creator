@@ -464,7 +464,7 @@ Y-axis|Y-Achse
 Zoom|Vergrößern
 base of 10|Zehntel
 base of 2|Achtel
-hold %s and drag to unstick from|Halten Sie X gedrückt und ziehen Sie, zum lösen von
+hold %s and drag to unstick from|Halten Sie %s gedrückt und ziehen Sie, zum lösen von
 Are you sure you want to clear the chat history for this project? This action cannot be undone!|Sind Sie sicher, dass Sie den Chat-Verlauf für dieses Projekt löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden!
 Component reordering is possible only when Project Explorer is sorted by z-index.|Komponenten können nur neu angeordnet werden, wenn der Projekt-Explorer nach z-index sortiert ist.
 Could not apply changes. Check the log for details.|Änderungen konnten nicht angewendet werden. Überprüfen Sie die Protokolldatei für Details.
@@ -785,3 +785,4 @@ Coil "%s" needs at least two leads.|Die Wicklung "%s" braucht mindestens zwei An
 Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|Strom ist, was die Wicklung liefern muss, z. B. 150mA oder 1.67A. Bei einer Primärwicklung leer lassen.
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|Die Wicklung "%s" braucht den Strom mit Einheit, z. B. 150mA oder 1.67A, oder ein leeres Feld.
 press %s while dragging to snap to the nearest component|beim Ziehen %s drücken, um am nächstgelegenen Bauteil einzurasten
+hold %s while dragging to move without snapping|beim Ziehen %s gedrückt halten, um ohne Einrasten zu verschieben

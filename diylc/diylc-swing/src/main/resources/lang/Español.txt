@@ -781,3 +781,4 @@ Coil "%s" needs at least two leads.|El bobinado "%s" necesita al menos dos termi
 Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|La corriente es la que debe suministrar el bobinado, por ejemplo 150mA o 1.67A. Déjela vacía para un primario.
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|El bobinado "%s" necesita la corriente con unidad, por ejemplo 150mA o 1.67A, o vacía.
 press %s while dragging to snap to the nearest component|pulse %s mientras arrastra para ajustar al componente más cercano
+hold %s while dragging to move without snapping|mantenga presionado %s mientras arrastra para mover sin ajuste

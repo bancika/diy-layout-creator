@@ -777,3 +777,4 @@ Coil "%s" needs at least two leads.|Namotaj "%s" mora da ima bar dva izvoda.
 Current is what the coil has to supply, such as 150mA or 1.67A. Leave it empty for a primary.|Struja je ona koju namotaj treba da daje, na primer 150mA ili 1.67A. Ostavite prazno za primar.
 Coil "%s" needs its current with a unit, such as 150mA or 1.67A, or left empty.|Struja namotaja "%s" mora da ima jedinicu, na primer 150mA ili 1.67A, ili da ostane prazna.
 press %s while dragging to snap to the nearest component|pritisni %s dok vučeš da prikačiš za najbližu komponentu
+hold %s while dragging to move without snapping|drži %s dok vučeš da pomeraš bez lepljenja

@@ -61,7 +61,8 @@ public interface IMouseProcessor {
    * @param forceSelectionRect
    * @param shiftDown when true, the whole drag is constrained to the horizontal or vertical
    *        direction of the initial gesture. Shift alone maps to the same drag action as no
-   *        modifier, so it has to be passed separately.
+   *        modifier, so it has to be passed separately. Ignored when the drag action is
+   *        {@link IPlugInPort#DND_TOGGLE_SNAP}, which moves freely.
    */
   void dragStarted(Point point, int dragAction, boolean forceSelectionRect, boolean shiftDown);
 
@@ -76,7 +77,8 @@ public interface IMouseProcessor {
   boolean dragOver(Point point);
 
   /**
-   * Changes the current drag action during the dragging.
+   * Changes the current drag action during the dragging. {@link IPlugInPort#DND_TOGGLE_SNAP} also
+   * lifts the horizontal or vertical constraint until the end of the drag.
    * 
    * @param dragAction
    */

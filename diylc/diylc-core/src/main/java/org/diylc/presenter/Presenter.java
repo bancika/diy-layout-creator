@@ -1542,7 +1542,7 @@ public class Presenter implements IPlugInPort {
     scaledPoint = UndersideMirror.reflect(dragMirrorBoard, scaledPoint);
     this.previousDragPoint = scaledPoint;
     this.dragStartPoint = new Point2D.Double(scaledPoint.getX(), scaledPoint.getY());
-    this.dragShiftDown = shiftDown;
+    this.dragShiftDown = shiftDown && dragAction != IPlugInPort.DND_TOGGLE_SNAP;
     this.lockedAxis = null;
     this.draggingControlPoint = controlPointMap != null && !controlPointMap.isEmpty();
     if (draggingControlPoint) {
@@ -1601,6 +1601,11 @@ public class Presenter implements IPlugInPort {
   public void dragActionChanged(int dragAction) {
     LOG.debug("dragActionChanged(" + dragAction + ")");
     this.dragAction = dragAction;
+    // released for the rest of the drag, or the components would jump back to the axis when the
+    // keys are let go
+    if (dragAction == IPlugInPort.DND_TOGGLE_SNAP) {
+      dragShiftDown = false;
+    }
   }
 
   @Override

@@ -36,6 +36,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
+import org.diylc.appframework.miscutils.Utils;
 import org.diylc.common.IPlugInPort;
 
 /**
@@ -83,7 +84,8 @@ class CanvasDragGestureListener extends MouseAdapter
     canvasPanel.setClickInProgress(false);
     dragInProgress = true;
     dragButton = e.getButton();
-    dragAction = dge.getDragAction();
+    // the recognizer does not know about the command key
+    dragAction = isCtrlDown(e) ? getDragAction(e) : dge.getDragAction();
     mouseLocation = e.getLocationOnScreen();
     previousTickLocation = null;
     previousDragPoint = null;
@@ -96,6 +98,8 @@ class CanvasDragGestureListener extends MouseAdapter
   @Override
   public void mouseDragged(MouseEvent e) {
     if (dragInProgress) {
+      // catches the keys pressed before the drag was recognized
+      updateDragAction(e);
       mouseLocation = e.getLocationOnScreen();
       dragToMouse();
     }
@@ -122,11 +126,7 @@ class CanvasDragGestureListener extends MouseAdapter
    */
   @Override
   public boolean dispatchKeyEvent(KeyEvent e) {
-    int newDragAction = getDragAction(e);
-    if (newDragAction != dragAction) {
-      dragAction = newDragAction;
-      presenter.dragActionChanged(dragAction);
-    }
+    updateDragAction(e);
     if (e.getID() == KeyEvent.KEY_PRESSED) {
       Point point = getMousePoint();
       if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
@@ -174,11 +174,24 @@ class CanvasDragGestureListener extends MouseAdapter
     return point;
   }
 
-  // the same modifiers that the drag gesture recognizer uses to pick the initial action
+  private void updateDragAction(InputEvent e) {
+    int newDragAction = getDragAction(e);
+    if (newDragAction != dragAction) {
+      dragAction = newDragAction;
+      presenter.dragActionChanged(dragAction);
+    }
+  }
+
+  // apart from the command key, the same modifiers that the drag gesture recognizer uses to pick
+  // the initial action
   private static int getDragAction(InputEvent e) {
-    if (!e.isControlDown()) {
+    if (!isCtrlDown(e)) {
       return DnDConstants.ACTION_MOVE;
     }
-    return e.isShiftDown() ? DnDConstants.ACTION_LINK : DnDConstants.ACTION_COPY;
+    return e.isShiftDown() ? IPlugInPort.DND_TOGGLE_SNAP : IPlugInPort.DND_TOGGLE_STICKY;
+  }
+
+  private static boolean isCtrlDown(InputEvent e) {
+    return e.isControlDown() || Utils.isMac() && e.isMetaDown();
   }
 }

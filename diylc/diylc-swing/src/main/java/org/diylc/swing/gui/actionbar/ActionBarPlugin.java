@@ -204,7 +204,9 @@ public class ActionBarPlugin implements IPlugIn {
                   plugInPort.getOperationMode() == OperationMode.EDIT ?
                       OperationMode.HIGHLIGHT_CONNECTED_AREAS :
                       OperationMode.EDIT));
-      configToolbar.add(LangUtil.translate("Sticky Points") + " (Ctrl)", IPlugInPort.STICKY_POINTS_KEY, IconLoader.Unlink.getIcon(), true);
+      configToolbar.add(
+          LangUtil.translate("Sticky Points") + (Utils.isMac() ? " (Cmd)" : " (Ctrl)"),
+          IPlugInPort.STICKY_POINTS_KEY, IconLoader.Unlink.getIcon(), true);
     }
     return configToolbar;
   }

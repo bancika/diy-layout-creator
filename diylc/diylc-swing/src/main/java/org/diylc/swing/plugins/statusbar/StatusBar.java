@@ -85,6 +85,11 @@ public class StatusBar extends JPanel implements IPlugIn {
   private static final String HOLD_TO_UNSTUCK = LangUtil.translate("hold %s and drag to unstick from");
   private static final String PRESS_TO_SNAP =
       LangUtil.translate("press %s while dragging to snap to the nearest component");
+  private static final String HOLD_TO_DISABLE_SNAP =
+      LangUtil.translate("hold %s while dragging to move without snapping");
+  private static final String CTRL_KEY = Utils.isMac() ? "Cmd" : "Ctrl";
+  private static final String UNSTICK_KEY = "<b>" + CTRL_KEY + "</b>";
+  private static final String DISABLE_SNAP_KEYS = "<b>" + CTRL_KEY + "+Shift</b>";
   private static final String SELECTION = LangUtil.translate("Selection");
   private static final String DRAG_POINTS_OF = LangUtil.translate("Drag control point(s) of");
   private static final String DRAG_TO_PLACE_A_NEW =
@@ -540,7 +545,8 @@ public class StatusBar extends JPanel implements IPlugIn {
       if (componentNamesUnderCursor != null && !componentNamesUnderCursor.isEmpty()) {
         String formattedNames = Utils.toCommaString(componentNamesUnderCursor);
         statusText = "<html>" + DRAG_POINTS_OF + " " + formattedNames + " ("
-            + String.format(PRESS_TO_SNAP, "<b>S</b>") + ")</html>";
+            + String.format(PRESS_TO_SNAP, "<b>S</b>") + "; "
+            + String.format(HOLD_TO_DISABLE_SNAP, DISABLE_SNAP_KEYS) + ")</html>";
       } else if (selectedComponentNames != null && !selectedComponentNames.isEmpty()) {
         StringBuilder builder = new StringBuilder();
         builder.append(Utils.toCommaString(selectedComponentNames.subList(0,
@@ -548,14 +554,16 @@ public class StatusBar extends JPanel implements IPlugIn {
         if (selectedComponentNames.size() > MAX_SELECTED_COMPONENTS) {
           builder.append(" and " + (selectedComponentNames.size() - MAX_SELECTED_COMPONENTS) + " more");
         }
+        builder.append(" (");
         if (!stuckComponentNames.isEmpty()) {
-          builder.append(" (" + String.format(HOLD_TO_UNSTUCK, "<b>Ctrl</b>") + " ");
+          builder.append(String.format(HOLD_TO_UNSTUCK, UNSTICK_KEY) + " ");
           builder.append(Utils.toCommaString(stuckComponentNames.subList(0, Math.min(5, stuckComponentNames.size()))));
           if (stuckComponentNames.size() > 5) {
             builder.append(" and " + (stuckComponentNames.size() - 5) + " more");
           }
-          builder.append(")");
+          builder.append("; ");
         }
+        builder.append(String.format(HOLD_TO_DISABLE_SNAP, DISABLE_SNAP_KEYS) + ")");
         statusText = "<html>" + SELECTION + ": " + builder.toString() + "</html>";
       }
     } else {
