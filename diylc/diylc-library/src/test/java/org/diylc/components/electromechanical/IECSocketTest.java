@@ -26,7 +26,6 @@ import static org.junit.Assert.assertEquals;
 import java.awt.geom.Area;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import java.lang.reflect.Field;
 
 import org.diylc.components.electromechanical.IECSocket.Mount;
 import org.diylc.components.electromechanical.IECSocket.SocketType;
@@ -39,6 +38,7 @@ public class IECSocketTest {
     for (SocketType type : SocketType.values()) {
       IECSocket socket = new IECSocket();
       socket.setType(type);
+      socket.setMount(Mount.BOLT_ON);
       assertEquals(type.name(), 2, countHoles(socket));
       socket.setMount(Mount.PUSH_FIT);
       assertEquals(type.name(), 0, countHoles(socket));
@@ -50,6 +50,7 @@ public class IECSocketTest {
     for (SocketType type : SocketType.values()) {
       IECSocket boltOn = new IECSocket();
       boltOn.setType(type);
+      boltOn.setMount(Mount.BOLT_ON);
       IECSocket pushFit = new IECSocket();
       pushFit.setType(type);
       pushFit.setMount(Mount.PUSH_FIT);
@@ -60,25 +61,32 @@ public class IECSocketTest {
   }
 
   @Test
-  public void socketsSavedWithoutAMountKeepTheirShape() throws Exception {
-    assertEquals(Mount.BOLT_ON, savedWithoutMount(SocketType.PLAIN).getMount());
-    assertEquals(Mount.BOLT_ON, savedWithoutMount(SocketType.FUSED).getMount());
-    assertEquals(Mount.PUSH_FIT, savedWithoutMount(SocketType.FUSED_AND_SWITCHED).getMount());
+  public void mountFollowsTheTypeUntilItIsKnown() {
+    assertEquals(Mount.BOLT_ON, new IECSocket().getMount());
+    assertEquals(Mount.BOLT_ON, socketOf(SocketType.FUSED).getMount());
+    assertEquals(Mount.PUSH_FIT, socketOf(SocketType.FUSED_AND_SWITCHED).getMount());
   }
 
   @Test
-  public void changingTheTypeKeepsTheMount() throws Exception {
-    IECSocket socket = savedWithoutMount(SocketType.FUSED_AND_SWITCHED);
-    socket.setType(SocketType.PLAIN);
-    assertEquals(Mount.PUSH_FIT, socket.getMount());
+  public void changingTheTypeKeepsTheMount() {
+    IECSocket socket = new IECSocket();
+    // drawing a socket settles its mount
+    socket.getBody();
+    socket.setType(SocketType.FUSED_AND_SWITCHED);
+    assertEquals(Mount.BOLT_ON, socket.getMount());
   }
 
-  private static IECSocket savedWithoutMount(SocketType type) throws Exception {
+  @Test
+  public void chosenMountDoesNotDependOnTheOrderOfProperties() {
+    IECSocket socket = new IECSocket();
+    socket.setMount(Mount.BOLT_ON);
+    socket.setType(SocketType.FUSED_AND_SWITCHED);
+    assertEquals(Mount.BOLT_ON, socket.getMount());
+  }
+
+  private static IECSocket socketOf(SocketType type) {
     IECSocket socket = new IECSocket();
     socket.setType(type);
-    Field mount = IECSocket.class.getDeclaredField("mount");
-    mount.setAccessible(true);
-    mount.set(socket, null);
     return socket;
   }
 

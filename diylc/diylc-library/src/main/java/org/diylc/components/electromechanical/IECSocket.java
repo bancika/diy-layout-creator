@@ -56,7 +56,8 @@ import org.diylc.utils.Constants;
     + "1.1in and 1.3in below it. The fuse and the switch are wired inside the socket, so no separate fuse "
     + "holder or power switch is needed")
 @AiNote("'Mount' BOLT_ON has two mounting holes, PUSH_FIT snaps into the panel and has a plain rectangular "
-    + "flange without holes. Both come in every 'Type' and have the lugs in the same places")
+    + "flange without holes. Both come in every 'Type' and have the lugs in the same places. "
+    + "A new FUSED_AND_SWITCHED socket is PUSH_FIT and the other types are BOLT_ON, unless 'Mount' is set")
 @AiNote("'View' TOP looks down into the chassis with the socket installed, which suits layouts of the inside "
     + "of a chassis; FRONT, the default and what the notes above describe, suits panel layouts. In TOP the "
     + "lugs are the same for every 'Type': with 'Orientation' DEFAULT the panel is above the lugs, "
@@ -152,7 +153,8 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   protected String value;
   private Orientation orientation = Orientation.DEFAULT;
   private SocketType type = SocketType.PLAIN;
-  private Mount mount = Mount.BOLT_ON;
+  // taken from the type until it is chosen or first used
+  private Mount mount;
   private View view = View.FRONT;
 
   private Color bodyColor = BODY_COLOR;
@@ -297,8 +299,6 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   }
 
   public void setType(SocketType type) {
-    // in files without a mount it depends on the old type
-    getMount();
     this.type = type;
     updateControlPoints();
     // Reset body shape.
@@ -308,7 +308,7 @@ public class IECSocket extends AbstractMultiPartComponent<String> {
   @EditableProperty
   public Mount getMount() {
     if (mount == null) {
-      // before the mount could be chosen, only the switched type was push-fit
+      // files and variants saved before the mount could be chosen rely on this
       mount = getType() == SocketType.FUSED_AND_SWITCHED ? Mount.PUSH_FIT : Mount.BOLT_ON;
     }
     return mount;
