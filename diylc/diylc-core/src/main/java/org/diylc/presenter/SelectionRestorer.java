@@ -21,8 +21,13 @@
 */
 package org.diylc.presenter;
 
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
@@ -41,17 +46,21 @@ class SelectionRestorer {
 
   /**
    * @return components of the given project that correspond to the old selection, together with the
-   *         rest of their groups. Components that are missing, locked or hidden are left out.
+   *         rest of their groups, in the order of the old selection. Components that are missing,
+   *         locked or hidden are left out.
    */
   static Set<IDIYComponent<?>> restore(Collection<IDIYComponent<?>> oldSelection, Project project,
       GroupAndLockIndex groupAndLockIndex) {
-    Set<UUID> ids = new HashSet<UUID>();
-    for (IDIYComponent<?> component : oldSelection) {
-      ids.add(component.getId());
-    }
-    Set<IDIYComponent<?>> selection = new HashSet<IDIYComponent<?>>();
+    Map<UUID, List<IDIYComponent<?>>> componentsById = new HashMap<UUID, List<IDIYComponent<?>>>();
     for (IDIYComponent<?> component : project.getComponents()) {
-      if (ids.contains(component.getId())) {
+      componentsById.computeIfAbsent(component.getId(), id -> new ArrayList<IDIYComponent<?>>())
+          .add(component);
+    }
+    Set<IDIYComponent<?>> selection = new LinkedHashSet<IDIYComponent<?>>();
+    for (IDIYComponent<?> oldComponent : oldSelection) {
+      for (IDIYComponent<?> component : componentsById.getOrDefault(oldComponent.getId(),
+          Collections.emptyList())) {
+        selection.add(component);
         selection.addAll(groupAndLockIndex.findGroup(project, component));
       }
     }

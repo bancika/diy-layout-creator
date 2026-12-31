@@ -109,15 +109,20 @@ public class DynamicValueEditor extends JComboBox<Object> {
         if (e.getStateChange() == ItemEvent.SELECTED
                 || (e.getStateChange() == ItemEvent.DESELECTED
                 && getSelectedItem() == null)) {
-          property.setChanged(true);
-          setBackground(oldBg);
-          DynamicValueEditor.this.property.setValue(getSelectedItem());
+          applySelection();
         }
       }
     });
+    MultiValueReselection.install(this, property, this::applySelection);
     if (!property.isUnique()) {
       setBackground(Constants.MULTI_VALUE_COLOR);
     }
+  }
+
+  private void applySelection() {
+    property.setChanged(true);
+    setBackground(oldBg);
+    property.setValue(getSelectedItem());
   }
 
   class DynamicComboBoxModel implements ComboBoxModel<Object> {

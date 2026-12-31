@@ -47,26 +47,26 @@ public class AlignmentManagerTest {
   @Test
   public void testAlignLeft() {
     List<Point2D> deltas = manager.align(createUnits(), AlignmentMode.LEFT, null);
-    assertDelta(-10, 0, deltas.get(0));
-    assertDelta(-50, 0, deltas.get(1));
-    assertDelta(0, 0, deltas.get(2));
+    assertDelta(0, 0, deltas.get(0));
+    assertDelta(-40, 0, deltas.get(1));
+    assertDelta(10, 0, deltas.get(2));
   }
 
   @Test
   public void testAlignRight() {
     List<Point2D> deltas = manager.align(createUnits(), AlignmentMode.RIGHT, null);
-    assertDelta(60, 0, deltas.get(0));
-    assertDelta(0, 0, deltas.get(1));
-    assertDelta(80, 0, deltas.get(2));
+    assertDelta(0, 0, deltas.get(0));
+    assertDelta(-60, 0, deltas.get(1));
+    assertDelta(20, 0, deltas.get(2));
   }
 
   @Test
   public void testAlignHorizontalCenter() {
-    // the selection spans x = 0..90, so every unit is centered on x = 45
+    // the first unit is centered on x = 20
     List<Point2D> deltas = manager.align(createUnits(), AlignmentMode.HORIZONTAL_CENTER, null);
-    assertDelta(25, 0, deltas.get(0));
-    assertDelta(-25, 0, deltas.get(1));
-    assertDelta(40, 0, deltas.get(2));
+    assertDelta(0, 0, deltas.get(0));
+    assertDelta(-50, 0, deltas.get(1));
+    assertDelta(15, 0, deltas.get(2));
   }
 
   @Test
@@ -80,18 +80,18 @@ public class AlignmentManagerTest {
   @Test
   public void testAlignBottom() {
     List<Point2D> deltas = manager.align(createUnits(), AlignmentMode.BOTTOM, null);
-    assertDelta(0, 130, deltas.get(0));
-    assertDelta(0, 90, deltas.get(1));
-    assertDelta(0, 0, deltas.get(2));
+    assertDelta(0, 0, deltas.get(0));
+    assertDelta(0, -40, deltas.get(1));
+    assertDelta(0, -130, deltas.get(2));
   }
 
   @Test
   public void testAlignVerticalCenter() {
-    // the selection spans y = 0..140, so every unit is centered on y = 70
+    // the first unit is centered on y = 5
     List<Point2D> deltas = manager.align(createUnits(), AlignmentMode.VERTICAL_CENTER, null);
-    assertDelta(0, 65, deltas.get(0));
-    assertDelta(0, 30, deltas.get(1));
-    assertDelta(0, -50, deltas.get(2));
+    assertDelta(0, 0, deltas.get(0));
+    assertDelta(0, -35, deltas.get(1));
+    assertDelta(0, -115, deltas.get(2));
   }
 
   @Test
@@ -106,9 +106,9 @@ public class AlignmentManagerTest {
   @Test
   public void testAlignSnapsToGrid() {
     List<Point2D> deltas = manager.align(createUnits(), AlignmentMode.HORIZONTAL_CENTER, 20d);
-    assertDelta(20, 0, deltas.get(0));
-    assertDelta(-20, 0, deltas.get(1));
-    assertDelta(40, 0, deltas.get(2));
+    assertDelta(0, 0, deltas.get(0));
+    assertDelta(-40, 0, deltas.get(1));
+    assertDelta(20, 0, deltas.get(2));
   }
 
   @Test

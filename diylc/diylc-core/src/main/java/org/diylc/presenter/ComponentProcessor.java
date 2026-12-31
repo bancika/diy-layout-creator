@@ -301,7 +301,8 @@ public class ComponentProcessor {
   }
 
   /**
-   * Returns properties that have the same value for all the selected components.
+   * Returns properties that all the selected components have in common. Where their values differ,
+   * the property is marked as not unique and holds the value of the first component.
    * 
    * @param selectedComponents
    * @return

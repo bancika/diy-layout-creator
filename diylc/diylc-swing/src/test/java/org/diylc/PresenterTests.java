@@ -20,6 +20,7 @@ import org.junit.Test;
 import org.diylc.appframework.miscutils.ConfigurationManager;
 import org.diylc.appframework.miscutils.InMemoryConfigurationManager;
 import org.diylc.clipboard.ComponentTransferable;
+import org.diylc.common.AlignmentMode;
 import org.diylc.common.ComponentType;
 import org.diylc.common.DrawOption;
 import org.diylc.common.EventType;
@@ -729,6 +730,109 @@ public class PresenterTests extends TestBase {
     presenter.loadProject(presenter.getCurrentProject().clone(), true, null);
 
     Assert.assertTrue(presenter.getSelectedComponents().isEmpty());
+  }
+
+  @Test
+  public void testSelectionKeepsClickOrder() {
+    List<IDIYComponent<?>> pads = addThreePads();
+
+    clickPads(pads, 2, 0, 1);
+    Assert.assertSame(pads.get(2), firstSelected());
+
+    // toggling the first one off and on again moves it to the end
+    presenter.mouseClicked(positionOf(pads.get(2)), MouseEvent.BUTTON1, true, false, false, 1);
+    presenter.mouseClicked(positionOf(pads.get(2)), MouseEvent.BUTTON1, true, false, false, 1);
+    Assert.assertEquals(3, presenter.getSelectedComponents().size());
+    Assert.assertSame(pads.get(0), firstSelected());
+  }
+
+  @Test
+  public void testReselectingKeepsSelectionOrder() {
+    List<IDIYComponent<?>> pads = addThreePads();
+    presenter.setSelection(List.of(pads.get(2)), false);
+
+    presenter.setSelection(new HashSet<IDIYComponent<?>>(pads), false);
+
+    Assert.assertSame(pads.get(2), firstSelected());
+  }
+
+  @Test
+  public void testClickedGroupMemberIsSelectedFirst() {
+    List<IDIYComponent<?>> pads = addThreePads();
+    Project project = presenter.getCurrentProject();
+    project.getGroupsEx().add(ComponentGroup.from(pads, null));
+    presenter.loadProject(project, true, null);
+    drawProject();
+
+    clickPads(pads, 1);
+
+    Assert.assertEquals(3, presenter.getSelectedComponents().size());
+    Assert.assertSame(pads.get(1), firstSelected());
+  }
+
+  @Test
+  public void testUndoKeepsSelectionOrder() {
+    List<IDIYComponent<?>> pads = addThreePads();
+    clickPads(pads, 2, 0, 1);
+
+    presenter.loadProject(presenter.getCurrentProject().clone(), false, null);
+
+    Assert.assertEquals(pads.get(2).getId(), ((IDIYComponent<?>) firstSelected()).getId());
+  }
+
+  @Test
+  public void testDuplicateKeepsProjectAndSelectionOrder() {
+    List<IDIYComponent<?>> pads = addThreePads();
+    clickPads(pads, 2, 0, 1);
+
+    presenter.duplicateSelection();
+
+    List<IDIYComponent<?>> components = presenter.getCurrentProject().getComponents();
+    Assert.assertEquals(6, components.size());
+    Assert.assertSame(components.get(5), firstSelected());
+    for (int i = 0; i < 2; i++) {
+      Assert.assertTrue(components.get(3 + i).getControlPoint(0).getX()
+          < components.get(4 + i).getControlPoint(0).getX());
+    }
+  }
+
+  @Test
+  public void testAlignUsesFirstSelectedComponent() {
+    List<IDIYComponent<?>> pads = addThreePads();
+    clickPads(pads, 1, 0, 2);
+    double y = pads.get(1).getControlPoint(0).getY();
+    Assert.assertTrue(pads.get(0).getControlPoint(0).getY() < y);
+
+    presenter.alignSelection(AlignmentMode.TOP);
+
+    for (IDIYComponent<?> pad : pads) {
+      Assert.assertEquals(y, pad.getControlPoint(0).getY(), 0.01);
+    }
+  }
+
+  private List<IDIYComponent<?>> addThreePads() {
+    for (int i = 0; i < 3; i++) {
+      SolderPad pad = new SolderPad();
+      pad.setControlPoint(new Point2D.Double(200 + i * 200, 200 + i * 100), 0);
+      presenter.getCurrentProject().getComponents().add(pad);
+    }
+    drawProject();
+    return new ArrayList<IDIYComponent<?>>(presenter.getCurrentProject().getComponents());
+  }
+
+  private void clickPads(List<IDIYComponent<?>> pads, int... indices) {
+    for (int i = 0; i < indices.length; i++) {
+      presenter.mouseClicked(positionOf(pads.get(indices[i])), MouseEvent.BUTTON1, i > 0, false,
+          false, 1);
+    }
+  }
+
+  private Point positionOf(IDIYComponent<?> component) {
+    return toScreen(component.getControlPoint(0));
+  }
+
+  private Object firstSelected() {
+    return presenter.getMutualSelectionProperties().get(0).getOwnerObject();
   }
 
   private IDIYComponent<?> addTwoPadsAndSelectFirst() {

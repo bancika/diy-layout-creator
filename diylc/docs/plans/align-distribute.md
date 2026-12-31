@@ -14,19 +14,22 @@ members' outline areas) or one ungrouped component. A unit always moves rigidly,
 never pulled apart. A selected component with no recorded area, for example because it was not
 drawn, is left out of the operation.
 
-**Reference.** Everything is measured against the bounding box of all units, so align and
-distribute never move anything outside the space the selection already covers.
+**Reference.** Align lines everything up with the unit that was selected first, which stays in
+place. When components are selected together (selection rectangle, Select All), the first one is the
+bottom-most in the project order. Clicking a grouped component makes its group the unit. Distribute
+does not depend on the selection order and never moves anything outside the space the selection
+already covers.
 
 | Command | Effect on each unit |
 | --- | --- |
-| Align Left / Right | Moves its left (right) edge to the bbox's left (right) edge |
-| Align Top / Bottom | Moves its top (bottom) edge to the bbox's top (bottom) edge |
-| Align Horizontal Centers | Moves its center X to the bbox's center X (units end up in a column) |
-| Align Vertical Centers | Moves its center Y to the bbox's center Y (units end up in a row) |
+| Align Left / Right | Moves its left (right) edge to the first unit's left (right) edge |
+| Align Top / Bottom | Moves its top (bottom) edge to the first unit's top (bottom) edge |
+| Align Horizontal Centers | Moves its center X to the first unit's center X (units end up in a column) |
+| Align Vertical Centers | Moves its center Y to the first unit's center Y (units end up in a row) |
 | Distribute Centers Horizontally / Vertically | Sorts units by center, keeps the first and last in place and spaces the centers evenly between them |
 | Distribute Spacing Horizontally / Vertically | Sorts units by center, keeps the first unit's leading edge and the last unit's trailing edge in place, and makes every gap between neighbours equal. The gap can come out negative (overlap) when the units are wider than the span; that is allowed. |
 
-Sorting breaks ties on the leading edge, then on project (z-)order, so the result is deterministic.
+Sorting breaks ties on the leading edge, then on selection order, so the result is deterministic.
 
 **Snapping.** When the snap-to-grid setting is on, each unit's delta is rounded to the project
 grid spacing (`CalcUtils.roundToGrid`). Control points therefore stay on the grid, at the cost of
@@ -88,7 +91,8 @@ int getSelectionUnitCount();   // drives enablement in the Swing layer
 **`Presenter`** implements them as follows:
 
 1. Build the units from `selectedComponents` using the existing group lookup
-   (`findAllGroupedComponents`), walking the project in z-order. For each unit, combine the
+   (`findAllGroupedComponents`), walking the selection in the
+   order it was made. For each unit, combine the
    bounds of the outline areas from `drawingManager.getComponentArea(...)`. Skip any unit with a
    missing area.
 2. Ask `AlignmentManager` for deltas, passing the grid spacing in pixels only when snapping to the
@@ -105,9 +109,8 @@ All areas are read in step 1, before anything moves, because a move invalidates 
 components' areas in `DrawingManager`.
 
 `moveComponents` refuses a move that would push a control point off the canvas or make points
-collide. That cannot happen to the units themselves, since they stay inside the selection bbox.
-It can in principle happen to a dragged stuck component at the canvas edge, and in that case only
-that unit's move is skipped. This is the same behaviour as a drag.
+collide. That can happen when a unit larger than the first one is aligned close to the canvas edge,
+or to a dragged stuck component, and in that case only that unit's move is skipped. This is the same behaviour as a drag.
 
 ### diylc-swing
 
@@ -130,8 +133,9 @@ treats a too-small unit count as a no-op.
 
 `diylc-core/src/test/java/org/diylc/presenter/AlignmentManagerTest` covers each align mode, both
 distribute variants on both axes, ties in the sort order, negative spacing, grid snapping,
-already-aligned input (all-zero deltas) and the below-minimum unit counts. Presenter wiring and
-menus get no unit tests, as is usual for this codebase. Rendering, serialization and netlist output
+already-aligned input (all-zero deltas) and the below-minimum unit counts. `PresenterTests`
+in `diylc-swing` covers the selection order and aligning to the first selected component. Menus get
+no unit tests, as is usual for this codebase. Rendering, serialization and netlist output
 do not change, so no regression run is needed.
 
 ## 3. Open items

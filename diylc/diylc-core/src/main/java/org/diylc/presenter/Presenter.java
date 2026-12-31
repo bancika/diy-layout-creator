@@ -138,6 +138,7 @@ public class Presenter implements IPlugInPort {
   // Maps component class names to ComponentType objects.
   private List<IPlugIn> plugIns;
 
+  // in the order of selection, as align and edit work relative to the first selected component
   private Set<IDIYComponent<?>> selectedComponents;
   // Maps components that have at least one dragged point to set of indices
   // that designate which of their control points are being dragged.
@@ -215,7 +216,7 @@ public class Presenter implements IPlugInPort {
     this.configManager = configManager;
     this.messageDispatcher = messageDispatcher;
     plugIns = new ArrayList<IPlugIn>();
-    selectedComponents = new HashSet<IDIYComponent<?>>();
+    selectedComponents = new LinkedHashSet<IDIYComponent<?>>();
     groupAndLockIndex = new GroupAndLockIndex();
     currentProject = new Project();
     viewState = new ViewState(messageDispatcher, configManager);
@@ -800,7 +801,7 @@ public class Presenter implements IPlugInPort {
             if (newSelection.contains(topComponent)) {
               newSelection.removeAll(findAllGroupedComponents(topComponent));
             } else {
-              newSelection.addAll(findAllGroupedComponents(topComponent));
+              newSelection.addAll(findGroupStartingWith(topComponent));
             }
           } else {
             // Otherwise just select that one component.
@@ -809,7 +810,7 @@ public class Presenter implements IPlugInPort {
               newSelection.clear();
             }
 
-            newSelection.addAll(findAllGroupedComponents(topComponent));
+            newSelection.addAll(findGroupStartingWith(topComponent));
           }
         }
         continuityModel.clear();
@@ -1418,9 +1419,11 @@ public class Presenter implements IPlugInPort {
       return units;
     }
     Set<IDIYComponent<?>> assigned = new HashSet<IDIYComponent<?>>();
-    // walk the project rather than the selection so that the order of units is deterministic
-    for (IDIYComponent<?> c : currentProject.getComponents()) {
-      if (selectedComponents.contains(c) && !assigned.contains(c)) {
+    // components that are still being placed are selected before they become a part of the project
+    Set<IDIYComponent<?>> projectComponents =
+        new HashSet<IDIYComponent<?>>(currentProject.getComponents());
+    for (IDIYComponent<?> c : selectedComponents) {
+      if (projectComponents.contains(c) && !assigned.contains(c)) {
         Set<IDIYComponent<?>> unit = new HashSet<IDIYComponent<?>>(findAllGroupedComponents(c));
         unit.retainAll(selectedComponents);
         assigned.addAll(unit);
@@ -1457,7 +1460,7 @@ public class Presenter implements IPlugInPort {
   @SuppressWarnings("unchecked")
   @Override
   public void selectMatching(String criteria) {
-    Set<IDIYComponent<?>> matching = new HashSet<IDIYComponent<?>>();
+    Set<IDIYComponent<?>> matching = new LinkedHashSet<IDIYComponent<?>>();
     String regex = ".*" + criteria.toLowerCase() + ".*";
     for (IDIYComponent<?> c : currentProject.getComponents()) {
       ComponentType type = ComponentProcessor.getInstance().extractComponentTypeFrom((Class<? extends IDIYComponent<?>>) c.getClass());
@@ -1564,7 +1567,7 @@ public class Presenter implements IPlugInPort {
       // If the component under the cursor is not already selected, make
       // it into the only selected component.
       if (!selectedComponents.contains(component)) {
-        updateSelection(new ArrayList<IDIYComponent<?>>(findAllGroupedComponents(component)));
+        updateSelection(findGroupStartingWith(component));
         // messageDispatcher.dispatchMessage(EventType.SELECTION_CHANGED,
         // selectedComponents);
         // messageDispatcher.dispatchMessage(EventType.SELECTION_SIZE_CHANGED,
@@ -2310,10 +2313,11 @@ public class Presenter implements IPlugInPort {
       return;
     }
     Project oldProject = currentProject.clone();
-    Set<IDIYComponent<?>> newSelection = new HashSet<IDIYComponent<?>>();
+    Map<IDIYComponent<?>, IDIYComponent<?>> clones =
+        new HashMap<IDIYComponent<?>, IDIYComponent<?>>();
 
     int grid = (int) currentProject.getGridSpacing().convertToPixels();
-    for (IDIYComponent<?> component : this.selectedComponents) {
+    for (IDIYComponent<?> component : getSelectedComponents()) {
       try {
         IDIYComponent<?> cloned = component.clone();
         ComponentType componentType =
@@ -2321,7 +2325,7 @@ public class Presenter implements IPlugInPort {
                 (Class<? extends IDIYComponent<?>>) cloned.getClass());
         cloned.setName(instantiationManager.createUniqueName(componentType, currentProject.getComponents()));
         cloned.setId(UUID.randomUUID());
-        newSelection.add(cloned);
+        clones.put(component, cloned);
         for (int i = 0; i < component.getControlPointCount(); i++) {
           Point2D p = component.getControlPoint(i);
           Point2D newPoint = new Point2D.Double(p.getX() + grid, p.getY() + grid);
@@ -2333,6 +2337,12 @@ public class Presenter implements IPlugInPort {
     }
 
     notifyProjectModifiedIfNeeded(oldProject, "Duplicate", true, true);
+    List<IDIYComponent<?>> newSelection = new ArrayList<IDIYComponent<?>>();
+    for (IDIYComponent<?> component : selectedComponents) {
+      if (clones.containsKey(component)) {
+        newSelection.add(clones.get(component));
+      }
+    }
     updateSelection(newSelection);
   }
 
@@ -2666,7 +2676,13 @@ public class Presenter implements IPlugInPort {
   }
  
   private void updateSelection(Collection<IDIYComponent<?>> newSelection) {
-    this.selectedComponents = new HashSet<IDIYComponent<?>>(newSelection);
+    // many callers build the new selection without regard to order, so whatever stays selected
+    // keeps its place and only the additions go to the end
+    Set<IDIYComponent<?>> orderedSelection =
+        new LinkedHashSet<IDIYComponent<?>>(this.selectedComponents);
+    orderedSelection.retainAll(new HashSet<IDIYComponent<?>>(newSelection));
+    orderedSelection.addAll(newSelection);
+    this.selectedComponents = orderedSelection;
     Map<IDIYComponent<?>, Set<Integer>> controlPointMap = new HashMap<IDIYComponent<?>, Set<Integer>>();
     for (IDIYComponent<?> component : selectedComponents) {
       Set<Integer> indices = new HashSet<Integer>();
@@ -2882,6 +2898,13 @@ public class Presenter implements IPlugInPort {
    */
   private Set<IDIYComponent<?>> findAllGroupedComponents(IDIYComponent<?> component) {
     return groupAndLockIndex.findGroup(currentProject, component);
+  }
+
+  private Set<IDIYComponent<?>> findGroupStartingWith(IDIYComponent<?> component) {
+    Set<IDIYComponent<?>> group = new LinkedHashSet<IDIYComponent<?>>();
+    group.add(component);
+    group.addAll(findAllGroupedComponents(component));
+    return group;
   }
 
   @Override

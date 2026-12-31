@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -56,7 +57,8 @@ public class GroupAndLockIndex {
    * @param project
    * @param component
    * @return the project components that share a group with the specified component, matched by
-   *         id, or just the component itself when it is not grouped. The set is read-only.
+   *         id and in project order, or just the component itself when it is not grouped. The set is
+   *         read-only.
    */
   public Set<IDIYComponent<?>> findGroup(Project project, IDIYComponent<?> component) {
     checkProject(project);
@@ -108,23 +110,24 @@ public class GroupAndLockIndex {
   // a component listed in more than one group keeps the first, as a search through the groups in
   // order would find it
   private static Map<UUID, Set<IDIYComponent<?>>> buildGroups(Project project) {
-    Map<UUID, List<IDIYComponent<?>>> componentsById = new HashMap<UUID, List<IDIYComponent<?>>>();
-    for (IDIYComponent<?> component : project.getComponents()) {
-      componentsById.computeIfAbsent(component.getId(), id -> new ArrayList<IDIYComponent<?>>())
-          .add(component);
-    }
+    Map<UUID, List<Set<IDIYComponent<?>>>> membersById =
+        new HashMap<UUID, List<Set<IDIYComponent<?>>>>();
     Map<UUID, Set<IDIYComponent<?>>> groups = new HashMap<UUID, Set<IDIYComponent<?>>>();
     for (ComponentGroup group : project.getGroupsEx()) {
       if (group.getComponentIds() == null) {
         continue;
       }
-      Set<IDIYComponent<?>> members = new HashSet<IDIYComponent<?>>();
-      for (UUID id : group.getComponentIds()) {
-        members.addAll(componentsById.getOrDefault(id, Collections.emptyList()));
-      }
+      Set<IDIYComponent<?>> members = new LinkedHashSet<IDIYComponent<?>>();
       Set<IDIYComponent<?>> readOnlyMembers = Collections.unmodifiableSet(members);
       for (UUID id : group.getComponentIds()) {
+        membersById.computeIfAbsent(id, x -> new ArrayList<Set<IDIYComponent<?>>>()).add(members);
         groups.putIfAbsent(id, readOnlyMembers);
+      }
+    }
+    for (IDIYComponent<?> component : project.getComponents()) {
+      for (Set<IDIYComponent<?>> members : membersById.getOrDefault(component.getId(),
+          Collections.emptyList())) {
+        members.add(component);
       }
     }
     return groups;

@@ -69,15 +69,20 @@ public class EnumEditor extends JComboBox<Object> {
       @Override
       public void itemStateChanged(ItemEvent e) {
         if (e.getStateChange() == ItemEvent.SELECTED) {
-          property.setChanged(true);
-          setBackground(oldBg);
-          EnumEditor.this.property.setValue(e.getItem());
+          applySelection();
         }
       }
     });
+    MultiValueReselection.install(this, property, this::applySelection);
     if (!property.isUnique()) {
       setBackground(Constants.MULTI_VALUE_COLOR);
     }
+  }
+
+  private void applySelection() {
+    property.setChanged(true);
+    setBackground(oldBg);
+    property.setValue(getSelectedItem());
   }
 
   // deprecated constants stay loadable from old files but are not offered, unless one is the

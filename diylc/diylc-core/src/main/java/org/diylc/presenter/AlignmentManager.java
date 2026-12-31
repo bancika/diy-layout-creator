@@ -42,40 +42,38 @@ public class AlignmentManager {
   public static final int MIN_ALIGN_UNITS = 2;
   public static final int MIN_DISTRIBUTE_UNITS = 3;
 
+  /**
+   * Lines all units up with the first one, which stays in place.
+   */
   public List<Point2D> align(List<Rectangle2D> unitBounds, AlignmentMode mode, Double gridStep) {
     List<Point2D> deltas = createZeroDeltas(unitBounds.size());
     if (unitBounds.size() < MIN_ALIGN_UNITS) {
       return deltas;
     }
 
-    Rectangle2D bounds = new Rectangle2D.Double();
-    bounds.setRect(unitBounds.get(0));
-    for (Rectangle2D r : unitBounds) {
-      bounds.add(r);
-    }
-
+    Rectangle2D reference = unitBounds.get(0);
     for (int i = 0; i < unitBounds.size(); i++) {
       Rectangle2D r = unitBounds.get(i);
       double dx = 0;
       double dy = 0;
       switch (mode) {
         case LEFT:
-          dx = bounds.getMinX() - r.getMinX();
+          dx = reference.getMinX() - r.getMinX();
           break;
         case RIGHT:
-          dx = bounds.getMaxX() - r.getMaxX();
+          dx = reference.getMaxX() - r.getMaxX();
           break;
         case HORIZONTAL_CENTER:
-          dx = bounds.getCenterX() - r.getCenterX();
+          dx = reference.getCenterX() - r.getCenterX();
           break;
         case TOP:
-          dy = bounds.getMinY() - r.getMinY();
+          dy = reference.getMinY() - r.getMinY();
           break;
         case BOTTOM:
-          dy = bounds.getMaxY() - r.getMaxY();
+          dy = reference.getMaxY() - r.getMaxY();
           break;
         case VERTICAL_CENTER:
-          dy = bounds.getCenterY() - r.getCenterY();
+          dy = reference.getCenterY() - r.getCenterY();
           break;
       }
       deltas.get(i).setLocation(snap(dx, gridStep), snap(dy, gridStep));

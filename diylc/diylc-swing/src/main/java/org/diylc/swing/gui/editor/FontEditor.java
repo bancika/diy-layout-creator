@@ -53,16 +53,21 @@ public class FontEditor extends FontChooserComboBox {
       @Override
       public void itemStateChanged(ItemEvent e) {
         if (e.getStateChange() == ItemEvent.SELECTED) {
-          property.setChanged(true);
-          setBackground(oldBg);
-          Font oldFont = (Font) FontEditor.this.property.getValue();
-          Font newFont = new Font(getSelectedItem().toString(), oldFont.getStyle(), oldFont.getSize());
-          FontEditor.this.property.setValue(newFont);
+          applySelection();
         }
       }
     });
+    MultiValueReselection.install(this, property, this::applySelection);
     if (!property.isUnique()) {
       setBackground(Constants.MULTI_VALUE_COLOR);
     }
+  }
+
+  private void applySelection() {
+    property.setChanged(true);
+    setBackground(oldBg);
+    Font oldFont = (Font) property.getValue();
+    Font newFont = new Font(getSelectedItem().toString(), oldFont.getStyle(), oldFont.getSize());
+    property.setValue(newFont);
   }
 }

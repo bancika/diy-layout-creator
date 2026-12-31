@@ -68,14 +68,19 @@ public class AngleEditor extends JComboBox<Integer> {
       @Override
       public void itemStateChanged(ItemEvent e) {
         if (e.getStateChange() == ItemEvent.SELECTED) {
-          property.setChanged(true);
-          setBackground(oldBg);
-          AngleEditor.this.property.setValue(Angle.of((Integer) e.getItem()));
+          applySelection();
         }
       }
     });
+    MultiValueReselection.install(this, property, this::applySelection);
     if (!property.isUnique()) {
       setBackground(Constants.MULTI_VALUE_COLOR);
     }
+  }
+
+  private void applySelection() {
+    property.setChanged(true);
+    setBackground(oldBg);
+    property.setValue(Angle.of((Integer) getSelectedItem()));
   }
 }

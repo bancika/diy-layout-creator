@@ -49,7 +49,8 @@ public interface ISelectionProcessor extends IGroupProcessor {
 
   /**
    * Updates the selection with the specified list of component. Also, updates control point map
-   * with all components that are stuck to the newly selected components.
+   * with all components that are stuck to the newly selected components. Components that were
+   * already selected keep their place in the order of selection, others are added after them.
    * 
    * @param newSelection
    * @param panToSelection
@@ -118,8 +119,8 @@ public interface ISelectionProcessor extends IGroupProcessor {
   void nudgeSelection(Size xOffset, Size yOffset, boolean includeStuckComponents);
 
   /**
-   * Moves selected components so that their outlines line up as specified. Grouped components move
-   * together as a single unit.
+   * Moves selected components so that their outlines line up as specified with the component that
+   * was selected first, which stays in place. Grouped components move together as a single unit.
    *
    * @param mode
    */
