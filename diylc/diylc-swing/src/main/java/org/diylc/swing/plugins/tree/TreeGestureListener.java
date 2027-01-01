@@ -46,17 +46,18 @@ class TreeGestureListener implements DragGestureListener {
   public void dragGestureRecognized(DragGestureEvent dge) {
     ComponentType type = null;
     MouseListener clickListener = null;
-    if (presenter.getNewComponentTypeSlot() == null) {
-      JTree tree = (JTree) dge.getComponent();
-      Point p = dge.getDragOrigin();
-      TreePath path = tree.getClosestPathForLocation(p.x, p.y);
-      if (path != null && path.getLastPathComponent() instanceof TreeNode) {
-        TreeNode leaf = (TreeNode) path.getLastPathComponent();
-        clickListener = leaf.getClickListener();
-        type = leaf.getComponentType();        
-      }
-    } else {
+    TreeNode leaf = null;
+    JTree tree = (JTree) dge.getComponent();
+    Point p = dge.getDragOrigin();
+    TreePath path = tree.getClosestPathForLocation(p.x, p.y);
+    if (path != null && path.getLastPathComponent() instanceof TreeNode) {
+      leaf = (TreeNode) path.getLastPathComponent();
+    }
+    if (presenter.getNewComponentTypeSlot() != null) {
       type = presenter.getNewComponentTypeSlot();
+    } else if (leaf != null) {
+      clickListener = leaf.getClickListener();
+      type = leaf.getComponentType();
     }
 
     boolean start = false;
@@ -68,7 +69,10 @@ class TreeGestureListener implements DragGestureListener {
       }
     }
     else {
-      presenter.setNewComponentTypeSlot(type, null, null, true);
+      VariantMatch variant =
+          leaf != null && type.equals(leaf.getComponentType()) ? leaf.getVariant() : null;
+      presenter.setNewComponentTypeSlot(type, variant == null ? null : variant.getTemplate(),
+          variant == null ? null : variant.getModel(), true);
       start = true;
     }
 

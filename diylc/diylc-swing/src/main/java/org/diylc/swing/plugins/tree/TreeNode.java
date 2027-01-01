@@ -30,14 +30,16 @@ import org.diylc.common.ComponentType;
 public class TreeNode {
   private ComponentType componentType;
   private String category;
+  private VariantMatch variant;
   private MouseListener clickListener;
   private boolean isLeaf;
   
   private final Pattern contributedPattern = Pattern.compile("^(.*)\\[(.*)\\]");  
 
-  public TreeNode(ComponentType componentType, MouseListener clickListener) {
+  public TreeNode(ComponentType componentType, VariantMatch variant, MouseListener clickListener) {
     super();
     this.componentType = componentType;
+    this.variant = variant;
     this.clickListener = clickListener;
     this.isLeaf = true;
   }
@@ -51,6 +53,14 @@ public class TreeNode {
 
   public ComponentType getComponentType() {
     return componentType;
+  }
+  
+  /**
+   * @return the only variant of the type that matches the search, which the node then stands for,
+   *         or null when it stands for the plain component
+   */
+  public VariantMatch getVariant() {
+    return variant;
   }
   
   public String getCategory() {
@@ -77,6 +87,10 @@ public class TreeNode {
         display = name + "<font color='gray'>[" + owner + "]</font>"; 
       }
       return display;
+    }
+    if (variant != null) {
+      return componentType.getName() + " - "
+          + variant.getName().replace("&", "&amp;").replace("<", "&lt;");
     }
     return componentType.getName();
   }

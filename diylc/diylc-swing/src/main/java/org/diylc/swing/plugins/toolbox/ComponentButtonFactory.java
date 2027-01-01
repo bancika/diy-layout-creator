@@ -29,7 +29,6 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Consumer;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -281,43 +280,47 @@ public class ComponentButtonFactory {
         return (Component) submenu;
       }
 
-      Optional<String[]> findFirst =
-          filteredDatasheet.stream().filter(line -> line[depth].equals(value)).findFirst();
-
-      final JMenuItem item = new JMenuItem(value) {
-
-        private static final long serialVersionUID = 1L;
-
-        // Customize item size to fit the pin
-        public java.awt.Dimension getPreferredSize() {
-          Dimension d = super.getPreferredSize();
-          return new Dimension(d.width + (showDefaultPin ? 16 : 0), d.height);
-        }
-      };
-
-      item.addActionListener(new ActionListener() {
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-          if (findFirst.isPresent()) {
-            modelConsumer.accept(findFirst.get());            
-          } else {
-            LOG.error("Could not find datasheet item for: " + value);
-          }
-        }
-      });
-
-      if (showDefaultPin && findFirst.isPresent()) {
-        String[] model = findFirst.get();
-        boolean isDefault = plugInPort.isDefaultModel(componentType, model);
-        item.setLayout(new FlowLayout(FlowLayout.RIGHT, 0, 0));
-        item.add(createDefaultPin(isDefault,
-            isDefault ? "Remove default model" : "Set default model",
-            () -> plugInPort.setDefaultModel(componentType, model)));
-      }
-
-      return (Component) item;
+      String[] model = filteredDatasheet.stream().filter(line -> line[depth].equals(value))
+          .findFirst().get();
+      return (Component) createModelItem(plugInPort, componentType, model, value, showDefaultPin,
+          modelConsumer);
     }).collect(Collectors.toList());
+  }
+
+  /**
+   * @param showDefaultPin see
+   *        {@link #createDatasheetItems(IPlugInPort, ComponentType, List, boolean, Consumer)}
+   */
+  public static JMenuItem createModelItem(final IPlugInPort plugInPort,
+      final ComponentType componentType, final String[] model, String text,
+      boolean showDefaultPin, Consumer<String[]> modelConsumer) {
+    final JMenuItem item = new JMenuItem(text) {
+
+      private static final long serialVersionUID = 1L;
+
+      // Customize item size to fit the pin
+      public java.awt.Dimension getPreferredSize() {
+        Dimension d = super.getPreferredSize();
+        return new Dimension(d.width + (showDefaultPin ? 16 : 0), d.height);
+      }
+    };
+
+    item.addActionListener(new ActionListener() {
+
+      @Override
+      public void actionPerformed(ActionEvent e) {
+        modelConsumer.accept(model);
+      }
+    });
+
+    if (showDefaultPin) {
+      boolean isDefault = plugInPort.isDefaultModel(componentType, model);
+      item.setLayout(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+      item.add(createDefaultPin(isDefault,
+          isDefault ? "Remove default model" : "Set default model",
+          () -> plugInPort.setDefaultModel(componentType, model)));
+    }
+    return item;
   }
 
   public static JButton createBuildingBlockButton(final IPlugInPort plugInPort,

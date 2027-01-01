@@ -788,3 +788,4 @@ press %s while dragging to snap to the nearest component|beim Ziehen %s drücken
 hold %s while dragging to move without snapping|beim Ziehen %s gedrückt halten, um ohne Einrasten zu verschieben
 Bolt-On|Schraubmontage
 Push-Fit|Einrastmontage
+%s more matches below|%s weitere Treffer unten

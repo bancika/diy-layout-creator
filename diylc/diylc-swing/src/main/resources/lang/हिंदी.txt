@@ -782,3 +782,4 @@ press %s while dragging to snap to the nearest component|निकटतम घ�
 hold %s while dragging to move without snapping|बिना स्नैप किए ले जाने के लिए खींचते समय %s दबाए रखें
 Bolt-On|स्क्रू वाला
 Push-Fit|दबाकर लगने वाला
+%s more matches below|नीचे %s और मिलान

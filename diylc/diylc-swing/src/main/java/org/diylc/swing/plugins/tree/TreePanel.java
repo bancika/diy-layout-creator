@@ -44,6 +44,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
+import java.util.function.Consumer;
 import javax.swing.AbstractAction;
 import javax.swing.JCheckBoxMenuItem;
 import javax.swing.JComponent;
@@ -96,6 +97,8 @@ public class TreePanel extends JPanel {
   private static final long serialVersionUID = 1L;
 
   private static final Logger LOG = Logger.getLogger(TreePanel.class);
+
+  private static final int MAX_MATCHING_ITEMS = 15;
 
   private static final String CLICK_TO_INSTANTIATE =
       LangUtil.translate("Left click to instantiate this component, right click for more options");
@@ -631,12 +634,15 @@ public class TreePanel extends JPanel {
    */
   private void addVariantItems(JPopupMenu menu, final ComponentType componentType,
       boolean showEmpty) {
+    Consumer<String[]> modelConsumer = model -> {
+      LOG.info("Creating datasheet model " + String.join(", ", model));
+      plugInPort.setNewComponentTypeSlot(componentType, null, model, false);
+    };
+    addMatchingItems(menu, componentType, modelConsumer);
+
     if (componentType.getDatasheet() != null) {
       List<Component> items = ComponentButtonFactory.createDatasheetItems(plugInPort,
-          componentType, new ArrayList<String>(), true, model -> {
-            LOG.info("Creating datasheet model " + String.join(", ", model));
-            plugInPort.setNewComponentTypeSlot(componentType, null, model, false);
-          });
+          componentType, new ArrayList<String>(), true, modelConsumer);
       for (Component item : items) {
         menu.add(item);
       }
@@ -662,6 +668,33 @@ public class TreePanel extends JPanel {
         menu.add(item);
       }
     }
+  }
+
+  /**
+   * Repeats the items that match the search above the full list, so they do not have to be looked
+   * up in the submenus.
+   */
+  private void addMatchingItems(JPopupMenu menu, ComponentType componentType,
+      Consumer<String[]> modelConsumer) {
+    List<VariantMatch> matches =
+        VariantMatch.find(plugInPort, componentType, getTreeModel().getSearchQuery());
+    if (matches.isEmpty() || matches.size() == countVariants(componentType)) {
+      return;
+    }
+    for (VariantMatch match : matches.subList(0, Math.min(matches.size(), MAX_MATCHING_ITEMS))) {
+      menu.add(match.getModel() == null
+          ? ComponentButtonFactory.createVariantItem(plugInPort, match.getTemplate(),
+              componentType)
+          : ComponentButtonFactory.createModelItem(plugInPort, componentType, match.getModel(),
+              match.getMenuText(), true, modelConsumer));
+    }
+    if (matches.size() > MAX_MATCHING_ITEMS) {
+      JMenuItem moreItem = new JMenuItem(String.format(LangUtil.translate("%s more matches below"),
+          matches.size() - MAX_MATCHING_ITEMS));
+      moreItem.setEnabled(false);
+      menu.add(moreItem);
+    }
+    menu.add(new JSeparator());
   }
 
   public class ComponentCellRenderer extends JPanel implements TreeCellRenderer {

@@ -783,3 +783,4 @@ press %s while dragging to snap to the nearest component|appuyez sur %s pendant 
 hold %s while dragging to move without snapping|maintenez %s pendant le glissement pour déplacer sans accrochage
 Bolt-On|À visser
 Push-Fit|À encliqueter
+%s more matches below|%s autres correspondances ci-dessous

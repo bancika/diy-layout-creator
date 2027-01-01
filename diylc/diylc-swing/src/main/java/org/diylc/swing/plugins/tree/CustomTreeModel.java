@@ -51,6 +51,7 @@ public class CustomTreeModel implements TreeModel {
   private IPlugInPort plugInPort;
   private Object root = "root";
   private String searchText = null;
+  private SearchQuery searchQuery = new SearchQuery(null);
   private Map<String, List<ComponentType>> componentTypes;
   private List<String> categories;
   private List<TreeNode> visibleCategories;
@@ -110,15 +111,20 @@ public class CustomTreeModel implements TreeModel {
     return searchText;
   }
 
+  public SearchQuery getSearchQuery() {
+    return searchQuery;
+  }
+
   public void setSearchText(String searchText) {
-    this.searchText = searchText.toLowerCase();
+    this.searchText = searchText;
+    this.searchQuery = new SearchQuery(searchText);
     updateVisibleCategories();
   }
 
   private void updateVisibleCategories() {
     this.visibleCategories = new ArrayList<TreeNode>();
     for (String category : this.categories)
-      if (categoryMatches(this.searchText, category))
+      if (categoryMatches(category))
         this.visibleCategories.add(new TreeNode(category, null, false));
 
     this.visibleLeaves.clear();
@@ -135,12 +141,12 @@ public class CustomTreeModel implements TreeModel {
       for (Favorite fav : this.favorites) {
         if (fav.getType() == FavoriteType.Component) {
           ComponentType type = this.typesByClass.get(fav.getName());
-          if (this.searchText == null || type.getName().toLowerCase().contains(this.searchText)) {
-            visibleTypes.add(new TreeNode(type, createComponentClickListener(type)));
+          if (typeMatches(type)) {
+            visibleTypes.add(createComponentNode(type));
           }
         } else {
           // block
-          if (this.searchText == null || fav.getName().toLowerCase().contains(this.searchText)) {
+          if (searchQuery.matches(List.of(fav.getName()))) {
             visibleTypes.add(new TreeNode(fav.getName(), new MouseAdapter() {
 
               long previousActionTime = 0;
@@ -170,7 +176,7 @@ public class CustomTreeModel implements TreeModel {
           // skip blocks that no longer exist
           if (!this.blocks.contains(blockName))
             continue;
-          if (this.searchText != null && !blockName.toLowerCase().contains(this.searchText))
+          if (!searchQuery.matches(List.of(blockName)))
             continue;
           visibleTypes.add(new TreeNode(blockName, new MouseAdapter() {
 
@@ -195,15 +201,15 @@ public class CustomTreeModel implements TreeModel {
         // skip unknown component classes
         if (type == null)
           continue;
-        if (this.searchText == null || type.getName().toLowerCase().contains(this.searchText)) {
-          visibleTypes.add(new TreeNode(type, createComponentClickListener(type)));
+        if (typeMatches(type)) {
+          visibleTypes.add(createComponentNode(type));
         }
       }
     }
 
     if (BUILDING_BLOCKS.equals(category)) {
       for (String block : this.blocks) {
-        if (this.searchText == null || block.toLowerCase().contains(this.searchText)) {
+        if (searchQuery.matches(List.of(block))) {
           visibleTypes.add(new TreeNode(block, new MouseAdapter() {
 
             long previousActionTime = 0;
@@ -227,13 +233,27 @@ public class CustomTreeModel implements TreeModel {
 
     if (componentTypes.containsKey(category))
       for (ComponentType type : componentTypes.get(category))
-        if (this.searchText == null
-            || category.toLowerCase().contains(this.searchText.toLowerCase()) ||
-
-            typeMatches(this.searchText, type))
-          visibleTypes.add(new TreeNode(type, createComponentClickListener(type)));
+        if (typeMatches(type))
+          visibleTypes.add(createComponentNode(type));
     this.visibleLeaves.put(category, visibleTypes);
     return visibleTypes;
+  }
+
+  private TreeNode createComponentNode(ComponentType type) {
+    VariantMatch variant = findOnlyVariant(type);
+    return new TreeNode(type, variant, createComponentClickListener(type, variant));
+  }
+
+  /**
+   * @return the variant that the search is after, or null if it is after the component itself or
+   *         finds more than one variant
+   */
+  private VariantMatch findOnlyVariant(ComponentType type) {
+    if (componentMatches(type)) {
+      return null;
+    }
+    List<VariantMatch> matches = VariantMatch.find(plugInPort, type, searchQuery);
+    return matches.size() == 1 ? matches.get(0) : null;
   }
 
   /**
@@ -242,49 +262,51 @@ public class CustomTreeModel implements TreeModel {
    * does, instead of asking for a point at a time.
    *
    * @param type
+   * @param variant to place, or null for the plain component
    * @return listener to attach to the tree node.
    */
-  private MouseAdapter createComponentClickListener(ComponentType type) {
+  private MouseAdapter createComponentClickListener(ComponentType type, VariantMatch variant) {
     return new MouseAdapter() {
 
       @Override
       public void mouseClicked(MouseEvent e) {
-        plugInPort.setNewComponentTypeSlot(type, null, null, e != null && e.getClickCount() > 1);
+        plugInPort.setNewComponentTypeSlot(type, variant == null ? null : variant.getTemplate(),
+            variant == null ? null : variant.getModel(), e != null && e.getClickCount() > 1);
       }
     };
   }
 
-  private boolean typeMatches(String searchText, ComponentType type) {
-    if (searchText == null || searchText.isEmpty())
-      return true;
-    if (type.getName().toLowerCase().contains(searchText))
-      return true;
-    return false;
+  private boolean typeMatches(ComponentType type) {
+    return componentMatches(type) || !VariantMatch.find(plugInPort, type, searchQuery).isEmpty();
   }
 
-  private boolean categoryMatches(String searchText, String category) {
-    if (searchText == null || searchText.isEmpty())
-      return true;
-    if (category.toLowerCase().contains(searchText))
+  private boolean componentMatches(ComponentType type) {
+    return searchQuery.matches(List.of(type.getName(), type.getCategory()));
+  }
+
+  private boolean categoryMatches(String category) {
+    if (searchQuery.matches(List.of(category)))
       return true;
 
     if (FAVORITES.equals(category)) {
       for (Favorite fav : this.favorites) {
         ComponentType type = typesByClass.get(fav.getName());
-        if (type.getName().toLowerCase().contains(searchText))
+        // favorite blocks are not backed by a type
+        if (type == null ? searchQuery.matches(List.of(fav.getName())) : typeMatches(type)) {
           return true;
+        }
       }
     }
 
     if (RECENTLY_USED.equals(category)) {
       for (String identifier : this.recentComponents) {
         if (identifier.startsWith(IBlockProcessor.BLOCK_PREFIX)) {
-          if (identifier.substring(IBlockProcessor.BLOCK_PREFIX.length()).toLowerCase()
-              .contains(searchText))
+          if (searchQuery.matches(
+              List.of(identifier.substring(IBlockProcessor.BLOCK_PREFIX.length()))))
             return true;
         } else {
           ComponentType type = typesByClass.get(identifier);
-          if (type != null && type.getName().toLowerCase().contains(searchText))
+          if (type != null && typeMatches(type))
             return true;
         }
       }
@@ -292,14 +314,14 @@ public class CustomTreeModel implements TreeModel {
 
     if (BUILDING_BLOCKS.equals(category)) {
       for (String block : this.blocks) {
-        if (block.toLowerCase().contains(searchText))
+        if (searchQuery.matches(List.of(block)))
           return true;
       }
     }
 
     if (componentTypes.containsKey(category))
       for (ComponentType type : componentTypes.get(category))
-        if (typeMatches(searchText, type))
+        if (typeMatches(type))
           return true;
     return false;
   }
@@ -371,6 +393,10 @@ public class CustomTreeModel implements TreeModel {
   }
 
   protected void fireTreeStructureChanged(Object[] path) {
+    if (path[path.length - 1] == null) {
+      // the category has not been shown yet, so there is nothing to refresh
+      return;
+    }
     TreeModelEvent event = new TreeModelEvent(this, path);
     EventListener[] listeners = listenerList.getListeners(TreeModelListener.class);
     for (int i = 0; i < listeners.length; i++)
@@ -415,6 +441,18 @@ public class CustomTreeModel implements TreeModel {
         });
     this.recentComponents = new ArrayList<String>((List<String>) ConfigurationManager.getInstance()
         .readObject(IPlugInPort.RECENT_COMPONENTS_KEY, new ArrayList<String>()));
+
+    ConfigurationManager.getInstance().addConfigListener(IPlugInPort.TEMPLATES_KEY,
+        new IConfigListener() {
+
+          @Override
+          public void valueChanged(String key, Object value) {
+            // variants affect what the search finds
+            if (!searchQuery.isEmpty()) {
+              SwingUtilities.invokeLater(() -> updateVisibleCategories());
+            }
+          }
+        });
 
     this.blocks = plugInPort.getBlockNames();
   }

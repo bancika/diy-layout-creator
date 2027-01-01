@@ -784,3 +784,4 @@ press %s while dragging to snap to the nearest component|pressione %s enquanto a
 hold %s while dragging to move without snapping|mantenha pressionado %s enquanto arrasta para mover sem encaixe
 Bolt-On|Com parafusos
 Push-Fit|De encaixe
+%s more matches below|mais %s correspondências abaixo

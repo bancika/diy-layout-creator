@@ -780,3 +780,4 @@ press %s while dragging to snap to the nearest component|pritisni %s dok vučeš
 hold %s while dragging to move without snapping|drži %s dok vučeš da pomeraš bez lepljenja
 Bolt-On|Sa šrafovima
 Push-Fit|Na utiskivanje
+%s more matches below|još %s pogodaka ispod

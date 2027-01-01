@@ -955,6 +955,10 @@
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
+					<description>Search in the component tree finds variants and datasheet parts by name, part number or value, such as LM386 or Mallory 0.022uF, ready to place</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>IMPROVEMENT</changeType>
 					<description>Hold Ctrl+Shift, or Cmd+Shift on a Mac, while dragging to move components and control points freely, without snapping</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>

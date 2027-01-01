@@ -789,3 +789,4 @@ press %s while dragging to snap to the nearest component|druk tijdens het slepen
 hold %s while dragging to move without snapping|houd tijdens het slepen %s ingedrukt om zonder uitlijnen te verplaatsen
 Bolt-On|Schroefmontage
 Push-Fit|Klikmontage
+%s more matches below|nog %s overeenkomsten hieronder

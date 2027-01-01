@@ -782,3 +782,4 @@ press %s while dragging to snap to the nearest component|拖动时按%s可吸附
 hold %s while dragging to move without snapping|拖动时按住%s可自由移动而不吸附
 Bolt-On|螺丝固定
 Push-Fit|卡扣固定
+%s more matches below|下方还有 %s 个匹配项

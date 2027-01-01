@@ -785,3 +785,4 @@ press %s while dragging to snap to the nearest component|premi %s durante il tra
 hold %s while dragging to move without snapping|tieni premuto %s durante il trascinamento per spostare senza aggancio
 Bolt-On|A vite
 Push-Fit|A scatto
+%s more matches below|altre %s corrispondenze sotto

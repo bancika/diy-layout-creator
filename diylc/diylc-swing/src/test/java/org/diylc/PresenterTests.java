@@ -10,6 +10,7 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +26,7 @@ import org.diylc.common.AlignmentMode;
 import org.diylc.common.ComponentType;
 import org.diylc.common.DrawOption;
 import org.diylc.common.EventType;
+import org.diylc.common.Favorite;
 import org.diylc.common.IPlugIn;
 import org.diylc.common.IPlugInPort;
 import org.diylc.common.PCBLayer;
@@ -49,6 +51,7 @@ import org.diylc.swing.ActionFactory;
 import org.diylc.swing.actions.ComponentCategoryAction;
 import org.diylc.swing.actions.ResetCategoriesAction;
 import org.diylc.swing.plugins.tree.CustomTreeModel;
+import org.diylc.swing.plugins.tree.TreeNode;
 
 public class PresenterTests extends TestBase {
   
@@ -264,6 +267,96 @@ public class PresenterTests extends TestBase {
     presenter.resetCategoryVisibility();
     treeModel.refresh();
     Assert.assertTrue(presenter.getVisibleComponentTypes().containsKey("Tubes"));
+  }
+
+  @Test
+  public void testTreeSearchFindsVariants() {
+    Map<String, List<Template>> variants = new HashMap<String, List<Template>>();
+    variants.put(SolderPad.class.getCanonicalName(), new ArrayList<Template>(
+        List.of(new Template("My Turret Pad", new HashMap<String, Object>(), null))));
+    InMemoryConfigurationManager.getInstance().writeValue(IPlugInPort.TEMPLATES_KEY, variants);
+    CustomTreeModel treeModel = new CustomTreeModel(presenter);
+
+    // datasheet model
+    Assert.assertEquals(List.of("DIP IC"), searchTree(treeModel, "lm386"));
+    // datasheet series
+    Assert.assertEquals(List.of("Film Capacitor (Axial)"), searchTree(treeModel, "Mallory"));
+    // saved variant
+    Assert.assertEquals(List.of("Solder Pad"), searchTree(treeModel, "turret pad"));
+    // data that the variants menu does not show, a tube pinout in this case
+    Assert.assertEquals(List.of(), searchTree(treeModel, "g2_1"));
+  }
+
+  @Test
+  public void testTreeSearchWithFavoriteBlock() {
+    ConfigurationManager.getInstance().writeValue(IPlugInPort.FAVORITES_KEY,
+        new ArrayList<Favorite>(List.of(new Favorite(Favorite.FavoriteType.Block, "My Fuzz"))));
+    CustomTreeModel treeModel = new CustomTreeModel(presenter);
+
+    Assert.assertEquals(List.of("My Fuzz"), searchTree(treeModel, "fuzz"));
+    Assert.assertEquals(List.of("DIP IC"), searchTree(treeModel, "lm386"));
+  }
+
+  @Test
+  public void testTreeRowPlacesTheOnlyMatchingVariant() {
+    TreeNode row = findRow("lm386", "DIP IC");
+    Assert.assertEquals("DIP IC - LM386", row.forDisplay());
+
+    row.getClickListener().mouseClicked(null);
+    presenter.mouseClicked(new Point(1000, 1000), MouseEvent.BUTTON1, false, false, false, 1);
+    Assert.assertEquals("LM386",
+        presenter.getCurrentProject().getComponents().get(0).getValue().toString());
+  }
+
+  @Test
+  public void testTreeRowStaysPlainWhenTheSearchIsNotForOneVariant() {
+    // several TL07x models
+    Assert.assertNull(findRow("tl07", "DIP IC").getVariant());
+    // the component itself matches, as well as some of its variants
+    Assert.assertNull(findRow("ic", "DIP IC").getVariant());
+    Assert.assertNull(findRow("", "DIP IC").getVariant());
+  }
+
+  @Test
+  public void testTreeSearchMatchesEveryWordAgainstTheSamePart() {
+    Assert.assertEquals("Film Capacitor (Axial) - Mallory 150, 400 V, 0.022 uF",
+        findRow("22nF mallory 400v", "Film Capacitor (Axial)").forDisplay());
+    Assert.assertEquals("DIP IC - LM386", findRow("ic LM-386", "DIP IC").forDisplay());
+
+    CustomTreeModel treeModel = new CustomTreeModel(presenter);
+    // both words are in the datasheet, but not on the same part
+    Assert.assertEquals(List.of(), searchTree(treeModel, "lm386 timer"));
+    Assert.assertEquals(List.of(), searchTree(treeModel, "lm368"));
+  }
+
+  private TreeNode findRow(String searchText, String componentName) {
+    CustomTreeModel treeModel = new CustomTreeModel(presenter);
+    treeModel.setSearchText(searchText);
+    for (int i = 0; i < treeModel.getChildCount(treeModel.getRoot()); i++) {
+      Object category = treeModel.getChild(treeModel.getRoot(), i);
+      for (int j = 0; j < treeModel.getChildCount(category); j++) {
+        TreeNode node = (TreeNode) treeModel.getChild(category, j);
+        if (node.getComponentType() != null
+            && node.getComponentType().getName().equals(componentName)) {
+          return node;
+        }
+      }
+    }
+    throw new AssertionError("No row for " + componentName);
+  }
+
+  private static List<String> searchTree(CustomTreeModel treeModel, String text) {
+    treeModel.setSearchText(text);
+    List<String> found = new ArrayList<String>();
+    for (int i = 0; i < treeModel.getChildCount(treeModel.getRoot()); i++) {
+      Object category = treeModel.getChild(treeModel.getRoot(), i);
+      for (int j = 0; j < treeModel.getChildCount(category); j++) {
+        TreeNode node = (TreeNode) treeModel.getChild(category, j);
+        found.add(node.getComponentType() == null ? node.toString()
+            : node.getComponentType().getName());
+      }
+    }
+    return found;
   }
 
   @Test

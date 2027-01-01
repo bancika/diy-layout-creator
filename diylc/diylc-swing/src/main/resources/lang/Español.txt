@@ -784,3 +784,4 @@ press %s while dragging to snap to the nearest component|pulse %s mientras arras
 hold %s while dragging to move without snapping|mantenga presionado %s mientras arrastra para mover sin ajuste
 Bolt-On|Con tornillos
 Push-Fit|A presión
+%s more matches below|%s coincidencias más abajo
