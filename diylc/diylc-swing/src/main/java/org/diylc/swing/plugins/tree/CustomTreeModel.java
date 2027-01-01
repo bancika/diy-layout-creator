@@ -142,7 +142,7 @@ public class CustomTreeModel implements TreeModel {
         if (fav.getType() == FavoriteType.Component) {
           ComponentType type = this.typesByClass.get(fav.getName());
           if (typeMatches(type)) {
-            visibleTypes.add(createComponentNode(type));
+            visibleTypes.add(new TreeNode(type, createComponentClickListener(type)));
           }
         } else {
           // block
@@ -202,7 +202,7 @@ public class CustomTreeModel implements TreeModel {
         if (type == null)
           continue;
         if (typeMatches(type)) {
-          visibleTypes.add(createComponentNode(type));
+          visibleTypes.add(new TreeNode(type, createComponentClickListener(type)));
         }
       }
     }
@@ -234,26 +234,9 @@ public class CustomTreeModel implements TreeModel {
     if (componentTypes.containsKey(category))
       for (ComponentType type : componentTypes.get(category))
         if (typeMatches(type))
-          visibleTypes.add(createComponentNode(type));
+          visibleTypes.add(new TreeNode(type, createComponentClickListener(type)));
     this.visibleLeaves.put(category, visibleTypes);
     return visibleTypes;
-  }
-
-  private TreeNode createComponentNode(ComponentType type) {
-    VariantMatch variant = findOnlyVariant(type);
-    return new TreeNode(type, variant, createComponentClickListener(type, variant));
-  }
-
-  /**
-   * @return the variant that the search is after, or null if it is after the component itself or
-   *         finds more than one variant
-   */
-  private VariantMatch findOnlyVariant(ComponentType type) {
-    if (componentMatches(type)) {
-      return null;
-    }
-    List<VariantMatch> matches = VariantMatch.find(plugInPort, type, searchQuery);
-    return matches.size() == 1 ? matches.get(0) : null;
   }
 
   /**
@@ -262,16 +245,14 @@ public class CustomTreeModel implements TreeModel {
    * does, instead of asking for a point at a time.
    *
    * @param type
-   * @param variant to place, or null for the plain component
    * @return listener to attach to the tree node.
    */
-  private MouseAdapter createComponentClickListener(ComponentType type, VariantMatch variant) {
+  private MouseAdapter createComponentClickListener(ComponentType type) {
     return new MouseAdapter() {
 
       @Override
       public void mouseClicked(MouseEvent e) {
-        plugInPort.setNewComponentTypeSlot(type, variant == null ? null : variant.getTemplate(),
-            variant == null ? null : variant.getModel(), e != null && e.getClickCount() > 1);
+        plugInPort.setNewComponentTypeSlot(type, null, null, e != null && e.getClickCount() > 1);
       }
     };
   }

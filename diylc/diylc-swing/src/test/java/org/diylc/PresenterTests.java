@@ -51,7 +51,9 @@ import org.diylc.swing.ActionFactory;
 import org.diylc.swing.actions.ComponentCategoryAction;
 import org.diylc.swing.actions.ResetCategoriesAction;
 import org.diylc.swing.plugins.tree.CustomTreeModel;
+import org.diylc.swing.plugins.tree.SearchQuery;
 import org.diylc.swing.plugins.tree.TreeNode;
+import org.diylc.swing.plugins.tree.VariantMatch;
 
 public class PresenterTests extends TestBase {
   
@@ -298,51 +300,30 @@ public class PresenterTests extends TestBase {
   }
 
   @Test
-  public void testTreeRowPlacesTheOnlyMatchingVariant() {
-    TreeNode row = findRow("lm386", "DIP IC");
-    Assert.assertEquals("DIP IC - LM386", row.forDisplay());
-
-    row.getClickListener().mouseClicked(null);
-    presenter.mouseClicked(new Point(1000, 1000), MouseEvent.BUTTON1, false, false, false, 1);
-    Assert.assertEquals("LM386",
-        presenter.getCurrentProject().getComponents().get(0).getValue().toString());
-  }
-
-  @Test
-  public void testTreeRowStaysPlainWhenTheSearchIsNotForOneVariant() {
-    // several TL07x models
-    Assert.assertNull(findRow("tl07", "DIP IC").getVariant());
-    // the component itself matches, as well as some of its variants
-    Assert.assertNull(findRow("ic", "DIP IC").getVariant());
-    Assert.assertNull(findRow("", "DIP IC").getVariant());
-  }
-
-  @Test
   public void testTreeSearchMatchesEveryWordAgainstTheSamePart() {
-    Assert.assertEquals("Film Capacitor (Axial) - Mallory 150, 400 V, 0.022 uF",
-        findRow("22nF mallory 400v", "Film Capacitor (Axial)").forDisplay());
-    Assert.assertEquals("DIP IC - LM386", findRow("ic LM-386", "DIP IC").forDisplay());
-
     CustomTreeModel treeModel = new CustomTreeModel(presenter);
+    Assert.assertEquals(List.of("Film Capacitor (Axial)"),
+        searchTree(treeModel, "22nF mallory 400v"));
+    Assert.assertEquals(List.of("DIP IC"), searchTree(treeModel, "ic LM-386"));
     // both words are in the datasheet, but not on the same part
     Assert.assertEquals(List.of(), searchTree(treeModel, "lm386 timer"));
     Assert.assertEquals(List.of(), searchTree(treeModel, "lm368"));
   }
 
-  private TreeNode findRow(String searchText, String componentName) {
-    CustomTreeModel treeModel = new CustomTreeModel(presenter);
-    treeModel.setSearchText(searchText);
-    for (int i = 0; i < treeModel.getChildCount(treeModel.getRoot()); i++) {
-      Object category = treeModel.getChild(treeModel.getRoot(), i);
-      for (int j = 0; j < treeModel.getChildCount(category); j++) {
-        TreeNode node = (TreeNode) treeModel.getChild(category, j);
-        if (node.getComponentType() != null
-            && node.getComponentType().getName().equals(componentName)) {
-          return node;
-        }
-      }
-    }
-    throw new AssertionError("No row for " + componentName);
+  @Test
+  public void testVariantMatchesCarryWhatIsNeededToPlaceThem() {
+    ComponentType type = presenter.getComponentTypes().get("Semiconductors").stream()
+        .filter(x -> x.getName().equals("DIP IC")).findFirst().get();
+    Assert.assertEquals(3, VariantMatch.find(presenter, type, new SearchQuery("tl07")).size());
+
+    List<VariantMatch> matches =
+        VariantMatch.find(presenter, type, new SearchQuery("lm386"));
+    Assert.assertEquals(1, matches.size());
+    Assert.assertEquals("LM386 - Power Amp", matches.get(0).getMenuText());
+    presenter.setNewComponentTypeSlot(type, null, matches.get(0).getModel(), false);
+    presenter.mouseClicked(new Point(1000, 1000), MouseEvent.BUTTON1, false, false, false, 1);
+    Assert.assertEquals("LM386",
+        presenter.getCurrentProject().getComponents().get(0).getValue().toString());
   }
 
   private static List<String> searchTree(CustomTreeModel treeModel, String text) {

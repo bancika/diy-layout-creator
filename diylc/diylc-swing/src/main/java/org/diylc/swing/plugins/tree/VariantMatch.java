@@ -40,14 +40,12 @@ import org.diylc.presenter.DatasheetService;
  */
 public class VariantMatch {
 
-  private final String name;
   private final String menuText;
   private final String[] model;
   private final Template template;
 
-  private VariantMatch(String name, String menuText, String[] model, Template template) {
+  private VariantMatch(String menuText, String[] model, Template template) {
     super();
-    this.name = name;
     this.menuText = menuText;
     this.model = model;
     this.template = template;
@@ -78,7 +76,7 @@ public class VariantMatch {
     }
     for (Template variant : plugInPort.getVariantsFor(type)) {
       if (query.matches(describe(type, List.of(variant.getName())))) {
-        matches.add(new VariantMatch(variant.getName(), variant.getName(), null, variant));
+        matches.add(new VariantMatch(variant.getName(), null, variant));
       }
     }
     return matches;
@@ -95,16 +93,11 @@ public class VariantMatch {
     int modelColumn = DatasheetService.getInstance().getModelColumn(type.getInstanceClass());
     if (modelColumn == 0 || modelColumn >= path.size()) {
       // parts without a part number, such as capacitors, take the whole path to tell apart
-      String name = String.join(", ", path);
-      return new VariantMatch(name, name, model, null);
+      return new VariantMatch(String.join(", ", path), model, null);
     }
     List<String> group = new ArrayList<String>(path);
     String name = group.remove(modelColumn);
-    return new VariantMatch(name, name + " - " + String.join(", ", group), model, null);
-  }
-
-  public String getName() {
-    return name;
+    return new VariantMatch(name + " - " + String.join(", ", group), model, null);
   }
 
   /**
