@@ -65,6 +65,14 @@ public class HoleSizeLabelTest {
   }
 
   @Test
+  public void grommetWithoutAPartNumberShowsItsMountingHoleDiameter() {
+    RubberGrommet grommet = new RubberGrommet();
+    grommet.setValue("");
+
+    Assert.assertEquals(DIAMETER + "0.375 in", grommet.getValueForDisplay());
+  }
+
+  @Test
   public void roundEllipticalCutoutShowsADiameter() {
     EllipticalCutout cutout = new EllipticalCutout();
     drag(cutout, mm(22), mm(22));

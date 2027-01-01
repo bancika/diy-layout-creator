@@ -16,6 +16,7 @@ chassis.DialScale = fixed
 chassis.EllipticalCutout = none
 chassis.PolygonalCutout = none
 chassis.RectangularCutout = none
+chassis.RubberGrommet = fixed
 connectivity.CopperTrace = fixed
 connectivity.CurvedTrace = Point Count
 connectivity.CutLine = none

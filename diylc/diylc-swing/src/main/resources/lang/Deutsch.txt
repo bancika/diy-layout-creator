@@ -789,3 +789,6 @@ hold %s while dragging to move without snapping|beim Ziehen %s gedrückt halten,
 Bolt-On|Schraubmontage
 Push-Fit|Einrastmontage
 %s more matches below|%s weitere Treffer unten
+Mounting Hole Diameter|Durchmesser der Montagebohrung
+Outer Diameter|Außendurchmesser
+Inner Diameter|Innendurchmesser

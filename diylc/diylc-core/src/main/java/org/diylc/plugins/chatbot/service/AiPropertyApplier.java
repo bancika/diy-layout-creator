@@ -115,7 +115,10 @@ class AiPropertyApplier {
       warnings.add("No datasheet model '" + datasheetModel + "' found for " + comp.getName() + ".");
       return;
     }
-    String[] model = datasheetService.findModel(comp, rows);
+    String[] model = datasheetService.findPart(comp, datasheetModel);
+    if (model == null) {
+      model = datasheetService.findModel(comp, rows);
+    }
     if (model == null) {
       warnings.add("Datasheet model '" + datasheetModel + "' has no part with the value "
           + comp.getValue() + " of " + comp.getName() + ".");

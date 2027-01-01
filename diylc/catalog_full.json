@@ -1,5 +1,5 @@
 {
-  "version" : "6.14.0",
+  "version" : "6.15.0",
   "components" : [ {
     "name" : "Blank Board",
     "className" : "boards.BlankBoard",
@@ -7872,7 +7872,7 @@
     "namePrefix" : "IEC",
     "description" : "Panel mounted IEC power socket",
     "creationMethod" : "SINGLE_CLICK",
-    "notes" : [ "The Earth lug is centred on the chamfered side of the outline; with 'Orientation' DEFAULT the Line lug sits 0.3in to its left and the Neutral lug 0.3in to its right, both 0.2in below it, and the mounting holes are 40mm apart on the line halfway between. The other orientations rotate this around the Earth lug", "'Type' FUSED adds a fuse drawer on the side away from the Earth lug: the Line lug is the fused one, 0.3in to the right of Earth and 0.7in below it, and the mounting holes are 36mm apart. FUSED_AND_SWITCHED also adds a two-pole rocker below the drawer and snaps into the panel without mounting holes: Line (fused) and Neutral are the switched outputs, 0.2in to the right of Earth and 1.1in and 1.3in below it. The fuse and the switch are wired inside the socket, so no separate fuse holder or power switch is needed", "'View' TOP looks down into the chassis with the socket installed, which suits layouts of the inside of a chassis; FRONT, the default and what the notes above describe, suits panel layouts. In TOP the lugs are the same for every 'Type': with 'Orientation' DEFAULT the panel is above the lugs, Neutral is 0.3in to the left of Earth and Line 0.3in to its right, all in one row" ],
+    "notes" : [ "The Earth lug is centred on the chamfered side of the outline; with 'Orientation' DEFAULT the Line lug sits 0.3in to its left and the Neutral lug 0.3in to its right, both 0.2in below it, and the mounting holes are 40mm apart on the line halfway between. The other orientations rotate this around the Earth lug", "'Type' FUSED adds a fuse drawer on the side away from the Earth lug: the Line lug is the fused one, 0.3in to the right of Earth and 0.7in below it, and the mounting holes are 36mm apart. FUSED_AND_SWITCHED also adds a two-pole rocker below the drawer, with the mounting holes 37mm apart: Line (fused) and Neutral are the switched outputs, 0.2in to the right of Earth and 1.1in and 1.3in below it. The fuse and the switch are wired inside the socket, so no separate fuse holder or power switch is needed", "'Mount' BOLT_ON has two mounting holes, PUSH_FIT snaps into the panel and has a plain rectangular flange without holes. Both come in every 'Type' and have the lugs in the same places. A new FUSED_AND_SWITCHED socket is PUSH_FIT and the other types are BOLT_ON, unless 'Mount' is set", "'View' TOP looks down into the chassis with the socket installed, which suits layouts of the inside of a chassis; FRONT, the default and what the notes above describe, suits panel layouts. In TOP the lugs are the same for every 'Type': with 'Orientation' DEFAULT the panel is above the lugs, Neutral is 0.3in to the left of Earth and Line 0.3in to its right, all in one row" ],
     "properties" : [ {
       "name" : "Alpha",
       "type" : "Percentage",
@@ -7888,6 +7888,11 @@
       "type" : "Color",
       "format" : "hex",
       "defaultValue" : "#3B3B3B"
+    }, {
+      "name" : "Mount",
+      "type" : "Mount",
+      "possibleValues" : [ "BOLT_ON", "PUSH_FIT" ],
+      "defaultValue" : "BOLT_ON"
     }, {
       "name" : "Name",
       "type" : "String"
@@ -11930,6 +11935,60 @@
       "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
       "defaultValue" : "0mm"
     } ]
+  }, {
+    "name" : "Rubber Grommet",
+    "className" : "chassis.RubberGrommet",
+    "category" : "Hardware",
+    "namePrefix" : "Grommet",
+    "description" : "Rubber grommet that protects wires passing through a chassis hole",
+    "creationMethod" : "SINGLE_CLICK",
+    "notes" : [ "The single control point is the centre of the grommet. 'Mounting Hole Diameter' is the size of the hole in the panel, 'Outer Diameter' the flange and 'Inner Diameter' the opening for the wires", "'Value' is the part number, which a datasheet model sets together with the diameters. For a size that no model has, set all three diameters and clear 'Value'", "A grommet is not conductive and has no terminals, so nothing connects to it; run wires over its opening. It does not draw the hole it sits in, so add a Chassis Hole of the same diameter at the same point when the hole should be in the drill plan" ],
+    "datasheetModels" : [ "Lawson 3428", "Lawson 3429", "Lawson 3427", "Lawson 3430", "Lawson 3431", "Lawson 3432", "Lawson 3433", "MS35489-1", "MS35489-4", "MS35489-6", "MS35489-134", "MS35489-9", "MS35489-5", "MS35489-11", "MS35489-13", "MS35489-7", "MS35489-10", "MS35489-14", "MS35489-16", "MS35489-17", "MS35489-12", "MS35489-20", "MS35489-15", "MS35489-18", "MS35489-22", "MS35489-23", "HV1212", "HV1201", "HV1216", "HV1215", "HV1209", "HV1210", "HV1208", "HV1207", "HV1303", "HV1203", "HV1205", "HV1305", "HV1101" ],
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Border",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#000000"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#555555"
+    }, {
+      "name" : "Inner Diameter",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.25in"
+    }, {
+      "name" : "Mounting Hole Diameter",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.375in"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    }, {
+      "name" : "Outer Diameter",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.5625in"
+    }, {
+      "name" : "Value",
+      "type" : "String",
+      "defaultValue" : "Lawson 3427"
+    } ],
+    "pinout" : {
+      "pinCount" : 1,
+      "labels" : "none"
+    }
   }, {
     "name" : "Auto-Wrap Label",
     "className" : "misc.WrapLabel",

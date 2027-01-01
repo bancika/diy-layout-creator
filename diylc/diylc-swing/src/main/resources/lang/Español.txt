@@ -785,3 +785,6 @@ hold %s while dragging to move without snapping|mantenga presionado %s mientras 
 Bolt-On|Con tornillos
 Push-Fit|A presión
 %s more matches below|%s coincidencias más abajo
+Mounting Hole Diameter|Diámetro del orificio de montaje
+Outer Diameter|Diámetro exterior
+Inner Diameter|Diámetro interior

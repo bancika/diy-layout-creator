@@ -43,6 +43,8 @@ import org.junit.Test;
 
 import org.diylc.TestConfiguration;
 import org.diylc.common.Orientation;
+import org.diylc.components.chassis.ChassisPanel;
+import org.diylc.components.chassis.RubberGrommet;
 import org.diylc.components.connectivity.AWG;
 import org.diylc.components.connectivity.CopperTrace;
 import org.diylc.components.connectivity.HookupWire;
@@ -55,16 +57,20 @@ import org.diylc.components.passive.Coil;
 import org.diylc.components.passive.MultiSectionCapacitor;
 import org.diylc.components.passive.Resistor;
 import org.diylc.components.passive.ToroidalTransformer;
+import org.diylc.components.semiconductors.DIL_IC;
 import org.diylc.core.IDIYComponent;
 import org.diylc.core.Project;
 import org.diylc.core.measures.Capacitance;
 import org.diylc.core.measures.CapacitanceUnit;
 import org.diylc.core.measures.Resistance;
+import org.diylc.core.measures.Size;
+import org.diylc.core.measures.SizeUnit;
 import org.diylc.core.measures.Voltage;
 import org.diylc.core.measures.VoltageUnit;
 import org.diylc.plugins.chatbot.model.AiEditOperation;
 import org.diylc.plugins.chatbot.model.AiEditScript;
 import org.diylc.plugins.chatbot.model.AiPoint;
+import org.diylc.presenter.DatasheetService;
 
 /**
  * Covers how a terminal reference such as {@code "R1.1"} is turned into a control point.
@@ -288,6 +294,48 @@ public class AiEditScriptEditorTest {
         editor.getWarnings().isEmpty());
     assertEquals(value, capacitor.getValue());
     assertEquals(bodyColor, capacitor.getBodyColor());
+  }
+
+  @Test
+  public void exactPartNumberReplacesTheDefaultOne() {
+    ChassisPanel enclosure = new ChassisPanel();
+    enclosure.setName("Box1");
+    RubberGrommet grommet = new RubberGrommet();
+    grommet.setName("Grommet1");
+
+    AiEditScriptEditor enclosureEditor = applySeries(enclosure, "1590BB");
+    AiEditScriptEditor grommetEditor = applySeries(grommet, "hv1207");
+
+    assertTrue(enclosureEditor.getWarnings().toString(), enclosureEditor.getWarnings().isEmpty());
+    assertEquals("1590BB", enclosure.getValue());
+    assertEquals(new ChassisPanel(row(ChassisPanel.class, "1590BB")).getControlPoint(1),
+        enclosure.getControlPoint(1));
+    assertTrue(grommetEditor.getWarnings().toString(), grommetEditor.getWarnings().isEmpty());
+    assertEquals("HV1207", grommet.getValue());
+    assertEquals(new Size(10d, SizeUnit.mm), grommet.getHoleDiameter());
+  }
+
+  @Test
+  public void exactPartNumberReplacesAnotherIc() {
+    DIL_IC ic = new DIL_IC(row(DIL_IC.class, "NE5532"));
+    ic.setName("IC1");
+
+    AiEditScriptEditor editor = applySeries(ic, "NE555");
+
+    assertTrue(editor.getWarnings().toString(), editor.getWarnings().isEmpty());
+    assertEquals("NE555", ic.getValue());
+    assertEquals("GND", ic.getControlPointNodeName(0));
+  }
+
+  @Test
+  public void partOfAPartNumberDoesNotReplaceTheValue() {
+    ChassisPanel enclosure = new ChassisPanel();
+    enclosure.setName("Box1");
+
+    AiEditScriptEditor editor = applySeries(enclosure, "1590");
+
+    assertFalse(editor.getWarnings().isEmpty());
+    assertEquals(ChassisPanel.DEFAULT_MODEL, enclosure.getValue());
   }
 
   @Test
@@ -821,6 +869,10 @@ public class AiEditScriptEditorTest {
     capacitor.setName("C1");
     capacitor.setValue(value);
     return capacitor;
+  }
+
+  private static String[] row(Class<?> type, String partNumber) {
+    return DatasheetService.getInstance().findSeries(type, partNumber).get(0);
   }
 
   private static AiEditScriptEditor applySeries(IDIYComponent<?> component, String series) {

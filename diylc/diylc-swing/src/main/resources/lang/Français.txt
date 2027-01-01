@@ -784,3 +784,6 @@ hold %s while dragging to move without snapping|maintenez %s pendant le glisseme
 Bolt-On|À visser
 Push-Fit|À encliqueter
 %s more matches below|%s autres correspondances ci-dessous
+Mounting Hole Diameter|Diamètre du trou de montage
+Outer Diameter|Diamètre extérieur
+Inner Diameter|Diamètre intérieur

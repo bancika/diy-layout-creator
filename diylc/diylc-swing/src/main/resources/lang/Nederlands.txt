@@ -790,3 +790,6 @@ hold %s while dragging to move without snapping|houd tijdens het slepen %s inged
 Bolt-On|Schroefmontage
 Push-Fit|Klikmontage
 %s more matches below|nog %s overeenkomsten hieronder
+Mounting Hole Diameter|Diameter montagegat
+Outer Diameter|Buitendiameter
+Inner Diameter|Binnendiameter

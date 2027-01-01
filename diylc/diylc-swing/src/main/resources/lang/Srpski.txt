@@ -781,3 +781,6 @@ hold %s while dragging to move without snapping|drži %s dok vučeš da pomeraš
 Bolt-On|Sa šrafovima
 Push-Fit|Na utiskivanje
 %s more matches below|još %s pogodaka ispod
+Mounting Hole Diameter|Prečnik montažne rupe
+Outer Diameter|Spoljašnji prečnik
+Inner Diameter|Unutrašnji prečnik

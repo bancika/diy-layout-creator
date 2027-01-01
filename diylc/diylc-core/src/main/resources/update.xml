@@ -954,6 +954,10 @@
 					<description>Every type of 'IEC Socket' comes in a bolt-on and a push-fit version</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
+					<changeType>NEW_FEATURE</changeType>
+					<description>New 'Rubber Grommet' component for wires passing through a chassis, with a datasheet of common US and metric sizes</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
 					<changeType>IMPROVEMENT</changeType>
 					<description>Search in the component tree finds variants and datasheet parts by name, part number or value, such as LM386 or Mallory 0.022uF, and lists them first in the variants menu</description>
 				</org.diylc.appframework.update.Change>
@@ -972,6 +976,10 @@
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>
 					<description>Wires and two-lead parts replaced by the AI Assistant stay connected at both ends, and replaced wires keep their color</description>
+				</org.diylc.appframework.update.Change>
+				<org.diylc.appframework.update.Change>
+					<changeType>BUG_FIX</changeType>
+					<description>The AI Assistant can switch an enclosure, IC or other part to a different part number from the datasheet</description>
 				</org.diylc.appframework.update.Change>
 				<org.diylc.appframework.update.Change>
 					<changeType>BUG_FIX</changeType>

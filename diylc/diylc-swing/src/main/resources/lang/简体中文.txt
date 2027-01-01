@@ -783,3 +783,6 @@ hold %s while dragging to move without snapping|拖动时按住%s可自由移动
 Bolt-On|螺丝固定
 Push-Fit|卡扣固定
 %s more matches below|下方还有 %s 个匹配项
+Mounting Hole Diameter|安装孔直径
+Outer Diameter|外径
+Inner Diameter|内径

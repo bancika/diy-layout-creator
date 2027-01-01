@@ -785,3 +785,6 @@ hold %s while dragging to move without snapping|mantenha pressionado %s enquanto
 Bolt-On|Com parafusos
 Push-Fit|De encaixe
 %s more matches below|mais %s correspondências abaixo
+Mounting Hole Diameter|Diâmetro do furo de montagem
+Outer Diameter|Diâmetro externo
+Inner Diameter|Diâmetro interno

@@ -168,6 +168,39 @@ public class DatasheetService {
   }
 
   /**
+   * Finds the row of a single part by its exact part number, ignoring case. Only for datasheets
+   * where the part number is the value of the component, as for an IC or an enclosure: naming
+   * another part asks for the value to change. A series of capacitors or resistors says nothing
+   * about the value, so there is no part to find, see {@link #findModel(IDIYComponent, List)}.
+   *
+   * @param component
+   * @param partNumber
+   * @return the row of the part, or null if the name is not a part number.
+   */
+  public String[] findPart(IDIYComponent<?> component, String partNumber) {
+    List<String[]> datasheet = loadDatasheet(component.getClass());
+    if (!(component instanceof IDatasheetSupport) || datasheet == null || partNumber == null) {
+      return null;
+    }
+    int column = getModelColumn(component.getClass());
+    String name = partNumber.trim();
+    for (String[] row : datasheet) {
+      if (row.length <= column || !row[column].trim().equalsIgnoreCase(name)) {
+        continue;
+      }
+      try {
+        IDIYComponent<?> copy = component.clone();
+        ((IDatasheetSupport) copy).applyModel(row);
+        return row[column].equals(copy.getValue()) ? row : null;
+      } catch (Exception e) {
+        LOG.warn("Could not try datasheet row " + String.join(",", row) + " on "
+            + component.getName(), e);
+      }
+    }
+    return null;
+  }
+
+  /**
    * Picks the row that can be applied to the component without changing its value, since a
    * series lists one row per value and the component already has the value it needs. A series
    * usually lists the same value more than once, typically at several voltages, so among those

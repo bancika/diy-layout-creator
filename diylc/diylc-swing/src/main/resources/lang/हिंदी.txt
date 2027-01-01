@@ -783,3 +783,6 @@ hold %s while dragging to move without snapping|बिना स्नैप क
 Bolt-On|स्क्रू वाला
 Push-Fit|दबाकर लगने वाला
 %s more matches below|नीचे %s और मिलान
+Mounting Hole Diameter|माउंटिंग छेद का व्यास
+Outer Diameter|बाहरी व्यास
+Inner Diameter|भीतरी व्यास

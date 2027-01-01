@@ -782,3 +782,6 @@ hold %s while dragging to move without snapping
 Bolt-On
 Push-Fit
 %s more matches below
+Mounting Hole Diameter
+Outer Diameter
+Inner Diameter
