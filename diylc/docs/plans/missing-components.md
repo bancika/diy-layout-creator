@@ -23,7 +23,7 @@ library registers.
 | Speaker | nothing | 25 corpus files. Pairs with the physical speaker below |
 | Momentary switch / push button | `Tactile Micro-Switch` for layouts, `Switch (Latching)` symbol | The one missing switch primitive |
 | Relay | `Mini Relay` for layouts only | |
-| Photoresistor (LDR), opto-isolator | nothing | Opto-isolator follows once the LDR symbol exists |
+| Opto-isolator | `LED` and `Photoresistor (LDR)` symbols | Can be composed of the two |
 | Thermistor, varistor | nothing | |
 | SCR, triac | nothing | |
 | Crystal | `Crystal Oscillator` for layouts only | |
@@ -38,7 +38,6 @@ library registers.
 | Choke | nothing | 21 files. Rides on the transformer class as its third type |
 | Speaker | nothing | Round frame, diameter, two terminals, impedance |
 | Footswitch (3PDT stomp body) | `Mini Toggle Switch` does 3PDT electrically | ~20 files. Round body, 3x3 lug grid; reuse `ToggleSwitchType`. Add a momentary SPST |
-| Photoresistor (LDR) | dormant `LDRSensorModule` breakout only | 10 files. Two-lead part |
 | Reverb tank | nothing | 6 files |
 | Hi-fi connectors: XLR, binding post, banana, speakON, 5-pin DIN, BNC | `RCA Jack`, `Phono Jack` | No corpus hits; hi-fi is the weakest area of the library |
 | Power packages TO-247, TO-264, TO-3P, and a bolt-on heat sink | TO-92 to TO-3, `Heat Sink Resistor` | A current power amp cannot be drawn |
@@ -65,7 +64,7 @@ Decided to ship as blocks rather than classes:
 - **Dual-concentric pot**: two `Potentiometer` instances at one position.
 - **Transformer symbol with taps**: `Transformer Coil` x2 + `Transformer Core`, as the tube amp
   output blocks already do.
-- **Vactrol**: `LED` + the photoresistor above, once it exists.
+- **Vactrol**: `LED` + `Photoresistor (LDR)`.
 
 Rejected: a casing terminal on `Potentiometer`. Wire ends meeting at the same point on the pot's
 back already join grounds, and a new terminal would change a class placed in 195 corpus projects.

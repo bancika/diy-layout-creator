@@ -381,6 +381,9 @@
       "name" : "Multi-Section Capacitor",
       "className" : "passive.MultiSectionCapacitor"
     }, {
+      "name" : "Photoresistor (LDR)",
+      "className" : "passive.Photoresistor"
+    }, {
       "name" : "Potentiometer",
       "className" : "passive.PotentiometerPanel"
     }, {
@@ -466,6 +469,9 @@
     }, {
       "name" : "Photo Diode (Schematic)",
       "className" : "semiconductors.PhotoDiodeSymbol"
+    }, {
+      "name" : "Photoresistor (LDR) (Schematic)",
+      "className" : "passive.PhotoresistorSymbol"
     }, {
       "name" : "Potentiometer (Schematic)",
       "className" : "passive.PotentiometerSymbol"

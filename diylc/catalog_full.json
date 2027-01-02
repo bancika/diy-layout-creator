@@ -13708,6 +13708,90 @@
       } ]
     }
   }, {
+    "name" : "Photoresistor (LDR)",
+    "className" : "passive.Photoresistor",
+    "category" : "Passive",
+    "namePrefix" : "LDR",
+    "description" : "Light dependent resistor, also known as a photocell",
+    "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The two control points are the holes; the body's own leads are 'Lead Spacing' apart and centred between them, with lead wire drawn out to each hole. Place the points exactly 'Lead Spacing' apart for straight leads", "'Length' is the diameter of the round face seen from above and 'Width' the distance between its two flat sides; the leads are in line with 'Length'", "'Value' is free text, the part number such as GL5528 or the resistance. The part has no polarity; netlists name the ends 1 and 2" ],
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Board Side",
+      "type" : "PCBLayer",
+      "possibleValues" : [ "_1", "_2" ],
+      "defaultValue" : "_2"
+    }, {
+      "name" : "Border",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#AA9E88"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#F3E3C3"
+    }, {
+      "name" : "Display",
+      "type" : "Display",
+      "possibleValues" : [ "NAME", "VALUE", "NONE", "BOTH" ],
+      "defaultValue" : "NAME"
+    }, {
+      "name" : "Font Size Override",
+      "type" : "Integer"
+    }, {
+      "name" : "Label Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#000000"
+    }, {
+      "name" : "Label Orientation",
+      "type" : "LabelOrientation",
+      "possibleValues" : [ "Directional", "Horizontal" ],
+      "defaultValue" : "Directional"
+    }, {
+      "name" : "Lead Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#CCCCCC"
+    }, {
+      "name" : "Lead Spacing",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "3mm"
+    }, {
+      "name" : "Moveable Label",
+      "type" : "Boolean",
+      "defaultValue" : "false"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    }, {
+      "name" : "Value",
+      "type" : "String"
+    }, {
+      "name" : "Length",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "5.1mm"
+    }, {
+      "name" : "Width",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "4.3mm"
+    } ],
+    "pinout" : {
+      "pinCount" : 2,
+      "labels" : "sequential"
+    }
+  }, {
     "name" : "Potentiometer",
     "className" : "passive.PotentiometerPanel",
     "category" : "Passive",
@@ -16007,6 +16091,84 @@
         "i" : 1,
         "label" : "K"
       } ]
+    }
+  }, {
+    "name" : "Photoresistor (LDR) (Schematic)",
+    "className" : "passive.PhotoresistorSymbol",
+    "category" : "Schematic Symbols",
+    "namePrefix" : "LDR",
+    "description" : "Light dependent resistor schematic symbol",
+    "creationMethod" : "POINT_BY_POINT",
+    "notes" : [ "The first two control points are the lead ends and the only terminals; the body is centred between them and the leads stretch to fill the rest. With 'Moveable Label' on, a third control point places the label and connects nothing", "A terminal connects only to a wire end or terminal that lands on it. The symbol does not join its two ends, so never run a wire from one end to the other, even hidden under the body, as that shorts the part", "'Value' is free text, the part number such as GL5528 or the resistance. The part has no polarity; netlists name the ends 1 and 2, for the first and second control point" ],
+    "properties" : [ {
+      "name" : "Alpha",
+      "type" : "Percentage",
+      "format" : "number without the % sign, e.g. 100",
+      "defaultValue" : "100"
+    }, {
+      "name" : "Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#0000FF"
+    }, {
+      "name" : "Display",
+      "type" : "Display",
+      "possibleValues" : [ "NAME", "VALUE", "NONE", "BOTH" ],
+      "defaultValue" : "NAME"
+    }, {
+      "name" : "Draw Standard",
+      "type" : "DrawStyle",
+      "possibleValues" : [ "ANSI", "IEC" ],
+      "defaultValue" : "ANSI"
+    }, {
+      "name" : "Font Size Override",
+      "type" : "Integer"
+    }, {
+      "name" : "Label Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#000000"
+    }, {
+      "name" : "Label Orientation",
+      "type" : "LabelOrientation",
+      "possibleValues" : [ "Directional", "Horizontal" ],
+      "defaultValue" : "Directional"
+    }, {
+      "name" : "Label Position",
+      "type" : "LabelPosition",
+      "possibleValues" : [ "ABOVE", "BELOW" ],
+      "defaultValue" : "ABOVE"
+    }, {
+      "name" : "Lead Color",
+      "type" : "Color",
+      "format" : "hex",
+      "defaultValue" : "#000000"
+    }, {
+      "name" : "Moveable Label",
+      "type" : "Boolean",
+      "defaultValue" : "false"
+    }, {
+      "name" : "Name",
+      "type" : "String"
+    }, {
+      "name" : "Value",
+      "type" : "String"
+    }, {
+      "name" : "Length",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.3in"
+    }, {
+      "name" : "Width",
+      "type" : "Size",
+      "format" : "(value)(unit)",
+      "possibleUnits" : [ "px", "mm", "cm", "m", "in", "ft", "yd" ],
+      "defaultValue" : "0.08in"
+    } ],
+    "pinout" : {
+      "pinCount" : 2,
+      "labels" : "sequential"
     }
   }, {
     "name" : "Potentiometer (Schematic)",
